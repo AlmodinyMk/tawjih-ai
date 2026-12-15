@@ -109,7 +109,7 @@ part is used, not made twice.
 | **Repaired calls** | `_context_doctor` | a broken JSON call (fences, trailing commas, single quotes, unclosed brackets) is repaired, not asked again |
 | **Masked secrets** | secrets masking | values of `*KEY*`, `*TOKEN*`, `*SECRET*`, `*PASSWORD*` variables and known key shapes are masked in what the model and the records see |
 | **Document query** | `_document_query` | `tawjih query QUESTION [--book B] [--answer]` (استعلام): passages of deposited books and reading sides with their place; `--answer` answers from them only, citing them |
-| **Standing rules** | `_behavior_adjustment`, `_promptinclude` | `assist rules add\|rm\|list`: your rules in every conversation, in both assistants |
+| **Standing rules** | `_behavior_adjustment`, `_promptinclude` | `rules add\|rm\|list` (or `assist rules ...`): your rules, in both assistants. The assistant only **proposes** one (`rules propose`); it waits for you (`rules pending`, `accept`, `reject`). A rule can be for one command or face (`--scope study`, `--scope science`), and then comes only with that command's result. Each rule is checked (instructions from outside are refused; one that reads as widening what the assistant may do needs your `--force`, and still allows nothing), capped (30 rules, 400 characters each, 3000 for the ones sent every time), and recorded in `history/rules.jsonl` |
 | **Catch-up** | scheduler catch-up | when the assistant starts: late tasks and due schedules |
 | **Cleanup report** | `_a0_cleaner` | `assist cleanup`, and once a week at start: snapshots, conversations, research records, old staged changes, memories; it removes nothing |
 | **Partial edits** | `_text_editor` | `propose REF --side human --replace OLD --with NEW`, staged |
