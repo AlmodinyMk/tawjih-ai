@@ -617,7 +617,11 @@ async def tawjih(args):
 
 
 if ON:
-    tool("tawjih", RULES, {
+    # the rules are the system prompt; the tool says only what it is, so
+    # they are not sent twice with every request
+    tool("tawjih", "Run one Tawjih command, checked by Tawjih first. args: "
+         "the command line as a list, such as [\\"tree\\"]. What is allowed "
+         "is in your instructions.", {
         "type": "object",
         "properties": {"args": {
             "type": "array", "items": {"type": "string"},
