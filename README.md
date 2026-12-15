@@ -1,8 +1,10 @@
 # Tawjih AI · توجيه الذكي
 
 **Tawjih 0.20.0 and Agent Zero Lite in one folder:** all of Tawjih, with an
-AI assistant for three things only: **managing the project's files**,
-**editing books**, and **writing in human language**.
+AI assistant for **managing the project's files**, **editing books**,
+**writing in human language**, and tasks, reports, search, reviews and
+references, setting up, and research advice on this computer and, when the
+project's policy allows it, on the web and through MCP servers.
 
 [العربية](readme_ar.md) · [Who made what](NOTICE.md) · [Tawjih](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
 
@@ -63,6 +65,25 @@ It never sees the machine side or code, never runs a path, never gives
 With Agent Zero Lite, its terminal and other tools are taken away while
 Tawjih AI runs it; started on its own, A0 Lite is untouched.
 Details: [tawjih/README.md](tawjih/README.md#the-assistant-that-comes-with-tawjih-assist).
+
+## Outside this computer, and commands side by side
+
+- **Research** (`tawjih-ai.py research web|papers|fetch|cite`) and **MCP
+  servers** (`tawjih-ai.py mcpc list|tools|call`) work only after a person
+  allows them in the project's policy:
+  `tawjih-ai.py policy set --allow-web true --yes` and
+  `tawjih-ai.py policy set --allow-mcp true --yes`. Every lookup is
+  recorded with its sources in `history/research/`, and a query carrying
+  text of a file tagged `private` is refused before it is sent. The
+  assistant uses them through its one tool, so MCP reaches A0 Lite through
+  Tawjih's name.
+- **Tasks:** `tawjih-ai.py task add|list|done ...`.
+- **Commands.** Inside A0 Lite, Tawjih's commands are `/tree`, `/task`,
+  `/research` ..., and `/tawjih ANY` (`/t`); A0 Lite's own are
+  `tawjih-ai.py a0 goal ...`, `a0 model`, `a0 transcript`. Names both have
+  (`init`, `provider`, `pause`, `resume`, `compact`, `new`) are kept
+  apart, not merged: `/t-init` is Tawjih's inside A0 Lite, `a0 init` is A0
+  Lite's in Tawjih.
 
 ## Updating
 

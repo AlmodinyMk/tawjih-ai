@@ -3,8 +3,9 @@
 # توجيه الذكي · Tawjih AI
 
 **توجيه 0.20.0 وAgent Zero Lite في مجلد واحد:** توجيه كاملاً، ومعه مساعد ذكاء
-اصطناعي لثلاثة أمور فقط: **إدارة ملفات المشروع**، و**تحرير الكتب**، و**الكتابة باللغة
-البشرية**.
+اصطناعي لـ**إدارة ملفات المشروع**، و**تحرير الكتب**، و**الكتابة باللغة البشرية**، وإدارة
+المهام والتقارير والبحث والمراجعات والمراجع والتهيئة والمشورة البحثية داخل الجهاز، وفي
+الشبكة العالمية وعبر خوادم MCP إذا سمحت سياسة المشروع.
 
 [English](README.md) · [من صنع ماذا](NOTICE.md) · [توجيه](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
 
@@ -60,6 +61,21 @@ python /path/to/tawjih-ai/tawjih-ai.py stage --apply 1.2   # أنت تطبّق �
 `--apply`، ولا يغيّر السياسة أو المزوّدين أو العتاد. ومع Agent Zero Lite تُنزع طرفيته
 وأدواته الأخرى ما دام توجيه الذكي يشغّله؛ وإذا شُغّل وحده فلا يتغيّر فيه شيء.
 التفاصيل: [tawjih/readme_ar.md](tawjih/readme_ar.md#المساعد-المرفق-مع-توجيه-assist).
+
+## خارج الجهاز، والأوامر جنباً إلى جنب
+
+- **البحث** (`tawjih-ai.py research web|papers|fetch|cite`) و**خوادم MCP**
+  (`tawjih-ai.py mcpc list|tools|call`) لا تعمل إلا بعد أن يسمح بها إنسان في سياسة
+  المشروع: `tawjih-ai.py policy set --allow-web true --yes` و`tawjih-ai.py policy
+  set --allow-mcp true --yes`. كل بحث يُسجَّل بمصادره في `history/research/`، والاستعلام
+  الذي يحمل نصاً من ملف موسوم `private` يُرفض قبل إرساله. والمساعد يستعملها عبر أداته
+  الوحيدة، فيصل A0 Lite إلى MCP باسم توجيه.
+- **المهام:** `tawjih-ai.py task add|list|done ...`.
+- **الأوامر:** داخل A0 Lite تكون أوامر توجيه `/tree` و`/task` و`/research`...
+  و`/tawjih أي أمر` (`/t`)؛ وأوامر A0 Lite نفسها `tawjih-ai.py a0 goal ...` و`a0 model`
+  و`a0 transcript`. والأسماء المشتركة (`init` و`provider` و`pause` و`resume` و`compact`
+  و`new`) تبقى منفصلة ولا تُدمج: `/t-init` لتوجيه داخل A0 Lite، و`a0 init` لـA0 Lite في
+  توجيه.
 
 ## التحديث
 
