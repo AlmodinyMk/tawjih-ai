@@ -91,6 +91,35 @@ With Agent Zero Lite, its terminal and other tools are taken away while
 Tawjih AI runs it; started on its own, A0 Lite is untouched.
 Details: [tawjih-ai-0.04.0/README.md](tawjih-ai-0.04.0/README.md#the-assistant-that-comes-with-tawjih-assist).
 
+## Agent Zero Lite +
+
+What Agent Zero 2.16 has and Agent Zero Lite 0.12.0 has not, rebuilt for
+Tawjih with Python's standard library, for both the built-in assistant and
+A0 Lite with Tawjih's plugin. Ideas from Agent Zero (MIT, Agent Zero,
+s.r.o.); none of its code is copied. Where Tawjih already had a part, that
+part is used, not made twice.
+
+| Addition | From Agent Zero 2.16 | In Tawjih |
+|---|---|---|
+| **Memory** | `_memory` | `tawjih memory save\|find\|list\|forget` (ذاكرة), in `assistant/memory.json`, found with BM25; key values are masked before saving |
+| **Profiles, per action** | `_tool_access` | `assist --profile reader\|editor\|researcher\|full` or your own in `tawjih.assist.json` (`allow`, `deny`, `cmd.action`); `assist profiles` |
+| **Time travel** | `_time_travel` | a snapshot (Tawjih's own `release`, `assist-…`) before each change the assistant makes, skipped when nothing changed; the newest 30 within 30 days are kept. The assistant may `release list\|diff`; `release rollback NAME --yes` is yours |
+| **Injection check** | `_infection_check` | output of `research`, `mcpc`, `read`, `query`, books … is framed as data, and text that reads like instructions to an AI (English or Arabic) is flagged |
+| **Sub-assistants** | `call_subordinate` | `delegate --profile P TASK`: a sub-assistant with a profile no wider than its parent's, one level deep |
+| **Repaired calls** | `_context_doctor` | a broken JSON call (fences, trailing commas, single quotes, unclosed brackets) is repaired, not asked again |
+| **Masked secrets** | secrets masking | values of `*KEY*`, `*TOKEN*`, `*SECRET*`, `*PASSWORD*` variables and known key shapes are masked in what the model and the records see |
+| **Document query** | `_document_query` | `tawjih query QUESTION [--book B] [--answer]` (استعلام): passages of deposited books and reading sides with their place; `--answer` answers from them only, citing them |
+| **Standing rules** | `_behavior_adjustment`, `_promptinclude` | `assist rules add\|rm\|list`: your rules in every conversation, in both assistants |
+| **Catch-up** | scheduler catch-up | when the assistant starts: late tasks and due schedules |
+| **Cleanup report** | `_a0_cleaner` | `assist cleanup`, and once a week at start: snapshots, conversations, research records, old staged changes, memories; it removes nothing |
+| **Partial edits** | `_text_editor` | `propose REF --side human --replace OLD --with NEW`, staged |
+
+Not taken, because they go against "human language only" or need Docker:
+the browser, the Linux desktop, code execution, Office, speech, Telegram,
+WhatsApp and e-mail, the orchestrator of coding agents, and the web UI.
+Already in A0 Lite or Tawjih, so not made twice: goals (`/goal`), wait,
+compaction, chat names, MCP (`mcpc`), scheduling (`schedule`), tasks.
+
 ## Outside this computer, and commands side by side
 
 - **Research** (`tawjih-ai.py research web|papers|fetch|cite`) and **MCP

@@ -8,7 +8,13 @@
 | `tawjih-ai.py`, `update.py`, `tests/`, this file | what joins them | Mohammed Khalid Almodiny | CC BY-NC-SA 4.0 (`LICENSE`) |
 
 Agent Zero Lite is copied here as its authors publish it on PyPI, without
-changes. Tawjih changes it only from outside, through a plugin that
+changes. "Agent Zero Lite +" (in `tawjih-ai-0.04.0/tawjihlib/plus.py`) takes
+ideas from Agent Zero 2.16 (MIT, Copyright (c) 2025 Agent Zero, s.r.o.,
+https://github.com/agent0ai/agent-zero): memory, tool access per action,
+time travel, the infection check, subordinate agents, the context doctor,
+secrets masking, document query, behavior rules, scheduler catch-up, the
+cleaner and the text editor. It is written anew for Tawjih; no code of Agent
+Zero is copied. Tawjih changes it only from outside, through a plugin that
 `tawjih assist` writes into A0 Lite's own folder for one project. Agent
 Zero, s.r.o. has not reviewed or endorsed Tawjih AI.
 

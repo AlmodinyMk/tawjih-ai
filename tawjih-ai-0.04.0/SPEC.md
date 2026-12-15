@@ -1355,6 +1355,40 @@ read the traces.
   own commands in the project with the plugin on; with no command it lists
   them and the names both have.
 
+## Agent Zero Lite +
+
+- **tawjih.assist.json** (the project's): `profile` (the default), `profiles`
+  (`NAME: {"allow": [...], "deny": [...]}`; an entry is `*`, a command, or
+  `command.action`; deny wins), `rules` (strings), `cleanup_shown` (epoch).
+  Built-in profiles: full, reader, editor, researcher (`plus.PROFILES`).
+  `assist tool` takes the profile from `TAWJIH_ASSIST_PROFILE`, which
+  `assist --a0lite --profile P` sets.
+- **Snapshots.** Before a checked call that changes the project
+  (`assistant.mutating`: new, rename, move, copy, import, deposit, ingest,
+  filter, init, doctor --fix, provider add|set|default|fallback, task
+  add|start|block|done|drop|reopen|note|set, do --run with any of them),
+  `plus.snapshot_before` makes a release `assist-YYYYmmdd-HHMMSS-xxxx`
+  unless the project's digest equals the last one's; then releases named
+  `assist-*` past the newest 30 or older than 30 days are removed.
+  tasks.json is now part of releases.
+- **Output to the model** is masked (`mask_secrets`: values of environment
+  variables whose names hold KEY, TOKEN, SECRET, PASSWORD, PASSWD,
+  CREDENTIAL or AUTH, 8 characters or more, and sk-, sk-ant-, gh?_,
+  github_pat_, xox?-, AKIA, AIza, hf_ shapes) and, for research, mcpc, read,
+  ingest, deposit, filter, library and query, framed as external data;
+  `injection_hits` adds a warning for instruction-like text.
+- **delegate** runs `Assistant(profile=SUB, turns=min(6, max_agent_turns),
+  kind="sub-assistant")` with the parent's provider, when SUB allows
+  nothing the parent's profile does not (checked over every command and
+  action of ALLOW) and `TAWJIH_ASSIST_DEPTH` is 0.
+- **memory** is `assistant/memory.json`, a list of {id M1.., text, tags,
+  at, by}; find ranks by BM25 over text and tags.
+- **query** ranks paragraphs (blank-line separated, over 20 characters) of
+  `library/*.txt` and of reading sides by BM25; `--answer` sends the top
+  passages and the question to the provider, asking for citations [n].
+- **propose --replace OLD --with NEW** stages the side with OLD replaced,
+  when OLD occurs exactly once.
+
 ## Controlling runs
 
 - **The control file.** A run's id is its log's stem (`runs/ID.md`), kept

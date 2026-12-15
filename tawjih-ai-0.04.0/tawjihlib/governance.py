@@ -440,7 +440,7 @@ def _trace_file(st, nid, sha):
 
 # ---------------------------------------------- release, snapshot, seal
 RELEASE_KEEP = ("files", "paths")
-RELEASE_EXTRA = ("redact.txt", "prices.json", "mounts.json")
+RELEASE_EXTRA = ("redact.txt", "prices.json", "mounts.json", "tasks.json")
 
 
 def _project_entries(root):

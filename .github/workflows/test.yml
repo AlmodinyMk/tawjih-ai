@@ -28,6 +28,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_assistant.py"
           python -m unittest discover -s tests -p "test_research.py"
+          python -m unittest discover -s tests -p "test_plus.py"
       - name: The kept Tawjih 0.20.0's own tests
         if: runner.os != 'macOS'
         working-directory: tawjih-0.20.0
