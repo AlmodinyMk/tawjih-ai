@@ -1,0 +1,32 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Tawjih's own tests
+        working-directory: tawjih
+        run: python -m unittest discover -s tests
+      - name: Both parts fit
+        run: python update.py check
+      - name: A0 Lite with Tawjih's plugin, end to end
+        if: runner.os != 'Windows'
+        run: python tests/smoke_a0lite.py
+      - name: The built-in assistant's tool (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          python tawjih-ai.py -p proj init
+          python tawjih-ai.py -p proj assist tool -- tree
+          ! python tawjih-ai.py -p proj assist tool -- run 1

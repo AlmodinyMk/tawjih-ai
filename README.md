@@ -1,0 +1,90 @@
+# Tawjih AI · توجيه الذكي
+
+**Tawjih 0.20.0 and Agent Zero Lite in one folder:** all of Tawjih, with an
+AI assistant for three things only: **managing the project's files**,
+**editing books**, and **writing in human language**.
+
+[العربية](readme_ar.md) · [Who made what](NOTICE.md) · [Tawjih](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
+
+## Who made it
+
+- **Tawjih (توجيه)**, in `tawjih/`: by **Mohammed Khalid Almodiny** (Star
+  Sky Readers Corporation). Trees of three-sided knowledge files, paths
+  across trees, evaluation, providers, model servers and more.
+- **Agent Zero Lite**, in `a0lite/`: by **Agent Zero, s.r.o.**, the makers
+  of the Agent Zero framework ([agent-zero.ai](https://agent-zero.ai)). A
+  small terminal agent on Python's standard library alone, MIT licensed.
+  Copied unchanged, and upgraded from its authors' releases.
+
+## Start
+
+No installation: Python 3.12 or newer (3.11 for Tawjih alone), nothing else.
+
+```
+git clone https://github.com/AlmodinyMk/tawjih-ai
+cd my-books
+python /path/to/tawjih-ai/tawjih-ai.py init           # a Tawjih project, once
+python /path/to/tawjih-ai/tawjih-ai.py                # talk to the assistant
+python /path/to/tawjih-ai/tawjih-ai.py "rewrite the opening of 1.2 more simply"
+python /path/to/tawjih-ai/tawjih-ai.py tree           # any tawjih command
+python /path/to/tawjih-ai/tawjih-ai.py stage --apply 1.2   # you apply what it staged
+```
+
+`tawjih-ai` (Linux, macOS) and `tawjih-ai.cmd` (Windows) do the same.
+
+**The model.** The assistant needs a language model. With Agent Zero Lite,
+the first run asks which provider (Ollama, LM Studio, llama.cpp on your
+computer, or OpenAI, OpenRouter and others with a key). The built-in
+assistant uses the project's Tawjih provider: `tawjih-ai.py provider add`.
+No model is shipped in this folder.
+
+## Which assistant, where
+
+| | Linux, macOS (Python 3.12+) | Windows |
+|---|---|---|
+| The assistant | Agent Zero Lite with Tawjih's plugin | Tawjih's own, built in |
+| Its tool | one: `tawjih`, a command Tawjih checks | the same |
+| Its model | A0 Lite's providers | the project's Tawjih provider |
+| Upgrades | `python update.py a0lite` (its authors' releases) | with Tawjih |
+
+`--builtin` uses Tawjih's own assistant on any system. Agent Zero Lite does
+not run on Windows itself (it uses Unix terminals and sockets); under WSL it
+does, as on Linux.
+
+## What the assistant may do
+
+Its only tool runs a tawjih command that Tawjih checks first: reading
+(`tree`, `show` of the human and science faces, `read`, `search`, `log`,
+`library`, reports), managing files (`new`, `rename`, `move`, `copy`,
+`import`), books (`deposit`, `ingest`, `filter`) and writing a human or
+reading side, which is **staged** for you (`stage --show`, `stage --apply`).
+It never sees the machine side or code, never runs a path, never gives
+`--yes` or `--apply`, and never changes the policy, providers or hardware.
+With Agent Zero Lite, its terminal and other tools are taken away while
+Tawjih AI runs it; started on its own, A0 Lite is untouched.
+Details: [tawjih/README.md](tawjih/README.md#the-assistant-that-comes-with-tawjih-assist).
+
+## Updating
+
+```
+python update.py check            # both parts, and whether they fit
+python update.py a0lite           # the newest Agent Zero Lite from PyPI
+python update.py a0lite 0.13.0    # ... or one version
+python update.py tawjih v0.21.0   # a Tawjih release that has the assistant
+```
+
+Each replaces only its own folder, and keeps the old one if the new one does
+not fit (for example, if A0 Lite changes the plugin interface Tawjih uses).
+`VERSIONS.json` says what is here.
+
+## What was tested
+
+Tawjih's own tests; `update.py check`; Agent Zero Lite 0.12.0 from this
+folder against a stand-in model server (`tests/smoke_a0lite.py`): its only
+tool was `tawjih`, `tree` ran, `run` was refused. Not tested with a real
+model.
+
+## License
+
+Tawjih and the joining files: CC BY-NC-SA 4.0 ([LICENSE](LICENSE)). Agent
+Zero Lite: MIT ([a0lite/LICENSE](a0lite/LICENSE)). See [NOTICE.md](NOTICE.md).
