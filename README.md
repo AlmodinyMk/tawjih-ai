@@ -1,6 +1,6 @@
 # Tawjih AI · توجيه الذكي
 
-**Tawjih 0.21.0 and Agent Zero Lite in one folder, with Tawjih 0.20.0 kept beside them as released:** all of Tawjih, with an
+**Tawjih AI 0.04.0 and Agent Zero Lite in one folder, with Tawjih 0.20.0 kept beside them as released:** all of Tawjih, with an
 AI assistant for **managing the project's files**, **editing books**,
 **writing in human language**, and tasks, reports, search, reviews and
 references, setting up, and research advice on this computer and, when the
@@ -10,7 +10,7 @@ project's policy allows it, on the web and through MCP servers.
 
 ## Who made it
 
-- **Tawjih (توجيه)**, 0.21.0 in `tawjih-0.21.0/` (with the assistant) and 0.20.0 in `tawjih-0.20.0/` (as released, unchanged): by **Mohammed Khalid Almodiny** (Star
+- **Tawjih (توجيه)**, 0.04.0 in `tawjih-ai-0.04.0/` (with the assistant) and 0.20.0 in `tawjih-0.20.0/` (as released, unchanged): by **Mohammed Khalid Almodiny** (Star
   Sky Readers Corporation). Trees of three-sided knowledge files, paths
   across trees, evaluation, providers, model servers and more.
 - **Agent Zero Lite**, in `a0lite/`: by **Agent Zero, s.r.o.**, the makers
@@ -42,19 +42,23 @@ No model is shipped in this folder.
 
 ## Two Tawjih versions, each in its own folder
 
+Tawjih AI 0.04.0 is numbered in the repository only: it is not on PyPI
+(there 0.04.0 would read as 0.4.0, older than 0.20.0, and `pip install -U`
+would take you back to 0.20.0). Use it from this folder.
+
 | Folder | Version | What it is |
 |---|---|---|
-| `tawjih-0.21.0/` | 0.21.0, current | Tawjih with the assistant, tasks, research and MCP servers; what `tawjih-ai.py` runs |
+| `tawjih-ai-0.04.0/` | 0.04.0, current | Tawjih with the assistant, tasks, research and MCP servers; what `tawjih-ai.py` runs |
 | `tawjih-0.20.0/` | 0.20.0, kept | the release of 14 December 2026, unchanged; no assistant |
 
 ```
-python tawjih-ai.py tree                    # 0.21.0
+python tawjih-ai.py tree                    # 0.04.0
 python tawjih-ai.py --tawjih 0.20.0 tree    # 0.20.0, as released
 python tawjih-0.20.0/tawjih.py tree         # the same, directly
 ```
 
 The two share a project's files: a project made with one opens with the
-other. What 0.21.0 adds (tasks.json, tawjih.mcp.json, history/research/,
+other. What 0.04.0 adds (tasks.json, tawjih.mcp.json, history/research/,
 history/assistant/, the policy keys allow_web and allow_mcp) is new files
 and keys; 0.20.0 does not read them, and refuses a policy file that has
 the new keys, so leave those out of a project you still open with 0.20.0.
@@ -85,7 +89,7 @@ It never sees the machine side or code, never runs a path, never gives
 `--yes` or `--apply`, and never changes the policy, providers or hardware.
 With Agent Zero Lite, its terminal and other tools are taken away while
 Tawjih AI runs it; started on its own, A0 Lite is untouched.
-Details: [tawjih-0.21.0/README.md](tawjih-0.21.0/README.md#the-assistant-that-comes-with-tawjih-assist).
+Details: [tawjih-ai-0.04.0/README.md](tawjih-ai-0.04.0/README.md#the-assistant-that-comes-with-tawjih-assist).
 
 ## Outside this computer, and commands side by side
 

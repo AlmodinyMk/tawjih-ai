@@ -1,10 +1,11 @@
 {
-  "tawjih_ai": "0.3.0",
+  "tawjih_ai": "0.04.0",
   "tawjih": {
-    "version": "0.21.0",
-    "with": "the assistant, tasks, research, mcpc (pull request #109, branch assistant at 6a04353)",
-    "source": "https://github.com/AlmodinyMk/LLM-tawjih-Model-building",
-    "folder": "tawjih-0.21.0"
+    "version": "0.04.0",
+    "folder": "tawjih-ai-0.04.0",
+    "with": "the assistant, tasks, research, mcpc (branch assistant at 9a6dc52)",
+    "source": "https://github.com/AlmodinyMk/LLM-tawjih-Model-building/tree/assistant",
+    "pypi": false
   },
   "a0lite": {
     "version": "0.12.0",

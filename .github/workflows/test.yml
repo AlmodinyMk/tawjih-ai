@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Tawjih 0.21.0's own tests
-        working-directory: tawjih-0.21.0
+      - name: Tawjih AI 0.04.0's own tests
+        working-directory: tawjih-ai-0.04.0
         run: python -m unittest discover -s tests
       - name: The kept Tawjih 0.20.0's own tests
         working-directory: tawjih-0.20.0

@@ -2,7 +2,7 @@
 
 | Folder | What it is | Who made it | License |
 |---|---|---|---|
-| `tawjih-0.21.0/` | **Tawjih (توجيه)** 0.21.0, with `tawjih assist` | Mohammed Khalid Almodiny, Star Sky Readers Corporation — [github.com/AlmodinyMk/LLM-tawjih-Model-building](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) | CC BY-NC-SA 4.0 (`tawjih-0.21.0/LICENSE`) |
+| `tawjih-ai-0.04.0/` | **Tawjih (توجيه)** 0.04.0, with `tawjih assist` | Mohammed Khalid Almodiny, Star Sky Readers Corporation — [github.com/AlmodinyMk/LLM-tawjih-Model-building](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) | CC BY-NC-SA 4.0 (`tawjih-ai-0.04.0/LICENSE`) |
 | `tawjih-0.20.0/` | **Tawjih (توجيه)** 0.20.0, as released (unchanged) | Mohammed Khalid Almodiny, Star Sky Readers Corporation — [github.com/AlmodinyMk/LLM-tawjih-Model-building](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) | CC BY-NC-SA 4.0 (`tawjih-0.20.0/LICENSE`) |
 | `a0lite/` | **Agent Zero Lite** 0.12.0, unchanged | Agent Zero, s.r.o. (pr@agent-zero.ai), the makers of the Agent Zero framework — [agent-zero.ai](https://agent-zero.ai), [github.com/agent0ai/a0lite](https://github.com/agent0ai/a0lite) | MIT (`a0lite/LICENSE`) |
 | `tawjih-ai.py`, `update.py`, `tests/`, this file | what joins them | Mohammed Khalid Almodiny | CC BY-NC-SA 4.0 (`LICENSE`) |
