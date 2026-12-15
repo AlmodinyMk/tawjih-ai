@@ -24,9 +24,11 @@
   The faces share one id, number and title.
 - Running a path uses only the machine face. The human and science faces are
   never sent to a model by a run.
-- A file tagged private (`private`, `local-only`, `no-cloud` ...) is never
-  sent off this computer. The policy (`tawjih.policy.json`) can only
-  restrict.
+- A file tagged private (`core.PRIVATE_TAGS`, `core.is_private`) is never
+  sent off this computer: not to a model, and not to an embedder (`index`
+  leaves it out when the embedder is elsewhere). The policy
+  (`tawjih.policy.json`) can only restrict, and its `allow_network` applies
+  to embedders (`outputs.check_embedder`) as to models.
 - Every model call goes through `providers.call_model`: policy, redaction,
   retries, fallback, usage records, and a JSON schema when one is wanted.
 

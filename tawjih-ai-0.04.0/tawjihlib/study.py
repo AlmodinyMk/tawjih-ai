@@ -1293,13 +1293,16 @@ def values_in(text):
     return out
 
 
-def _similarity(root, examples, laws):
+def _similarity(root, examples, laws, private=False):
     """{(example, law): 0..1}: Sentence Transformers (study setting
     embed_model) when they are here, else shared stemmed words."""
     name = settings(root).get("embed_model")
-    if name and name.startswith("ollama:") and examples and laws:
-        # a provider's embeddings: "ollama:bge-m3" (on this computer)
-        from .outputs import EMBEDDERS
+    from .outputs import EMBEDDERS, check_embedder, embedder_is_local
+    if name and name.startswith("ollama:") and examples and laws and \
+            (embedder_is_local("ollama") or not private):
+        # a provider's embeddings: "ollama:bge-m3"; a private paper only
+        # to an Ollama on this computer, and as the policy allows
+        check_embedder(root, "ollama")
         kind, model = name.split(":", 1)
         try:
             vs = EMBEDDERS[kind]([e["text"] for e in examples] +
@@ -1350,7 +1353,7 @@ def match_examples(st, src, laws, examples, verify=False, ai=False):
     ones numbers cannot settle, and an NLI model (study setting nli_model)
     is asked when there is one."""
     root = st.root
-    sim, how = _similarity(root, examples, laws)
+    sim, how = _similarity(root, examples, laws, src.get("private"))
     out = []
     for e in examples:
         vals = values_in(e["text"])

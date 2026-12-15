@@ -39,6 +39,14 @@ SECTIONS = ["human", "instructions", "code", "reading"]
 # share its code (ID), number and title: human, machine (instructions,
 # code and examples) and science (the reading side: sources and research).
 HEAD_FILE = "head.json"
+# A file tagged with one of these never leaves this computer: no model,
+# embedder or service off it gets its text.
+PRIVATE_TAGS = {"private", "local-only", "local_only", "no-cloud", "no_cloud",
+                "strict_private"}
+
+
+def is_private(node):
+    return bool({t.lower() for t in node.tags} & PRIVATE_TAGS)
 FACE_FILES = {"human": "human.md", "machine": "machine.md",
               "science": "science.md"}
 FACE_WORDS = {"human": "human", "بشري": "human", "البشري": "human",
@@ -1859,7 +1867,7 @@ def who_label(by):
 
 __all__ = [
     'NAME_RE', 'inside', 'path_file', 'alive', 'key_values', 'kill_tree', 'signal_tree', 'spawn_detached', 'RECORD_WHO', 'user_config_dir', 'identity_file', 'load_identity',
-    'first_identity', 'who', 'who_label',
+    'first_identity', 'who', 'who_label', 'PRIVATE_TAGS', 'is_private',
     'FACE_FILES', 'FACE_SIDES', 'FACE_WORDS', 'HEAD_FILE', 'face_of',
     'parse_iterate',
     'SCHEMA_KEYWORDS', 'SCHEMA_TYPES', '_as_keys', '_same', 'load_schema',
