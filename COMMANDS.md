@@ -4,12 +4,103 @@ Every command in one place: Tawjih's command line, its statement language (`do`)
 
 كل الأوامر في مكان واحد: سطر أوامر توجيه، ولغة العبارات (`do`) ولغة المسارات، وأداة المساعد الوحيدة، وأوامر Agent Zero Lite نفسها. يُولَّد هذا الملف من البرامج نفسها بـ`scripts/make_commands.py`، فلا تعدّله يدوياً.
 
+- [0. How to use · طريقة الاستعمال](#0-how-to-use)
 - [1. Tawjih's command line · سطر أوامر توجيه](#1-tawjihs-command-line)
+- [1b. Each command: how to write it · كيف يُكتب كل أمر](#1b-each-command-how-to-write-it)
 - [2. Statements: `do` · لغة العبارات](#2-statements-do)
 - [3. The path language · لغة المسارات](#3-the-path-language)
 - [4. The assistant's tool · أداة المساعد](#4-the-assistants-tool)
 - [5. Agent Zero Lite's commands · أوامر Agent Zero Lite](#5-agent-zero-lites-commands)
 - [6. Names both have · الأسماء المشتركة](#6-names-both-have)
+
+## 0. How to use
+
+### بالعربية
+
+**مرة واحدة:** نزّل المستودع، وأنشئ مشروعاً، واربط نموذجاً (مثلاً Ollama على جهازك):
+
+```
+git clone https://github.com/AlmodinyMk/tawjih-ai
+mkdir كتبي && cd كتبي
+python ../tawjih-ai/tawjih-ai.py init
+python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen2.5:7b
+python ../tawjih-ai/tawjih-ai.py provider default local
+```
+
+اختصار (لينكس وماك) في `~/.bashrc`، فتكتب `tawjih` بدل المسار كاملاً:
+
+```
+alias tawjih="python ~/tawjih-ai/tawjih-ai.py"
+```
+
+وعلى ويندوز استعمل `tawjih-ai.cmd` من المجلد، أو أضف المجلد إلى PATH.
+
+**كل يوم:**
+
+| تريد | اكتب |
+|---|---|
+| محادثة مع المساعد | `tawjih` |
+| رسالة واحدة | `tawjih "رتّب فصول الفرع 2"` |
+| مساعداً يقرأ فقط | `tawjih --profile reader` |
+| مساعد توجيه المدمج بدل A0 Lite | `tawjih --builtin` |
+| ما جهّزه المساعد، ثم تطبيقه | `tawjih stage --show` ثم `tawjih stage --apply 1.2` |
+| أي أمر من القسم 1 | `tawjih tree`، `tawjih task list` ... |
+| أمراً من أوامر A0 Lite (القسم 5) | `tawjih a0 goal "..."` |
+| الرجوع عن تغيير أجراه المساعد | `tawjih release list` ثم `tawjih release rollback الاسم --yes` |
+| السماح بالبحث في الإنترنت وMCP | `tawjih policy set --allow-web true --yes` و`--allow-mcp true --yes` |
+| قاعدة دائمة للمساعد | `tawjih assist rules add "اكتب بالفصحى"` |
+| الإصدار 0.20.0 القديم | `tawjih --tawjih 0.20.0 tree` |
+
+**داخل Agent Zero Lite (لينكس وماك، بايثون 3.12+):** شغّله دائماً عبر توجيه (`tawjih`)، لا
+`a0lite` مباشرة، وإلا بقيت إضافة توجيه نائمة. في أول مرة اختر النموذج بـ`/provider` ثم
+`/model`. بعدها:
+
+- تكلّم بالعربية، وهو يستدعي أداة `tawjih` بنفسه (القسم 4)، ويفحص توجيه كل استدعاء.
+- أو اكتب أمر توجيه بنفسك: `/tree` و`/task list` و`/research papers "..."`، أو أي أمر
+  بـ`/tawjih` (`/t`). هذه تعمل باسمك، لا عبر فحوص المساعد.
+- الأسماء المشتركة (القسم 6) بالبادئة `t-`: `/t-init` لتوجيه، و`/init` لـA0 Lite.
+- للتأكد: `/plugins` يُظهر tawjih/assistant، و`/help` يُظهر أوامر توجيه بوصف «Tawjih:».
+
+على ويندوز يعمل المساعد المدمج بالأوامر والفحوص نفسها، بلا أوامر `/`؛ ولـA0 Lite استعمل WSL.
+
+### In English
+
+**Once:** clone the repository, make a project, and connect a model (for
+example Ollama on your computer):
+
+```
+git clone https://github.com/AlmodinyMk/tawjih-ai
+mkdir books && cd books
+python ../tawjih-ai/tawjih-ai.py init
+python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen2.5:7b
+python ../tawjih-ai/tawjih-ai.py provider default local
+```
+
+With `alias tawjih="python ~/tawjih-ai/tawjih-ai.py"` (Linux, macOS) or
+`tawjih-ai.cmd` (Windows):
+
+| You want | Write |
+|---|---|
+| to talk to the assistant | `tawjih` |
+| one message | `tawjih "tidy the chapters of branch 2"` |
+| an assistant that only reads | `tawjih --profile reader` |
+| Tawjih's built-in assistant, not A0 Lite | `tawjih --builtin` |
+| what it staged, then apply it | `tawjih stage --show`, `tawjih stage --apply 1.2` |
+| any command of section 1 | `tawjih tree`, `tawjih task list` ... |
+| an A0 Lite command (section 5) | `tawjih a0 goal "..."` |
+| to undo a change it made | `tawjih release list`, `tawjih release rollback NAME --yes` |
+| research on the web, MCP servers | `tawjih policy set --allow-web true --yes`, `--allow-mcp true --yes` |
+| a standing rule | `tawjih assist rules add "Write briefly"` |
+| the old 0.20.0 | `tawjih --tawjih 0.20.0 tree` |
+
+**Inside Agent Zero Lite** (Linux, macOS, Python 3.12+): start it through
+Tawjih (`tawjih`), never `a0lite` directly, or Tawjih's plugin stays off.
+The first time, choose the model with `/provider` and `/model`. Then talk
+in your words (it calls the `tawjih` tool, section 4, which Tawjih
+checks), or type Tawjih's commands yourself: `/tree`, `/task list`,
+`/tawjih ANY` (`/t`); names both have take `t-` (section 6). `/plugins`
+shows tawjih/assistant when it is on. On Windows the built-in assistant
+works the same way without `/` commands; for A0 Lite use WSL.
 
 ## 1. Tawjih's command line
 
@@ -130,6 +221,2015 @@ Every command in one place: Tawjih's command line, its statement language (`do`)
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
 
+## 1b. Each command: how to write it
+
+Open a command to see how it is written and what each option does. `tawjih COMMAND --help` says the same in the terminal. Write `python tawjih-ai.py` in place of `tawjih` if you did not make the shortcut.
+
+افتح الأمر لترى كيف يُكتب وما يفعله كل خيار. و`tawjih الأمر --help` يعرض الشيء نفسه في الطرفية.
+
+<details><summary><code>home</code>: the home screen: the project at a glance and the commands; home TOPIC explains one</summary>
+
+```
+tawjih home [TOPIC]
+```
+
+| Argument | What it does |
+|---|---|
+| `[TOPIC]` | one of: start, files, paths, contracts, providers, safety, mcp, arch, agents, hardware, top, servers, langfuse, training |
+
+</details>
+
+<details><summary><code>whoami</code> (identity, هويتي): who you are in records: an id, a name and an email in your own settings; runs, approvals, reviews and jobs note it</summary>
+
+```
+tawjih whoami [{show,setup,set,clear}] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[{show,setup,set,clear}]` | setup asks the questions of the first use again |
+| `--name NAME` | set: your name |
+| `--email EMAIL` | set: your email (kept in your settings; in records only with --record email) |
+| `--id ID` | set: your id, such as an ORCID (default: one made for you, u-XXXXXXXX) |
+| `--record {name,id,email,none}` | set: what records note: name (id and name, the default), id, email (also the email), none |
+| `--json` | show: as JSON |
+
+</details>
+
+<details><summary><code>top</code> (monitor, مراقبة): a live board of runs on paths and files beside the computer's CPU, memory, disk, network and GPU</summary>
+
+```
+tawjih top [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--interval S` | seconds between refreshes (default 2; + and - change it) |
+| `--once` | print one frame and stop |
+| `--json` | print what the board shows as JSON |
+| `--width WIDTH` | ==SUPPRESS== |
+| `--height HEIGHT` | ==SUPPRESS== |
+| `--ascii` | plain characters for fonts without box drawing |
+| `--color {auto,always,never}` | — |
+| `--min-free MIB` | a GPU with less free memory is shown in red and left out of the GPUs free for --gpus auto (default 8000) |
+| `--lang {ar,en}` | the board's language: ar (Arabic) or en (English, the default); L switches it |
+| `--arabic` | the same as --lang ar |
+
+</details>
+
+<details><summary><code>observe</code> (langfuse): traces of runs for Langfuse or any OpenTelemetry collector: status, check, flush</summary>
+
+```
+tawjih observe [{status,check,flush}]
+```
+
+| Argument | What it does |
+|---|---|
+| `[{status,check,flush}]` | — |
+
+</details>
+
+<details><summary><code>init</code>: create a project</summary>
+
+```
+tawjih init
+```
+
+</details>
+
+<details><summary><code>new</code>: create a three-sided file</summary>
+
+```
+tawjih new TITLE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `TITLE` | — |
+| `--parent PARENT` | id or number of the parent file |
+| `--level LEVEL` | 1-6 or name; default: parent level + 1 |
+| `--model MODEL` | preferred model for this file |
+| `--open` | open the editors on the new file |
+
+</details>
+
+<details><summary><code>open</code>: open an editor for each side of a file</summary>
+
+```
+tawjih open REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--editor EDITOR` | editor command (default: TAWJIH_EDITOR, VISUAL, EDITOR, then notepad on Windows or nano/vim) |
+| `--reading` | open the reading side even when it is empty |
+| `--discard` | throw away the text left by an unfinished edit |
+| `--split` | open the machine side as two files, instructions.md and code.py (always done for VS Code) |
+| `--type TYPE` | only this face: human, machine or science (بشري، آلي، علمي); may be given more than once |
+
+</details>
+
+<details><summary><code>tree</code>: show trees or a branch as columns: Code, No. on tree lines, Title, Sides (H/I/C/R filled, · empty, ! = stale)</summary>
+
+```
+tawjih tree [REF] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF]` | a branch to display (its number or id) |
+| `--branch BRANCH` | the same, as an option |
+
+</details>
+
+<details><summary><code>search</code>: search across trees or within a branch</summary>
+
+```
+tawjih search QUERY [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `QUERY` | text to search for |
+| `--branch BRANCH` | limit search to this branch id or number |
+| `--side {H,I,C,R,h,i,c,r,human,instructions,code,reading}` | limit search to one side |
+| `--tag TAG` | only files with this tag |
+| `--rank` | rank by relevance (BM25), any of the words |
+| `--semantic` | rank by meaning, with the index built by: index |
+| `--top TOP` | results shown with --rank or --semantic |
+
+</details>
+
+<details><summary><code>index</code>: build the semantic search index (embeddings of the human and reading sides)</summary>
+
+```
+tawjih index [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--backend {ollama,openai}` | — |
+| `--model MODEL` | embedding model (default: TAWJIH_EMBED_MODEL, else nomic-embed-text) |
+
+</details>
+
+<details><summary><code>move</code> (mv): move a file and its branch to a new parent (ids, and so paths, stay)</summary>
+
+```
+tawjih move REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--to REF` | the new parent |
+| `--root` | make it the root of a new tree |
+| `--position POSITION` | place among the new siblings |
+| `--before REF` | — |
+| `--after REF` | — |
+| `--level LEVEL` | with --root: the level of the new root |
+
+</details>
+
+<details><summary><code>rename</code>: change a file's title; AMONG deciders that name it are updated</summary>
+
+```
+tawjih rename REF TITLE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `TITLE` | — |
+| `--no-update` | leave the instructions of AMONG deciders as they are |
+
+</details>
+
+<details><summary><code>copy</code> (cp): copy a file (or a branch) with its sides and contracts</summary>
+
+```
+tawjih copy REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--to REF` | the new parent |
+| `--root` | make it the root of a new tree |
+| `--branch` | copy everything under it too |
+| `--title TITLE` | title of the copy |
+
+</details>
+
+<details><summary><code>rm</code> (remove): remove a file that no path uses (a copy stays in history/)</summary>
+
+```
+tawjih rm REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--branch` | remove everything under it too |
+| `--unlink` | also remove links to it from other files |
+| `--yes` | really remove |
+
+</details>
+
+<details><summary><code>split</code>: move reading passages into a new file placed after it (without --passages: list them)</summary>
+
+```
+tawjih split REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--passages PASSAGES` | numbers and ranges, such as 3-5,7 |
+| `--title TITLE` | title of the new file |
+
+</details>
+
+<details><summary><code>merge</code>: merge B's human and reading sides into A, then remove B</summary>
+
+```
+tawjih merge A B [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `A` | — |
+| `B` | — |
+| `--keep` | keep B |
+
+</details>
+
+<details><summary><code>log</code>: saved versions of a file and what changed</summary>
+
+```
+tawjih log REF
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+
+</details>
+
+<details><summary><code>diff</code>: a saved version against the current file</summary>
+
+```
+tawjih diff REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--version VERSION` | 1 is the newest saved version (see: log) |
+| `--side SIDE` | human, instructions, code, machine or reading (repeatable) |
+
+</details>
+
+<details><summary><code>revert</code>: bring back sides of a saved version, or a removed file</summary>
+
+```
+tawjih revert REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--version VERSION` | 1 is the newest saved version (see: log) |
+| `--side SIDE` | human, instructions, code, machine or reading (default: all four) |
+| `--header` | also the title, links, model, contracts and tags |
+
+</details>
+
+<details><summary><code>status</code>: only what is unfinished</summary>
+
+```
+tawjih status [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch BRANCH` | limit to this branch |
+
+</details>
+
+<details><summary><code>tag</code>: add tags to a file; without arguments list all tags</summary>
+
+```
+tawjih tag [REF] [TAGS ...]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF]` | — |
+| `[TAGS ...]` | — |
+
+</details>
+
+<details><summary><code>untag</code>: remove tags from a file</summary>
+
+```
+tawjih untag REF TAGS [...]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `TAGS [...]` | — |
+
+</details>
+
+<details><summary><code>sync</code>: find files edited outside Tawjih and unfinished edits in work/</summary>
+
+```
+tawjih sync [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--confirm-machine` | machine sides edited by hand count as rebuilt |
+| `--clean-work` | remove unfinished edits left in work/ |
+| `--watch SECONDS` | check again every SECONDS until Ctrl+C |
+
+</details>
+
+<details><summary><code>refs</code>: everything that refers to a file</summary>
+
+```
+tawjih refs REF
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+
+</details>
+
+<details><summary><code>clean</code>: find (and with --yes remove) leftovers and broken links</summary>
+
+```
+tawjih clean [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--runs DAYS` | also run records older than DAYS |
+| `--yes` | really clean |
+
+</details>
+
+<details><summary><code>audit</code>: look through code sides for what touches the system (not a sandbox)</summary>
+
+```
+tawjih audit [REF] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF]` | a file or branch (default: all) |
+| `--path PATH` | the code steps of a path |
+
+</details>
+
+<details><summary><code>export</code>: the trees as one readable book (Markdown or HTML)</summary>
+
+```
+tawjih export [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch BRANCH` | only this branch |
+| `--format {md,html}` | default: from the -o extension, else md |
+| `--machine` | include the machine sides |
+| `--no-reading` | leave out the reading passages |
+| `--no-mathjax` | HTML without MathJax (formulas stay as LaTeX text; otherwise MathJax is loaded from the web) |
+| `--out OUT` | output file (default: print) |
+
+</details>
+
+<details><summary><code>pack</code>: a branch or the files of paths in one zip file for another project</summary>
+
+```
+tawjih pack [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch REF` | — |
+| `--path NAME` | — |
+| `--out OUT` | — |
+
+</details>
+
+<details><summary><code>unpack</code>: add a pack to this project</summary>
+
+```
+tawjih unpack FILE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `FILE` | — |
+| `--parent PARENT` | put its trees under this file |
+| `--new-ids` | give the files new ids (needed when they clash) |
+
+</details>
+
+<details><summary><code>ingest</code>: turn .docx, .epub or .pdf into Markdown for deposit</summary>
+
+```
+tawjih ingest FILE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `FILE` | — |
+| `--out OUT` | output file (default: FILE.md) |
+| `--deposit` | deposit the result too |
+| `--with {auto,docling,marker,pandoc,pdftotext,builtin}` | converter (default auto: the best one installed) |
+
+</details>
+
+<details><summary><code>serve</code>: offer saved paths to other programs over HTTP on this computer</summary>
+
+```
+tawjih serve [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--host HOST` | — |
+| `--port PORT` | — |
+| `--backend PROVIDER` | — |
+| `--paths PATHS` | only these paths, comma separated |
+| `--token TOKEN` | access token (default: TAWJIH_TOKEN, else a new one is printed) |
+| `--allow-code` | allow paths with code steps |
+| `--resume` | take kept answers from the cache |
+| `--retries N` | ask a model again up to N times when its answer breaks the contract (default: each file's retries line) |
+| `--approve {ask,auto,deny}` | steps marked approve: ask on the terminal (default on a terminal), auto, or deny (default otherwise) |
+| `--sandbox` | run code steps in a separate, limited process |
+| `--code-timeout SECONDS` | — |
+
+</details>
+
+<details><summary><code>eval</code>: run a path on test cases with known answers; or init, extract, synthesize, compare, diff, baseline, blame, promote, report</summary>
+
+```
+tawjih eval [ACTION] NAME [...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[ACTION] NAME [...]` | a path name, or an action and a path name |
+| `--direct` | ask the model each case directly, without the path (for compare) |
+| `--judge MODEL` | grade cases with match judge by asking this model |
+| `--judge-backend PROVIDER` | provider of the judge (default: --backend) |
+| `--repeat N` | run each case N times, asking the model each time (a live check of a model that does not always answer the same) |
+| `--min-pass K` | with --repeat: a case passes when at least K of its N runs pass (default: all N) |
+| `--fail-fast` | stop at the first failed case and show it |
+| `--branch BRANCH` | extract, synthesize: only this branch |
+| `--split {train,eval,ignore}` | extract: which files (default eval) |
+| `--count COUNT` | synthesize: how many cases to propose |
+| `--accept` | synthesize: add the proposed cases |
+| `--save` | baseline: save the latest evaluation as baseline |
+| `--baseline` | diff: compare with the baseline |
+| `--case CASE` | blame, promote: only this case |
+| `--to REF` | promote: the file whose examples get the cases |
+| `--out OUT` | report: output file |
+| `--cases CASES` | JSONL file (default: paths/NAME.cases.jsonl) |
+| `--backend PROVIDER` | — |
+| `--model MODEL` | model for every step |
+| `--allow-code` | — |
+| `--resume` | take kept answers from the cache |
+| `--retries N` | ask a model again up to N times when its answer breaks the contract (default: each file's retries line) |
+| `--approve {ask,auto,deny}` | steps marked approve: ask on the terminal (default on a terminal), auto, or deny (default otherwise) |
+| `--sandbox` | run code steps in a separate, limited process |
+| `--code-timeout SECONDS` | — |
+
+</details>
+
+<details><summary><code>dataset</code>: question-answer pairs as JSONL for fine-tuning tools</summary>
+
+```
+tawjih dataset [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--out OUT` | — |
+| `--source {eval,examples,runs,steps}` | passed evaluations (default), the examples sides, finished runs, or each model step |
+| `--branch BRANCH` | examples: only this branch |
+| `--split {train,eval,ignore}` | examples: which files (default train) |
+| `--with-rules` | examples: put the file's instructions before each question |
+| `--repeat-by-weight` | examples: repeat each by its file's weight |
+| `--dpo FILE` | examples: also write preference pairs from BAD: lines |
+| `--path PATH` | only this path |
+| `--step STEP` | with --source steps: only this file id |
+| `--include-failed` | with --source eval: failed cases too |
+| `--format {chat,prompt}` | — |
+| `--meta` | add where each example came from |
+
+</details>
+
+<details><summary><code>show</code>: print a file's three faces (human, machine, science) under its title, code and number</summary>
+
+```
+tawjih show REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--type TYPE` | only this face: human, machine or science (بشري، آلي، علمي); may be given more than once |
+| `--raw` | the whole file as one text, with its header |
+
+</details>
+
+<details><summary><code>migrate</code>: turn files made before 0.15 (one .md each) into folders of faces</summary>
+
+```
+tawjih migrate [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--yes` | — |
+
+</details>
+
+<details><summary><code>link</code>: link a file to any file, any tree</summary>
+
+```
+tawjih link SRC DST [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `SRC` | — |
+| `DST` | — |
+| `--type TYPE` | — |
+
+</details>
+
+<details><summary><code>contract</code>: show or set a file's contracts and model (expects, produces: json, json(a, b), text; 'none' clears)</summary>
+
+```
+tawjih contract REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--expects EXPECTS` | contract on the step's input |
+| `--produces PRODUCES` | contract on the step's output |
+| `--expects-schema FILE` | a JSON Schema for the input: copied to schemas/ and used as schema(NAME) |
+| `--produces-schema FILE` | a JSON Schema for the output |
+| `--model MODEL` | the model this file's step uses |
+| `--retries RETRIES` | 0-9: ask the model again when its answer breaks the produces contract |
+| `--fallback REF` | a file run instead when this step fails (same input) |
+| `--approve APPROVE` | before, after or both: a person approves the step |
+| `--split SPLIT` | train, eval or ignore: where the file's examples go |
+| `--weight WEIGHT` | importance of the file's examples in training data (a number, default 1) |
+| `--each EACH` | yes, or the key of a list in the input: the step runs once per item (FOR EACH) |
+
+</details>
+
+<details><summary><code>redact</code>: show what redact.txt hides before text is sent to a model; --init creates it</summary>
+
+```
+tawjih redact [TEXT] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[TEXT]` | text to try (or --file) |
+| `--file FILE` | a file to try |
+| `--init` | create redact.txt with the built-in patterns |
+
+</details>
+
+<details><summary><code>stats</code>: runs, tokens, time, cost and evaluation results</summary>
+
+```
+tawjih stats [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--path PATH` | only this path |
+| `--days DAYS` | only the last DAYS days |
+
+</details>
+
+<details><summary><code>confirm</code>: record that a machine side still fits its human and reading sides (clears the stale mark)</summary>
+
+```
+tawjih confirm REF [...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF [...]` | — |
+| `--examples` | confirm the examples side instead |
+
+</details>
+
+<details><summary><code>check</code>: validate trees, contracts, links and paths</summary>
+
+```
+tawjih check [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch BRANCH` | limit check to a specific branch |
+
+</details>
+
+<details><summary><code>tangle</code>: export code sides as Python functions, one per step</summary>
+
+```
+tawjih tangle [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch BRANCH` | id or number of a branch to export |
+| `--path PATH` | export code steps of a saved path in order |
+| `--out OUT` | output .py file path |
+
+</details>
+
+<details><summary><code>path</code>: define (with refs) or show a path</summary>
+
+```
+tawjih path NAME [REFS ...]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `[REFS ...]` | files (ids or numbers) joined by TO, AND, IF, ELSE, AMONG, THROUGH, LINK, CALL, with EACH, APPROVE, USING, RETRY, UNTIL, PICK (see SPEC.md); ',', '/', '؛' or '،' between statements |
+
+</details>
+
+<details><summary><code>run</code>: execute a path step by step</summary>
+
+```
+tawjih run NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `--input INPUT` | — |
+| `--input-file INPUT_FILE` | — |
+| `--backend PROVIDER` | — |
+| `--retries N` | ask a model again up to N times when its answer breaks the contract (default: each file's retries line) |
+| `--approve {ask,auto,deny}` | steps marked approve: ask on the terminal (default on a terminal), auto, or deny (default otherwise) |
+| `--sandbox` | run code steps in a separate, limited process |
+| `--max-workers N` | run up to N steps whose inputs are ready at the same time (default 1: one by one) |
+| `--on-failure {stop,continue}` | continue: leave a failed step out and skip what needs it, instead of stopping |
+| `--chaos RULE` | test retries, fallbacks and breakers with injected trouble: fail@STEP, fail=429@STEP, slow=3s@STEP, fail@provider:NAME, or @* for every call (repeatable); the run is marked, and kept answers are not reused |
+| `--trace` | send the run as a trace to Langfuse (or another OpenTelemetry collector); see: tawjih observe status |
+| `--trace-no-content` | with --trace: only names, times, models and counts, no texts |
+| `--trace-session ID` | with --trace: a session that groups traces |
+| `--iterate N` | run the whole path up to N times, each round on the result of the one before (like ITERATE N) |
+| `--until COND` | with --iterate: stop when the result meets this word, NOT word, or key=value |
+| `--code-timeout SECONDS` | stop a code step that runs longer (default 60; 0 for no limit) |
+| `--allow-code` | execute Python in the code sections (not sandboxed) |
+| `--model MODEL` | model name (default: the TAWJIH_MODEL environment variable) |
+| `--resume` | reuse kept answers for steps whose prompt, provider and model are unchanged |
+| `--redo REF` | with --resume: ask this step again (repeatable) |
+| `--no-cache` | do not keep the model's answers in cache/ |
+| `--from REF` | start again from this step: it and every step after it are asked again, the ones before come from the kept answers (implies --resume) |
+| `--input-from RUN` | the input of an earlier run (its id, last, or a path's name) |
+| `--skip REF[=OUTPUT]` | do not run this step: with =OUTPUT pass that on, without it leave it out and skip what needs it (repeatable) |
+
+</details>
+
+<details><summary><code>cache</code>: show or empty the kept model answers</summary>
+
+```
+tawjih cache [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--clear` | remove them all |
+
+</details>
+
+<details><summary><code>trees</code>: list the available trees</summary>
+
+```
+tawjih trees
+```
+
+</details>
+
+<details><summary><code>produce</code>: cross-tree production: select, order, extract machine sides, run, save, document</summary>
+
+```
+tawjih produce NAME [REFS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `[REFS ...]` | files from any tree (ids or numbers) joined by the words of the path language (TO, AND, IF, ELSE, AMONG, THROUGH, LINK, CALL ...); ',' or '/' between statements; omit to reuse NAME |
+| `--plan` | show and validate the plan without running it |
+| `--input INPUT` | — |
+| `--input-file INPUT_FILE` | — |
+| `--backend PROVIDER` | — |
+| `--retries N` | ask a model again up to N times when its answer breaks the contract (default: each file's retries line) |
+| `--approve {ask,auto,deny}` | steps marked approve: ask on the terminal (default on a terminal), auto, or deny (default otherwise) |
+| `--sandbox` | run code steps in a separate, limited process |
+| `--max-workers N` | run up to N steps whose inputs are ready at the same time (default 1: one by one) |
+| `--on-failure {stop,continue}` | continue: leave a failed step out and skip what needs it, instead of stopping |
+| `--chaos RULE` | test retries, fallbacks and breakers with injected trouble: fail@STEP, fail=429@STEP, slow=3s@STEP, fail@provider:NAME, or @* for every call (repeatable); the run is marked, and kept answers are not reused |
+| `--trace` | send the run as a trace to Langfuse (or another OpenTelemetry collector); see: tawjih observe status |
+| `--trace-no-content` | with --trace: only names, times, models and counts, no texts |
+| `--trace-session ID` | with --trace: a session that groups traces |
+| `--iterate N` | run the whole path up to N times, each round on the result of the one before (like ITERATE N) |
+| `--until COND` | with --iterate: stop when the result meets this word, NOT word, or key=value |
+| `--code-timeout SECONDS` | stop a code step that runs longer (default 60; 0 for no limit) |
+| `--allow-code` | execute Python in the code sections (not sandboxed) |
+| `--model MODEL` | model name (default: the TAWJIH_MODEL environment variable) |
+| `--resume` | reuse kept answers for steps whose prompt, provider and model are unchanged |
+| `--redo REF` | with --resume: ask this step again (repeatable) |
+| `--no-cache` | do not keep the model's answers in cache/ |
+| `--from REF` | start again from this step: it and every step after it are asked again, the ones before come from the kept answers (implies --resume) |
+| `--input-from RUN` | the input of an earlier run (its id, last, or a path's name) |
+| `--skip REF[=OUTPUT]` | do not run this step: with =OUTPUT pass that on, without it leave it out and skip what needs it (repeatable) |
+
+</details>
+
+<details><summary><code>graph</code>: draw the trees or a path (Mermaid, Markdown or Graphviz DOT)</summary>
+
+```
+tawjih graph [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--path PATH` | draw this saved path instead of the trees |
+| `--branch BRANCH` | draw only this branch of the trees |
+| `--format {mermaid,md,dot}` | md (Mermaid in Markdown, shown as a picture on GitHub), mermaid, or dot; default: from the -o extension (.mmd, .dot or .gv), else md |
+| `--out OUT` | write to this file |
+
+</details>
+
+<details><summary><code>generate</code>: propose a path from contracts or from a goal; accept it to save it</summary>
+
+```
+tawjih generate NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `--start START` | first file (with --end): link by contracts |
+| `--end END` | last file (with --start) |
+| `--goal GOAL` | what the path should do: a model proposes it |
+| `--scope SCOPE` | only files under this branch |
+| `--backend PROVIDER` | — |
+| `--model MODEL` | model name (default: TAWJIH_MODEL) |
+| `--accept` | turn the reviewed proposal into a path |
+| `--replace` | with --accept: overwrite a path of the same name |
+
+</details>
+
+<details><summary><code>import</code>: split a text file on '#' headings into child files (human side), without a model</summary>
+
+```
+tawjih import FILE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `FILE` | — |
+| `--parent PARENT` | — |
+
+</details>
+
+<details><summary><code>edit</code>: have an AI provider rewrite one side</summary>
+
+```
+tawjih edit REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--side {human,instructions,code,reading,examples}` | — |
+| `--ask ASK` | what the model should do |
+| `--source SOURCE` | text file given to the model as material |
+| `--backend PROVIDER` | — |
+| `--model MODEL` | model name (default: the TAWJIH_MODEL environment variable) |
+| `--yes` | save without asking |
+| `--stage` | keep the change in stage/ for review instead |
+
+</details>
+
+<details><summary><code>lock</code> (freeze): lock files: they cannot change or be removed until unlocked</summary>
+
+```
+tawjih lock REF [...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF [...]` | — |
+| `--branch` | the whole branch under each REF |
+
+</details>
+
+<details><summary><code>unlock</code>: unlock files</summary>
+
+```
+tawjih unlock REF [...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF [...]` | — |
+| `--branch` | the whole branch under each REF |
+
+</details>
+
+<details><summary><code>alias</code>: give a file other names usable as REF; without arguments, list aliases</summary>
+
+```
+tawjih alias [REF] [NAMES ...]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF]` | — |
+| `[NAMES ...]` | — |
+
+</details>
+
+<details><summary><code>unalias</code>: remove aliases of a file</summary>
+
+```
+tawjih unalias REF NAMES [...]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `NAMES [...]` | — |
+
+</details>
+
+<details><summary><code>review</code>: list files not reviewed by a person or changed since; --ok marks them reviewed</summary>
+
+```
+tawjih review [REF ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF ...]` | — |
+| `--branch` | the whole branch under each REF |
+| `--ok` | — |
+
+</details>
+
+<details><summary><code>stage</code>: changes proposed by edit --stage: list, --show, --apply, --drop</summary>
+
+```
+tawjih stage [REF] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF]` | — |
+| `--show` | — |
+| `--apply` | — |
+| `--drop` | — |
+
+</details>
+
+<details><summary><code>mount</code>: use another project's files read-only; without arguments, list mounts</summary>
+
+```
+tawjih mount [WHERE] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[WHERE]` | the other project's folder |
+| `--name NAME` | mount name (default: the folder name) |
+
+</details>
+
+<details><summary><code>unmount</code>: stop using a mounted project</summary>
+
+```
+tawjih unmount NAME
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+
+</details>
+
+<details><summary><code>sandbox</code>: run a file's code side in the sandbox on an input</summary>
+
+```
+tawjih sandbox REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--input INPUT` | — |
+| `--input-file INPUT_FILE` | — |
+| `--timeout TIMEOUT` | — |
+| `--memory MEMORY` | memory limit in MB (default 512) |
+
+</details>
+
+<details><summary><code>trace</code>: --impact REF, --output FILE, --cost</summary>
+
+```
+tawjih trace [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--impact REF` | — |
+| `--output FILE` | — |
+| `--cost` | — |
+| `--path PATH` | with --cost: only this path |
+
+</details>
+
+<details><summary><code>release</code>: sealed snapshots of the project: create, list, diff, verify, rollback</summary>
+
+```
+tawjih release {create,list,diff,verify,rollback} [NAMES ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{create,list,diff,verify,rollback}` | — |
+| `[NAMES ...]` | — |
+| `--note NOTE` | — |
+| `--yes` | — |
+| `--force` | rollback: even when locked files would change |
+
+</details>
+
+<details><summary><code>snapshot</code>: a release named by the time</summary>
+
+```
+tawjih snapshot [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--note NOTE` | — |
+
+</details>
+
+<details><summary><code>seal</code>: record the digest of every file in seal.json (--sign: also with GnuPG)</summary>
+
+```
+tawjih seal [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--sign` | — |
+
+</details>
+
+<details><summary><code>verify</code>: compare the project with seal.json</summary>
+
+```
+tawjih verify
+```
+
+</details>
+
+<details><summary><code>inherit</code>: give the files under REF its model, tags, contracts...</summary>
+
+```
+tawjih inherit REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--fields FIELDS` | comma separated, from: model, expects, produces, tags, split, weight, retries, approve (default model,tags,split,weight) |
+| `--overwrite` | also where the files have their own value |
+
+</details>
+
+<details><summary><code>template</code>: save NAME REF [--branch], list, rm NAME</summary>
+
+```
+tawjih template {save,list,rm} [ARGS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{save,list,rm}` | — |
+| `[ARGS ...]` | — |
+| `--branch` | — |
+
+</details>
+
+<details><summary><code>scaffold</code>: new files from a template</summary>
+
+```
+tawjih scaffold NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `--parent PARENT` | — |
+| `--title TITLE` | title of the first new file |
+
+</details>
+
+<details><summary><code>gc</code>: remove old saved versions and cached answers (counts only, without --yes)</summary>
+
+```
+tawjih gc [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--keep KEEP` | versions kept per file (default 10) |
+| `--days DAYS` | also drop versions older than this |
+| `--cache-days CACHE_DAYS` | drop cached answers older than this |
+| `--yes` | — |
+
+</details>
+
+<details><summary><code>compact</code>: orders 1, 2, ... and standard form for every file</summary>
+
+```
+tawjih compact
+```
+
+</details>
+
+<details><summary><code>format</code> (lint): tidy the text of files; --check only reports</summary>
+
+```
+tawjih format [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch BRANCH` | — |
+| `--check` | — |
+
+</details>
+
+<details><summary><code>archive</code>: move a branch out of the trees; --list, --restore ID</summary>
+
+```
+tawjih archive [REF] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[REF]` | — |
+| `--list` | — |
+| `--restore ID` | — |
+| `--yes` | — |
+
+</details>
+
+<details><summary><code>glossary</code>: terms defined in the human sides</summary>
+
+```
+tawjih glossary [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--branch BRANCH` | — |
+| `--conflicts` | only terms defined differently in several files |
+| `--out OUT` | — |
+
+</details>
+
+<details><summary><code>doctor</code>: check the project's files without trusting them</summary>
+
+```
+tawjih doctor [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--fix` | — |
+
+</details>
+
+<details><summary><code>repair</code>: doctor --fix</summary>
+
+```
+tawjih repair [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--fix` | ==SUPPRESS== |
+
+</details>
+
+<details><summary><code>schedule</code>: run a path --every 6h or --at HH:MM; list; --run-due runs what is due</summary>
+
+```
+tawjih schedule [NAME] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[NAME]` | — |
+| `--every EVERY` | — |
+| `--at AT` | — |
+| `--run-due` | — |
+| `--path PATH` | the path to run |
+| `--input INPUT` | — |
+| `--input-file INPUT_FILE` | relative to the project |
+| `--backend PROVIDER` | — |
+| `--model MODEL` | — |
+| `--allow-code` | — |
+
+</details>
+
+<details><summary><code>trigger</code>: run a path when files change</summary>
+
+```
+tawjih trigger NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `--on-change REF,REF` | — |
+| `--path PATH` | the path to run |
+| `--input INPUT` | — |
+| `--input-file INPUT_FILE` | relative to the project |
+| `--backend PROVIDER` | — |
+| `--model MODEL` | — |
+| `--allow-code` | — |
+
+</details>
+
+<details><summary><code>pause</code>: pause a schedule or trigger</summary>
+
+```
+tawjih pause NAME
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+
+</details>
+
+<details><summary><code>resume</code>: resume a schedule or trigger</summary>
+
+```
+tawjih resume NAME
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+
+</details>
+
+<details><summary><code>cancel</code>: cancel a schedule or trigger</summary>
+
+```
+tawjih cancel NAME
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+
+</details>
+
+<details><summary><code>deposit</code>: add a book to the library: text, Markdown, LaTeX, HTML or XML (PreTeXt)</summary>
+
+```
+tawjih deposit FILE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `FILE` | — |
+| `--part N\|TITLE` | keep only this top-level division (chapter), by number or title; repeat for more. Depositing the whole book this way keeps its own numbering |
+
+</details>
+
+<details><summary><code>library</code>: list deposited books and their state</summary>
+
+```
+tawjih library
+```
+
+</details>
+
+<details><summary><code>filter</code>: have an AI provider screen a book</summary>
+
+```
+tawjih filter BOOK [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `BOOK` | book id (or its first characters) |
+| `--parent PARENT` | limit targets to this file's subtree |
+| `--ask ASK` | extra filtering criteria |
+| `--size SIZE` | passage size when the book has no '#' headings |
+| `--backend PROVIDER` | — |
+| `--model MODEL` | model name (default: the TAWJIH_MODEL environment variable) |
+
+</details>
+
+<details><summary><code>accept</code>: add the kept passages to reading sides</summary>
+
+```
+tawjih accept BOOK
+```
+
+| Argument | What it does |
+|---|---|
+| `BOOK` | — |
+
+</details>
+
+<details><summary><code>read</code>: read the reading side of a file</summary>
+
+```
+tawjih read REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--all` | include the subtree |
+
+</details>
+
+<details><summary><code>mcp</code>: an MCP server for AI assistants on this project (standard input and output)</summary>
+
+```
+tawjih mcp [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--allow-write` | new files, contracts, links, moves, paths, and proposals for sides (applied by a person) |
+| `--allow-run` | run and evaluate paths |
+| `--allow-code` | let runs execute code steps (always sandboxed) |
+| `--backend PROVIDER` | the provider for runs (fixed for the session) |
+| `--model MODEL` | the model for runs |
+| `--human-approval {always,run,never}` | what a person approves: always (writes and runs, the default), run (runs only), never |
+| `--run-ttl HOURS` | how long a durable run may work, and how long it is kept once ended, before it expires (default 24) |
+
+</details>
+
+<details><summary><code>approve</code>: requests from an AI assistant (MCP) waiting for a person: list, read, run, decline</summary>
+
+```
+tawjih approve [ID ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[ID ...]` | — |
+| `--yes` | run them |
+| `--no` | decline them |
+
+</details>
+
+<details><summary><code>do</code>: management statements: CREATE, EDIT, MOVE, COPY, MERGE, DELETE, CHECK, GC, PATH, REPORT, PAUSE, RESUME, CANCEL, STOP, SKIP, ROLLBACK, RESTART, STATUS (Arabic too); shown unless --run</summary>
+
+```
+tawjih do [STATEMENTS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[STATEMENTS ...]` | — |
+| `--file FILE` | a script of statements, one per line |
+| `--run` | run them in order |
+| `--yes` | let DELETE, GC and MERGE remove, and EDIT save |
+| `--backend PROVIDER` | for EDIT, unless it says USING a provider |
+
+</details>
+
+<details><summary><code>arch</code>: architecture lab: language-model architectures as three-faced files</summary>
+
+```
+tawjih arch {create,derive,list,show,validate,set,diff,components,mutate,export,build,rank} [ARGS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{create,derive,list,show,validate,set,diff,components,mutate,export,build,rank}` | — |
+| `[ARGS ...]` | — |
+| `--preset PRESET` | create: tiny, small, llama-7b-like, gpt2-like, moe-small |
+| `--parent PARENT` | create: the file to put it under |
+| `--set KEY=VALUE` | create, derive: change a key |
+| `--count COUNT` | mutate: how many variants |
+| `--by {params,kv,speed}` | rank: order |
+| `--out OUT` | export: the folder for config.json |
+| `--runtime NAME` | build: where to run it (tawjih runtime list) |
+| `--python PYTHON` | build: the Python with torch and transformers |
+| `--run` | build: start it |
+| `--yes` | mutate: make the variants; build: allow a runtime off this computer |
+| `--force` | set: keep an invalid change; build: a large model |
+
+</details>
+
+<details><summary><code>runtime</code>: where long jobs run (this computer, ssh, or your own commands for a service) and the project's jobs</summary>
+
+```
+tawjih runtime {list,add,rm,default,check,jobs,status,logs,cancel,collect} [ARGS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{list,add,rm,default,check,jobs,status,logs,cancel,collect}` | — |
+| `[ARGS ...]` | — |
+| `--kind {local,ssh,command}` | — |
+| `--host HOST` | ssh: user@machine (your ssh keys are used; nothing is stored) |
+| `--python RT_PYTHON` | the Python there (default python3) |
+| `--workdir WORKDIR` | ssh, command: the folder for jobs there (default tawjih-jobs) |
+| `--submit COMMAND` | command kind: the command line to submit; {job} is the job folder, {id} its id, {workdir} |
+| `--status COMMAND` | command kind: the command line to status; {job} is the job folder, {id} its id, {workdir} |
+| `--logs COMMAND` | command kind: the command line to logs; {job} is the job folder, {id} its id, {workdir} |
+| `--cancel COMMAND` | command kind: the command line to cancel; {job} is the job folder, {id} its id, {workdir} |
+| `--collect COMMAND` | command kind: the command line to collect; {job} is the job folder, {id} its id, {workdir} |
+| `--check COMMAND` | command kind: the command line to check; {job} is the job folder, {id} its id, {workdir} |
+
+</details>
+
+<details><summary><code>server</code> (خادم): model servers: start, watch and stop vLLM, SGLang, LMDeploy, TensorRT-LLM, Triton, Aphrodite, TabbyAPI, LiteLLM, Ollama, llama.cpp or any command</summary>
+
+```
+tawjih server {engines,list,add,set,show,start,stop,restart,status,logs,metrics,api,unit,provider,rm,gpus,prepare,bench,tune,kill} [ARGS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{engines,list,add,set,show,start,stop,restart,status,logs,metrics,api,unit,provider,rm,gpus,prepare,bench,tune,kill}` | — |
+| `[ARGS ...]` | NAME (api: NAME METHOD PATH; provider: NAME [PROVIDER]; prepare: NAME [STEP]) |
+| `--engine {vllm,sglang,lmdeploy,trtllm,triton,aphrodite,tabby,litellm,ollama,llamacpp,custom}` | — |
+| `--model SRV_MODEL` | model id or folder (litellm: its config file; triton: the model repository; tabby: the model's folder name) |
+| `--host SRV_HOST` | address to listen on (default 127.0.0.1: this computer only) |
+| `--port SRV_PORT` | — |
+| `--gpus 0,1` | the GPUs it may use (CUDA_VISIBLE_DEVICES and HIP_VISIBLE_DEVICES), or auto: those with the most free memory when it starts, as many as --tp x --pp |
+| `--tp N` | tensor parallel: one model split across N GPUs |
+| `--pp N` | pipeline parallel: the layers split in N stages |
+| `--context TOKENS` | the longest context it serves |
+| `--mem FRACTION` | the share of GPU memory it may take (0.9) |
+| `--kv-cache TYPE` | a smaller KV cache: fp8, int8, q8_0 ... (see: server engines) |
+| `--served-name SRV_SERVED_NAME` | the model's name in requests |
+| `--api-key-env VAR` | the NAME of the environment variable with the server's key; the key is never written to a file |
+| `--pass ARG` | an argument given to the engine as it is (repeatable): --pass=--enable-prefix-caching |
+| `--env KEY=VALUE` | an environment variable for the engine (repeatable; not for keys) |
+| `--exe PATH` | the engine's program, when it is not on PATH |
+| `--python PATH` | sglang, tabby: the Python that has the engine |
+| `--dir FOLDER` | the folder it runs in (tabby: TabbyAPI's folder) |
+| `--command "PROG ARGS"` | custom: the command line; {model}, {host} and {port} are filled in |
+| `--health PATH` | custom: the health address (default /health) |
+| `--provider-kind {openai,ollama,none}` | custom: how it answers (default openai) |
+| `--image SRV_IMAGE` | unit --docker: the engine's container image |
+| `--provider` | add, set: also make it a provider of this project |
+| `--wait SECONDS` | start: wait until it answers its health check |
+| `--lines LINES` | logs: how many |
+| `--follow` | logs: keep showing new lines (Ctrl-C ends) |
+| `--grep GREP` | metrics: only lines with this text |
+| `--data DATA` | api: a JSON body |
+| `--key-header NAME` | api: the header for the key (default Authorization: Bearer) |
+| `--key-env VAR` | api: another variable's key, e.g. an admin key |
+| `--timeout TIMEOUT` | api: seconds to wait |
+| `--min-free MIB` | --gpus auto: only GPUs with this much memory free |
+| `--out OUT` | prepare: the folder for the result |
+| `--tool-arg ARG` | prepare: an argument given to the program as it is (repeatable) |
+| `--prompt PROMPT` | bench: the prompt |
+| `--prompt-file PROMPT_FILE` | bench: a file with the prompt |
+| `--from-file REF` | bench: the machine side of a file of this project, as it is sent when it runs |
+| `--input INPUT` | bench --from-file: the input it gets |
+| `--requests REQUESTS` | bench: how many requests (default 8) |
+| `--concurrency CONCURRENCY` | bench: how many at once (default 1) |
+| `--max-tokens MAX_TOKENS` | bench: the longest answer (default 256) |
+| `--vary` | bench: make each prompt different, so no answer comes from a cache |
+| `--set KEY=VALUE` | tune: a setting by name: a common one (mem, tp, pp, context, kv_cache) or the engine's own flag without dashes (schedule-policy=lpm); true is the flag alone, an empty value removes it |
+| `--restart` | tune: restart it now when it is running |
+| `--port-of PORT` | kill: the process that listens on this port |
+| `--yes` | kill: stop it (without: only show what it is) |
+| `--all` | unit: a unit for every server and tawjih-servers.target to start and stop them together |
+| `--docker` | unit: a docker run command instead of a systemd unit |
+
+</details>
+
+<details><summary><code>batch</code> (دفعة): run a saved path on every input file of a folder, shared out among providers (one server per GPU, say)</summary>
+
+```
+tawjih batch NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | a saved path |
+| `--inputs-dir FOLDER` | — |
+| `--pattern PATTERN` | which files (default *) |
+| `--backends P1,P2` | the providers that share the inputs |
+| `--per-backend N` | inputs each provider takes at once (default 1) |
+| `--out FOLDER` | for the answers (default runs/batch-NAME-STAMP/) |
+| `--allow-code` | — |
+| `--model MODEL` | — |
+| `--retries N` | — |
+| `--approve {auto,deny}` | steps marked approve: no one is asked in a batch (default deny) |
+| `--timeout SECONDS` | stop a run that takes longer (default: no limit) |
+
+</details>
+
+<details><summary><code>dashboard</code> (لوحة): the board of top in a window of its own on this computer (Tkinter), in Arabic or English, with no browser or network</summary>
+
+```
+tawjih dashboard [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--lang {ar,en}` | the board's language: ar (Arabic, right to left, the default) or en (English); L switches it |
+| `--min-free MIB` | a GPU with less free memory is shown in red |
+| `--interval S` | seconds between refreshes (+ and - change it) |
+| `--read-only` | show only: the keys that act on servers are off |
+
+</details>
+
+<details><summary><code>health</code> (صحة): one report: the policy, each provider (key, answer, breaker), each model server, the GPUs, the disk and the installed libraries; nothing is sent to a model</summary>
+
+```
+tawjih health [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--local` | ask nothing outside this computer (remote providers are only checked for their key) |
+| `--json` | — |
+
+</details>
+
+<details><summary><code>k8s</code> (عنقود): a model server on Kubernetes: its manifest, apply, status, logs, scale, rollback, forward, delete (through kubectl)</summary>
+
+```
+tawjih k8s {manifest,apply,status,logs,scale,rollback,forward,delete} [NAME] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{manifest,apply,status,logs,scale,rollback,forward,delete}` | — |
+| `[NAME]` | a server in servers.json |
+| `--image IMAGE` | the container image (by default the engine's) |
+| `--replicas REPLICAS` | — |
+| `--gpus N` | GPUs per pod (by default as many as the server's --gpus) |
+| `--claim PVC` | a PersistentVolumeClaim holding the model, mounted at its path (or /models) |
+| `--namespace NAMESPACE` | — |
+| `--context CONTEXT` | a kubectl context |
+| `--lines LINES` | — |
+| `--local-port LOCAL_PORT` | — |
+| `--out OUT` | manifest: write it here |
+| `--yes` | apply, scale, rollback, delete: do it (without: apply is checked by the cluster, the others say what they would do) |
+
+</details>
+
+<details><summary><code>ansible</code> (أنسبل): a model server on your own machines as a systemd service, through ansible-playbook</summary>
+
+```
+tawjih ansible {playbook,run} NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{playbook,run}` | — |
+| `NAME` | a server in servers.json |
+| `--hosts HOSTS` | host,user@host,... (written to servers/ansible/hosts.ini) |
+| `--inventory INVENTORY` | an inventory of your own |
+| `--group GROUP` | the hosts' group in the inventory (tawjih) |
+| `--limit LIMIT` | only these hosts of the inventory |
+| `--user USER` | the user the service runs as (root) |
+| `--install` | pip install the engine on the hosts first |
+| `--listen ADDRESS` | the address the server listens on there (by default the server's host: 127.0.0.1 answers only on that machine; 0.0.0.0 on every network, so give it a key) |
+| `--state {started,restarted,stopped}` | — |
+| `--out OUT` | playbook: write it here |
+| `--yes` | run: do it (without: ansible-playbook --check --diff) |
+
+</details>
+
+<details><summary><code>hw</code> (عتاد): this computer's hardware: probe, affinity, compile, mlir, route, firmware, bios, sensors, vram, plan, bench, report (plans first; --run executes)</summary>
+
+**`hw probe`**: the processor, instruction sets, NUMA, GPUs, toolchains
+
+```
+tawjih hw probe [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--deep` | ask numactl and hwloc too, if installed |
+| `--save` | write hardware/profile.json |
+| `--json` | — |
+
+**`hw affinity`**: plan or run a command bound to cores and NUMA nodes
+
+```
+tawjih hw affinity [TARGET ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[TARGET ...]` | -- COMMAND ... |
+| `--name NAME` | the launcher's name |
+| `--cores CORES` | logical CPUs, such as 0-3,8 |
+| `--numa NUMA` | a NUMA node |
+| `--bind-mem` | keep memory on that node too |
+| `--prefer-numactl` | — |
+| `--target-os {linux,windows}` | — |
+| `--run` | run it (needs the policy's allow_hardware_control) |
+
+**`hw compile SOURCE`**: compile a file's code side (or a source file), optionally with LLVM-MCA
+
+```
+tawjih hw compile SOURCE [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `SOURCE` | a file REF or a source file |
+| `--name NAME` | — |
+| `--output OUTPUT` | — |
+| `--toolchain {clang,gcc}` | — |
+| `--compiler COMPILER` | — |
+| `--march MARCH` | — |
+| `--opt OPT` | — |
+| `--flags FLAGS` | — |
+| `--mca` | — |
+| `--llvm-mca LLVM_MCA` | — |
+| `--mcpu MCPU` | — |
+| `--runtime RUNTIME` | — |
+| `--run` | — |
+| `--yes` | — |
+
+**`hw mlir INPUT`**: lower MLIR and write a PJRT configuration
+
+```
+tawjih hw mlir INPUT [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `INPUT` | — |
+| `--name NAME` | — |
+| `--pipeline {default,linalg-to-llvm,gpu,xla}` | — |
+| `--passes PASSES` | — |
+| `--target {cpu,cuda,rocm,tpu}` | — |
+| `--pjrt-plugin PJRT_PLUGIN` | — |
+| `--emit-llvm` | — |
+| `--mlir-opt MLIR_OPT` | — |
+| `--mlir-translate MLIR_TRANSLATE` | — |
+| `--run` | — |
+
+**`hw route REF`**: match a file to this hardware (flags, cores, GPU)
+
+```
+tawjih hw route REF [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `REF` | — |
+| `--profile PROFILE` | — |
+| `--apply` | save it to hardware/routes.json and tag the file |
+| `--yes` | — |
+
+**`hw firmware`**: fwupd: list devices, check or apply updates
+
+```
+tawjih hw firmware {list,check,update} [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{list,check,update}` | — |
+| `--run` | — |
+| `--yes` | — |
+
+**`hw bios`**: read the firmware (BIOS or UEFI, board, Secure Boot, TPM, boot entries) and explain it; never writes
+
+```
+tawjih hw bios [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--save` | write hardware/bios.json |
+| `--json` | — |
+
+**`hw sensors`**: temperatures, power and fans; GPUs through nvidia-smi
+
+```
+tawjih hw sensors [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--save` | write hardware/sensors.json |
+| `--json` | — |
+
+**`hw vram`**: GPU memory a model needs, and which GPUs here it fits on
+
+```
+tawjih hw vram [MODEL] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[MODEL]` | an architecture file (arch) |
+| `--params PARAMS` | or a parameter count, such as 7B |
+| `--precision {fp32,bf16,fp16,fp8,int8,int4}` | — |
+| `--kv-precision {fp32,bf16,fp16,fp8,int8}` | — |
+| `--context CONTEXT` | tokens (4096, or the architecture's) |
+| `--batch BATCH` | — |
+| `--layers LAYERS` | — |
+| `--kv-heads KV_HEADS` | — |
+| `--head-dim HEAD_DIM` | — |
+| `--train` | training with Adam (activations not included) |
+| `--json` | — |
+
+**`hw plan NAME`**: place a model on GPUs, a NUMA node and cores by a strategy; --save keeps it, --run starts a command that way
+
+```
+tawjih hw plan NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `--arch MODEL` | an architecture file |
+| `--params PARAMS` | or a parameter count, such as 7B |
+| `--precision {fp32,bf16,fp16,fp8,int8,int4}` | — |
+| `--kv-precision {fp32,bf16,fp16,fp8,int8}` | — |
+| `--context CONTEXT` | tokens (4096, or the architecture's) |
+| `--batch BATCH` | — |
+| `--layers LAYERS` | — |
+| `--kv-heads KV_HEADS` | — |
+| `--head-dim HEAD_DIM` | — |
+| `--train` | training with Adam (activations not included) |
+| `--strategy {balanced,memory-priority,gpu-priority,performance-priority,energy-efficient,cpu-priority,manual}` | — |
+| `--preserve-cores PRESERVE_CORES` | cores left to the system (1) |
+| `--gpus GPUS` | manual: GPU indexes, such as 0,1 |
+| `--cores CORES` | manual: cores, such as 0-7 |
+| `--save` | write hardware/plans/NAME.json (and a launcher) |
+| `--restore` | go back to the plan before the last --save or bench --approve |
+| `--run` | — |
+| `--json` | — |
+
+**`hw bench NAME`**: measure a command under settings against the baseline; --approve keeps the winner's settings
+
+```
+tawjih hw bench NAME [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `NAME` | — |
+| `--try SPEC` | settings: cores=0-3 numa=0 gpus=0,1 threads=4 VAR=VALUE label=NAME (repeatable) |
+| `--repeat REPEAT` | — |
+| `--warmup WARMUP` | — |
+| `--timeout TIMEOUT` | — |
+| `--run` | — |
+| `--approve RUN` | keep RUN's winner in hardware/plans/NAME.json |
+| `--candidate CANDIDATE` | with --approve: this one instead |
+| `--json` | — |
+
+**`hw report`**: inventory, sensors, bench, plans or audit, as Markdown, CSV or JSON
+
+```
+tawjih hw report {inventory,sensors,bench,plans,audit} [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{inventory,sensors,bench,plans,audit}` | — |
+| `--format {md,csv,json}` | — |
+| `--output OUTPUT` | a file (else the screen) |
+| `--run-id RUN_ID` | bench: this run (else the latest) |
+
+</details>
+
+<details><summary><code>agent</code> (وكيل): a bounded agent that plans, reads files and stages changes for review (never writes a file); run, list, show</summary>
+
+```
+tawjih agent {run,list,show} [GOAL] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{run,list,show}` | — |
+| `[GOAL]` | run: the goal; show: a run id |
+| `--max-turns MAX_TURNS` | at most this many turns (never more than the policy's max_agent_turns) |
+| `--execute` | ask the model (without it the run is only planned) |
+| `--no-verify` | skip the verifier's check of what was staged |
+| `--provider AGENT_BACKEND` | the provider (by default the project's) |
+| `--agent-model AGENT_MODEL` | the model, if not the provider's |
+| `--json` | — |
+
+</details>
+
+<details><summary><code>optimize</code> (تحسين): try other wordings of a file's instructions on cases with known answers and stage the better one for review; run, list, show, approve (اعتمد), reject (ارفض)</summary>
+
+```
+tawjih optimize {run,list,show,approve,اعتمد,reject,ارفض} [TARGET] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{run,list,show,approve,اعتمد,reject,ارفض}` | — |
+| `[TARGET]` | run: a file; show, approve, reject: a run id |
+| `--cases CASES` | run: the cases, one JSON object a line (input, expect, match), as eval's |
+| `--execute` | run: ask the model (without it only the plan) |
+| `--propose PROPOSE` | run: rewrites to ask the model for (2) |
+| `--candidate-file CANDIDATE_FILE` | run: a wording you wrote, to measure too (repeatable) |
+| `--holdout HOLDOUT` | run: the share of cases held out to check the winner (0 to 0.5; 0.3) |
+| `--seed SEED` | run: changes which cases are held out |
+| `--provider OPT_BACKEND` | run: the provider (by default the project's) |
+| `--opt-model OPT_MODEL` | run: the model, if not the provider's |
+| `--judge JUDGE` | run: the model that grades cases with match judge |
+| `--judge-backend JUDGE_BACKEND` | run: the judge's provider |
+| `--max-calls MAX_CALLS` | run: stop before starting if it would make more model calls than this (200) |
+| `--candidate CANDIDATE` | approve: this candidate, not the recommended one |
+| `--json` | — |
+
+</details>
+
+<details><summary><code>report</code> (تقرير): reports from everything Tawjih has recorded: project, flow, deps, build, hardware, ai, errors, history, full, compare RUN RUN; events gives the unified records as JSON lines</summary>
+
+```
+tawjih report {project,flow,deps,build,hardware,ai,errors,history,full,compare,events} [REFS ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{project,flow,deps,build,hardware,ai,errors,history,full,compare,events}` | — |
+| `[REFS ...]` | compare: two runs |
+| `--run RUN` | flow, errors, history, ai: one run (its id, a path's name for its last run, or last) |
+| `--path PATH` | flow: only this path's runs |
+| `--since SINCE` | only events from this date (YYYY-MM-DD) |
+| `--days DAYS` | only the last DAYS days |
+| `--only ONLY` | history, events: these kinds, such as run,eval,version |
+| `--format {md,json,csv,html}` | — |
+| `--output OUTPUT` | a file (else the screen) |
+
+</details>
+
+<details><summary><code>ctl</code> (تحكم): control a running run between its steps: pause, resume, stop (resumable), cancel, skip a step; resume also starts a stopped run again</summary>
+
+```
+tawjih ctl {pause,resume,stop,cancel,skip} RUN [STEP] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{pause,resume,stop,cancel,skip}` | — |
+| `RUN` | the run's id (tawjih ps), a path's name, or last |
+| `[STEP]` | skip: the step (a file) |
+| `--with OUTPUT` | skip: pass this on as the step's output |
+| `--wait SECONDS` | wait until the run shows it (default 60 s) |
+| `--yes` | cancel: yes |
+
+</details>
+
+<details><summary><code>ps</code> (حالة): every operation's state: runs (running, paused, stopped), jobs, servers, schedules</summary>
+
+```
+tawjih ps [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `--days DAYS` | stopped and failed runs of the last DAYS (1) |
+| `--json` | — |
+
+</details>
+
+<details><summary><code>assist</code> (مساعد): the assistant that comes with Tawjih: files, books and human language only; what it writes is staged</summary>
+
+```
+tawjih assist [[ACTION] MESSAGE ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[[ACTION] MESSAGE ...]` | ACTION is chat (default), tool -- ARGS (one checked call: what A0 Lite's plugin runs), rules, install / uninstall (the A0 Lite plugin for this project) or history; words after chat, or without an action, are one message instead of a conversation |
+| `--a0lite` | talk through Agent Zero Lite (Linux and macOS, pip install a0lite) instead of the built-in assistant |
+| `--backend BACKEND` | provider for the built-in assistant (default: the project's) |
+| `--model MODEL` | — |
+| `--profile PROFILE` | what the assistant may do: reader, editor, researcher, full, or one in tawjih.assist.json (assist profiles lists them) |
+
+</details>
+
+<details><summary><code>a0</code> (a0lite): Agent Zero Lite's own commands in this project (Linux, macOS): a0 lists them; a0 goal ..., a0 model ...; names Tawjih also has stay apart</summary>
+
+```
+tawjih a0 [COMMAND ARGS ...]
+```
+
+| Argument | What it does |
+|---|---|
+| `[COMMAND ARGS ...]` | — |
+
+</details>
+
+<details><summary><code>task</code> (tasks, مهمة, مهام): the project's tasks: add, list, start, block, done, drop, reopen, note, set, show, report, rm</summary>
+
+```
+tawjih task {add,list,show,start,block,done,drop,reopen,note,set,report,rm} [ID|TITLE ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{add,list,show,start,block,done,drop,reopen,note,set,report,rm}` | — |
+| `[ID\|TITLE ...]` | add: the title; others: the task (T3 or 3), then a note or (set) a new title |
+| `--ref REF` | a file the task concerns (repeat) |
+| `--due DUE` | YYYY-MM-DD, +Nd, or none |
+| `--priority {low,normal,high}` | — |
+| `--tag TAG` | — |
+| `--note NOTE` | a note with the change |
+| `--status {todo,doing,blocked,done,dropped}` | list: only these |
+| `--all` | list: closed too |
+| `--json` | — |
+| `--out OUT` | report: a file in the project |
+| `--yes` | rm: yes, remove it |
+
+</details>
+
+<details><summary><code>research</code> (بحث): look things up outside this computer (the web, papers, a page, a DOI) with the policy's allow_web; sources are recorded; private files are never sent</summary>
+
+```
+tawjih research {web,papers,fetch,cite,list,show} [QUERY|URL|DOI|ID ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{web,papers,fetch,cite,list,show}` | — |
+| `[QUERY\|URL\|DOI\|ID ...]` | — |
+| `--engine {wikipedia,searxng,brave,tavily}` | web: default the first set up of SEARXNG_URL, BRAVE_API_KEY, TAVILY_API_KEY, else Wikipedia |
+| `--lang LANG` | web with Wikipedia: its language (en, ar ...) |
+| `--source {arxiv,crossref,openalex}` | papers: only these (repeat) |
+| `--top TOP` | results (default 5) |
+| `--max MAX` | fetch: characters shown (default 6000) |
+| `--save REF` | stage the result for REF's reading side |
+
+</details>
+
+<details><summary><code>mcpc</code> (موصل): Tawjih as a client of MCP servers (tawjih.mcp.json): list, tools, call; add and rm for a person; needs the policy's allow_mcp</summary>
+
+```
+tawjih mcpc {list,tools,call,add,rm} [NAME [TOOL] [key=value] ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{list,tools,call,add,rm}` | — |
+| `[NAME [TOOL] [key=value] ...]` | add: NAME -- COMMAND ARGS |
+| `--args ARGS` | call: the arguments as one JSON object |
+| `--tool TOOL` | add: a tool that may be called (repeat; default all) |
+| `--max MAX` | call: characters shown |
+
+</details>
+
+<details><summary><code>memory</code> (ذاكرة): what the assistant (or you) remembers about the project: save, find, list, forget</summary>
+
+```
+tawjih memory {save,find,list,forget} [TEXT|QUERY|ID ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{save,find,list,forget}` | — |
+| `[TEXT\|QUERY\|ID ...]` | — |
+| `--tag TAG` | — |
+| `--top TOP` | — |
+
+</details>
+
+<details><summary><code>query</code> (استعلام): passages of the library and reading sides that answer a question, with where they are; --answer asks the model to answer from them, citing them</summary>
+
+```
+tawjih query QUESTION [...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `QUESTION [...]` | — |
+| `--book BOOK` | only this deposited book |
+| `--top TOP` | — |
+| `--max MAX` | characters of each passage shown |
+| `--answer` | — |
+| `--backend BACKEND` | — |
+| `--model MODEL` | — |
+
+</details>
+
+<details><summary><code>route</code> (موجه): choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers</summary>
+
+```
+tawjih route {explain,status,trip,reset} [REF] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{explain,status,trip,reset}` | — |
+| `[REF]` | explain: a file; trip, reset: a provider (reset without one: all) |
+| `--prefer {local,cloud}` | explain: prefer this tier (by default: local for light work, cloud for heavy) |
+| `--cooldown COOLDOWN` | trip: seconds the breaker stays open (60) |
+| `--apply` | explain: write the chosen provider as the file's model: |
+| `--yes` | — |
+| `--json` | — |
+
+</details>
+
+<details><summary><code>provider</code>: named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call</summary>
+
+```
+tawjih provider {list,add,set,policy,rm,default,fallback,test,breaker} [NAME] [FALLBACK ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{list,add,set,policy,rm,default,fallback,test,breaker}` | — |
+| `[NAME]` | provider name (test: or all) |
+| `[FALLBACK ...]` | fallback: the providers to try after NAME, in order (none clears the chain) |
+| `--kind KIND` | dry, manual, ollama, openai (any OpenAI-compatible server), anthropic or gemini (Google) |
+| `--base-url BASE_URL` | the server's address |
+| `--model MODEL` | model (test: this model) |
+| `--api-key-env VARIABLE` | the NAME of the environment variable holding the key; the key is never written to a file |
+| `--timeout TIMEOUT` | seconds per call |
+| `--retries RETRIES` | tries after the first, on a lost connection or a retry status |
+| `--retry-status CODES` | HTTP statuses tried again (429,500,502,503,504) |
+| `--backoff {exponential,fixed}` | — |
+| `--backoff-seconds BACKOFF_SECONDS` | — |
+| `--num-ctx TOKENS` | ollama: the context to load the model with; without it Ollama may cut a long prompt without an error (0 removes it) |
+| `--option KEY=VALUE` | any setting the server takes, sent as it is (ollama: in options, e.g. temperature=0.2; openai and anthropic, gemini: in the request, e.g. top_p=0.9 or generationConfig={"temperature": 0.2}); an empty value removes it (repeatable) |
+| `--rate N/UNIT` | at most N calls in each window, waited for instead of a 429: 60/min, 2/s, 1000/h, 10000/day (none removes it) |
+| `--breaker FAILURES[/SECONDS]` | after FAILURES failed calls in a row (each after its retries) skip the provider for SECONDS (60), going to its fallback; one call is tried after that (0 removes it) |
+| `--reset` | breaker: close the breaker of NAME, or all |
+| `--json` | test: one JSON line |
+| `--yes` | rm: also remove it from fallback chains |
+
+</details>
+
+<details><summary><code>policy</code>: the project's own limits (tawjih.policy.json); it only restricts</summary>
+
+```
+tawjih policy {show,set,reset} [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{show,set,reset}` | — |
+| `--allow-code {true,false}` | — |
+| `--allow-network {true,false,local}` | — |
+| `--sandbox {true,false}` | — |
+| `--human-approval {always,run,never}` | the least approval an MCP server may use |
+| `--allow-hardware-control {true,false}` | — |
+| `--allow-firmware-update {true,false}` | — |
+| `--sandbox-isolation {process,strict,none}` | — |
+| `--max-agent-turns MAX_AGENT_TURNS` | — |
+| `--allow-web {true,false}` | tawjih research (and the assistant) may look things up outside this computer; sources are recorded |
+| `--allow-mcp {true,false}` | tawjih mcpc may call the MCP servers in tawjih.mcp.json |
+| `--yes` | allow loosening a limit, or removing the file |
+
+</details>
+
 ## 2. Statements: `do`
 
 `tawjih do 'STATEMENTS' [--run] [--yes]`, in English or Arabic, separated by a new line, `/`, `;` or `؛`. Without `--run` they are only shown. The assistant may run them; each is checked as the command it becomes, and CANCEL, DELETE, GC, MERGE, ROLLBACK stay a person's.
@@ -230,6 +2330,24 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `query` | `--book`, `--top`, `--max`, `--answer` | — |
 | `release` | — | list, diff |
 | `delegate` | `--profile` | — |
+
+Examples of what the model sends · أمثلة لما يرسله النموذج:
+
+```
+{"args": ["tree"]}
+{"args": ["show", "1.2", "--type", "human"]}
+{"args": ["search", "camels"]}
+{"args": ["new", "Chapter 3", "--parent", "2"]}
+{"args": ["move", "1.3", "--to", "2"]}
+{"args": ["propose", "1.2", "--side", "human", "--text", "...", "--why", "clearer"]}
+{"args": ["propose", "1.2", "--side", "human", "--replace", "old", "--with", "new"]}
+{"args": ["task", "add", "Edit 1.2", "--ref", "1.2", "--due", "+3d"]}
+{"args": ["research", "papers", "knowledge graphs"]}
+{"args": ["query", "where are camels mentioned"]}
+{"args": ["memory", "save", "the book uses Modern Standard Arabic"]}
+{"args": ["do", "CREATE \"Notes\" UNDER 1", "--run"]}
+{"args": ["delegate", "--profile", "reader", "list the late tasks"]}
+```
 
 Profiles (`tawjih assist --profile NAME`; your own in `tawjih.assist.json`):
 

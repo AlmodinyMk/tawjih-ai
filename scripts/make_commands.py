@@ -28,14 +28,165 @@ from tawjihlib import assistant as A  # noqa: E402
 from tawjihlib import plus as P  # noqa: E402
 
 OUT = TOP / "COMMANDS.md"
+HOW_TO = """## 0. How to use
+
+### بالعربية
+
+**مرة واحدة:** نزّل المستودع، وأنشئ مشروعاً، واربط نموذجاً (مثلاً Ollama على جهازك):
+
+```
+git clone https://github.com/AlmodinyMk/tawjih-ai
+mkdir كتبي && cd كتبي
+python ../tawjih-ai/tawjih-ai.py init
+python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen2.5:7b
+python ../tawjih-ai/tawjih-ai.py provider default local
+```
+
+اختصار (لينكس وماك) في `~/.bashrc`، فتكتب `tawjih` بدل المسار كاملاً:
+
+```
+alias tawjih="python ~/tawjih-ai/tawjih-ai.py"
+```
+
+وعلى ويندوز استعمل `tawjih-ai.cmd` من المجلد، أو أضف المجلد إلى PATH.
+
+**كل يوم:**
+
+| تريد | اكتب |
+|---|---|
+| محادثة مع المساعد | `tawjih` |
+| رسالة واحدة | `tawjih "رتّب فصول الفرع 2"` |
+| مساعداً يقرأ فقط | `tawjih --profile reader` |
+| مساعد توجيه المدمج بدل A0 Lite | `tawjih --builtin` |
+| ما جهّزه المساعد، ثم تطبيقه | `tawjih stage --show` ثم `tawjih stage --apply 1.2` |
+| أي أمر من القسم 1 | `tawjih tree`، `tawjih task list` ... |
+| أمراً من أوامر A0 Lite (القسم 5) | `tawjih a0 goal "..."` |
+| الرجوع عن تغيير أجراه المساعد | `tawjih release list` ثم `tawjih release rollback الاسم --yes` |
+| السماح بالبحث في الإنترنت وMCP | `tawjih policy set --allow-web true --yes` و`--allow-mcp true --yes` |
+| قاعدة دائمة للمساعد | `tawjih assist rules add "اكتب بالفصحى"` |
+| الإصدار 0.20.0 القديم | `tawjih --tawjih 0.20.0 tree` |
+
+**داخل Agent Zero Lite (لينكس وماك، بايثون 3.12+):** شغّله دائماً عبر توجيه (`tawjih`)، لا
+`a0lite` مباشرة، وإلا بقيت إضافة توجيه نائمة. في أول مرة اختر النموذج بـ`/provider` ثم
+`/model`. بعدها:
+
+- تكلّم بالعربية، وهو يستدعي أداة `tawjih` بنفسه (القسم 4)، ويفحص توجيه كل استدعاء.
+- أو اكتب أمر توجيه بنفسك: `/tree` و`/task list` و`/research papers "..."`، أو أي أمر
+  بـ`/tawjih` (`/t`). هذه تعمل باسمك، لا عبر فحوص المساعد.
+- الأسماء المشتركة (القسم 6) بالبادئة `t-`: `/t-init` لتوجيه، و`/init` لـA0 Lite.
+- للتأكد: `/plugins` يُظهر tawjih/assistant، و`/help` يُظهر أوامر توجيه بوصف «Tawjih:».
+
+على ويندوز يعمل المساعد المدمج بالأوامر والفحوص نفسها، بلا أوامر `/`؛ ولـA0 Lite استعمل WSL.
+
+### In English
+
+**Once:** clone the repository, make a project, and connect a model (for
+example Ollama on your computer):
+
+```
+git clone https://github.com/AlmodinyMk/tawjih-ai
+mkdir books && cd books
+python ../tawjih-ai/tawjih-ai.py init
+python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen2.5:7b
+python ../tawjih-ai/tawjih-ai.py provider default local
+```
+
+With `alias tawjih="python ~/tawjih-ai/tawjih-ai.py"` (Linux, macOS) or
+`tawjih-ai.cmd` (Windows):
+
+| You want | Write |
+|---|---|
+| to talk to the assistant | `tawjih` |
+| one message | `tawjih "tidy the chapters of branch 2"` |
+| an assistant that only reads | `tawjih --profile reader` |
+| Tawjih's built-in assistant, not A0 Lite | `tawjih --builtin` |
+| what it staged, then apply it | `tawjih stage --show`, `tawjih stage --apply 1.2` |
+| any command of section 1 | `tawjih tree`, `tawjih task list` ... |
+| an A0 Lite command (section 5) | `tawjih a0 goal "..."` |
+| to undo a change it made | `tawjih release list`, `tawjih release rollback NAME --yes` |
+| research on the web, MCP servers | `tawjih policy set --allow-web true --yes`, `--allow-mcp true --yes` |
+| a standing rule | `tawjih assist rules add "Write briefly"` |
+| the old 0.20.0 | `tawjih --tawjih 0.20.0 tree` |
+
+**Inside Agent Zero Lite** (Linux, macOS, Python 3.12+): start it through
+Tawjih (`tawjih`), never `a0lite` directly, or Tawjih's plugin stays off.
+The first time, choose the model with `/provider` and `/model`. Then talk
+in your words (it calls the `tawjih` tool, section 4, which Tawjih
+checks), or type Tawjih's commands yourself: `/tree`, `/task list`,
+`/tawjih ANY` (`/t`); names both have take `t-` (section 6). `/plugins`
+shows tawjih/assistant when it is on. On Windows the built-in assistant
+works the same way without `/` commands; for A0 Lite use WSL.
+"""
 
 
 def esc(text):
     return (text or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
+def _arg(a):
+    """How one argument is written: --opt VALUE, {a,b}, NAME ..."""
+    if a.option_strings:
+        flag = max(a.option_strings, key=len)
+        if a.nargs == 0:
+            return flag
+        if a.choices and not isinstance(a.choices, range):
+            return "%s {%s}" % (flag, ",".join(map(str, a.choices)))
+        return "%s %s" % (flag, a.metavar or a.dest.upper())
+    if a.choices and isinstance(a.choices, (list, tuple)):
+        word = "{%s}" % ",".join(map(str, a.choices))
+    else:
+        word = a.metavar or a.dest.upper()
+    if a.nargs in ("*", "..."):
+        return "[%s ...]" % word
+    if a.nargs == "+":
+        return "%s [...]" % word
+    if a.nargs == "?":
+        return "[%s]" % word
+    return word
+
+
+def _help(a):
+    text = " ".join((a.help or "").split())
+    try:
+        text = text % {"default": a.default, "prog": "tawjih"}
+    except (TypeError, ValueError, KeyError):
+        pass
+    return text
+
+
+def usages(parser, name):
+    """[(one-line usage, [(argument, help)], help)] of a command and, when
+    it has subcommands of its own (hw probe, hw plan ...), of each."""
+    subs = [a for a in parser._actions
+            if a.__class__.__name__ == "_SubParsersAction"]
+    if not subs:
+        return [usage(parser, name) + ("",)]
+    out = []
+    helps = {c.dest: _help(c) for c in subs[0]._choices_actions}
+    seen = set()
+    for sub_name, sp in subs[0].choices.items():
+        if id(sp) in seen:
+            continue
+        seen.add(id(sp))
+        out.append(usage(sp, "%s %s" % (name, sub_name)) +
+                   (helps.get(sub_name, ""),))
+    return out
+
+
+def usage(parser, name):
+    """(one-line usage, [(argument, help)]) of a Tawjih command, made from
+    its parser the same way on every Python."""
+    pos = [a for a in parser._actions if not a.option_strings]
+    opts = [a for a in parser._actions if a.option_strings and
+            a.dest != "help"]
+    line = "tawjih %s %s%s" % (name, " ".join(_arg(a) for a in pos),
+                               " [options]" if opts else "")
+    rows = [(_arg(a), _help(a)) for a in pos + opts]
+    return " ".join(line.split()), rows
+
+
 def tawjih_commands():
-    """[(name, aliases, help, actions)] from Tawjih's parser."""
+    """[(name, aliases, help, actions, parser)] from Tawjih's parser."""
     parser = build_parser()
     sub = next(a for a in parser._actions
                if a.__class__.__name__ == "_SubParsersAction")
@@ -54,7 +205,7 @@ def tawjih_commands():
                 actions = [str(c) for c in x.choices]
                 break
         out.append((act.dest, [n for n in names if n != act.dest],
-                    " ".join((act.help or "").split()), actions))
+                    " ".join((act.help or "").split()), actions, p))
     return out
 
 
@@ -111,7 +262,7 @@ def build():
     tw = tawjih_commands()
     a0 = a0_commands()
     a0_names = {n for names, _ in a0 for n in names}
-    tw_names = {name for name, *_ in tw}
+    tw_names = {t[0] for t in tw}
     typed = {n for n, _ in A.tawjih_commands()}
     L = []
     w = L.append
@@ -129,7 +280,10 @@ def build():
       "هذا الملف من البرامج نفسها بـ`scripts/make_commands.py`، فلا تعدّله "
       "يدوياً.")
     w("")
+    w("- [0. How to use · طريقة الاستعمال](#0-how-to-use)")
     w("- [1. Tawjih's command line · سطر أوامر توجيه](#1-tawjihs-command-line)")
+    w("- [1b. Each command: how to write it · كيف يُكتب كل أمر]"
+      "(#1b-each-command-how-to-write-it)")
     w("- [2. Statements: `do` · لغة العبارات](#2-statements-do)")
     w("- [3. The path language · لغة المسارات](#3-the-path-language)")
     w("- [4. The assistant's tool · أداة المساعد](#4-the-assistants-tool)")
@@ -137,6 +291,7 @@ def build():
       "(#5-agent-zero-lites-commands)")
     w("- [6. Names both have · الأسماء المشتركة](#6-names-both-have)")
     w("")
+    w(HOW_TO)
     w("## 1. Tawjih's command line")
     w("")
     w("`python tawjih-ai.py COMMAND ...` (or `tawjih COMMAND ...`). "
@@ -146,7 +301,7 @@ def build():
     w("")
     w("| Command | Other names | What it does | Actions | Assistant | In A0 Lite |")
     w("|---|---|---|---|---|---|")
-    for name, als, help_, actions in tw:
+    for name, als, help_, actions, _ in tw:
         spec = A.ALLOW.get(name)
         if spec is None:
             ass = "—"
@@ -164,6 +319,40 @@ def build():
             name, ", ".join("`%s`" % x for x in als), esc(help_),
             esc(", ".join(actions)), ass, there))
     w("")
+    w("## 1b. Each command: how to write it")
+    w("")
+    w("Open a command to see how it is written and what each option does. "
+      "`tawjih COMMAND --help` says the same in the terminal. Write "
+      "`python tawjih-ai.py` in place of `tawjih` if you did not make the "
+      "shortcut.")
+    w("")
+    w("افتح الأمر لترى كيف يُكتب وما يفعله كل خيار. و`tawjih الأمر --help` "
+      "يعرض الشيء نفسه في الطرفية.")
+    w("")
+    for name, als, help_, actions, p in tw:
+        w("<details><summary><code>%s</code>%s: %s</summary>" % (
+            name, " (%s)" % ", ".join(als) if als else "",
+            esc(help_).replace("<", "&lt;")))
+        w("")
+        blocks = usages(p, name)
+        for line, rows, sub_help in blocks:
+            if len(blocks) > 1:
+                w("**`%s`**%s" % (line.split(" [")[0].split(" {")[0][7:],
+                                  ": " + esc(sub_help) if sub_help else ""))
+                w("")
+            w("```")
+            w(line)
+            w("```")
+            if rows:
+                w("")
+                w("| Argument | What it does |")
+                w("|---|---|")
+                for arg, h in rows:
+                    w("| `%s` | %s |" % (arg.replace("|", "\\|"),
+                                          esc(h) or "—"))
+            w("")
+        w("</details>")
+        w("")
     w("## 2. Statements: `do`")
     w("")
     w("`tawjih do 'STATEMENTS' [--run] [--yes]`, in English or Arabic, "
@@ -201,6 +390,25 @@ def build():
             cmd, ", ".join("`%s`" % o for o in spec.get("opts", {})) or "—",
             ", ".join(spec.get("actions") or ()) or (
                 "to list" if spec.get("nopos") else "—")))
+    w("")
+    w("Examples of what the model sends · أمثلة لما يرسله النموذج:")
+    w("")
+    w("```")
+    for ex in (["tree"], ["show", "1.2", "--type", "human"],
+               ["search", "camels"], ["new", "Chapter 3", "--parent", "2"],
+               ["move", "1.3", "--to", "2"],
+               ["propose", "1.2", "--side", "human", "--text", "...",
+                "--why", "clearer"],
+               ["propose", "1.2", "--side", "human", "--replace", "old",
+                "--with", "new"],
+               ["task", "add", "Edit 1.2", "--ref", "1.2", "--due", "+3d"],
+               ["research", "papers", "knowledge graphs"],
+               ["query", "where are camels mentioned"],
+               ["memory", "save", "the book uses Modern Standard Arabic"],
+               ["do", "CREATE \"Notes\" UNDER 1", "--run"],
+               ["delegate", "--profile", "reader", "list the late tasks"]):
+        w(json.dumps({"args": ex}, ensure_ascii=False))
+    w("```")
     w("")
     w("Profiles (`tawjih assist --profile NAME`; your own in "
       "`tawjih.assist.json`):")
