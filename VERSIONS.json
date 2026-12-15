@@ -2,7 +2,7 @@
   "tawjih_ai": "0.2.0",
   "tawjih": {
     "version": "0.20.0",
-    "with": "tawjih assist, task, research, mcpc (pull request #109, branch assistant at b8da109)",
+    "with": "tawjih assist, task, research, mcpc (pull request #109, branch assistant at 6a04353)",
     "source": "https://github.com/AlmodinyMk/LLM-tawjih-Model-building"
   },
   "a0lite": {
