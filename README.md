@@ -125,6 +125,13 @@ not fit (for example, if A0 Lite changes the plugin interface Tawjih uses).
 
 ## What was tested
 
+CI runs on Linux, macOS and Windows. Tawjih's own tests run on Linux and
+Windows, where Tawjih is supported; on macOS only the assistant's tests
+(and the A0 Lite end-to-end test) run, because several of Tawjih's tests
+read Linux system files or wait on local servers that macOS runners do
+not serve in time. Tawjih itself is not verified on macOS.
+
+
 Tawjih's own tests; `update.py check`; Agent Zero Lite 0.12.0 from this
 folder against a stand-in model server (`tests/smoke_a0lite.py`): its only
 tool was `tawjih`, `tree` ran, `run` was refused. Not tested with a real
