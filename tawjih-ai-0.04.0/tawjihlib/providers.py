@@ -141,6 +141,20 @@ def _context_warning(prompt, num_ctx, where):
     print("warning: %s: %s" % (where, msg), file=sys.stderr)
 
 
+def _schema_wanted(kind):
+    """The JSON schema the caller wants the reply held to, when this
+    provider is to be asked for it: Ollama by default (its `format`), an
+    OpenAI-style server only with `structured` on (vLLM and SGLang hold it
+    with XGrammar); `structured: false` turns it off."""
+    schema = getattr(_conf, "schema", None)
+    if not schema:
+        return None
+    flag = (getattr(_conf, "cfg", None) or {}).get("structured")
+    if flag is None:
+        flag = kind == "ollama"
+    return schema if flag else None
+
+
 def backend_ollama(prompt, model=""):
     host = _setting("base_url", "OLLAMA_HOST",
                     "http://localhost:11434").rstrip("/")
@@ -158,6 +172,9 @@ def backend_ollama(prompt, model=""):
             "messages": [{"role": "user", "content": prompt}]}
     if opts:
         body["options"] = opts
+    schema = _schema_wanted("ollama")
+    if schema:
+        body["format"] = schema         # Ollama holds the reply to it
     data = _post(host + "/api/chat", body, {})
     _note_usage(data.get("prompt_eval_count"), data.get("eval_count"),
                 data.get("model"))
@@ -230,9 +247,13 @@ def backend_openai(prompt, model=""):
                     "https://api.openai.com/v1")
     key = _api_key("TAWJIH_API_KEY")
     headers = {"Authorization": "Bearer " + key} if key else {}
-    data = _post(base.rstrip("/") + "/chat/completions",
-                 _extra({"model": _model(model),
-                         "messages": [{"role": "user", "content": prompt}]}),
+    body = {"model": _model(model),
+            "messages": [{"role": "user", "content": prompt}]}
+    schema = _schema_wanted("openai")
+    if schema:                          # vLLM, SGLang (XGrammar), OpenAI
+        body["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "answer", "schema": schema}}
+    data = _post(base.rstrip("/") + "/chat/completions", _extra(body),
                  headers)
     u = data.get("usage") or {}
     _note_usage(u.get("prompt_tokens"), u.get("completion_tokens"),
@@ -265,7 +286,7 @@ DEFAULT_POLICY = {"timeout": 600, "retries": 2,
                   "backoff": "exponential", "backoff_seconds": 2.0}
 PROVIDER_KEYS = ("kind", "base_url", "model", "api_key_env", "timeout",
                  "retries", "retry_status", "backoff", "backoff_seconds",
-                 "num_ctx", "options", "rate", "breaker")
+                 "num_ctx", "options", "rate", "breaker", "structured")
 
 
 # ------------------------------------------------------------- rate limits
@@ -622,11 +643,22 @@ def _wait(policy, attempt, err):
     return min(60.0, base * (2 ** attempt))
 
 
-def call_model(store_root, backend, prompt, model="", fallback=True):
+def call_model(store_root, backend, prompt, model="", fallback=True,
+               schema=None):
     """Every model call goes through here: the project's policy, redaction
     (when the project has redact.txt), the call with its provider's retry
     policy and fallback chain, the placeholders put back, and what it cost.
-    Returns (answer, usage)."""
+    schema: a JSON schema the reply should follow; providers that can hold
+    a reply to one are asked to (see _schema_wanted), and the caller still
+    checks what comes back. Returns (answer, usage)."""
+    _conf.schema = schema
+    try:
+        return _call_model(store_root, backend, prompt, model, fallback)
+    finally:
+        _conf.schema = None
+
+
+def _call_model(store_root, backend, prompt, model="", fallback=True):
     backend = backend or default_backend(store_root)
     chain = provider_chain(store_root, backend, fallback)
     check_network(store_root, chain)

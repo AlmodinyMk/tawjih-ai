@@ -39,8 +39,26 @@ from .manage import (
 
 
 # ---------------------------------------------------------- ranked search
+AR_MARKS = re.compile("[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed"
+                      "\u0640]")
+
+
+def norm_ar(text):
+    """Arabic evened for matching: no diacritics or tatweel (which split
+    words for \\w), one alef, ya and ha for alef maqsura and ta marbuta."""
+    t = AR_MARKS.sub("", text or "")
+    return re.sub("[أإآٱ]", "ا", t).replace("ى", "ي").replace("ة", "ه")
+
+
 def _words(text):
-    return [w.casefold() for w in re.findall(r"\w+", text) if len(w) > 1]
+    out = []
+    for w in re.findall(r"\w+", norm_ar(text)):
+        w = w.casefold()
+        if len(w) > 3 and w.startswith(("ال", "وال", "بال", "فال", "كال")):
+            w = w[w.index("ال") + 2:]          # the article: كتاب = الكتاب
+        if len(w) > 1:
+            out.append(w)
+    return out
 
 
 def _search_chunks(st, ids, sides):
@@ -118,6 +136,51 @@ def _index_file(st):
     return st.root / "index" / "embeddings.json"
 
 
+def _sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def book_paragraphs(st):
+    """[(book id, paragraph number, text)] of the deposited books."""
+    ldir = st.root / "library"
+    idx = ldir / "index.json"
+    if not idx.is_file():
+        return []
+    out = []
+    for b in json.loads(idx.read_text(encoding="utf-8-sig")):
+        f = ldir / (b + ".txt")
+        if f.is_file():
+            text = f.read_text(encoding="utf-8", errors="replace")
+            ps = [p.strip() for p in re.split(r"\n\s*\n", text)
+                  if len(p.strip()) > 20]
+            out += [(b, k, p) for k, p in enumerate(ps, 1)]
+    return out
+
+
+def load_index(st):
+    """(vectors by sha, embed function for a query) of the semantic index,
+    or (None, None) when there is none."""
+    f = _index_file(st)
+    if not f.is_file():
+        return None, None
+    data = json.loads(f.read_text(encoding="utf-8-sig"))
+    vecs = {c["sha"]: c["vector"] for c in data["chunks"]}
+
+    def embed(query):
+        return EMBEDDERS[data["backend"]]([query], data["model"])[0]
+    return vecs, embed
+
+
+def fuse(rankings, k=60):
+    """Reciprocal rank fusion: {key: score} from several best-first lists
+    of keys (BM25's and the embeddings', as BGE-M3's authors advise)."""
+    out = {}
+    for ranking in rankings:
+        for r, key in enumerate(ranking):
+            out[key] = out.get(key, 0.0) + 1.0 / (k + r + 1)
+    return out
+
+
 def cmd_index(a):
     """Build or update the semantic index of the human and reading sides
     (and titles) with an embedding model. Only new or changed pieces are
@@ -131,6 +194,8 @@ def cmd_index(a):
         if data.get("backend") == a.backend and data.get("model") == model:
             old = {c["sha"]: c["vector"] for c in data["chunks"]}
     chunks = _search_chunks(st, st.subtree_ids(""), ["human", "reading"])
+    if not getattr(a, "no_books", False):
+        chunks += [(b, "book", p) for b, _, p in book_paragraphs(st)]
     rows, todo = [], []
     for i, side, text in chunks:
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
@@ -159,7 +224,22 @@ def cmd_index(a):
 
 
 def search_ranked(st, query, ids, sides, semantic=False, top=10):
+    """semantic: False (BM25), True (meaning, from the index) or "hybrid"
+    (both, fused by rank)."""
     chunks = _search_chunks(st, ids, sides)
+    if semantic == "hybrid":
+        lexical = search_ranked(st, query, ids, sides, False, len(chunks))
+        if not _index_file(st).is_file():
+            print("note: no semantic index yet (index --model bge-m3); "
+                  "ranked by words only", file=sys.stderr)
+            return lexical[:top]
+        meaning = search_ranked(st, query, ids, sides, True, len(chunks))
+        key = lambda c: (c[0], c[1], c[2])             # noqa: E731
+        scores = fuse([[key(c) for _, c in lexical],
+                       [key(c) for s, c in meaning if s > 0]])
+        by = {key(c): c for c in chunks}
+        ranked = sorted(scores.items(), key=lambda x: -x[1])
+        return [(round(s * 60, 4), by[k]) for k, s in ranked][:top]
     if semantic:
         f = _index_file(st)
         if not f.is_file():
@@ -203,9 +283,9 @@ def cmd_search(a):
     if a.side and a.side.lower() not in side_map:
         die("unknown side '%s'" % a.side)
     target_sides = [side_map[a.side.lower()]] if a.side else SECTIONS
-    if a.rank or a.semantic:
-        hits = search_ranked(st, a.query, ids, target_sides, a.semantic,
-                             a.top)
+    if a.rank or a.semantic or getattr(a, "hybrid", False):
+        mode = "hybrid" if getattr(a, "hybrid", False) else a.semantic
+        hits = search_ranked(st, a.query, ids, target_sides, mode, a.top)
         for score, (i, side, text) in hits:
             print("%6.3f  %-8s [%s] %s  (%s)" % (score, st.number(i), i,
                                                  st.nodes[i].title, side))
@@ -970,5 +1050,5 @@ __all__ = [
     '_search_chunks', '_words', 'bm25', 'cmd_export', 'cmd_index',
     'cmd_ingest', 'cmd_pack', 'cmd_redact', 'cmd_search', 'cmd_serve',
     'cmd_stats', 'cmd_unpack', 'embed_ollama', 'embed_openai',
-    'search_ranked',
+    'search_ranked', 'book_paragraphs', 'fuse', 'load_index', 'norm_ar',
 ]

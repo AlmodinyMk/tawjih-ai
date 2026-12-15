@@ -37,7 +37,8 @@ class TestMemory(Plus):
         self.assertNotIn("M2", out)
         self.cli("memory", "forget", "m1")
         self.assertNotIn("Modern", self.cli("memory", "list")[1])
-        self.assertEqual(self.tool("memory", "save", "x y")[0], 0)
+        self.assertEqual(self.tool("memory", "save", "The glossary uses "
+                                   "British spelling")[0], 0)
 
     def test_secrets_never_remembered(self):
         os.environ["MY_API_KEY"] = "abcdefgh12345678"

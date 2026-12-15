@@ -1,0 +1,53 @@
+# Tawjih 0.04.0 DOX
+
+## Purpose
+
+- The current Tawjih (توجيه): the command line, the three-faced files, the
+  library, the paths, and the assistant (`tawjih assist`).
+
+## Ownership
+
+- `tawjih.py` is the entry point (it calls `tawjihlib.cli.main`).
+- `tawjihlib/` is the package. See its own `AGENTS.md`.
+- `tests/` holds the tests. See its own `AGENTS.md`.
+- `plugins/` holds optional plugins that are loaded by name
+  (`neural_bridge.py`, `hw_orchestrator.py`).
+- `linux/` holds the four-window desk for Linux (GTK and Tkinter).
+- `docs/` holds guides (`study.md`) and PyPI and screenshot notes.
+- `SPEC.md` is the specification. `paper.md` and `paper.bib` are the paper.
+- `README.md` and `readme_ar.md` are the same text in English and Arabic.
+
+## Local Contracts
+
+- A file is a folder `files/ID/` with `head.json` and three faces: human,
+  machine (instructions, code, examples) and science (the reading side).
+  The faces share one id, number and title.
+- Running a path uses only the machine face. The human and science faces are
+  never sent to a model by a run.
+- A file tagged private (`private`, `local-only`, `no-cloud` ...) is never
+  sent off this computer. The policy (`tawjih.policy.json`) can only
+  restrict.
+- Every model call goes through `providers.call_model`: policy, redaction,
+  retries, fallback, usage records, and a JSON schema when one is wanted.
+
+## Work Guidance
+
+- A new command gets a parser in its module (`add_*_parser`, registered in
+  `cli.py`), a line in `README.md` and `readme_ar.md`, and tests. If the
+  assistant may use it, it also gets an entry in `assistant.ALLOW` and in
+  the profiles (`plus.PROFILES`), and an example in `assistant.RULES`.
+- After changing commands, run `python ../scripts/make_commands.py`.
+- Text from outside (web, MCP, books, papers) that reaches the assistant
+  goes through `plus.frame_external` (add the command to `plus.EXTERNAL`).
+
+## Verification
+
+- `python -m unittest discover -s tests` from this folder.
+- `python -m pyflakes tawjihlib/*.py` (if installed) shows nothing.
+
+## Child DOX Index
+
+| Child | Scope |
+| --- | --- |
+| [tawjihlib/AGENTS.md](tawjihlib/AGENTS.md) | The module chain and what each module owns. |
+| [tests/AGENTS.md](tests/AGENTS.md) | How the tests are built and run. |
