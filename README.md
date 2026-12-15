@@ -120,6 +120,24 @@ WhatsApp and e-mail, the orchestrator of coding agents, and the web UI.
 Already in A0 Lite or Tawjih, so not made twice: goals (`/goal`), wait,
 compaction, chat names, MCP (`mcpc`), scheduling (`schedule`), tasks.
 
+## Studying a paper: `tawjih study`
+
+The assistant's skills for a file's human and science faces. A person (or
+the assistant) can write: «حلل هذا البحث» (`study analyze 1.2`), «استخرج
+منه القوانين» (`study laws`), «رتبها حسب اعتماد كل قانون على الآخر»
+(`study order`), «حوّلها إلى ملفات / جدول / JSON» (`study convert --to
+files|table|json`), «قابل أمثلة البحث» (`study examples --verify`), or the
+sentence itself with `study say "..."`. Laws become Tawjih files with
+their human and science faces staged and `depends-on` links; examples are
+checked by putting their numbers into each law's formula. Machine-face
+drafts (`--to machine`) are for a person only.
+
+It runs with the standard library alone, and uses Docling, spaCy, Stanza,
+CAMeL Tools, NLTK, Sentence Transformers, NetworkX, Pydantic,
+Transformers, XGrammar and a TranX server when you have installed them
+(Tawjih bundles none). See
+[tawjih-ai-0.04.0/docs/study.md](tawjih-ai-0.04.0/docs/study.md).
+
 ## Outside this computer, and commands side by side
 
 - **Research** (`tawjih-ai.py research web|papers|fetch|cite`) and **MCP

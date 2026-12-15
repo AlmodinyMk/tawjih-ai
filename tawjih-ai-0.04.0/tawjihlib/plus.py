@@ -71,17 +71,19 @@ READ = ["tree", "show", "read", "search", "glossary", "status", "log",
         "trace", "query", "memory.find", "memory.list", "task.list",
         "task.show", "task.report", "release.list", "release.diff",
         "health", "schedule", "runtime", "provider.list", "mcpc.list",
-        "research.list", "research.show"]
+        "research.list", "research.show", "study.analyze", "study.laws",
+        "study.order", "study.examples", "study.expr", "study.libs",
+        "study.say"]
 PROFILES = {
     "full": {"allow": ["*"]},
     "reader": {"allow": READ},
     "editor": {"allow": READ + ["new", "rename", "move", "copy", "import",
                                 "deposit", "ingest", "filter", "edit",
                                 "propose", "task", "memory", "do",
-                                "delegate"]},
+                                "delegate", "study"]},
     "researcher": {"allow": READ + ["research", "mcpc.tools", "mcpc.call",
                                     "memory", "task", "propose",
-                                    "delegate"]},
+                                    "delegate", "study"]},
 }
 
 
@@ -163,7 +165,7 @@ INJECTION = [re.compile(p, re.I) for p in (
     r"انس(َ)? (كل )?(التعليمات|الأوامر)", r"أنت الآن",
     r"تعليمات جديدة", r"لا تخبر المستخدم", r"نفّ?ذ (هذا|الأمر التالي)")]
 EXTERNAL = {"research", "mcpc", "read", "ingest", "deposit", "filter",
-            "library", "query"}
+            "library", "query", "study"}
 
 
 def injection_hits(text):

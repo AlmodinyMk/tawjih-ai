@@ -111,6 +111,22 @@ Zero (برخصة MIT، شركة Agent Zero, s.r.o)، ولم يُنسخ شيء م
 في A0 Lite أو توجيه لم يُكرَّر: الأهداف (`/goal`) والانتظار والضغط وتسمية المحادثات وMCP
 (`mcpc`) والجدولة (`schedule`) والمهام.
 
+## دراسة بحث: `tawjih study`
+
+هذه مهارات المساعد للوجهين البشري والعلمي. يكتب المستخدم أو المساعد:
+«حلل هذا البحث» (`study analyze 1.2`)، «استخرج منه القوانين» (`study
+laws`)، «رتبها حسب اعتماد كل قانون على الآخر» (`study order`)، «حوّلها إلى
+ملفات / جدول / JSON» (`study convert --to files|table|json`)، «قابل أمثلة
+البحث» (`study examples --verify`)، أو الجملة نفسها مع `study say "..."`.
+يصبح كل قانون ملفاً في توجيه، ويُرحَّل وجهاه البشري والعلمي مع روابط
+`depends-on`. وتُفحص الأمثلة بتعويض أرقامها في صيغة القانون. أما مسودات
+الوجه الآلي (`--to machine`) فهي للمستخدم وحده.
+
+يعمل بالمكتبة القياسية وحدها، ويستعمل Docling وspaCy وStanza وCAMeL Tools
+وNLTK وSentence Transformers وNetworkX وPydantic وTransformers وXGrammar
+وخادم TranX متى ثبّتها المستخدم بنفسه، ولا يضم توجيه أياً منها. التفاصيل
+في [tawjih-ai-0.04.0/docs/study.md](tawjih-ai-0.04.0/docs/study.md).
+
 ## خارج الجهاز، والأوامر جنباً إلى جنب
 
 - **البحث** (`tawjih-ai.py research web|papers|fetch|cite`) و**خوادم MCP**
