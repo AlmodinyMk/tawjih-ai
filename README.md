@@ -6,7 +6,7 @@ AI assistant for **managing the project's files**, **editing books**,
 references, setting up, and research advice on this computer and, when the
 project's policy allows it, on the web and through MCP servers.
 
-[العربية](readme_ar.md) · [Who made what](NOTICE.md) · [Tawjih](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
+[العربية](readme_ar.md) · [All commands](COMMANDS.md) · [Who made what](NOTICE.md) · [Tawjih](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
 
 ## Who made it
 

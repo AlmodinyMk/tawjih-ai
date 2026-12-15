@@ -7,7 +7,7 @@
 المهام والتقارير والبحث والمراجعات والمراجع والتهيئة والمشورة البحثية داخل الجهاز، وفي
 الشبكة العالمية وعبر خوادم MCP إذا سمحت سياسة المشروع.
 
-[English](README.md) · [من صنع ماذا](NOTICE.md) · [توجيه](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
+[English](README.md) · [كل الأوامر](COMMANDS.md) · [من صنع ماذا](NOTICE.md) · [توجيه](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
 
 ## من صنعه
 

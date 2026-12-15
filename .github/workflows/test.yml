@@ -35,6 +35,9 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Both parts fit
         run: python update.py check
+      - name: COMMANDS.md matches the programs
+        if: runner.os == 'Linux'
+        run: python scripts/make_commands.py --check
       - name: A0 Lite with Tawjih's plugin, end to end
         if: runner.os != 'Windows'
         run: python tests/smoke_a0lite.py
