@@ -102,7 +102,7 @@ allow_web وallow_mcp) ملفات ومفاتيح جديدة لا يقرؤها 0.
 python update.py check            # الجزآن، وهل يتوافقان
 python update.py a0lite           # أحدث Agent Zero Lite من PyPI
 python update.py a0lite 0.13.0    # ... أو إصدار بعينه
-python update.py tawjih v0.21.0   # إصدار من توجيه فيه المساعد
+python update.py tawjih v0.22.0   # إصدار أحدث من توجيه، في مجلد خاص به
 ```
 
 كل واحد يستبدل مجلده فقط، ويُبقي القديم إذا لم يتوافق الجديد (مثلاً إذا غيّر A0 Lite
