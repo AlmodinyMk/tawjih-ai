@@ -217,6 +217,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `mcpc` | `موصل` | Tawjih as a client of MCP servers (tawjih.mcp.json): list, tools, call; add and rm for a person; needs the policy's allow_mcp | list, tools, call, add, rm | list, tools, call | `/mcpc` |
 | `memory` | `ذاكرة` | what the assistant (or you) remembers about the project: save, find, list, forget | save, find, list, forget, consolidate | save, find, list, forget | `/memory` |
 | `query` | `استعلام` | passages of the library and reading sides that answer a question, with where they are; --answer asks the model to answer from them, citing them |  | yes | `/query` |
+| `about` | `عن` | Tawjih's own documentation: the sections that answer a question about Tawjih (its commands, rules, files), with where they are |  | yes | `/about` |
 | `rules` | `قواعد` | standing rules for the assistant: the person adds and removes them; the assistant only proposes one, which waits for the person (accept, reject); a rule can be for one command or face (--scope) | list, add, rm, propose, pending, accept, reject, history | list, pending, propose | `/rules` |
 | `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, solve, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل, احسب, استنتج | analyze, laws, order, convert, examples, solve, expr, libs, say | `/study` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
@@ -2165,6 +2166,20 @@ tawjih query QUESTION [...] [options]
 
 </details>
 
+<details><summary><code>about</code> (عن): Tawjih's own documentation: the sections that answer a question about Tawjih (its commands, rules, files), with where they are</summary>
+
+```
+tawjih about [QUESTION ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[QUESTION ...]` | — |
+| `--top TOP` | sections shown (3) |
+| `--max MAX` | characters of each section shown |
+
+</details>
+
 <details><summary><code>rules</code> (قواعد): standing rules for the assistant: the person adds and removes them; the assistant only proposes one, which waits for the person (accept, reject); a rule can be for one command or face (--scope)</summary>
 
 ```
@@ -2378,6 +2393,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `release` | — | list, diff |
 | `delegate` | `--profile` | — |
 | `study` | `--side`, `--book`, `--to`, `--parent`, `--verify`, `--ai`, `--light`, `--for`, `--given` | analyze, laws, order, convert, examples, solve, expr, libs, say |
+| `about` | `--top`, `--max` | — |
 | `rules` | `--scope`, `--why` | list, pending, propose |
 
 Examples of what the model sends · أمثلة لما يرسله النموذج:
@@ -2403,9 +2419,9 @@ Profiles (`tawjih assist --profile NAME`; your own in `tawjih.assist.json`):
 | Profile | Allows | Denies |
 |---|---|---|
 | `full` | * | — |
-| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending | — |
-| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
-| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
+| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
+| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
+| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
 
 ## 5. Agent Zero Lite's commands
 

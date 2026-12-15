@@ -76,7 +76,7 @@ READ = ["tree", "show", "read", "search", "glossary", "status", "log",
         "research.list", "research.show", "study.analyze", "study.laws",
         "study.order", "study.examples", "study.solve", "study.expr",
         "study.libs",
-        "study.say", "rules.list", "rules.pending"]
+        "study.say", "rules.list", "rules.pending", "about"]
 PROFILES = {
     "full": {"allow": ["*"]},
     "reader": {"allow": READ},
@@ -893,6 +893,85 @@ def cmd_rules(a):
     die("rules: list, add, rm, propose, pending, accept, reject, history")
 
 
+# ---------------------------------------------------------------- about
+def knowledge_files():
+    """Tawjih's own documentation, for `about` (Agent Zero's built-in
+    self-knowledge): this Tawjih's README, readme_ar, SPEC and docs, and,
+    in Tawjih AI's folder, COMMANDS.md, the READMEs and the AGENTS.md
+    files."""
+    here = Path(__file__).resolve().parent.parent
+    files = [here / n for n in ("README.md", "readme_ar.md", "SPEC.md",
+                                "AGENTS.md")]
+    files += sorted((here / "docs").glob("*.md"))
+    files += [here / "tawjihlib" / "AGENTS.md", here / "tests" / "AGENTS.md"]
+    top = here.parent
+    if (top / "VERSIONS.json").is_file():
+        files += [top / n for n in ("COMMANDS.md", "README.md",
+                                    "readme_ar.md", "AGENTS.md")]
+        files += [top / "scripts" / "AGENTS.md"]
+    return [f for f in files if f.is_file()]
+
+
+def knowledge_sections():
+    """[(where, text)]: each section of the documentation, under its
+    heading."""
+    base = Path(__file__).resolve().parents[2]
+    out = []
+    for f in knowledge_files():
+        try:
+            rel = f.relative_to(base)
+        except ValueError:
+            rel = f.name
+        head, buf = "", []
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        for line in lines + ["# end"]:
+            if re.match(r"#{1,4} ", line) or line.startswith("<details>"):
+                text = "\n".join(buf).strip()
+                where = "%s # %s" % (rel, head) if head else str(rel)
+                for part in _pieces(text):
+                    if len(part) > 40:
+                        out.append((where, part))
+                head = re.sub(r"<[^>]+>", "", line).lstrip("#").strip()
+                buf = [line]
+            else:
+                buf.append(line)
+    return out
+
+
+def _pieces(text, size=1800):
+    """A long section in pieces of whole paragraphs, so one long section
+    does not stand for everything in it."""
+    if len(text) <= size:
+        return [text]
+    out, cur = [], ""
+    for p in re.split(r"\n\s*\n", text):
+        if cur and len(cur) + len(p) > size:
+            out.append(cur)
+            cur = ""
+        cur = (cur + "\n\n" + p) if cur else p
+    return out + ([cur] if cur else [])
+
+
+def cmd_about(a):
+    question = " ".join(a.words).strip()
+    if not question:
+        print("Tawjih's own documentation, searched by `about QUESTION`:")
+        for f in knowledge_files():
+            print("  " + str(f))
+        return 0
+    secs = knowledge_sections()
+    scores = bm25(question, [(w, "", t) for w, t in secs])
+    hits = sorted(zip(scores, secs), key=lambda x: -x[0])
+    hits = [h for h in hits if h[0] > 0][:a.top or 3]
+    if not hits:
+        print("the documentation says nothing on that; try other words, "
+              "or: tawjih home")
+        return 0
+    for _, (where, text) in hits:
+        print("== %s\n%s\n" % (where, text[:a.max]))
+    return 0
+
+
 # ------------------------------------------------------------------- CLI
 def add_plus_parsers(sub):
     s = sub.add_parser("memory", aliases=["ذاكرة"],
@@ -922,6 +1001,16 @@ def add_plus_parsers(sub):
     s.add_argument("--backend", default=None)
     s.add_argument("--model", default="")
     s.set_defaults(fn=cmd_query)
+
+    s = sub.add_parser("about", aliases=["عن"],
+                       help="Tawjih's own documentation: the sections that "
+                       "answer a question about Tawjih (its commands, "
+                       "rules, files), with where they are")
+    s.add_argument("words", nargs="*", metavar="QUESTION")
+    s.add_argument("--top", type=int, help="sections shown (3)")
+    s.add_argument("--max", type=int, default=2500,
+                   help="characters of each section shown")
+    s.set_defaults(fn=cmd_about)
 
     s = sub.add_parser("rules", aliases=["قواعد"],
                        help="standing rules for the assistant: the person "

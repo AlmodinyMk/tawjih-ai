@@ -1,0 +1,46 @@
+# Tests DOX
+
+## Purpose
+
+- Tawjih's tests, run with the standard library's `unittest`.
+
+## Ownership
+
+- `test_tawjih.py` owns `Base`: a project in a temporary folder, `cli(...)`
+  to run a command and catch its output and exit code, `fill(ref, ...)` to
+  set faces, and the `fake` model backend (`self.replies`, `self.prompts`).
+- `test_plus.py` owns `Plus` (adds `tool(...)`, a call as the assistant
+  makes it, with a profile). Most assistant tests build on it.
+- `test_study.py`, `test_rules.py` and `test_skills.py` cover the study
+  skills, standing rules, and reading, search and reasoning.
+- `test_v10.py` checks the module chain. `test_dox.py` checks the DOX.
+- The other files cover one area each, named after it.
+
+## Local Contracts
+
+- No test reaches the network or a real model. Use the `fake` backend, an
+  `ask=` function, or `unittest.mock.patch` on `providers._post`,
+  `outputs.EMBEDDERS` or a module function.
+- A test of an optional library runs twice where it matters: with it, and
+  with `TAWJIH_STUDY_OFF` turning it off. A test that needs the library
+  itself uses `skipUnless`.
+- Tests never write outside their temporary folder. The identity is
+  redirected through `TAWJIH_IDENTITY`.
+- The assistant's limits are tested as refusals (exit code 2), not by
+  reading prompts.
+
+## Work Guidance
+
+- A new command or check gets a test of what it does and of what it
+  refuses.
+- Keep fixtures small and in the test file (see `PAPER_AR` in
+  `test_study.py`).
+
+## Verification
+
+- `python -m unittest discover -s tests` from `tawjih-ai-0.04.0/`, all
+  passing (some skipped where a library is missing).
+
+## Child DOX Index
+
+No child DOX files.

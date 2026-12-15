@@ -1,0 +1,85 @@
+# tawjihlib DOX
+
+## Purpose
+
+- The Tawjih package: one chain of modules, each owning one part.
+
+## Ownership
+
+Modules in their chain order (`MODULES` in `__init__.py`):
+
+| Module | Owns |
+| --- | --- |
+| `optimize` | Evaluation and candidate optimization engine (no dependencies). |
+| `core` | Constants, the three-faced file model, examples, the `Store`, identity (`who`). |
+| `providers` | Model providers, `call_model`, retries and breakers, the policy, redaction, structured replies (`format`, `response_format`). |
+| `tracing` | Traces of runs for Langfuse or OpenTelemetry. |
+| `engine` | Running code faces (also sandboxed) and paths. |
+| `commands` | Basic commands, path generation, the face editors, `stage_change`. |
+| `library` | The library: `deposit` (Docling for PDF and Word when installed), `filter`, `accept`, source readers. |
+| `manage` | Trees, history, state, sync, tags, audit. |
+| `outputs` | Search (BM25 with Arabic evened, semantic, `--hybrid`), the index (with books), export, pack, ingest, stats, serve. |
+| `evaluate` | Evaluations and the dataset compiler. |
+| `governance` | Lock, review, stage, release, templates, doctor, schedules, provider settings and more. |
+| `runtimes` | Where long jobs run. |
+| `serving` | Model servers (vLLM, SGLang, Ollama ...). |
+| `clusters` | Model servers on Kubernetes or through Ansible. |
+| `arch` | The architecture lab. |
+| `script` | Management statements (`do`), in English or Arabic. |
+| `mcpserver` | Tawjih as an MCP server. |
+| `home` | The home screen and `home TOPIC`. |
+| `sysinfo` | What the machine says about itself (read only). |
+| `monitor` | `tawjih top`. |
+| `dashboard` | The board in a Tkinter window. |
+| `health` | `tawjih health`. |
+| `hwplan` | Placing work on hardware, measuring, reporting. |
+| `hardware` | `tawjih hw`. |
+| `router` | Choosing a provider per file (here or cloud); `PRIVATE_TAGS`, `provider_tier`. |
+| `agents` | A bounded agent that proposes changes. |
+| `optimizer` | Trying other wordings of instructions; staging the better one. |
+| `tasks` | The project's tasks. |
+| `research` | Looking things up outside this computer, with sources. |
+| `mcpclient` | Tawjih as an MCP client (`mcpc`). |
+| `reports` | `tawjih report`. |
+| `control` | `ctl` and `ps`. |
+| `plus` | Agent Zero Lite +: memory (kept, merged), profiles, snapshots, injection framing, query (hybrid), standing rules, catch-up, cleanup, `about`. |
+| `study` | The study skills: analyze, laws, order, convert, examples, solve, expr; optional libraries through `lib()`. |
+| `assistant` | The assistant: `ALLOW`, `NEVER`, `RULES`, `check_args`, `run_tool`, the built-in loop (with compaction), the A0 Lite plugin. |
+| `cli` | The parser and `main()`. |
+
+## Local Contracts
+
+- **The chain.** A module imports only from the modules before it in
+  `MODULES`, and only the standard library from outside. A late module
+  (such as `study`) may be imported inside a function of an earlier
+  one only if the test in `tests/test_v10.py` still passes; prefer moving
+  the code.
+- **Optional libraries** are reached through `importlib` (in `study`:
+  `lib(name)` and `_imp(name)`), never with `import` at the top, and
+  `TAWJIH_STUDY_OFF` or `tawjih.assist.json` `"study": {"off": [...]}` can
+  turn each off. Models load from this computer only unless the policy
+  allows the web.
+- **`__all__`** lists what a module gives the package; `__init__` puts
+  every name there into one namespace, so keep the list short and the names
+  unique (`study` gives only `add_study_parser` and `cmd_study`).
+- **The assistant** reaches the project only through `assistant.run_tool`:
+  `check_args` first (allowlist, forbidden options, profile, private files),
+  a snapshot before a change, output masked and framed. A new check goes
+  there, not into a prompt.
+- Every model call goes through `providers.call_model`.
+
+## Work Guidance
+
+- A new module: add it to `MODULES` at the right place, give it a
+  docstring, a header and `__all__`, and a row in the table above.
+- Keep functions testable without a model: take `ask` or use the `fake`
+  backend in tests.
+
+## Verification
+
+- `python -m unittest discover -s tests` (in `tawjih-ai-0.04.0/`), with
+  `tests/test_v10.py` (the chain) and `tests/test_dox.py` (this table).
+
+## Child DOX Index
+
+No child DOX files.

@@ -124,6 +124,8 @@ ALLOW = {
                        "--given": 1},
               "actions": ("analyze", "laws", "order", "convert", "examples",
                           "solve", "expr", "libs", "say")},
+    # Tawjih's own documentation (Agent Zero: built-in self-knowledge)
+    "about": {"opts": {"--top": 1, "--max": 1}},
     # standing rules: the assistant proposes one; the person accepts it
     "rules": {"opts": {"--scope": 1, "--why": 1},
               "actions": ("list", "pending", "propose")},
@@ -188,6 +190,11 @@ from words ["study", "expr", "..."]. To find by meaning as well as words:
 paper studied is used. Machine-face drafts (--to machine) are the
 person's: tell them `tawjih study convert --to machine`. Report a law
 with its place, and an example that disagrees with its law plainly.
+
+When the person asks how Tawjih itself works (a command, an option, a
+rule, where something is kept), look it up first: ["about", "the
+question"] gives the sections of Tawjih's own documentation; quote them
+with their place, and do not guess.
 
 When the person asks you to always do something (a standing rule), propose
 it: ["rules", "propose", "the rule", "--why", "..."], with "--scope",

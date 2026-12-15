@@ -672,6 +672,7 @@ Zero (برخصة MIT، شركة Agent Zero, s.r.o)، ولم يُنسخ شيء م
 | الإضافة | من Agent Zero 2.16 | في توجيه |
 |---|---|---|
 | **الذاكرة** | `_memory` (مع `memory_quality` و`memory_consolidation`) | `tawjih memory save\|find\|list\|forget\|consolidate` (ذاكرة)، في `assistant/memory.json`، بحث BM25، وتُخفى المفاتيح قبل الحفظ. الذكرى العابرة (مسار مؤقت، «for now»، «مؤقت») لا تُحفظ دون `--force`، والذكرى التي تكاد تطابق ذكرى أقدم تحدّثها بدل أن تتكرر، و`consolidate --apply` يدمج المتقاربة (للمستخدم وحده) |
+| **المعرفة الذاتية** | `knowledge/` ونظام DOX (`AGENTS.md`) | `tawjih about سؤال` (عن): أقسام توثيق توجيه نفسه (ملفا README وSPEC وdocs وCOMMANDS.md وملفات AGENTS.md) التي تجيب عن سؤال عن توجيه، مع موضعها؛ ويرجع إليها المساعد قبل أن يجيب كيف يعمل توجيه. والوكلاء الذين يعدّلون المستودع يقرؤون `AGENTS.md` (وClaude Code عبر `CLAUDE.md`) |
 | **الضغط** | `_chat_compaction` | المحادثة الطويلة للمساعد المدمج (فوق `TAWJIH_ASSIST_COMPACT`، أي 24000 حرف) يُلخَّص جزؤها الأقدم بالنموذج وتبقى آخر الأدوار كما هي. وفي A0 Lite ضغطه الخاص |
 | **ملفات تعريف لكل فعل** | `_tool_access` | `assist --profile reader\|editor\|researcher\|full` أو ملف تعريفك في `tawjih.assist.json` (`allow` و`deny` و`أمر.فعل`)؛ `assist profiles` |
 | **السفر عبر الزمن** | `_time_travel` | لقطة (بـ`release` الموجود في توجيه، باسم `assist-…`) قبل كل تغيير يجريه المساعد، وتُتخطّى إن لم يتغيّر شيء؛ تُحفظ أحدث 30 خلال 30 يوماً. للمساعد `release list\|diff`، و`release rollback NAME --yes` لك أنت |
