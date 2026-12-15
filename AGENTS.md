@@ -37,7 +37,10 @@
   Transformers is used only when the person installed it: through
   `importlib`, with a fallback that works without it. Never bundle a library,
   and never add one to `pyproject.toml` as required.
-- **Frozen folders.** `tawjih-0.20.0/` stays exactly as released. `a0lite/`
+- **Frozen folders.** `tawjih-0.20.0/` stays exactly as released: it is
+  the reference. Tawjih AI exists to develop the AI skills apart from the
+  original program, stage by stage, and 0.20.0 is what each stage is
+  compared with (its tests still run in CI). Never remove it. `a0lite/`
   stays as its authors publish it. Tawjih changes A0 Lite only from outside,
   through the plugin that `tawjih assist install` writes.
 - **The assistant's limits are in code, not in words.** Its allowlist,
