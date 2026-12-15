@@ -20,14 +20,14 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 import json
 import time
 
-from .core import Store, die
+# PRIVATE_TAGS lives in core; it is named here too for the modules that
+# import it from the router
+from .core import PRIVATE_TAGS, Store, die  # noqa: F401
 from .providers import (
     NETWORK_KINDS, _is_local, _save_breakers, breaker_settings, load_breakers,
     load_policy, load_providers, provider_url,
 )
 
-PRIVATE_TAGS = {"private", "local-only", "local_only", "no-cloud", "no_cloud",
-                "strict_private"}
 HEAVY_TAGS = {"complex", "heavy"}
 HEAVY_TOKENS = 6000            # beyond this, work counts as heavy
 
@@ -283,7 +283,7 @@ def add_router_parser(sub):
 
 
 __all__ = [
-    "CircuitBreakerStore", "HEAVY_TAGS", "HEAVY_TOKENS", "PRIVATE_TAGS",
+    "CircuitBreakerStore", "HEAVY_TAGS", "HEAVY_TOKENS",
     "add_router_parser", "cmd_route", "estimate_tokens", "node_text",
     "provider_tier", "select_route",
 ]

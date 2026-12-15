@@ -90,6 +90,8 @@ Ask the person before:
 
 - `cd tawjih-ai-0.04.0 && python -m unittest discover -s tests`: all pass.
 - `python scripts/make_commands.py --check`: COMMANDS.md is current.
+- CI (`.github/workflows/test.yml`) runs both on Linux, Windows and macOS,
+  and once more with the optional libraries installed (and pyflakes).
 
 ## Child DOX Index
 

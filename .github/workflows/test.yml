@@ -48,3 +48,22 @@ jobs:
           python tawjih-ai.py -p proj init
           python tawjih-ai.py -p proj assist tool -- tree
           ! python tawjih-ai.py -p proj assist tool -- run 1
+
+  # The same code with the optional libraries installed, so the paths that
+  # use them run too (without them they are skipped or fall back). Tawjih
+  # bundles none of them: they are installed here only to test.
+  optional-libraries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the optional libraries
+        run: python -m pip install sympy networkx pydantic nltk pyflakes
+      - name: Tawjih AI 0.04.0's tests, with them
+        working-directory: tawjih-ai-0.04.0
+        run: python -m unittest discover -s tests
+      - name: No unused names or undefined ones
+        working-directory: tawjih-ai-0.04.0
+        run: python -m pyflakes tawjihlib

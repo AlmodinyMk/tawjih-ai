@@ -159,6 +159,9 @@ Transformers, XGrammar and a TranX server when you have installed them
   given values through the paper's laws to X, step by step; with SymPy a
   law is solved for whichever symbol is missing, laws that say the same
   are found, and an example's missing value is worked out.
+- **Private stays here.** `index` leaves out files tagged private when the
+  embedder is not on this computer, and the policy's `allow_network`
+  applies to embedders as it does to models.
 - **Memory and long conversations**: see the table above.
 
 ## Outside this computer, and commands side by side

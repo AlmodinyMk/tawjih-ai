@@ -11,14 +11,14 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | Module | Owns |
 | --- | --- |
 | `optimize` | Evaluation and candidate optimization engine (no dependencies). |
-| `core` | Constants, the three-faced file model, examples, the `Store`, identity (`who`). |
+| `core` | Constants, the three-faced file model, examples, the `Store`, identity (`who`), `PRIVATE_TAGS` and `is_private`. |
 | `providers` | Model providers, `call_model`, retries and breakers, the policy, redaction, structured replies (`format`, `response_format`). |
 | `tracing` | Traces of runs for Langfuse or OpenTelemetry. |
 | `engine` | Running code faces (also sandboxed) and paths. |
 | `commands` | Basic commands, path generation, the face editors, `stage_change`. |
 | `library` | The library: `deposit` (Docling for PDF and Word when installed), `filter`, `accept`, source readers. |
 | `manage` | Trees, history, state, sync, tags, audit. |
-| `outputs` | Search (BM25 with Arabic evened, semantic, `--hybrid`), the index (with books), export, pack, ingest, stats, serve. |
+| `outputs` | Search (BM25 with Arabic evened, semantic, `--hybrid`), the index (with books; private files only to a local embedder), `check_embedder`, export, pack, ingest, stats, serve. |
 | `evaluate` | Evaluations and the dataset compiler. |
 | `governance` | Lock, review, stage, release, templates, doctor, schedules, provider settings and more. |
 | `runtimes` | Where long jobs run. |

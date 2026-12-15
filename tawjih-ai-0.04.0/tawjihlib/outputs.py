@@ -20,6 +20,7 @@ from pathlib import Path
 
 from .core import (
     Die, FlowError, LEVELS, Node, SECTIONS, Store, __version__, die,
+    is_private,
 )
 from .providers import (
     REDACT_TEMPLATE, Redactor, _post,
@@ -126,6 +127,33 @@ def embed_openai(texts, model):
 EMBEDDERS = {"ollama": embed_ollama, "openai": embed_openai}
 
 
+def embedder_url(backend):
+    """Where an embedder sends the texts."""
+    if backend == "ollama":
+        host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+        return host if host.startswith("http") else "http://" + host
+    return os.environ.get("TAWJIH_BASE_URL", "https://api.openai.com/v1")
+
+
+def embedder_is_local(backend):
+    from .providers import _is_local
+    return _is_local(embedder_url(backend))
+
+
+def check_embedder(root, backend):
+    """The project's policy (allow_network) applied to an embedder, as
+    call_model applies it to a model."""
+    from .providers import POLICY_FILE, load_policy
+    allow = load_policy(root)["allow_network"]
+    if allow is False:
+        die("the project's policy (%s) allows no network provider; the "
+            "embedder %s is one" % (POLICY_FILE, backend))
+    if allow == "local" and not embedder_is_local(backend):
+        die("the project's policy (%s) allows only providers on this "
+            "computer; the embedder %s is at %s" % (
+                POLICY_FILE, backend, embedder_url(backend)))
+
+
 def _cosine(u, v):
     num = sum(x * y for x, y in zip(u, v))
     den = math.sqrt(sum(x * x for x in u)) * math.sqrt(sum(y * y for y in v))
@@ -165,6 +193,10 @@ def load_index(st):
         return None, None
     data = json.loads(f.read_text(encoding="utf-8-sig"))
     vecs = {c["sha"]: c["vector"] for c in data["chunks"]}
+    try:
+        check_embedder(st.root, data["backend"])
+    except SystemExit:                  # the policy says no: words only
+        return None, None
 
     def embed(query):
         return EMBEDDERS[data["backend"]]([query], data["model"])[0]
@@ -193,7 +225,17 @@ def cmd_index(a):
         data = json.loads(f.read_text(encoding="utf-8-sig"))
         if data.get("backend") == a.backend and data.get("model") == model:
             old = {c["sha"]: c["vector"] for c in data["chunks"]}
-    chunks = _search_chunks(st, st.subtree_ids(""), ["human", "reading"])
+    check_embedder(st.root, a.backend)
+    ids = st.subtree_ids("")
+    kept_out = []
+    if not embedder_is_local(a.backend):
+        # a file tagged private never leaves this computer
+        kept_out = [i for i in ids if is_private(st.nodes[i])]
+        ids = [i for i in ids if i not in kept_out]
+    chunks = _search_chunks(st, ids, ["human", "reading"])
+    if kept_out:
+        print("%d private file(s) left out: %s is not on this computer" % (
+            len(kept_out), embedder_url(a.backend)), file=sys.stderr)
     if not getattr(a, "no_books", False):
         chunks += [(b, "book", p) for b, _, p in book_paragraphs(st)]
     rows, todo = [], []
@@ -246,6 +288,7 @@ def search_ranked(st, query, ids, sides, semantic=False, top=10):
             die("no semantic index yet; build it with: index --backend ollama")
         data = json.loads(f.read_text(encoding="utf-8-sig"))
         vecs = {c["sha"]: c["vector"] for c in data["chunks"]}
+        check_embedder(st.root, data["backend"])
         try:
             q = EMBEDDERS[data["backend"]]([query], data["model"])[0]
         except Exception as e:
@@ -1051,4 +1094,5 @@ __all__ = [
     'cmd_ingest', 'cmd_pack', 'cmd_redact', 'cmd_search', 'cmd_serve',
     'cmd_stats', 'cmd_unpack', 'embed_ollama', 'embed_openai',
     'search_ranked', 'book_paragraphs', 'fuse', 'load_index', 'norm_ar',
+    'check_embedder', 'embedder_is_local', 'embedder_url',
 ]
