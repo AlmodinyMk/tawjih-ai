@@ -1,13 +1,22 @@
 {
-  "tawjih_ai": "0.2.0",
+  "tawjih_ai": "0.3.0",
   "tawjih": {
-    "version": "0.20.0",
-    "with": "tawjih assist, task, research, mcpc (pull request #109, branch assistant at 6a04353)",
-    "source": "https://github.com/AlmodinyMk/LLM-tawjih-Model-building"
+    "version": "0.21.0",
+    "with": "the assistant, tasks, research, mcpc (pull request #109, branch assistant at 6a04353)",
+    "source": "https://github.com/AlmodinyMk/LLM-tawjih-Model-building",
+    "folder": "tawjih-0.21.0"
   },
   "a0lite": {
     "version": "0.12.0",
     "source": "https://pypi.org/project/a0lite/0.12.0/",
     "repository": "https://github.com/agent0ai/a0lite"
-  }
+  },
+  "tawjih_kept": [
+    {
+      "version": "0.20.0",
+      "folder": "tawjih-0.20.0",
+      "source": "https://github.com/AlmodinyMk/LLM-tawjih-Model-building/releases/tag/v0.20.0",
+      "note": "as released, unchanged; no assistant"
+    }
+  ]
 }
