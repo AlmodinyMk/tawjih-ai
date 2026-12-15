@@ -17,6 +17,8 @@ a person only, a document on disk (`--file paper.pdf`).
 | «حوّلها إلى جدول / JSON» | `tawjih study convert --to table` / `--to json` |
 | «حوّلها إلى الوجه الآلي» | `tawjih study convert --to machine` (لك وحدك، لا للمساعد) |
 | «قابل أمثلة البحث» | `tawjih study examples --verify` |
+| «احسب Wk من m=2 و a=3 و d=4» | `tawjih study solve --for Wk --given m=2 a=3 d=4` |
+| «استنتج a من القوانين» | `tawjih study solve --for a` (يحتاج SymPy) |
 
 يمكن أيضاً كتابة الجملة كما هي: `tawjih study say "رتبها حسب اعتماد كل قانون على الآخر"`.
 إذا لم تذكر ملفاً، يُستخدم آخر بحث دُرس («هذا البحث»، «منه»).
@@ -28,6 +30,7 @@ a person only, a document on disk (`--file paper.pdf`).
   - `files`: يُنشئ ملفاً لكل قانون تحت الملف الأب، وكل قانون تحت أحد ما يعتمد عليه، مع رابط `depends-on` لكل اعتمادياته. الوجه البشري (نص القانون وصيغته وشروطه ورموزه واعتمادياته) والوجه العلمي (الاقتباس والمصدر والموضع) يُرحَّلان إلى `stage/`، وتطبّقهما أنت بـ `tawjih stage --apply`.
   - `json` و`table`: ملف `study/….laws.json` وجدول Markdown.
   - `machine`: مسودات للوجه الآلي (تعليمات، وكود يحسب الصيغة فقط إن كانت مقروءة)، مرحّلة أيضاً. هذا الخيار لك وحدك، والمساعد ممنوع منه.
+- **احسب / استنتج** (`solve`): ينطلق من القيم المعطاة عبر صيغ القوانين حتى يصل إلى الرمز المطلوب، ويعرض كل خطوة مع القانون الذي استخدمها. بدون SymPy يُستخدم القانون كما كُتب فقط (طرفه الأيسر من الأيمن). ومع SymPy يُحل لأي رمز ناقص، وبلا قيم (`--for a` وحده) يعرض صيغة كل قانون محلولة لذلك الرمز.
 - **قابل**: يجد أمثلة البحث ويربط كل مثال بالقانون الذي يطبقه. ومع `--verify` يعوّض أرقام المثال في صيغة القانون ويقول: يوافق ✓، أو يخالف ✗ (مع الحساب)، أو غير محسوم ?. الأمثلة غير المحسومة تُسأل عنها بنموذج NLI محلي إن وُجد، أو بالنموذج مع `--ai`.
 
 ## The libraries (all optional; Tawjih installs none)
@@ -43,7 +46,8 @@ shows which ones are here.
 | Stanza | `pip install stanza` + `stanza.download("ar")` | sentences, lemmas and syntax (Arabic too) |
 | CAMeL Tools | `pip install camel-tools` (+ its data) | Arabic diacritics, letter forms, morphology |
 | NLTK | `pip install nltk` (+ `punkt`, `stopwords` data) | sentences, stop words |
-| Sentence Transformers | `pip install sentence-transformers` + `embed_model` | meaning similarity between examples and laws |
+| Sentence Transformers, or Ollama | `pip install sentence-transformers` + `embed_model`, or `embed_model: "ollama:bge-m3"` | meaning similarity between examples and laws |
+| SymPy | `pip install sympy` (LaTeX: + `antlr4-python3-runtime` or `lark`) | `solve` for any symbol, laws that say the same, an example's missing value, simplified formulas in `expr` |
 | NetworkX | `pip install networkx` | concept network (PageRank), dependency graph, cycles, transitive reduction |
 | Pydantic | `pip install pydantic` | every law, example and model answer checked against its schema |
 | Transformers | `pip install transformers torch` + `local_model` / `nli_model` | a local model for `--ai`, an NLI check of examples |
@@ -58,7 +62,7 @@ Settings go in `tawjih.assist.json`:
     "off": ["stanza"],
     "spacy_model": "en_core_web_sm",
     "stanza": "ar",
-    "embed_model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "embed_model": "ollama:bge-m3",
     "nli_model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
     "local_model": "Qwen/Qwen2.5-1.5B-Instruct",
     "tranx_url": "http://127.0.0.1:8081/parse/conala/",

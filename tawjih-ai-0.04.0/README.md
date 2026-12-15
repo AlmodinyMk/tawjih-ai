@@ -995,7 +995,8 @@ part is used, not made twice.
 
 | Addition | From Agent Zero 2.16 | In Tawjih |
 |---|---|---|
-| **Memory** | `_memory` | `tawjih memory save\|find\|list\|forget` (ذاكرة), in `assistant/memory.json`, found with BM25; key values are masked before saving |
+| **Memory** | `_memory` (with `memory_quality`, `memory_consolidation`) | `tawjih memory save\|find\|list\|forget\|consolidate` (ذاكرة), in `assistant/memory.json`, found with BM25; key values are masked before saving. A memory about now (a temporary path, "for now", «مؤقت») is not kept without `--force`; one that says nearly the same as an older one updates it; `consolidate --apply` merges near copies (a person's) |
+| **Compaction** | `_chat_compaction` | the built-in assistant's long conversation (over `TAWJIH_ASSIST_COMPACT`, 24000 characters) has its older part summarized by the model; the last turns stay. A0 Lite has its own |
 | **Profiles, per action** | `_tool_access` | `assist --profile reader\|editor\|researcher\|full` or your own in `tawjih.assist.json` (`allow`, `deny`, `cmd.action`); `assist profiles` |
 | **Time travel** | `_time_travel` | a snapshot (Tawjih's own `release`, `assist-…`) before each change the assistant makes, skipped when nothing changed; the newest 30 within 30 days are kept. The assistant may `release list\|diff`; `release rollback NAME --yes` is yours |
 | **Injection check** | `_infection_check` | output of `research`, `mcpc`, `read`, `query`, books … is framed as data, and text that reads like instructions to an AI (English or Arabic) is flagged |
@@ -1012,7 +1013,7 @@ Not taken, because they go against "human language only" or need Docker:
 the browser, the Linux desktop, code execution, Office, speech, Telegram,
 WhatsApp and e-mail, the orchestrator of coding agents, and the web UI.
 Already in A0 Lite or Tawjih, so not made twice: goals (`/goal`), wait,
-compaction, chat names, MCP (`mcpc`), scheduling (`schedule`), tasks.
+chat names, MCP (`mcpc`), scheduling (`schedule`), tasks.
 
 ### Tawjih and Agent Zero Lite commands, side by side
 

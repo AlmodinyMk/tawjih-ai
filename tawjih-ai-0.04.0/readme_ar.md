@@ -671,7 +671,8 @@ Zero (برخصة MIT، شركة Agent Zero, s.r.o)، ولم يُنسخ شيء م
 
 | الإضافة | من Agent Zero 2.16 | في توجيه |
 |---|---|---|
-| **الذاكرة** | `_memory` | `tawjih memory save\|find\|list\|forget` (ذاكرة)، في `assistant/memory.json`، بحث BM25، وتُخفى المفاتيح قبل الحفظ |
+| **الذاكرة** | `_memory` (مع `memory_quality` و`memory_consolidation`) | `tawjih memory save\|find\|list\|forget\|consolidate` (ذاكرة)، في `assistant/memory.json`، بحث BM25، وتُخفى المفاتيح قبل الحفظ. الذكرى العابرة (مسار مؤقت، «for now»، «مؤقت») لا تُحفظ دون `--force`، والذكرى التي تكاد تطابق ذكرى أقدم تحدّثها بدل أن تتكرر، و`consolidate --apply` يدمج المتقاربة (للمستخدم وحده) |
+| **الضغط** | `_chat_compaction` | المحادثة الطويلة للمساعد المدمج (فوق `TAWJIH_ASSIST_COMPACT`، أي 24000 حرف) يُلخَّص جزؤها الأقدم بالنموذج وتبقى آخر الأدوار كما هي. وفي A0 Lite ضغطه الخاص |
 | **ملفات تعريف لكل فعل** | `_tool_access` | `assist --profile reader\|editor\|researcher\|full` أو ملف تعريفك في `tawjih.assist.json` (`allow` و`deny` و`أمر.فعل`)؛ `assist profiles` |
 | **السفر عبر الزمن** | `_time_travel` | لقطة (بـ`release` الموجود في توجيه، باسم `assist-…`) قبل كل تغيير يجريه المساعد، وتُتخطّى إن لم يتغيّر شيء؛ تُحفظ أحدث 30 خلال 30 يوماً. للمساعد `release list\|diff`، و`release rollback NAME --yes` لك أنت |
 | **فحص حقن التعليمات** | `_infection_check` | مخرجات `research` و`mcpc` و`read` و`query` والكتب تُؤطَّر كبيانات، والنص الذي يشبه تعليمات لذكاء اصطناعي (بالعربية أو الإنجليزية) يُعلَّم بتحذير |
@@ -686,7 +687,7 @@ Zero (برخصة MIT، شركة Agent Zero, s.r.o)، ولم يُنسخ شيء م
 
 لم يُؤخذ، لأنه يخالف «لغة بشرية فقط» أو يحتاج Docker: المتصفح وسطح مكتب لينكس وتنفيذ الكود
 وOffice والصوت وTelegram وWhatsApp والبريد ومنسّق وكلاء البرمجة وواجهة الويب. وما هو موجود
-في A0 Lite أو توجيه لم يُكرَّر: الأهداف (`/goal`) والانتظار والضغط وتسمية المحادثات وMCP
+في A0 Lite أو توجيه لم يُكرَّر: الأهداف (`/goal`) والانتظار وتسمية المحادثات وMCP
 (`mcpc`) والجدولة (`schedule`) والمهام.
 
 ### أوامر توجيه وأوامر Agent Zero Lite جنباً إلى جنب

@@ -413,15 +413,22 @@ def build_parser():
                    help="rank by relevance (BM25), any of the words")
     s.add_argument("--semantic", action="store_true",
                    help="rank by meaning, with the index built by: index")
+    s.add_argument("--hybrid", action="store_true",
+                   help="rank by both words (BM25) and meaning (the index), "
+                   "fused by rank: the best of both, Arabic and English")
     s.add_argument("--top", type=int, default=10,
-                   help="results shown with --rank or --semantic")
+                   help="results shown with --rank, --semantic or --hybrid")
     s.set_defaults(fn=cmd_search)
 
     s = sub.add_parser("index", help="build the semantic search index "
                        "(embeddings of the human and reading sides)")
     s.add_argument("--backend", choices=sorted(EMBEDDERS), default="ollama")
     s.add_argument("--model", help="embedding model (default: "
-                   "TAWJIH_EMBED_MODEL, else nomic-embed-text)")
+                   "TAWJIH_EMBED_MODEL, else nomic-embed-text; for Arabic "
+                   "and English together and long passages: bge-m3)")
+    s.add_argument("--no-books", action="store_true",
+                   help="leave the deposited books out (by default their "
+                   "paragraphs are indexed too, for query)")
     s.set_defaults(fn=cmd_index)
 
     # restructuring
@@ -1321,6 +1328,11 @@ def build_parser():
                    "anthropic, gemini: in the request, e.g. top_p=0.9 or "
                    "generationConfig={\"temperature\": 0.2}); an empty "
                    "value removes it (repeatable)")
+    s.add_argument("--structured", choices=["on", "off", "auto"],
+                   help="ask the provider to hold a reply to the JSON shape "
+                   "the caller wants (ollama: format; openai-style: "
+                   "response_format, as vLLM and SGLang give with "
+                   "XGrammar); auto: ollama on, others off")
     s.add_argument("--rate", metavar="N/UNIT", help="at most N calls in "
                    "each window, waited for instead of a 429: 60/min, 2/s, "
                    "1000/h, 10000/day (none removes it)")

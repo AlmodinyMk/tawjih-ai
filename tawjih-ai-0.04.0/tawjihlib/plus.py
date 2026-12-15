@@ -43,7 +43,7 @@ from pathlib import Path
 from .core import Store, die
 from .providers import call_model, default_backend
 from .commands import stage_change
-from .outputs import bm25
+from .outputs import bm25, fuse, load_index
 from .governance import _due, _sched_load, make_release
 from .tasks import OPEN, actor, load_tasks
 
@@ -74,7 +74,8 @@ READ = ["tree", "show", "read", "search", "glossary", "status", "log",
         "task.show", "task.report", "release.list", "release.diff",
         "health", "schedule", "runtime", "provider.list", "mcpc.list",
         "research.list", "research.show", "study.analyze", "study.laws",
-        "study.order", "study.examples", "study.expr", "study.libs",
+        "study.order", "study.examples", "study.solve", "study.expr",
+        "study.libs",
         "study.say", "rules.list", "rules.pending"]
 PROFILES = {
     "full": {"allow": ["*"]},
@@ -305,14 +306,99 @@ def save_memory(root, items):
     os.replace(tmp, f)
 
 
+# Agent Zero's _memory keeps memories worth keeping and merges near
+# copies (memory_quality, memory_consolidation); here without a model.
+TRANSIENT = re.compile(
+    r"(/tmp\b|\btmp/|\btemporary\b|\bfor now\b|\bright now\b|\btoday only"
+    r"\b|\bthis (session|turn|chat)\b|مؤقت|مؤقتا|الآن فقط|اليوم فقط|"
+    r"هذه الجلسة|هذه المحادثة)", re.I)
+SAME_MEMORY = 0.8
+
+
+def memory_problem(text):
+    """Why a memory is not worth keeping, or None."""
+    if len(text.strip()) < 8:
+        return "too short to be of use later"
+    m = TRANSIENT.search(text)
+    if m:
+        return ("it is about now (%s), not lasting; keep it in a task "
+                "instead" % m.group(0))
+    return None
+
+
+def _overlap(a, b):
+    wa, wb = set(_mwords(a)), set(_mwords(b))
+    return len(wa & wb) / len(wa | wb) if wa and wb else 0.0
+
+
+def _mwords(text):
+    from .outputs import _words
+    return _words(text)
+
+
+def memory_groups(items):
+    """Groups of memories that say nearly the same, oldest first."""
+    groups, used = [], set()
+    for i, m in enumerate(items):
+        if m["id"] in used:
+            continue
+        g = [m] + [x for x in items[i + 1:] if x["id"] not in used and
+                   _overlap(m["text"], x["text"]) >= SAME_MEMORY]
+        if len(g) > 1:
+            used |= {x["id"] for x in g}
+            groups.append(g)
+    return groups
+
+
 def cmd_memory(a):
     st = Store(a.project)
     items = load_memory(st.root)
     text = " ".join(a.words).strip()
+    if a.action == "consolidate":
+        groups = memory_groups(items)
+        if not groups:
+            print("no memories say nearly the same")
+            return 0
+        for g in groups:
+            print("%s  <-  %s" % (g[-1]["id"], ", ".join(
+                x["id"] for x in g[:-1])))
+            for x in g:
+                print("    %s  %s" % (x["id"], x["text"]))
+        if not getattr(a, "apply", False):
+            print("the newest of each group would be kept, with all their "
+                  "tags: memory consolidate --apply")
+            return 0
+        if os.environ.get("TAWJIH_ASSISTANT"):
+            die("merging memories is the person's")
+        drop = set()
+        for g in groups:
+            keep = g[-1]
+            keep["tags"] = sorted({t for x in g for t in x.get("tags", [])})
+            keep["merged"] = [x["id"] for x in g[:-1]]
+            drop |= {x["id"] for x in g[:-1]}
+        save_memory(st.root, [m for m in items if m["id"] not in drop])
+        print("merged: %d memories left out" % len(drop))
+        return 0
     if a.action == "save":
         if not text:
             die("memory save TEXT")
         text = mask_secrets(text)
+        why = memory_problem(text)
+        if why and not getattr(a, "force", False):
+            print("not remembered: %s (memory save --force keeps it)" % why)
+            return 2
+        near = [m for m in items if _overlap(m["text"], text) >= SAME_MEMORY]
+        if near:
+            m = near[-1]
+            if m["text"] != text:
+                m.setdefault("was", []).append(m["text"])
+                m["text"] = text
+            m["tags"] = sorted(set(m.get("tags", [])) | set(a.tag or []))
+            m["at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            save_memory(st.root, items)
+            print("updated %s (it said nearly the same): %s" % (m["id"],
+                                                                 text))
+            return 0
         n = 1 + max([int(m["id"][1:]) for m in items] or [0])
         m = {"id": "M%d" % n, "text": text, "tags": list(a.tag or []),
              "at": time.strftime("%Y-%m-%d %H:%M:%S"), "by": actor()}
@@ -382,7 +468,38 @@ def query_passages(st, question, book=None, top=5):
                     st.number(n.id), n.title, i), "", p))
     scores = bm25(question, chunks)
     ranked = sorted(zip(scores, chunks), key=lambda x: -x[0])
-    return [(s, c[0], c[2]) for s, c in ranked if s > 0][:top]
+    lexical = [(s, c[0], c[2]) for s, c in ranked if s > 0]
+    meaning = _by_meaning(st, question, chunks)
+    if not meaning:
+        return lexical[:top]
+    # words and meaning together, fused by rank (an index built with
+    # `tawjih index`, bge-m3 for Arabic and English)
+    by = {c[0]: c for c in chunks}
+    fused = fuse([[w for _, w, _ in lexical], [w for _, w in meaning]])
+    best = sorted(fused.items(), key=lambda x: -x[1])[:top]
+    return [(round(s * 60, 4), w, by[w][2]) for w, s in best]
+
+
+def _by_meaning(st, question, chunks):
+    """[(cosine, where)] best first, for the chunks the semantic index has;
+    [] when there is no index or the embedder cannot be reached."""
+    import hashlib
+    vecs, embed = load_index(st)
+    if not vecs:
+        return []
+    try:
+        q = embed(question)
+    except Exception:                   # the embedder is not running
+        return []
+    out = []
+    for where, _, text in chunks:
+        v = vecs.get(hashlib.sha256(text.encode("utf-8")).hexdigest()[:16])
+        if v:
+            num = sum(x * y for x, y in zip(q, v))
+            den = (sum(x * x for x in q) * sum(y * y for y in v)) ** 0.5
+            out.append((num / den if den else 0.0, where))
+    out.sort(key=lambda x: -x[0])
+    return [x for x in out if x[0] > 0]
 
 
 def cmd_query(a):
@@ -781,10 +898,15 @@ def add_plus_parsers(sub):
     s = sub.add_parser("memory", aliases=["ذاكرة"],
                        help="what the assistant (or you) remembers about the "
                        "project: save, find, list, forget")
-    s.add_argument("action", choices=["save", "find", "list", "forget"])
+    s.add_argument("action", choices=["save", "find", "list", "forget",
+                                      "consolidate"])
     s.add_argument("words", nargs="*", metavar="TEXT|QUERY|ID")
     s.add_argument("--tag", action="append")
     s.add_argument("--top", type=int)
+    s.add_argument("--force", action="store_true",
+                   help="save: keep a memory that reads as passing")
+    s.add_argument("--apply", action="store_true",
+                   help="consolidate: merge near copies (a person's)")
     s.set_defaults(fn=cmd_memory)
 
     s = sub.add_parser("query", aliases=["استعلام"],

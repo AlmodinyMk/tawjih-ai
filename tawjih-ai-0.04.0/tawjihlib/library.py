@@ -16,7 +16,7 @@ from .core import (
     LEVELS, MARK, SECTIONS, Store, die,
 )
 from .providers import (
-    backend_kind, call_model, use_model,
+    backend_kind, call_model, load_policy, use_model,
 )
 from .commands import (
     _backup,
@@ -821,15 +821,56 @@ SOURCE_FORMATS = {".txt": None, ".text": None, ".md": from_markdown,
                   ".xhtml": from_html, ".xml": from_xml, ".ptx": from_xml}
 
 
-def source_to_text(path):
-    """Read a book for deposit: (text, format name)."""
+def docling_text(path, root=None):
+    """A PDF, Word, PowerPoint or HTML file as Markdown by Docling, with
+    its formulas as LaTeX, when the person has installed it (Tawjih does
+    not bundle it) and has not turned it off (TAWJIH_STUDY_OFF=docling);
+    None otherwise. Its models are loaded from this computer only unless
+    the policy allows the web."""
+    import importlib
+    import os
+    off = {x.strip() for x in os.environ.get("TAWJIH_STUDY_OFF", ""
+                                             ).split(",")}
+    if off & {"docling", "all"}:
+        return None
+    try:
+        dc = importlib.import_module("docling.document_converter")
+    except Exception:
+        return None
+    if not (root and load_policy(root).get("allow_web")):
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    fmt = {}
+    try:
+        base = importlib.import_module("docling.datamodel.base_models")
+        opts = importlib.import_module("docling.datamodel.pipeline_options")
+        po = opts.PdfPipelineOptions()
+        po.do_formula_enrichment = True
+        fmt = {base.InputFormat.PDF: dc.PdfFormatOption(pipeline_options=po)}
+    except Exception:
+        fmt = {}
+    try:
+        conv = dc.DocumentConverter(format_options=fmt) if fmt else \
+            dc.DocumentConverter()
+        return conv.convert(str(path)).document.export_to_markdown()
+    except Exception as e:
+        die("docling could not read %s (%s)" % (Path(path).name, e))
+
+
+def source_to_text(path, root=None):
+    """Read a book for deposit: (text, format name). PDF, Word and the like
+    go through Docling when it is installed."""
     path = Path(path)
     ext = path.suffix.lower()
+    if ext in (".pdf", ".docx", ".pptx", ".odt") and root is not None:
+        md = docling_text(path, root)
+        if md is not None:
+            return _tidy(md), "docling"
     if ext in (".pdf", ".docx", ".doc", ".epub", ".odt", ".rtf"):
         die("%s is not a source format. Look for the book's source first "
             "(LaTeX, PreTeXt XML, HTML or Markdown: arXiv and open textbooks "
             "often publish it); otherwise turn it into Markdown with: "
-            "ingest %s --deposit" % (ext, path.name))
+            "ingest %s --deposit (or install docling: pip install docling, "
+            "and deposit reads PDF and Word itself)" % (ext, path.name))
     try:
         text = path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:
@@ -878,7 +919,7 @@ def cmd_deposit(a):
     src = Path(a.file)
     if not src.is_file():
         die("no such file: %s" % src)
-    text, fmt = source_to_text(src)
+    text, fmt = source_to_text(src, st.root)
     name = src.name
     if getattr(a, "part", None):
         text, titles = select_parts(text, a.part)

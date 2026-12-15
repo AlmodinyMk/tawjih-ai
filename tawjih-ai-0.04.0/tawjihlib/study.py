@@ -73,6 +73,8 @@ LIBS = [
     ("sentence_transformers", "sentence_transformers",
      "meaning similarity between examples and laws"),
     ("networkx", "networkx", "concept network, dependency graph and cycles"),
+    ("sympy", "sympy", "formulas solved for any symbol, equal laws found, "
+     "missing values of an example worked out"),
     ("pydantic", "pydantic", "laws, examples and model answers checked"),
     ("transformers", "transformers",
      "a local model (--ai) and an NLI check of examples"),
@@ -771,8 +773,10 @@ def extract_laws(src, root=None, nlp=None):
                 item["symbols"] = symbol_words(s)
                 laws.append(item)
             si += 1
-    return validate_all(root, laws, "law"), validate_all(root, examples,
-                                                         "example")
+    laws = validate_all(root, laws, "law")
+    for lid, first in same_laws(root, laws).items():
+        next(x for x in laws if x["id"] == lid)["same_as"] = first
+    return laws, validate_all(root, examples, "example")
 
 
 def symbol_words(sentence):
@@ -922,7 +926,8 @@ def ask_model(st, src, prompt, kind_schema):
             backend)
     answer, _ = call_model(st.root, backend, prompt +
                            "\n\nAnswer with JSON only, matching this JSON "
-                           "schema:\n" + json.dumps(kind_schema))
+                           "schema:\n" + json.dumps(kind_schema),
+                           schema=kind_schema)
     data = repair_json(answer)
     if data is None:
         m = re.search(r"\[.*\]", answer or "", re.S)
@@ -1291,8 +1296,25 @@ def values_in(text):
 def _similarity(root, examples, laws):
     """{(example, law): 0..1}: Sentence Transformers (study setting
     embed_model) when they are here, else shared stemmed words."""
-    st_mod = lib("sentence_transformers", root)
     name = settings(root).get("embed_model")
+    if name and name.startswith("ollama:") and examples and laws:
+        # a provider's embeddings: "ollama:bge-m3" (on this computer)
+        from .outputs import EMBEDDERS
+        kind, model = name.split(":", 1)
+        try:
+            vs = EMBEDDERS[kind]([e["text"] for e in examples] +
+                                 [x["text"] for x in laws], model)
+            ev, lv = vs[:len(examples)], vs[len(examples):]
+
+            def cos(u, v):
+                d = (sum(a * a for a in u) * sum(b * b for b in v)) ** 0.5
+                return sum(a * b for a, b in zip(u, v)) / d if d else 0.0
+            return {(e["id"], x["id"]): cos(ev[i], lv[j])
+                    for i, e in enumerate(examples)
+                    for j, x in enumerate(laws)}, name
+        except Exception:
+            pass
+    st_mod = lib("sentence_transformers", root)
     if st_mod is not None and name and examples and laws:
         try:
             local = _offline(root)
@@ -1366,6 +1388,154 @@ def match_examples(st, src, laws, examples, verify=False, ai=False):
     return out, how
 
 
+# ------------------------------------------------------------ reasoning
+def _sym(root, pyexpr):
+    """A checked expression as a SymPy expression (its names as symbols,
+    so E, I, S, N ... stay symbols), or None without SymPy."""
+    sp = lib("sympy", root)
+    if sp is None:
+        return None
+    _safe(ast.parse(pyexpr, mode="eval"))
+    local = {n: sp.Symbol(n) for n in names_in(pyexpr)}
+    local.update({"sqrt": sp.sqrt, "sin": sp.sin, "cos": sp.cos,
+                  "tan": sp.tan, "log": sp.log, "ln": sp.log, "exp": sp.exp,
+                  "abs": sp.Abs, "pi": sp.pi, "e": sp.E})
+    return _imp("sympy.parsing.sympy_parser").parse_expr(
+        pyexpr, local_dict=local, evaluate=True)
+
+
+def law_equation(root, law):
+    """SymPy's lhs - rhs of a law's formula, or None."""
+    eq = law.get("equation")
+    if not eq:
+        return None
+    try:
+        return _sym(root, eq["left"]) - _sym(root, eq["python"])
+    except Exception:
+        return None
+
+
+def same_laws(root, laws):
+    """{law: the earlier law it says the same as}: formulas equal after
+    simplifying (SymPy), such as F = m a and a = F / m."""
+    sp = lib("sympy", root)
+    if sp is None:
+        return {}
+    out, seen = {}, []
+    for x in laws:
+        e = law_equation(root, x)
+        if e is None:
+            continue
+        for y, f in seen:
+            if e.free_symbols != f.free_symbols:
+                continue
+            try:
+                r = sp.simplify(e / f) if f != 0 else None
+                if (r is not None and r.is_number and r != 0) or \
+                        sp.simplify(e - f) == 0 or _same_solutions(sp, e, f):
+                    out[x["id"]] = y["id"]
+                    break
+            except Exception:
+                continue
+        else:
+            seen.append((x, e))
+    return out
+
+
+def _same_solutions(sp, e, f):
+    """e = 0 and f = 0 give the same value for their first symbol."""
+    sym = sorted(e.free_symbols, key=str)[0]
+    a, b = sp.solve(e, sym), sp.solve(f, sym)
+    return bool(a) and len(a) == len(b) and all(
+        sp.simplify(u - v) == 0 for u, v in zip(a, b))
+
+
+def solve_chain(root, laws, target, given):
+    """Reason from the given values through the laws to the target:
+    [(law, symbol, value, how)] steps, and the value or None. Without
+    SymPy a law is used only as written (its left side from its right);
+    with SymPy it is solved for whichever one symbol is missing."""
+    known = dict(given)
+    steps = []
+    sp = lib("sympy", root)
+    eqs = [(x, law_equation(root, x)) for x in laws if x.get("equation")]
+    for _ in range(len(eqs) + 1):
+        if target in known:
+            break
+        moved = False
+        for law, e in eqs:
+            eq = law["equation"]
+            if e is not None and sp is not None:
+                free = {str(v) for v in e.free_symbols}
+                missing = free - set(known)
+                if len(missing) != 1:
+                    continue
+                sym = missing.pop()
+                try:
+                    sols = sp.solve(e.subs({sp.Symbol(k): v for k, v in
+                                            known.items() if k in free}),
+                                    sp.Symbol(sym))
+                except Exception:
+                    continue
+                vals = [complex(v) for v in sols if v.is_number]
+                vals = [v.real for v in vals if abs(v.imag) < 1e-12]
+                if not vals:
+                    continue
+                pos = [v for v in vals if v >= 0]
+                val = (pos or vals)[0]
+                form = sp.solve(e, sp.Symbol(sym))
+                how = "%s = %s" % (sym, form[0] if form else "?")
+            else:
+                sym = eq["left"]
+                if sym in known or not set(names_in(eq["python"])) <= \
+                        set(known):
+                    continue
+                try:
+                    val = evaluate(eq["python"], known)
+                except (ValueError, ZeroDivisionError, OverflowError):
+                    continue
+                how = "%s = %s" % (sym, eq["python"])
+            known[sym] = val
+            steps.append((law["id"], sym, val, how))
+            moved = True
+            if sym == target:
+                break
+        if not moved:
+            break
+    return steps, known.get(target)
+
+
+def rearranged(root, laws, target):
+    """Each law with the target in it, solved for the target (SymPy)."""
+    sp = lib("sympy", root)
+    out = []
+    for law in laws:
+        e = law_equation(root, law)
+        if e is None or sp.Symbol(target) not in e.free_symbols:
+            continue
+        try:
+            for f in sp.solve(e, sp.Symbol(target)):
+                out.append((law["id"], "%s = %s" % (target, f),
+                            sp.latex(f)))
+        except Exception:
+            continue
+    return out
+
+
+def parse_given(words):
+    """{'m': 2.0} from ['m=2', 'a=3.5'] (Arabic digits too)."""
+    out = {}
+    for w in words or []:
+        for part in re.split(r"[,،\s]+", w.translate(AR_DIGITS)):
+            if not part:
+                continue
+            m = re.fullmatch(r"([A-Za-z_]\w*)=(%s)" % NUM, part)
+            if not m:
+                die("--given takes NAME=NUMBER, such as m=2 (not %s)" % part)
+            out[m.group(1)] = float(m.group(2).replace(",", "."))
+    return out
+
+
 def check_example(st, src, law, ex, vals, ai=False):
     eq = law.get("equation")
     if eq:
@@ -1390,6 +1560,14 @@ def check_example(st, src, law, ex, vals, ai=False):
             return {"law": law["id"], "verdict": "unclear", "by": "numbers",
                     "why": "the law gives %s = %.6g; the example states no "
                     "%s to compare" % (eq["left"], got, eq["left"])}
+        if lib("sympy", st.root) is not None:
+            steps, _ = solve_chain(st.root, [law], "\x00", vals)
+            if steps:
+                lid, sym, val, how = steps[0]
+                return {"law": law["id"], "verdict": "unclear",
+                        "by": "sympy", "why": "the example states no %s; "
+                        "from the law, %s, so %s = %.6g" % (
+                            sym, how, sym, val)}
     nli = settings(st.root).get("nli_model")
     if nli and lib("transformers", st.root) is not None:
         try:
@@ -1564,6 +1742,7 @@ SAY = [  # Arabic and English words -> action (diacritics are dropped)
     ("examples", ["قابل", "مقابل", "امقابل", "مقابله", "امثله", "أمثلة",
                   "examples", "match"]),
     ("libs", ["مكتبات", "libraries", "libs"]),
+    ("solve", ["احسب", "استنتج", "استدل", "solve", "derive", "compute"]),
 ]
 TARGETS = [("files", ["ملفات", "ملف", "files", "tree", "شجره"]),
            ("machine", ["الالي", "آلي", "الي", "machine", "code", "كود"]),
@@ -1660,6 +1839,9 @@ def print_laws(laws, ar, refused=0):
             _p("    %s %s" % ("الشروط:" if ar else "when:", "; ".join(
                 x["conditions"])))
         _p("    %s %s" % ("الموضع:" if ar else "at:", x["where"]))
+        if x.get("same_as"):
+            _p("    %s %s" % ("هو نفسه:" if ar else "the same as:",
+                              x["same_as"]))
     if refused:
         _p("(%d %s)" % (refused, "رُفضت لأنها لا تطابق البنية" if ar else
                         "refused: not of the expected shape"))
@@ -1720,6 +1902,14 @@ def cmd_study(a):
             die("no expression I can build from that")
         _p("%s   (python: %s = %s; by %s)" % (r["formula"], r["left"],
                                                r["python"], r["how"]))
+        if lib("sympy", st.root) is not None:
+            sp = lib("sympy", st.root)
+            try:
+                f = _sym(st.root, r["python"])
+                _p("SymPy: %s = %s    LaTeX: %s = %s" % (
+                    r["left"], sp.simplify(f), r["left"], sp.latex(f)))
+            except Exception:
+                pass
         return 0
     ref = words[0] if words and words[0] not in ("this", "هذا", "it") \
         else None
@@ -1733,7 +1923,8 @@ def cmd_study(a):
         save_study(st.root, src, analysis=an, laws=laws, examples=examples)
         print_analysis(an, src, laws, examples)
         return 0
-    if action == "laws" or (action in ("order", "convert", "examples")
+    if action == "laws" or (action in ("order", "convert", "examples",
+                                       "solve")
                             and "laws" not in data) or a.ai and \
             action == "laws":
         refused = 0
@@ -1808,12 +1999,42 @@ def cmd_study(a):
                 "review them, then: tawjih stage --apply") % n_staged)
             return 0
         die("--to is files, json, table or machine")
+    if action == "solve":
+        target = (a.target or "").strip()
+        if not target:
+            die("solve: which symbol? --for F (and --given m=2 a=3)")
+        given = parse_given(a.given)
+        if not given:
+            forms = rearranged(st.root, laws, target)
+            if lib("sympy", st.root) is None:
+                die("without values (--given), solving a formula for %s "
+                    "needs SymPy (pip install sympy)" % target)
+            for lid, form, tex in forms:
+                _p("%s: %s    $%s$" % (lid, form, tex))
+            if not forms:
+                _p("لا قانون فيه %s" % target if ar else
+                   "no law has %s" % target)
+            return 0
+        steps, val = solve_chain(st.root, laws, target, given)
+        for i, (lid, sym, v, how) in enumerate(steps, 1):
+            _p("%d. %s: %s  →  %s = %.6g" % (i, lid, how, sym, v))
+        if val is None:
+            _p(("لم أصل إلى %s من المعطيات؛ ينقص ما يربطها بالقوانين"
+                if ar else "%s could not be reached from what is given; "
+                "the laws do not connect them") % target)
+            return 2
+        _p(("%s = %.6g  (من %d خطوة)" if ar else "%s = %.6g  (%d steps)") % (
+            target, val, len(steps)))
+        save_study(st.root, src, solved={"target": target, "given": given,
+                                         "value": val, "steps": steps})
+        return 0
     if action == "examples":
         found, how = match_examples(st, src, laws, examples, a.verify, a.ai)
         save_study(st.root, src, matches=found)
         print_examples(found, laws, ar, how)
         return 0
-    die("study: analyze, laws, order, convert, examples, expr, libs, say")
+    die("study: analyze, laws, order, convert, examples, solve, expr, libs, "
+        "say")
 
 
 ACTIONS = {norm(k): act for act, keys in SAY for k in keys}
@@ -1850,8 +2071,9 @@ def add_study_parser(sub):
         "them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل)")
     s.add_argument("action", choices=[
         "analyze", "laws", "order", "convert", "examples", "expr", "libs",
-        "say", "حلل", "استخرج", "رتب", "حول", "حوّل", "قابل", "أمثلة",
-        "مكتبات", "قل"], help="what to do; say takes a whole sentence")
+        "say", "solve", "حلل", "استخرج", "رتب", "حول", "حوّل", "قابل",
+        "أمثلة", "مكتبات", "قل", "احسب", "استنتج"],
+        help="what to do; say takes a whole sentence")
     s.add_argument("words", nargs="*", metavar="SOURCE|TEXT")
     s.add_argument("--side", help="human or science (default: science, "
                    "else human)")
@@ -1864,6 +2086,10 @@ def add_study_parser(sub):
                    help="examples: check each against its law")
     s.add_argument("--ai", action="store_true",
                    help="laws and examples: ask the model too")
+    s.add_argument("--for", dest="target", metavar="SYMBOL",
+                   help="solve: the symbol to reach")
+    s.add_argument("--given", nargs="+", metavar="NAME=NUMBER",
+                   help="solve: what is known, such as m=2 a=3")
     s.add_argument("--light", action="store_true",
                    help="no spaCy or Stanza pipeline, even if installed")
     s.set_defaults(fn=cmd_study)

@@ -215,10 +215,10 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `task` | `tasks`, `مهمة`, `مهام` | the project's tasks: add, list, start, block, done, drop, reopen, note, set, show, report, rm | add, list, show, start, block, done, drop, reopen, note, set, report, rm | add, list, show, start, block, done, drop, reopen, note, set, report | `/task` |
 | `research` | `بحث` | look things up outside this computer (the web, papers, a page, a DOI) with the policy's allow_web; sources are recorded; private files are never sent | web, papers, fetch, cite, list, show | web, papers, fetch, cite, list, show | `/research` |
 | `mcpc` | `موصل` | Tawjih as a client of MCP servers (tawjih.mcp.json): list, tools, call; add and rm for a person; needs the policy's allow_mcp | list, tools, call, add, rm | list, tools, call | `/mcpc` |
-| `memory` | `ذاكرة` | what the assistant (or you) remembers about the project: save, find, list, forget | save, find, list, forget | save, find, list, forget | `/memory` |
+| `memory` | `ذاكرة` | what the assistant (or you) remembers about the project: save, find, list, forget | save, find, list, forget, consolidate | save, find, list, forget | `/memory` |
 | `query` | `استعلام` | passages of the library and reading sides that answer a question, with where they are; --answer asks the model to answer from them, citing them |  | yes | `/query` |
 | `rules` | `قواعد` | standing rules for the assistant: the person adds and removes them; the assistant only proposes one, which waits for the person (accept, reject); a rule can be for one command or face (--scope) | list, add, rm, propose, pending, accept, reject, history | list, pending, propose | `/rules` |
-| `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل | analyze, laws, order, convert, examples, expr, libs, say | `/study` |
+| `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, solve, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل, احسب, استنتج | analyze, laws, order, convert, examples, solve, expr, libs, say | `/study` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -359,7 +359,8 @@ tawjih search QUERY [options]
 | `--tag TAG` | only files with this tag |
 | `--rank` | rank by relevance (BM25), any of the words |
 | `--semantic` | rank by meaning, with the index built by: index |
-| `--top TOP` | results shown with --rank or --semantic |
+| `--hybrid` | rank by both words (BM25) and meaning (the index), fused by rank: the best of both, Arabic and English |
+| `--top TOP` | results shown with --rank, --semantic or --hybrid |
 
 </details>
 
@@ -372,7 +373,8 @@ tawjih index [options]
 | Argument | What it does |
 |---|---|
 | `--backend {ollama,openai}` | — |
-| `--model MODEL` | embedding model (default: TAWJIH_EMBED_MODEL, else nomic-embed-text) |
+| `--model MODEL` | embedding model (default: TAWJIH_EMBED_MODEL, else nomic-embed-text; for Arabic and English together and long passages: bge-m3) |
+| `--no-books` | leave the deposited books out (by default their paragraphs are indexed too, for query) |
 
 </details>
 
@@ -2131,15 +2133,17 @@ tawjih mcpc {list,tools,call,add,rm} [NAME [TOOL] [key=value] ...] [options]
 <details><summary><code>memory</code> (ذاكرة): what the assistant (or you) remembers about the project: save, find, list, forget</summary>
 
 ```
-tawjih memory {save,find,list,forget} [TEXT|QUERY|ID ...] [options]
+tawjih memory {save,find,list,forget,consolidate} [TEXT|QUERY|ID ...] [options]
 ```
 
 | Argument | What it does |
 |---|---|
-| `{save,find,list,forget}` | — |
+| `{save,find,list,forget,consolidate}` | — |
 | `[TEXT\|QUERY\|ID ...]` | — |
 | `--tag TAG` | — |
 | `--top TOP` | — |
+| `--force` | save: keep a memory that reads as passing |
+| `--apply` | consolidate: merge near copies (a person's) |
 
 </details>
 
@@ -2181,12 +2185,12 @@ tawjih rules [{list,add,rm,propose,pending,accept,reject,history}] [TEXT|N|ID ..
 <details><summary><code>study</code> (دراسة, ادرس): the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل)</summary>
 
 ```
-tawjih study {analyze,laws,order,convert,examples,expr,libs,say,حلل,استخرج,رتب,حول,حوّل,قابل,أمثلة,مكتبات,قل} [SOURCE|TEXT ...] [options]
+tawjih study {analyze,laws,order,convert,examples,expr,libs,say,solve,حلل,استخرج,رتب,حول,حوّل,قابل,أمثلة,مكتبات,قل,احسب,استنتج} [SOURCE|TEXT ...] [options]
 ```
 
 | Argument | What it does |
 |---|---|
-| `{analyze,laws,order,convert,examples,expr,libs,say,حلل,استخرج,رتب,حول,حوّل,قابل,أمثلة,مكتبات,قل}` | what to do; say takes a whole sentence |
+| `{analyze,laws,order,convert,examples,expr,libs,say,solve,حلل,استخرج,رتب,حول,حوّل,قابل,أمثلة,مكتبات,قل,احسب,استنتج}` | what to do; say takes a whole sentence |
 | `[SOURCE\|TEXT ...]` | — |
 | `--side SIDE` | human or science (default: science, else human) |
 | `--book BOOK` | a deposited book |
@@ -2195,6 +2199,8 @@ tawjih study {analyze,laws,order,convert,examples,expr,libs,say,حلل,استخ�
 | `--parent PARENT` | convert --to files: under this file |
 | `--verify` | examples: check each against its law |
 | `--ai` | laws and examples: ask the model too |
+| `--for SYMBOL` | solve: the symbol to reach |
+| `--given NAME=NUMBER` | solve: what is known, such as m=2 a=3 |
 | `--light` | no spaCy or Stanza pipeline, even if installed |
 
 </details>
@@ -2239,6 +2245,7 @@ tawjih provider {list,add,set,policy,rm,default,fallback,test,breaker} [NAME] [F
 | `--backoff-seconds BACKOFF_SECONDS` | — |
 | `--num-ctx TOKENS` | ollama: the context to load the model with; without it Ollama may cut a long prompt without an error (0 removes it) |
 | `--option KEY=VALUE` | any setting the server takes, sent as it is (ollama: in options, e.g. temperature=0.2; openai and anthropic, gemini: in the request, e.g. top_p=0.9 or generationConfig={"temperature": 0.2}); an empty value removes it (repeatable) |
+| `--structured {on,off,auto}` | ask the provider to hold a reply to the JSON shape the caller wants (ollama: format; openai-style: response_format, as vLLM and SGLang give with XGrammar); auto: ollama on, others off |
 | `--rate N/UNIT` | at most N calls in each window, waited for instead of a 429: 60/min, 2/s, 1000/h, 10000/day (none removes it) |
 | `--breaker FAILURES[/SECONDS]` | after FAILURES failed calls in a row (each after its retries) skip the provider for SECONDS (60), going to its fallback; one call is tried after that (0 removes it) |
 | `--reset` | breaker: close the breaker of NAME, or all |
@@ -2334,7 +2341,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `tree` | `--branch` | — |
 | `show` | `--type` | — |
 | `read` | — | — |
-| `search` | `--branch`, `--tag`, `--rank`, `--semantic`, `--top` | — |
+| `search` | `--branch`, `--tag`, `--rank`, `--semantic`, `--hybrid`, `--top` | — |
 | `glossary` | — | — |
 | `status` | — | — |
 | `log` | — | — |
@@ -2370,7 +2377,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `query` | `--book`, `--top`, `--max`, `--answer` | — |
 | `release` | — | list, diff |
 | `delegate` | `--profile` | — |
-| `study` | `--side`, `--book`, `--to`, `--parent`, `--verify`, `--ai`, `--light` | analyze, laws, order, convert, examples, expr, libs, say |
+| `study` | `--side`, `--book`, `--to`, `--parent`, `--verify`, `--ai`, `--light`, `--for`, `--given` | analyze, laws, order, convert, examples, solve, expr, libs, say |
 | `rules` | `--scope`, `--why` | list, pending, propose |
 
 Examples of what the model sends · أمثلة لما يرسله النموذج:
@@ -2396,9 +2403,9 @@ Profiles (`tawjih assist --profile NAME`; your own in `tawjih.assist.json`):
 | Profile | Allows | Denies |
 |---|---|---|
 | `full` | * | — |
-| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.expr, study.libs, study.say, rules.list, rules.pending | — |
-| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.expr, study.libs, study.say, rules.list, rules.pending, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
-| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.expr, study.libs, study.say, rules.list, rules.pending, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
+| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending | — |
+| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
+| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
 
 ## 5. Agent Zero Lite's commands
 

@@ -101,7 +101,8 @@ part is used, not made twice.
 
 | Addition | From Agent Zero 2.16 | In Tawjih |
 |---|---|---|
-| **Memory** | `_memory` | `tawjih memory save\|find\|list\|forget` (ذاكرة), in `assistant/memory.json`, found with BM25; key values are masked before saving |
+| **Memory** | `_memory` (with `memory_quality`, `memory_consolidation`) | `tawjih memory save\|find\|list\|forget\|consolidate` (ذاكرة), in `assistant/memory.json`, found with BM25; key values are masked before saving. A memory about now (a temporary path, "for now", «مؤقت») is not kept without `--force`; one that says nearly the same as an older one updates it; `consolidate --apply` merges near copies (a person's) |
+| **Compaction** | `_chat_compaction` | the built-in assistant's long conversation (over `TAWJIH_ASSIST_COMPACT`, 24000 characters) has its older part summarized by the model; the last turns stay. A0 Lite has its own |
 | **Profiles, per action** | `_tool_access` | `assist --profile reader\|editor\|researcher\|full` or your own in `tawjih.assist.json` (`allow`, `deny`, `cmd.action`); `assist profiles` |
 | **Time travel** | `_time_travel` | a snapshot (Tawjih's own `release`, `assist-…`) before each change the assistant makes, skipped when nothing changed; the newest 30 within 30 days are kept. The assistant may `release list\|diff`; `release rollback NAME --yes` is yours |
 | **Injection check** | `_infection_check` | output of `research`, `mcpc`, `read`, `query`, books … is framed as data, and text that reads like instructions to an AI (English or Arabic) is flagged |
@@ -118,7 +119,7 @@ Not taken, because they go against "human language only" or need Docker:
 the browser, the Linux desktop, code execution, Office, speech, Telegram,
 WhatsApp and e-mail, the orchestrator of coding agents, and the web UI.
 Already in A0 Lite or Tawjih, so not made twice: goals (`/goal`), wait,
-compaction, chat names, MCP (`mcpc`), scheduling (`schedule`), tasks.
+chat names, MCP (`mcpc`), scheduling (`schedule`), tasks.
 
 ## Studying a paper: `tawjih study`
 
@@ -137,6 +138,27 @@ CAMeL Tools, NLTK, Sentence Transformers, NetworkX, Pydantic,
 Transformers, XGrammar and a TranX server when you have installed them
 (Tawjih bundles none). See
 [tawjih-ai-0.04.0/docs/study.md](tawjih-ai-0.04.0/docs/study.md).
+
+## Reading, writing, search and reasoning
+
+- **Replies in the expected shape.** When Tawjih asks a model for JSON (the
+  built-in assistant's calls, `study --ai`), it asks the provider to hold
+  the reply to that shape: Ollama's `format`, and with
+  `provider set NAME --structured on` an OpenAI-style server's
+  `response_format` (vLLM and SGLang hold it with XGrammar). The answer is
+  still checked when it comes back. A local Qwen3 through Ollama is the
+  intended pair: `provider add qwen --kind ollama --model qwen3:8b`.
+- **Search by words and meaning.** `index --model bge-m3` (through
+  Ollama) now indexes the deposited books too; `search --hybrid` and
+  `query` fuse BM25 with the embeddings by rank. BM25 itself now reads
+  Arabic evenly (no diacritics or tatweel, one alef, the article off).
+- **Reading PDF and Word.** `deposit` reads them with Docling, formulas as
+  LaTeX, when it is installed.
+- **Reasoning.** `study solve --for X --given a=1 b=2` goes from the
+  given values through the paper's laws to X, step by step; with SymPy a
+  law is solved for whichever symbol is missing, laws that say the same
+  are found, and an example's missing value is worked out.
+- **Memory and long conversations**: see the table above.
 
 ## Outside this computer, and commands side by side
 
