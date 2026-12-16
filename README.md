@@ -146,8 +146,9 @@ The assistant answers in the style the person chooses: **structured**
 (the default: summary, details, evidence and sources, what changed, not
 settled, next step), **note**, **prose**, **research** (title, abstract,
 introduction, method, findings, discussion, conclusion, references),
-**report**, **steps**, **table**, **lesson**, **brief**, or the project's
-own (in `tawjih.assist.json` under `"styles"`).
+**report**, **steps**, **table**, **lesson**, **worksheet** (objectives,
+instructions, activities and questions, practice, self-check), **brief**,
+or the project's own (in `tawjih.assist.json` under `"styles"`).
 
 - In the message itself: «… على شكل ملاحظة», "… as a research paper".
 - For a conversation: `tawjih assist --style research`, or `/style NAME`
@@ -159,6 +160,22 @@ schema. **The sources and what changed are written by Tawjih** from the
 calls really made, so an answer cannot cite what it did not read or claim
 a change that did not happen. A0 Lite is told the styles in words (it shows
 the model's text as it is); the built-in assistant holds the model to them.
+
+### The results list of external research
+
+`research web` and `research papers` put what they find into one numbered
+list. Each item has its **title**, the **topic** it was found for, its
+**link** and a **note** (the search's snippet, or your own). The tools on
+an item:
+
+| Tool | Command |
+|---|---|
+| Show the list (all, or one topic) | `research items [TOPIC]` |
+| Open (in your browser; yours only) | `research open N` |
+| Deeper: the page written up in a style | `research deep N --style note` |
+| Bring: the page into the library, or a reading side | `research bring N [--save REF]` |
+| Remove from the list | `research drop N` |
+| Your note on it | `research note N TEXT` |
 
 ## Reading, writing, search and reasoning
 

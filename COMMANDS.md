@@ -213,7 +213,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `assist` | `مساعد` | the assistant that comes with Tawjih: files, books and human language only; what it writes is staged |  | — | — |
 | `a0` | `a0lite` | Agent Zero Lite's own commands in this project (Linux, macOS): a0 lists them; a0 goal ..., a0 model ...; names Tawjih also has stay apart |  | — | — |
 | `task` | `tasks`, `مهمة`, `مهام` | the project's tasks: add, list, start, block, done, drop, reopen, note, set, show, report, rm | add, list, show, start, block, done, drop, reopen, note, set, report, rm | add, list, show, start, block, done, drop, reopen, note, set, report | `/task` |
-| `research` | `بحث` | look things up outside this computer (the web, papers, a page, a DOI) with the policy's allow_web; sources are recorded; private files are never sent | web, papers, fetch, cite, list, show | web, papers, fetch, cite, list, show | `/research` |
+| `research` | `بحث` | look things up outside this computer (the web, papers, a page, a DOI) with the policy's allow_web; sources are recorded; private files are never sent | web, papers, fetch, cite, list, show, items, open, deep, bring, drop, note | web, papers, fetch, cite, list, show, items, deep, bring, drop, note | `/research` |
 | `mcpc` | `موصل` | Tawjih as a client of MCP servers (tawjih.mcp.json): list, tools, call; add and rm for a person; needs the policy's allow_mcp | list, tools, call, add, rm | list, tools, call | `/mcpc` |
 | `memory` | `ذاكرة` | what the assistant (or you) remembers about the project: save, find, list, forget | save, find, list, forget, consolidate | save, find, list, forget | `/memory` |
 | `query` | `استعلام` | passages of the library and reading sides that answer a question, with where they are; --answer asks the model to answer from them, citing them |  | yes | `/query` |
@@ -2102,12 +2102,12 @@ tawjih task {add,list,show,start,block,done,drop,reopen,note,set,report,rm} [ID|
 <details><summary><code>research</code> (بحث): look things up outside this computer (the web, papers, a page, a DOI) with the policy's allow_web; sources are recorded; private files are never sent</summary>
 
 ```
-tawjih research {web,papers,fetch,cite,list,show} [QUERY|URL|DOI|ID ...] [options]
+tawjih research {web,papers,fetch,cite,list,show,items,open,deep,bring,drop,note} [QUERY|URL|DOI|ID ...] [options]
 ```
 
 | Argument | What it does |
 |---|---|
-| `{web,papers,fetch,cite,list,show}` | — |
+| `{web,papers,fetch,cite,list,show,items,open,deep,bring,drop,note}` | web, papers: search, and add what is found to the results list; items: the list (قائمة النتائج); open N (افتح), deep N --style S (تعمّق), bring N (اجلب: into the library, or --save REF), drop N (أزل), note N TEXT; list, show: the research records |
 | `[QUERY\|URL\|DOI\|ID ...]` | — |
 | `--engine {wikipedia,searxng,brave,tavily}` | web: default the first set up of SEARXNG_URL, BRAVE_API_KEY, TAVILY_API_KEY, else Wikipedia |
 | `--lang LANG` | web with Wikipedia: its language (en, ar ...) |
@@ -2115,6 +2115,7 @@ tawjih research {web,papers,fetch,cite,list,show} [QUERY|URL|DOI|ID ...] [option
 | `--top TOP` | results (default 5) |
 | `--max MAX` | fetch: characters shown (default 6000) |
 | `--save REF` | stage the result for REF's reading side |
+| `--style STYLE` | deep: the answer style (tawjih styles) |
 
 </details>
 
@@ -2396,7 +2397,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `review` | `--branch` | — |
 | `refs` | — | — |
 | `trace` | `--impact`, `--cost`, `--path` | — |
-| `research` | `--engine`, `--lang`, `--source`, `--top`, `--max`, `--save` | web, papers, fetch, cite, list, show |
+| `research` | `--engine`, `--lang`, `--source`, `--top`, `--max`, `--save`, `--style` | web, papers, fetch, cite, list, show, items, deep, bring, drop, note |
 | `mcpc` | `--args`, `--max` | list, tools, call |
 | `init` | — | — |
 | `doctor` | `--fix` | — |
@@ -2436,9 +2437,9 @@ Profiles (`tawjih assist --profile NAME`; your own in `tawjih.assist.json`):
 | Profile | Allows | Denies |
 |---|---|---|
 | `full` | * | — |
-| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
-| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
-| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
+| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
+| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
+| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
 
 ## 5. Agent Zero Lite's commands
 
