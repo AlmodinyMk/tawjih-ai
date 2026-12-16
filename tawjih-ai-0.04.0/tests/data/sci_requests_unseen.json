@@ -1,0 +1,397 @@
+{
+ "about": "A second set, written after the first was used to tune the registry's words, and not used for tuning: an estimate of how sci locate does on requests it has not seen. Review the labels.",
+ "requests": [
+  {
+   "text": "ما هو المكثف الكهربائي وكيف يخزن الشحنة؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "06",
+    "07",
+    "02"
+   ]
+  },
+  {
+   "text": "لماذا تسخن الأسلاك عند مرور تيار كبير؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "06",
+    "02"
+   ]
+  },
+  {
+   "text": "اشرح مبدأ عمل المضخة الطاردة المركزية",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "05",
+    "02"
+   ]
+  },
+  {
+   "text": "كيف أصمم جسراً خرسانياً صغيراً؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "10"
+   ]
+  },
+  {
+   "text": "أريد إنشاء تطبيق جوال لحجز العيادات",
+   "stage": [
+    1
+   ],
+   "parts": [
+    "14",
+    "20"
+   ]
+  },
+  {
+   "text": "ما الفرق بين الذكاء الاصطناعي والتعلم الآلي؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "16"
+   ]
+  },
+  {
+   "text": "كيف أقيس دقة نموذج التصنيف؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "16",
+    "15",
+    "24"
+   ]
+  },
+  {
+   "text": "اشرح خوارزمية ديكسترا لأقصر مسار",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "13",
+    "01"
+   ]
+  },
+  {
+   "text": "ما هي الحوسبة السحابية؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "13",
+    "17"
+   ]
+  },
+  {
+   "text": "كيف تنتشر الموجات الكهرومغناطيسية؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "02",
+    "17"
+   ]
+  },
+  {
+   "text": "ما هو الحمض النووي الريبي؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "18"
+   ]
+  },
+  {
+   "text": "كيف تعمل اللقاحات في جهاز المناعة؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "18",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "text": "ما هي الأشعة المقطعية؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "20"
+   ]
+  },
+  {
+   "text": "كيف يتشكل المطر في الغلاف الجوي؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "04"
+   ]
+  },
+  {
+   "text": "ما هو الرقم الهيدروجيني pH؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "03"
+   ]
+  },
+  {
+   "text": "ما هي المصفوفة المعكوسة؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "01"
+   ]
+  },
+  {
+   "text": "اشرح نظرية الاحتمالات الشرطية",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "01"
+   ]
+  },
+  {
+   "text": "خطة صيانة وقائية لمحطة كهرباء",
+   "stage": [
+    3
+   ],
+   "parts": [
+    "36",
+    "06"
+   ]
+  },
+  {
+   "text": "ضع جدولاً زمنياً لتطوير نموذج أولي لجهاز طبي",
+   "stage": [
+    3
+   ],
+   "parts": [
+    "31",
+    "25",
+    "20"
+   ]
+  },
+  {
+   "text": "ما هو تحليل الحساسية في دراسات الجدوى؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "24",
+    "39",
+    "38"
+   ]
+  },
+  {
+   "text": "كيف أحسب فترة استرداد رأس المال؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "38"
+   ]
+  },
+  {
+   "text": "ما الفرق بين ضمان الجودة وضبط الجودة؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "35"
+   ]
+  },
+  {
+   "text": "كيف أطبق منهجية Agile في فريق صغير؟",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "34"
+   ]
+  },
+  {
+   "text": "أريد بناء نظام مراقبة لدرجة حرارة المستودع",
+   "stage": [
+    1
+   ],
+   "parts": [
+    "09",
+    "07",
+    "17"
+   ]
+  },
+  {
+   "text": "How does a capacitor store energy?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "06",
+    "07",
+    "02"
+   ]
+  },
+  {
+   "text": "What is the Fourier transform used for?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "17",
+    "01"
+   ]
+  },
+  {
+   "text": "Explain Bayes' theorem",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "01"
+   ]
+  },
+  {
+   "text": "How do vaccines train the immune system?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "18",
+    "20",
+    "19"
+   ]
+  },
+  {
+   "text": "What is a convolutional neural network?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "16"
+   ]
+  },
+  {
+   "text": "Design a water desalination plant for a small town",
+   "stage": [
+    1
+   ],
+   "parts": [
+    "10",
+    "04"
+   ]
+  },
+  {
+   "text": "Plan the integration tests for our web service",
+   "stage": [
+    3
+   ],
+   "parts": [
+    "29",
+    "14"
+   ]
+  },
+  {
+   "text": "What is the difference between verification and validation?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "29",
+    "14"
+   ]
+  },
+  {
+   "text": "How do I write a good research question?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "22"
+   ]
+  },
+  {
+   "text": "What is peer review in scientific publishing?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "32"
+   ]
+  },
+  {
+   "text": "How does a heat pump work?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "05",
+    "02"
+   ]
+  },
+  {
+   "text": "What is Kirchhoff's current law?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "06"
+   ]
+  },
+  {
+   "text": "How is steel made?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "05",
+    "03",
+    "12"
+   ]
+  },
+  {
+   "text": "What are the risks of lithium batteries?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "03",
+    "37"
+   ]
+  },
+  {
+   "text": "Is a tiny nuclear reactor feasible for a village?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "39",
+    "02"
+   ]
+  },
+  {
+   "text": "What's the weather in Riyadh tomorrow?",
+   "stage": [
+    2
+   ],
+   "parts": [
+    "04"
+   ]
+  }
+ ]
+}

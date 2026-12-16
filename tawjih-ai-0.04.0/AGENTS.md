@@ -31,6 +31,9 @@
   to embedders (`outputs.check_embedder`) as to models.
 - Every model call goes through `providers.call_model`: policy, redaction,
   retries, fallback, usage records, and a JSON schema when one is wanted.
+- Where a request sits (`sci`) is a suggestion the person corrects. It
+  never widens what the assistant may do, and the person's style choice
+  always comes before the stage's.
 
 ## Work Guidance
 

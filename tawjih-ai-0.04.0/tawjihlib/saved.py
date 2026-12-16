@@ -45,7 +45,8 @@ def new_id(st):
     return nid
 
 
-def keep(st, topic, style, parts, collected, origin, arabic=None):
+def keep(st, topic, style, parts, collected, origin, arabic=None,
+         location=None):
     """Keep an answer: saved/ID/ with head.json, parts.json and answer.md.
     Returns its id."""
     nid = new_id(st)
@@ -61,6 +62,8 @@ def keep(st, topic, style, parts, collected, origin, arabic=None):
             "origin": origin, "sources": collected.get("sources", []),
             "changes": collected.get("changes", []),
             "trail": collected.get("trail", []), "linked": None}
+    if location:                         # where its request sits (sci)
+        head["location"] = location
     (d / "head.json").write_text(json.dumps(head, ensure_ascii=False,
                                             indent=2), encoding="utf-8")
     (d / "parts.json").write_text(json.dumps(parts, ensure_ascii=False,

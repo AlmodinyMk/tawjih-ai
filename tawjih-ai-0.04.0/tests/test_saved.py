@@ -23,6 +23,7 @@ REPLY = json.dumps({"answer": {
 class Saved(Plus):
     def keep_one(self, **kw):
         replies = ['{"tawjih": ["show", "1.1"]}', REPLY]
+        kw.setdefault("style", "structured")    # REPLY is structured
         bot = A.Assistant(self.root, self.runner, backend="fake",
                           ask=lambda p: replies.pop(0), **kw)
         bot.keep = True

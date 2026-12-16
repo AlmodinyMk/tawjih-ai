@@ -1,0 +1,314 @@
+"""Where a request sits (sci): the registry, the stage, the parts, the
+style that fits, the person's corrections, and the assistant's use of it.
+
+The cases in TestWhatWentWrongBefore are the requests a keyword wrapper
+placed wrongly (a letter match inside a word, a word of two fields, a
+request outside the registry): none of them may come back."""
+
+import json
+import os
+import time
+from pathlib import Path
+from unittest import mock
+
+from test_plus import Plus
+
+from tawjihlib import assistant as A
+from tawjihlib import sci
+from tawjihlib import styles as S
+
+DATA = Path(__file__).with_name("data")
+
+
+def where(text):
+    return sci.locate(None, text)
+
+
+def discs(text):
+    return [p["discipline"] for p in where(text)["parts"]]
+
+
+class TestRegistry(Plus):
+    def test_the_list_as_given(self):
+        reg, _ = sci.load_registry()
+        self.assertEqual(len(reg["sections"]), 9)
+        self.assertEqual(sum(1 for p in reg["parts"] if "." not in p), 40)
+        self.assertEqual(sum(1 for p in reg["parts"] if "." in p), 357)
+        self.assertEqual(reg["parts"]["07.09"]["ar"], "إلكترونيات القدرة")
+        self.assertEqual(reg["parts"]["06.01"]["en"], "Electric Circuits")
+        self.assertEqual(reg["parts"]["40.08"]["ar"], "الأدلة التجريبية")
+        self.assertEqual(sci.check_registry(reg), [])
+
+    def test_the_same_name_twice_is_a_shared_link(self):
+        reg, _ = sci.load_registry()
+        self.assertIn({"from": "02.09", "to": "05.06", "type": "shared"},
+                      reg["links"])
+
+    def test_the_check_finds_what_is_wrong(self):
+        reg = {"sections": [{"id": "S1", "disciplines": ["01"]}],
+               "parts": {"01": {"ar": "أ", "en": "a"},
+                         "01.01": {"ar": "ب", "en": "b", "parent": "01"},
+                         "01.02": {"ar": "ج", "en": "c", "parent": "02"},
+                         "03": {"ar": "د", "en": "d"}},
+               "links": [{"from": "01.01", "to": "01.02",
+                          "type": "requires"},
+                         {"from": "01.02", "to": "01.01",
+                          "type": "requires"},
+                         {"from": "01.01", "to": "09", "type": "shared"},
+                         {"from": "01", "to": "03", "type": "likes"}]}
+        probs = "\n".join(sci.check_registry(reg))
+        for want in ("01.02: its parent", "03 is in no section",
+                     "goes round", "not here", "of type likes"):
+            self.assertIn(want, probs)
+
+    def test_cli(self):
+        code, out, _ = self.cli("sci", "registry", "--check")
+        self.assertEqual(code, 0)
+        self.assertIn("40 disciplines, 357 branches", out)
+        out = self.cli("sci", "registry", "07.09")[1]
+        self.assertIn("07.09 requires 06.01", out)
+        out = self.cli("sci", "registry", "07")[1]
+        self.assertIn("07.01  أشباه الموصلات / Semiconductors", out)
+        self.assertNotEqual(self.cli("sci", "registry", "99.99")[0], 0)
+
+
+class TestWhatWentWrongBefore(Plus):
+    def test_a_letter_inside_a_word_is_not_a_word(self):
+        self.assertEqual(discs("ما هو قانون أوم؟")[0], "06")    # not «أو»
+        self.assertEqual(discs("كم عمرك؟"), [])                  # not «الكم»
+        self.assertEqual(discs("please explain the main idea"), [])  # ai
+
+    def test_a_word_of_two_fields_is_read_with_its_neighbour(self):
+        self.assertEqual(discs("كيف تعمل الخلية الشمسية؟")[0], "07")
+        self.assertNotIn("18", discs("كيف تعمل الخلية الشمسية؟"))
+
+    def test_outside_the_registry_is_said(self):
+        for t in ("قدرة الإنسان على التعلم", "أريد مطعماً جيداً في تبوك",
+                  "Who won the football match yesterday?"):
+            self.assertEqual(where(t)["parts"], [], t)
+        self.assertEqual(where("أريد مطعماً جيداً في تبوك")["stage"], [])
+
+    def test_a_project_is_framing_first(self):
+        loc = where("أريد تصميم محطة شحن شمسية لسيارة كهربائية")
+        self.assertEqual(loc["stage"], [1])
+        self.assertEqual(loc["next"], [2, 3])
+        self.assertEqual(loc["parts"][0]["id"], "06.07")
+        self.assertIn("04", [p["discipline"] for p in loc["parts"]])
+
+    def test_a_word_is_not_cut(self):
+        loc = where("نحتاج وحدات قياس دقيقة للتجربة")
+        self.assertEqual(loc["parts"][0]["id"], "24.01")
+
+
+class TestStage(Plus):
+    def test_the_form_of_the_request(self):
+        for text, want in [
+                ("ما الفرق بين التيار المتردد والمستمر؟", [2]),
+                ("صمم نظام ري ذكي", [1]),
+                ("حدد المتطلبات الوظيفية لتطبيق", [1]),
+                ("اكتب خطة لاختبار البرنامج", [3]),
+                ("ضع جدولاً زمنياً للمشروع", [3]),
+                ("كيف أختبر تحمل الخادم؟", [2, 3]),
+                ("Design a heat exchanger", [1]),
+                ("Create a project schedule", [3]),
+                ("Define the requirements of the app", [1, 2]),
+                ("the project", [1]),           # a weak sign alone
+                ("نص عادي", [])]:
+            self.assertEqual(sci.stages_of(text), want, text)
+
+    def test_the_same_request_the_same_place(self):
+        a, b = where("اشرح انتقال الحرارة بالحمل"), \
+            where("اشرح انتقال الحرارة بالحمل")
+        a.pop("id"), b.pop("id")
+        self.assertEqual(a, b)
+
+
+class TestMeasured(Plus):
+    """The labeled requests. The first set was used to tune the
+    registry's words; the second was not (an estimate on new requests).
+    The floors keep what was measured from going back."""
+
+    def score(self, name):
+        reg, _ = sci.load_registry()
+        rows = json.loads((DATA / name).read_text(encoding="utf-8"))[
+            "requests"]
+        top1 = top3 = stage = 0
+        t0 = time.perf_counter()
+        for r in rows:
+            loc = sci.locate(None, r["text"])
+            got = [p["discipline"] for p in loc["parts"]]
+            for p in loc["parts"]:
+                self.assertIn(p["id"], reg["parts"])     # never made up
+            if r["parts"]:
+                top1 += bool(got) and got[0] in r["parts"]
+                top3 += any(g in r["parts"] for g in got)
+            else:
+                top1 += not got
+                top3 += not got
+            stage += (loc["primary"] in r["stage"]) if r["stage"] else \
+                loc["primary"] is None
+        ms = (time.perf_counter() - t0) * 1000 / len(rows)
+        n = len(rows)
+        return top1 / n, top3 / n, stage / n, ms
+
+    def test_the_tuned_set(self):
+        top1, top3, stage, ms = self.score("sci_requests.json")
+        self.assertGreaterEqual(top1, 0.95)
+        self.assertGreaterEqual(top3, 0.98)
+        self.assertGreaterEqual(stage, 0.98)
+        self.assertLess(ms, 50)
+
+    def test_the_unseen_set(self):
+        top1, top3, stage, _ = self.score("sci_requests_unseen.json")
+        self.assertGreaterEqual(top1, 0.70)
+        self.assertGreaterEqual(stage, 0.95)
+
+
+class TestStyle(Plus):
+    def test_the_style_that_fits_the_stage(self):
+        self.assertEqual(sci.stage_style(where("ما هو قانون أوم؟")),
+                         "lesson")
+        t = "ابحث عن أوراق في إلكترونيات القدرة"
+        self.assertEqual(sci.stage_style(where(t), t), "research")
+        self.assertEqual(sci.stage_style(where("صمم نظام ري ذكي")),
+                         "structured")
+        self.assertEqual(sci.stage_style(
+            where("اكتب خطة لاختبار البرنامج")), "steps")
+        self.assertIsNone(sci.stage_style(where("كم عمرك؟")))  # outside
+
+    def test_the_persons_choice_comes_first(self):
+        m = "ما هو قانون أوم؟ على شكل ملاحظة"
+        self.assertEqual(S.pick_style_by(self.root, m, None, "lesson"),
+                         ("note", "person"))
+        self.assertEqual(S.pick_style_by(self.root, "x", "table", "lesson"),
+                         ("table", "person"))
+        self.assertEqual(S.pick_style_by(self.root, "x", None, "lesson"),
+                         ("lesson", "stage"))
+        self.cli("styles", "default", "brief")
+        self.assertEqual(S.pick_style_by(self.root, "x", None, "lesson"),
+                         ("brief", "project"))
+
+
+LESSON = json.dumps({"answer": {
+    "idea": "قانون أوم: الجهد يساوي التيار في المقاومة.",
+    "explanation": "V = I R"}}, ensure_ascii=False)
+
+
+class TestInTheAssistant(Plus):
+    def bot(self, replies, **kw):
+        self.prompts = []
+
+        def ask(p):
+            self.prompts.append(p)
+            return replies.pop(0)
+        return A.Assistant(self.root, self.runner, backend="fake", ask=ask,
+                           **kw)
+
+    def test_the_place_the_style_the_record(self):
+        bot = self.bot([LESSON])
+        out = bot.ask("ما هو قانون أوم؟")
+        self.assertTrue(out.startswith("المحل: المرحلة 2"), out)
+        self.assertIn("06.01 الدوائر الكهربائية", out)
+        self.assertIn("القالب: شرح تعليمي (حسب المرحلة)", out)
+        self.assertIn("V = I R", out)
+        self.assertIn("Where Tawjih placed this request", self.prompts[0])
+        entry = bot.record["messages"][0]
+        self.assertEqual(entry["style"], "lesson")
+        self.assertEqual(entry["location"]["parts"][0]["id"], "06.01")
+        rec = sci.records(self.root)[-1]
+        self.assertEqual(rec["id"], entry["location"]["id"])
+        self.assertEqual(rec["style"], "lesson")
+
+    def test_outside_the_registry_no_line(self):
+        bot = self.bot(['{"answer": "hello"}'])
+        out = bot.ask("كم عمرك؟")
+        self.assertFalse(out.startswith("المحل"))
+        self.assertNotIn("Where Tawjih placed", self.prompts[0])
+
+    def test_it_can_be_turned_off(self):
+        (self.root / "tawjih.assist.json").write_text(
+            json.dumps({"sci": {"off": True}}), encoding="utf-8")
+        bot = self.bot(['{"answer": "x"}'])
+        bot.ask("ما هو قانون أوم؟")
+        self.assertIsNone(bot.record["messages"][0]["location"])
+        self.assertEqual(sci.records(self.root), [])
+
+    def test_saved_with_its_place_and_found_by_part(self):
+        bot = self.bot([LESSON])
+        bot.keep = True
+        bot.ask("ما هو قانون أوم؟")
+        nid = bot.record["messages"][0]["saved"]
+        head = json.loads((self.root / "saved" / nid / "head.json")
+                          .read_text(encoding="utf-8"))
+        self.assertEqual(head["location"]["parts"][0]["id"], "06.01")
+        out = self.cli("sci", "parts", "06")[1]
+        self.assertIn("[saved %s]" % nid, out)
+        self.assertEqual(out.count("ما هو قانون أوم"), 1)  # not twice
+        self.assertIn("nothing placed", self.cli("sci", "parts", "07")[1])
+        self.assertIn(nid, self.cli("sci", "parts", "07", "--linked")[1])
+
+    def test_keep_later_in_a_chat(self):
+        bot = self.bot([LESSON])
+        bot.ask("ما هو قانون أوم؟")
+        nid = bot.keep_last()
+        self.assertEqual(sci.records(self.root)[-1]["saved"], nid)
+
+    def test_secrets_are_not_kept(self):
+        with mock.patch.dict(os.environ, {"MY_API_TOKEN": "abcd1234efgh"}):
+            bot = self.bot([LESSON])
+            bot.ask("ما هو قانون أوم؟ abcd1234efgh")
+        self.assertNotIn("abcd1234efgh", (self.root / "sci" /
+                                          "requests.jsonl").read_text(
+                                              encoding="utf-8"))
+
+    def test_the_assistant_cannot_reach_it(self):
+        code, out = self.tool("sci", "locate", "x")
+        self.assertEqual(code, 2)                      # not in ALLOW
+        code, out = self.tool("sci", "fix", "r-000000", "--part", "01")
+        self.assertEqual(code, 2)
+
+
+class TestCorrections(Plus):
+    def placed(self, text="كيف يعمل المحول في الشبكة؟"):
+        replies = ['{"answer": {"idea": "x"}}']
+        bot = A.Assistant(self.root, self.runner, backend="fake",
+                          ask=lambda p: replies.pop(0))
+        bot.ask(text)
+        return bot.record["messages"][0]["location"]["id"]
+
+    def test_fix_and_it_counts_for_requests_like_it(self):
+        rid = self.placed()
+        code, out, _ = self.cli("sci", "fix", rid, "--part", "06.06",
+                                "--stage", "2")
+        self.assertEqual(code, 0)
+        self.assertIn("06.06", out)
+        rec = sci.records(self.root)[-1]
+        self.assertTrue(rec["confirmed"])
+        self.assertEqual(rec["parts"][0]["by"], "person")
+        again = sci.locate(self.root, "كيف يعمل المحول في الشبكة؟")
+        self.assertEqual([p["id"] for p in again["parts"]], ["06.06"])
+        self.assertEqual(again["stage_by"], "person")
+        other = sci.locate(self.root, "ما هو قانون أوم؟")
+        self.assertEqual(other["parts"][0]["by"], "words")
+
+    def test_fix_refuses_what_is_not_there(self):
+        rid = self.placed()
+        self.assertNotEqual(self.cli("sci", "fix", rid, "--part",
+                                     "99.99")[0], 0)
+        self.assertNotEqual(self.cli("sci", "fix", rid, "--stage",
+                                     "4")[0], 0)
+        self.assertNotEqual(self.cli("sci", "fix", "r-nothere", "--stage",
+                                     "2")[0], 0)
+        self.assertNotEqual(self.cli("sci", "fix", rid)[0], 0)
+
+
+class TestLocateCli(Plus):
+    def test_line_and_json(self):
+        out = self.cli("sci", "locate", "What is Ohm's law?")[1]
+        self.assertIn("Where: stage 2", out)
+        self.assertIn("06.01 Electric Circuits", out)
+        out = self.cli("sci", "locate", "--json", "اشرح التكامل بالتجزئة")[1]
+        loc = json.loads(out)
+        self.assertEqual(loc["parts"][0]["id"], "01.03")
+        self.assertEqual(loc["style_for_stage"], "lesson")
+        self.assertEqual(sci.records(self.root), [])   # locate keeps nothing

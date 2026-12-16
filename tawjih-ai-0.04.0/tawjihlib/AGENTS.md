@@ -46,6 +46,7 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | `styles` | Answer styles (قوالب): the built-in ones and the project's own, `pick_style`, the reply schema per style, `collect` (sources and changes from the calls), `render` (text, md, json, Mermaid diagrams), `terminal` (Arabic for a terminal, optional python-bidi), `deep_research` (set into `research.DEEP`). |
 | `saved` | Saved answers (محفوظات): each its own id and topic, apart from the files; `export` (Pandoc for docx, odt, pdf), `bring` into a face (staged), `link` into the tree with the same id (`Store.new_node(nid=)`); sets `research.KEEP`. |
 | `study` | The study skills: analyze, laws, order, convert, examples, solve, expr; optional libraries through `lib()`. |
+| `sci` | Where a request sits (محل الطلب): the registry (`sci_registry.json`: 9 sections, 40 disciplines, 357 branches, fixed numbers, links) and `check_registry`, `stages_of` (the request's form), `parts_of` (whole-word matching, Arabic evened), `locate` (the envelope), `stage_style`, the record (`sci/requests.jsonl`), the person's `fix` (`sci/corrections.json`). No network, no model, nothing for the assistant to call. |
 | `assistant` | The assistant: `ALLOW`, `NEVER`, `RULES`, `check_args`, `run_tool`, the built-in loop (with compaction), the A0 Lite plugin. |
 | `cli` | The parser and `main()`. |
 
@@ -69,6 +70,9 @@ Modules in their chain order (`MODULES` in `__init__.py`):
   a snapshot before a change, output masked and framed. A new check goes
   there, not into a prompt.
 - Every model call goes through `providers.call_model`.
+- **The registry** is data (`sci_registry.json`), edited by a person. A
+  number is never reused; `tawjih sci registry --check` must pass. Words
+  are added as keywords of a part, not as code.
 
 ## Work Guidance
 

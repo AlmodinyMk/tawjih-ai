@@ -14,6 +14,9 @@ What the assistant can do beyond Tawjih 0.20.0:
 - **Answer in the style you choose** (`styles`): structured, note, prose,
   research paper, report, steps, table, lesson, worksheet, brief, or your
   own. Its sources and what changed are written by Tawjih, not the model.
+- **Know where a request sits** (`sci`): its stage (framing, grounding,
+  doing), the disciplines and branches it touches among 357 with fixed
+  numbers, their links, and the style that fits; you correct it.
 - **Keep answers** (`saved`) with their own id and topic, export them
   (Word and PDF with Pandoc), and bring them into a file's face or into the
   tree.
@@ -31,7 +34,7 @@ are used when you install them.
 
 ## Contents
 
-[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Saved answers](#saved-answers-tawjih-saved) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
+[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Saved answers](#saved-answers-tawjih-saved) · [Where a request sits](#where-a-request-sits-tawjih-sci) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
 
 ## Who made it
 
@@ -237,6 +240,51 @@ The references in an answer name what was really read: a Tawjih file by
 number and title, a page or paper by title and address. The research and
 lesson styles may hold a diagram (Mermaid). `--rtl` lays Arabic out for a
 terminal that does not (python-bidi and arabic-reshaper, if installed).
+
+### Where a request sits: `tawjih sci`
+
+Before the model sees a request, Tawjih places it. It shows where in one
+line above the answer:
+
+    Where: stage 2 (research and grounding) · 06.01 Electric Circuits (Electrical Engineering) · style: Lesson (for the stage)  [r-3f9a1c]
+
+- **The stage**, from the request's form: **1** framing and systems
+  engineering ("design…", "I want to build…", "define the requirements…"),
+  **2** research and grounding ("what…", "how…", "explain…", "calculate…"),
+  **3** managing the work ("a plan…", "tasks…", "a schedule…"). A request
+  may have more than one stage. A project goes on to 2 and 3.
+- **The parts** of the registry (`sci_registry.json`): 9 sections, 40
+  disciplines and 357 branches, each with a fixed number such as `07.09`.
+  It is matched by whole words, with Arabic forms evened, never by
+  letters. Up to three disciplines are given, and a branch when one
+  stands out. Outside the registry, it says so and guesses nothing.
+- **The links** between parts: `requires`, `applied_in`, and `shared` for
+  a branch that appears under two disciplines.
+- **The style**: your choice comes first (in the message, the
+  conversation, or the project's default). Otherwise the style that fits
+  the stage, among the ten: structured for 1, lesson for 2 (research
+  when you ask for research), steps for 3.
+
+It is a suggestion. You correct it, and the correction counts for later
+requests like it:
+
+| | Command |
+|---|---|
+| Where a request sits | `sci locate "What is Ohm's law?"` (`--json`) |
+| The requests and saved answers of a part | `sci parts 06` (`--linked` adds the parts linked to it) |
+| Correct a request (yours only) | `sci fix r-3f9a1c --part 06.06 --stage 2` |
+| The registry, one part, a check | `sci registry`, `sci registry 07.09`, `sci registry --check` |
+
+Each request's place is recorded in `sci/requests.jsonl` (with secrets
+masked), and a saved answer keeps it. Placing runs on this computer and
+reaches no network. It gives the assistant no new command, and it can be
+turned off (`"sci": {"off": true}` in `tawjih.assist.json`). Measured on
+hand-labeled requests: 99 of 100 placed right in the set used to tune the
+registry's words, and 30 of 40 in a set not used for tuning, which is the
+honest estimate (`tests/data/`). The labels are a first draft for review.
+This is in the built-in assistant; A0 Lite does not place requests yet.
+The model is not used for placing yet. The elements of a request (their
+kind and whether each is needed) come next.
 
 ## Reading, writing, search and reasoning
 

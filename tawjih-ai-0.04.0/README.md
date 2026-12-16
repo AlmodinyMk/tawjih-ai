@@ -1042,6 +1042,51 @@ number and title, a page or paper by title and address. The research and
 lesson styles may hold a diagram (Mermaid). `--rtl` lays Arabic out for a
 terminal that does not (python-bidi and arabic-reshaper, if installed).
 
+### Where a request sits: `tawjih sci`
+
+Before the model sees a request, Tawjih places it. It shows where in one
+line above the answer:
+
+    Where: stage 2 (research and grounding) · 06.01 Electric Circuits (Electrical Engineering) · style: Lesson (for the stage)  [r-3f9a1c]
+
+- **The stage**, from the request's form: **1** framing and systems
+  engineering ("design…", "I want to build…", "define the requirements…"),
+  **2** research and grounding ("what…", "how…", "explain…", "calculate…"),
+  **3** managing the work ("a plan…", "tasks…", "a schedule…"). A request
+  may have more than one stage. A project goes on to 2 and 3.
+- **The parts** of the registry (`sci_registry.json`): 9 sections, 40
+  disciplines and 357 branches, each with a fixed number such as `07.09`.
+  It is matched by whole words, with Arabic forms evened, never by
+  letters. Up to three disciplines are given, and a branch when one
+  stands out. Outside the registry, it says so and guesses nothing.
+- **The links** between parts: `requires`, `applied_in`, and `shared` for
+  a branch that appears under two disciplines.
+- **The style**: your choice comes first (in the message, the
+  conversation, or the project's default). Otherwise the style that fits
+  the stage, among the ten: structured for 1, lesson for 2 (research
+  when you ask for research), steps for 3.
+
+It is a suggestion. You correct it, and the correction counts for later
+requests like it:
+
+| | Command |
+|---|---|
+| Where a request sits | `sci locate "What is Ohm's law?"` (`--json`) |
+| The requests and saved answers of a part | `sci parts 06` (`--linked` adds the parts linked to it) |
+| Correct a request (yours only) | `sci fix r-3f9a1c --part 06.06 --stage 2` |
+| The registry, one part, a check | `sci registry`, `sci registry 07.09`, `sci registry --check` |
+
+Each request's place is recorded in `sci/requests.jsonl` (with secrets
+masked), and a saved answer keeps it. Placing runs on this computer and
+reaches no network. It gives the assistant no new command, and it can be
+turned off (`"sci": {"off": true}` in `tawjih.assist.json`). Measured on
+hand-labeled requests: 99 of 100 placed right in the set used to tune the
+registry's words, and 30 of 40 in a set not used for tuning, which is the
+honest estimate (`tests/data/`). The labels are a first draft for review.
+This is in the built-in assistant; A0 Lite does not place requests yet.
+The model is not used for placing yet. The elements of a request (their
+kind and whether each is needed) come next.
+
 ## Agent Zero Lite +
 
 What Agent Zero 2.16 has and Agent Zero Lite 0.12.0 has not, rebuilt for
