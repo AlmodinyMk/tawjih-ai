@@ -27,7 +27,7 @@ import re
 
 from .core import Store, die
 from .plus import injection_hits, load_assist, repair_json, save_assist
-from .research import DEEP
+from .research import DEEP, KEEP
 
 # (key, Arabic title, English title, who writes it, kind)
 # who: "model", or "tawjih" for what Tawjih collects from the calls
@@ -79,9 +79,10 @@ STYLES = {
                  "how the answer was reached (what was read, searched or "
                  "computed). findings: what was found, each with its place "
                  "in the sources. discussion: limits and what is not "
-                 "certain. conclusion: two or three sentences. Cite only "
-                 "what the tool calls returned; the references are added "
-                 "by Tawjih.",
+                 "certain. conclusion: two or three sentences. figure: "
+                 "a Mermaid diagram (graph TD ...) only when a picture of "
+                 "the relations helps, else empty. Cite only what the tool "
+                 "calls returned; the references are added by Tawjih.",
         "sections": [
             ("title", "", "", "model", "title"),
             ("abstract", "الملخص", "Abstract", "model", "text"),
@@ -89,6 +90,7 @@ STYLES = {
              "paragraphs"),
             ("method", "المنهج", "Method", "model", "paragraphs"),
             ("findings", "النتائج", "Findings", "model", "bullets"),
+            ("figure", "شكل", "Figure", "model", "diagram"),
             ("discussion", "المناقشة", "Discussion", "model", "paragraphs"),
             ("conclusion", "الخاتمة", "Conclusion", "model", "text"),
             ("sources", "المراجع", "References", "tawjih", "numbered"),
@@ -138,13 +140,16 @@ STYLES = {
         "about": "الفكرة ثم الشرح ومثال وخلاصة وسؤال للتمرين",
         "guide": "idea: the idea in one sentence a beginner understands. "
                  "explanation: the explanation, step by step. example: one "
-                 "worked example. summary: two to four points to remember. "
+                 "worked example. diagram: a Mermaid diagram (graph TD ...) "
+                 "when a picture helps, else empty. summary: two to four "
+                 "points to remember. "
                  "exercise: one question for the learner, without its "
                  "answer.",
         "sections": [
             ("idea", "الفكرة", "The idea", "model", "text"),
             ("explanation", "الشرح", "Explanation", "model", "paragraphs"),
             ("example", "مثال", "Example", "model", "text"),
+            ("diagram", "رسم توضيحي", "Diagram", "model", "diagram"),
             ("summary", "للتذكر", "To remember", "model", "bullets"),
             ("exercise", "تمرين", "Exercise", "model", "text"),
             SOURCES]},
@@ -176,7 +181,8 @@ STYLES = {
         "sections": [
             ("answer", "", "", "model", "text"), CHANGES]},
 }
-KINDS = ("text", "paragraphs", "bullets", "numbered", "table", "title")
+KINDS = ("text", "paragraphs", "bullets", "numbered", "table", "title",
+         "diagram")
 DEFAULT = "structured"
 
 
@@ -327,15 +333,55 @@ READING = {"tree", "show", "read", "search", "glossary", "status", "log",
 URL = re.compile(r"https?://[^\s)\]>\"']+")
 
 
-def collect(calls):
-    """{"sources": [...], "changes": [...]} from the calls made for this
-    answer: what was read (and the addresses it gave), what changed, what
-    was refused."""
-    sources, changes = [], []
+def _ref_of(root, args, titles):
+    """A readable reference for a reading call: a Tawjih file by number
+    and title, else None (the call itself is kept in the trail)."""
+    if root is None or len(args) < 2:
+        return None
+    from .core import Store
+    try:
+        st = Store(str(root))
+    except SystemExit:
+        return None
+    for a in args[1:]:
+        if a.startswith("-"):
+            continue
+        try:
+            nid = st.resolve(a)
+        except SystemExit:
+            continue
+        return "ملف توجيه / Tawjih file %s [%s]: %s" % (
+            st.number(nid), nid, st.nodes[nid].title)
+    return None
+
+
+def _url_titles(root):
+    """{address: title} from the research results list and records."""
+    if root is None:
+        return {}
+    from .research import load_list, research_records
+    out = {}
+    for r in research_records(root):
+        for s in r.get("sources", []):
+            if s.get("url"):
+                out[s["url"]] = s.get("title") or ""
+    for i in load_list(root):
+        out[i.get("url", "")] = i.get("title", "")
+    return out
+
+
+def collect(calls, root=None):
+    """{"sources": [...], "changes": [...], "trail": [...]} from the calls
+    made for this answer: the references (Tawjih files by number and
+    title; pages and papers by title and address), what changed, what was
+    refused, and every call in order."""
+    sources, changes, trail = [], [], []
+    titles = _url_titles(root)
     for c in calls:
         args = [str(a) for a in c.get("args", [])]
         out = c.get("output", "") or ""
         line = "tawjih " + " ".join(args)
+        trail.append(line)
         if c.get("code") == 2 or out.startswith("refused"):
             changes.append("رُفض / refused: %s" % line)
             continue
@@ -354,12 +400,19 @@ def collect(calls):
         elif cmd == "rules" and len(args) > 1 and args[1] == "propose":
             changes.append(line)
         else:
-            sources.append(line)
+            ref = _ref_of(root, args, titles)
+            if ref and ref not in sources:
+                sources.append(ref)
         if cmd in ("research", "mcpc", "query", "about", "study"):
             for u in URL.findall(out)[:8]:
-                if u not in sources:
-                    sources.append(u)
-    return {"sources": sources, "changes": changes}
+                u = u.rstrip(".,;")
+                ref = "%s. %s" % (titles[u], u) if titles.get(u) else u
+                if ref not in sources:
+                    sources.append(ref)
+    if not sources:                     # nothing better: the calls
+        sources = [t for t in trail if t.split()[1:2] and t.split()[1] in
+                   READING]
+    return {"sources": sources, "changes": changes, "trail": trail}
 
 
 # ------------------------------------------------------------- rendering
@@ -419,7 +472,12 @@ def render(style, answer, collected=None, arabic=True, fmt="text"):
             if str(value or "").strip():
                 parts.append(("# %s" if md else "%s") % str(value).strip())
             continue
-        if kind == "table":
+        if kind == "diagram":
+            body = str(value or "").strip().strip("`")
+            if body.startswith("mermaid"):
+                body = body[len("mermaid"):].strip()
+            body = "```mermaid\n%s\n```" % body if body else ""
+        elif kind == "table":
             body = _table(value if isinstance(value, list) else [], md) or \
                 (str(value).strip() if isinstance(value, str) else "")
         elif kind in ("bullets", "numbered"):
@@ -475,13 +533,47 @@ def deep_research(st, item, a, fetch, record):
         item=item["n"])
     head = "%s %d: %s" % ("تعمّق في" if arabic else "Deeper into",
                           item["n"], item["title"])
-    return head + "\n\n" + render(
-        sty, ans, {"sources": ["%s — %s" % (page["title"], page["url"])],
-                   "changes": []}, arabic, getattr(a, "format", None) or
-        "text")
+    collected = {"sources": ["%s. %s" % (page["title"], page["url"])],
+                 "changes": [], "trail": ["tawjih research deep %d" %
+                                          item["n"]]}
+    if not isinstance(ans, dict):
+        ans = {model_sections(sty)[0][0]: str(ans)}
+    text = head + "\n\n" + render(sty, ans, collected, arabic,
+                                   getattr(a, "format", None) or "text")
+    if getattr(a, "keep", False) and KEEP[0]:
+        nid = KEEP[0](st, item.get("topic") or item["title"], name, ans,
+                      collected, "research deep %d" % item["n"])
+        text += "\n\n%s %s: %s" % ("حُفظ" if arabic else "saved", nid,
+                                    item.get("topic") or item["title"])
+    return terminal(text)
 
 
 DEEP[0] = deep_research
+
+
+# ------------------------------------------------- Arabic in a terminal
+def terminal(text, rtl=None):
+    """Text for a terminal that does not lay out Arabic itself: each line
+    reshaped and put in display order (python-bidi and arabic-reshaper,
+    when the person installed them and asked: --rtl, or TAWJIH_RTL=1).
+    A terminal that lays Arabic out itself needs nothing: off by
+    default."""
+    import os
+    if rtl is None:
+        rtl = os.environ.get("TAWJIH_RTL") == "1"
+    if not rtl or not is_arabic(text):
+        return text
+    import importlib
+    try:
+        bidi = importlib.import_module("bidi.algorithm")
+    except Exception:
+        return text
+    try:
+        reshape = importlib.import_module("arabic_reshaper").reshape
+    except Exception:
+        reshape = (lambda t: t)
+    return "\n".join(bidi.get_display(reshape(line))
+                     for line in text.split("\n"))
 
 
 # ------------------------------------------------------------------ CLI

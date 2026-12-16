@@ -11,7 +11,7 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | Module | Owns |
 | --- | --- |
 | `optimize` | Evaluation and candidate optimization engine (no dependencies). |
-| `core` | Constants, the three-faced file model, examples, the `Store`, identity (`who`), `PRIVATE_TAGS` and `is_private`. |
+| `core` | Constants, the three-faced file model, examples, the `Store` (`new_node` may keep a given id; `id_taken`), identity (`who`), `PRIVATE_TAGS` and `is_private`. |
 | `providers` | Model providers, `call_model`, retries and breakers, the policy, redaction, structured replies (`format`, `response_format`). |
 | `tracing` | Traces of runs for Langfuse or OpenTelemetry. |
 | `engine` | Running code faces (also sandboxed) and paths. |
@@ -43,7 +43,8 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | `reports` | `tawjih report`. |
 | `control` | `ctl` and `ps`. |
 | `plus` | Agent Zero Lite +: memory (kept, merged), profiles, snapshots, injection framing, query (hybrid), standing rules, catch-up, cleanup, `about`. |
-| `styles` | Answer styles (قوالب): the built-in ones and the project's own, `pick_style`, the reply schema per style, `collect` (sources and changes from the calls), `render` (text, md, json), `deep_research` (set into `research.DEEP`). |
+| `styles` | Answer styles (قوالب): the built-in ones and the project's own, `pick_style`, the reply schema per style, `collect` (sources and changes from the calls), `render` (text, md, json, Mermaid diagrams), `terminal` (Arabic for a terminal, optional python-bidi), `deep_research` (set into `research.DEEP`). |
+| `saved` | Saved answers (محفوظات): each its own id and topic, apart from the files; `export` (Pandoc for docx, odt, pdf), `bring` into a face (staged), `link` into the tree with the same id (`Store.new_node(nid=)`); sets `research.KEEP`. |
 | `study` | The study skills: analyze, laws, order, convert, examples, solve, expr; optional libraries through `lib()`. |
 | `assistant` | The assistant: `ALLOW`, `NEVER`, `RULES`, `check_args`, `run_tool`, the built-in loop (with compaction), the A0 Lite plugin. |
 | `cli` | The parser and `main()`. |

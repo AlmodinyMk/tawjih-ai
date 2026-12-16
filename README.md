@@ -177,6 +177,26 @@ an item:
 | Remove from the list | `research drop N` |
 | Your note on it | `research note N TEXT` |
 
+### Saved answers: `tawjih saved`
+
+An answer can be kept with **its own id** (such as `e1d13b`) and its
+**topic**, apart from the three-faced files: `assist --keep`, `/keep
+[TOPIC]` in a chat, or `research deep N --keep`. Later:
+
+| | Command |
+|---|---|
+| The saved answers | `saved` |
+| One, in its style | `saved show e1d13b` |
+| A file: .md .html .json, and with Pandoc .docx .odt .pdf (right to left for Arabic) | `saved export e1d13b answer.docx` |
+| Into a file's human or science face (staged) | `saved bring e1d13b --to 1.2 --side science` |
+| Into the tree: a file with a number and **the same id** (1.1.7 with e1d13b) | `saved link e1d13b --parent 1.1` |
+| Remove (yours only) | `saved rm e1d13b` |
+
+The references in an answer name what was really read: a Tawjih file by
+number and title, a page or paper by title and address. The research and
+lesson styles may hold a diagram (Mermaid). `--rtl` lays Arabic out for a
+terminal that does not (python-bidi and arabic-reshaper, if installed).
+
 ## Reading, writing, search and reasoning
 
 - **Replies in the expected shape.** When Tawjih asks a model for JSON (the

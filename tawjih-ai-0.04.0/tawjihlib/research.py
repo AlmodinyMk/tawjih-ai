@@ -494,6 +494,7 @@ def _save(st, ref, text, why):
 # tools on it: open, deep (a deeper look, in an answer style), bring (into
 # the library or a reading side), drop, note.
 DEEP = [None]   # set by tawjih.styles: (st, item, a, fetch, record) -> text
+KEEP = [None]   # set by tawjih.saved: keep an answer, give its id
 
 
 def _list_file(root):
@@ -766,10 +767,13 @@ def add_research_parser(sub):
     s.add_argument("--save", metavar="REF",
                    help="stage the result for REF's reading side")
     s.add_argument("--style", help="deep: the answer style (tawjih styles)")
+    s.add_argument("--keep", action="store_true",
+                   help="deep: save the answer with its own id (tawjih "
+                   "saved)")
     s.set_defaults(fn=cmd_research)
 
 
-__all__ = ["load_list", "show_items", "SEARCH_ENGINES", "PAPER_SOURCES", "RESEARCH_SCHEMA", "add_research_parser",
+__all__ = ["KEEP", "load_list", "show_items", "SEARCH_ENGINES", "PAPER_SOURCES", "RESEARCH_SCHEMA", "add_research_parser",
            "bibtex", "check_url", "cite", "cmd_research", "fetch", "guard",
            "html_text", "papers", "private_leak", "record", "reference",
            "require_web", "research_events", "research_records", "web"]
