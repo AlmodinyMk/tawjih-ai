@@ -17,6 +17,9 @@ What the assistant can do beyond Tawjih 0.20.0:
 - **Know where a request sits** (`sci`): its stage (framing, grounding,
   doing), the disciplines and branches it touches among 357 with fixed
   numbers, their links, and the style that fits; you correct it.
+- **Control and development** (`track`): a layer apart from the stages:
+  status, indicators, gates, approved changes, proposed improvements;
+  its report written by Tawjih, not the model.
 - **Keep answers** (`saved`) with their own id and topic, export them
   (Word and PDF with Pandoc), and bring them into a file's face or into the
   tree.
@@ -34,7 +37,7 @@ are used when you install them.
 
 ## Contents
 
-[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Saved answers](#saved-answers-tawjih-saved) · [Where a request sits](#where-a-request-sits-tawjih-sci) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
+[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Saved answers](#saved-answers-tawjih-saved) · [Where a request sits](#where-a-request-sits-tawjih-sci) · [Control](#control-and-development-tawjih-track) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
 
 ## Who made it
 
@@ -298,6 +301,27 @@ Then comes what the stage needs and they do not name. Stage 1 needs a
 mandatory requirement, stage 2 a concept or fundamental, stage 3 an item
 or rule, for example "Not covered: mandatory requirements". The record and
 a saved answer keep them.
+
+### Control and development: `tawjih track`
+
+A layer apart from the three stages that works on them. For a placed
+request (its id, such as `r-3f9a1c`) and its elements it keeps:
+
+| | What | Command |
+|---|---|---|
+| Status | each element: planned, active, done, blocked, dropped | `track r-3f9a1c --status E2=done` |
+| Indicators | target, actual, unit; **Tawjih works out the deviation** | `track r-3f9a1c --indicator "charging time" --target 4 --actual 5 --unit h` |
+| Gates | a criterion guarding a stage: **while it has not passed, no element of a later stage may become active or done** | `track r-3f9a1c --gate "design review" --criterion "requirements approved" --stage 1 --result pass` |
+| Changes | to an element, with why; applied only when you approve, as a new version (the old one stays in its history) | `track r-3f9a1c --change E3 --what "..." --why "..."`, then `--decide C1 approve` |
+| Development | improvements Tawjih proposes by fixed rules: a gate that failed, a deviation over 10%, a blocked element (or its alternative), what the stage needs and is missing. One you accept becomes a new request linked to this one | `track r-3f9a1c --improve accept D1a29` |
+
+`tawjih track r-3f9a1c` shows the report (`--lang en`, `--format md`,
+`--json`). **The report is written by Tawjih from the records, not by the
+model**, so no model can make up progress or a gate's result. Nothing
+measured is said as such. When a message names a request ("what is the
+state of r-3f9a1c?"), the built-in assistant shows its report first and
+comments on it in your chosen style. Only you change this layer; the
+assistant reads it.
 
 ## Reading, writing, search and reasoning
 

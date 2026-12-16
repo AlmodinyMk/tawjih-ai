@@ -34,6 +34,9 @@
 - Where a request sits (`sci`) is a suggestion the person corrects. It
   never widens what the assistant may do, and the person's style choice
   always comes before the stage's.
+- The control and development layer (`track`) is independent of the
+  stages and works on them. A person changes it; the assistant only reads
+  its report, which Tawjih writes from the records.
 
 ## Work Guidance
 

@@ -243,6 +243,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `styles` | `قوالب` | the assistant's answer styles: structured, note, prose, research, report, steps, table, lesson, brief, and your own; list, show, default | list, show, default | — | `/styles` |
 | `saved` | `محفوظات` | saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm | list, show, export, bring, link, rm | list, show, bring, link | `/saved` |
 | `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry | — | `/sci` |
+| `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2296,6 +2297,35 @@ tawjih sci [{locate,parts,fix,registry}] [TEXT|ID ...] [options]
 | `--part ID` | fix: the right parts (numbers from the registry) |
 | `--stage N` | fix: the right stages (1, 2, 3) |
 | `--check` | registry: check it |
+
+</details>
+
+<details><summary><code>track</code> (متابعة): the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report</summary>
+
+```
+tawjih track RID [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `RID` | the request (r-xxxxxx) |
+| `--status E=STATUS` | planned, active, done, blocked, dropped |
+| `--indicator NAME` | — |
+| `--target TARGET` | — |
+| `--actual ACTUAL` | — |
+| `--unit UNIT` | — |
+| `--gate NAME` | — |
+| `--criterion CRITERION` | — |
+| `--stage STAGE` | the stage a gate guards (1, 2, 3) |
+| `--result RESULT` | pass, fail or pending |
+| `--change EID` | — |
+| `--what WHAT` | change: the element's new text |
+| `--why WHY` | change: why |
+| `--decide ('CID', 'approve\|reject')` | — |
+| `--improve ('accept\|dismiss', 'DID')` | — |
+| `--format {text,md}` | — |
+| `--lang {ar,en}` | — |
+| `--json` | — |
 
 </details>
 
