@@ -282,13 +282,27 @@ def default_style(root):
     return name if name in load_styles(root) else DEFAULT
 
 
-def pick_style(root, message, chosen=None):
-    """Which style this answer takes: the message's own words first, then
-    the one chosen for the conversation, then the project's default."""
+def pick_style_by(root, message, chosen=None, stage_style=None):
+    """Which style this answer takes, and why: the message's own words
+    first, then the one chosen for the conversation (both the person's),
+    then the project's default if the person set one, then the one that
+    fits the request's stage (sci), then structured."""
     styles = load_styles(root)
     if chosen and chosen not in styles:
         die("no style %s; there are: %s" % (chosen, ", ".join(styles)))
-    return find_style(root, message) or chosen or default_style(root)
+    asked = find_style(root, message)
+    if asked or chosen:
+        return asked or chosen, "person"
+    own = load_assist(root).get("style")
+    if own in styles:
+        return own, "project"
+    if stage_style in styles:
+        return stage_style, "stage"
+    return DEFAULT, "default"
+
+
+def pick_style(root, message, chosen=None, stage_style=None):
+    return pick_style_by(root, message, chosen, stage_style)[0]
 
 
 # ------------------------------------------------------- what the model gets

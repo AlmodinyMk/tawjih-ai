@@ -48,7 +48,7 @@ packages = ["tawjihlib"]
 py-modules = ["tawjih"]
 
 [tool.setuptools.package-data]
-tawjihlib = ["SPEC.md"]
+tawjihlib = ["SPEC.md", "sci_registry.json"]
 
 [tool.setuptools.dynamic]
 version = { attr = "tawjihlib.core.__version__" }

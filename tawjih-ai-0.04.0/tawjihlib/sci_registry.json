@@ -1,0 +1,4840 @@
+{
+ "about": "The registry of the scientific and technical knowledge engine: sections, disciplines and branches with fixed numbers, their names in Arabic and English, the words that point to them, and the links between them. Numbers are never reused.",
+ "version": "1.0",
+ "sections": [
+  {
+   "id": "S1",
+   "ar": "العلوم الأساسية",
+   "en": "Fundamental Sciences",
+   "disciplines": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ]
+  },
+  {
+   "id": "S2",
+   "ar": "العلوم الهندسية",
+   "en": "Engineering Sciences",
+   "disciplines": [
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12"
+   ]
+  },
+  {
+   "id": "S3",
+   "ar": "علوم الحاسوب والبرمجيات",
+   "en": "Computer Science and Software",
+   "disciplines": [
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+   ]
+  },
+  {
+   "id": "S4",
+   "ar": "العلوم الحيوية والطبية",
+   "en": "Life and Medical Sciences",
+   "disciplines": [
+    "18",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "id": "S5",
+   "ar": "البحث العلمي والتطوير",
+   "en": "Scientific Research and Development",
+   "disciplines": [
+    "21",
+    "22",
+    "23",
+    "24",
+    "25"
+   ]
+  },
+  {
+   "id": "S6",
+   "ar": "هندسة الأنظمة والتكامل",
+   "en": "Systems Engineering and Integration",
+   "disciplines": [
+    "26",
+    "27",
+    "28",
+    "29"
+   ]
+  },
+  {
+   "id": "S7",
+   "ar": "إدارة المشاريع العلمية والتقنية",
+   "en": "Scientific and Technical Project Management",
+   "disciplines": [
+    "30",
+    "31",
+    "32",
+    "33",
+    "34"
+   ]
+  },
+  {
+   "id": "S8",
+   "ar": "الجودة والاعتمادية والسلامة",
+   "en": "Quality, Reliability and Safety",
+   "disciplines": [
+    "35",
+    "36",
+    "37"
+   ]
+  },
+  {
+   "id": "S9",
+   "ar": "الاقتصاد والجدوى التقنية",
+   "en": "Economics and Technical Feasibility",
+   "disciplines": [
+    "38",
+    "39",
+    "40"
+   ]
+  }
+ ],
+ "parts": {
+  "01": {
+   "ar": "الرياضيات",
+   "en": "Mathematics",
+   "section": "S1",
+   "keywords": [
+    "رياضيات",
+    "رياضية",
+    "math",
+    "mathematics",
+    "مبرهنة",
+    "برهان رياضي",
+    "theorem"
+   ]
+  },
+  "01.01": {
+   "ar": "الجبر",
+   "en": "Algebra",
+   "parent": "01",
+   "keywords": [
+    "جبر",
+    "جبري",
+    "مصفوفة",
+    "مصفوفات",
+    "matrix",
+    "matrices",
+    "linear algebra",
+    "جبر خطي",
+    "كثيرات الحدود",
+    "polynomial"
+   ]
+  },
+  "01.02": {
+   "ar": "الهندسة الرياضية",
+   "en": "Geometry",
+   "parent": "01",
+   "keywords": [
+    "geometry",
+    "هندسة إقليدية",
+    "مثلث",
+    "مثلثات",
+    "triangle",
+    "زوايا",
+    "angles"
+   ]
+  },
+  "01.03": {
+   "ar": "التفاضل والتكامل",
+   "en": "Calculus",
+   "parent": "01",
+   "keywords": [
+    "calculus",
+    "تفاضل",
+    "تكامل",
+    "اشتقاق",
+    "مشتقة",
+    "integral",
+    "derivative",
+    "integration",
+    "تكامل بالتجزئة",
+    "نهايات",
+    "limits"
+   ]
+  },
+  "01.04": {
+   "ar": "المعادلات التفاضلية",
+   "en": "Differential Equations",
+   "parent": "01",
+   "keywords": [
+    "معادلة تفاضلية",
+    "differential equation",
+    "differential equations",
+    "ode",
+    "pde"
+   ]
+  },
+  "01.05": {
+   "ar": "الرياضيات المتقطعة",
+   "en": "Discrete Mathematics",
+   "parent": "01",
+   "keywords": [
+    "discrete math",
+    "رسم بياني",
+    "graph theory",
+    "نظرية البيان",
+    "توافيق",
+    "combinatorics"
+   ]
+  },
+  "01.06": {
+   "ar": "نظرية الأعداد",
+   "en": "Number Theory",
+   "parent": "01",
+   "keywords": [
+    "number theory",
+    "أعداد أولية",
+    "عدد أولي",
+    "prime numbers",
+    "prime number",
+    "قاسم مشترك"
+   ]
+  },
+  "01.07": {
+   "ar": "نظرية المجموعات",
+   "en": "Set Theory",
+   "parent": "01",
+   "keywords": [
+    "set theory",
+    "مجموعات",
+    "sets"
+   ]
+  },
+  "01.08": {
+   "ar": "المنطق الرياضي",
+   "en": "Mathematical Logic",
+   "parent": "01",
+   "keywords": [
+    "mathematical logic",
+    "منطق رياضي",
+    "predicate logic",
+    "جبر بولي",
+    "boolean algebra"
+   ]
+  },
+  "01.09": {
+   "ar": "الاحتمالات والإحصاء",
+   "en": "Probability and Statistics",
+   "parent": "01",
+   "keywords": [
+    "احتمال",
+    "احتمالات",
+    "إحصاء",
+    "إحصائي",
+    "probability",
+    "statistics",
+    "توزيع طبيعي",
+    "normal distribution",
+    "متوسط",
+    "انحراف معياري",
+    "standard deviation",
+    "variance"
+   ]
+  },
+  "01.10": {
+   "ar": "التحليل العددي",
+   "en": "Numerical Analysis",
+   "parent": "01",
+   "keywords": [
+    "numerical analysis",
+    "طرق عددية",
+    "numerical methods",
+    "نيوتن رافسون",
+    "newton raphson"
+   ]
+  },
+  "01.11": {
+   "ar": "التحسين الرياضي",
+   "en": "Mathematical Optimization",
+   "parent": "01",
+   "keywords": [
+    "optimization",
+    "تحسين رياضي",
+    "برمجة خطية",
+    "linear programming",
+    "gradient descent",
+    "انحدار التدرج",
+    "convex"
+   ]
+  },
+  "02": {
+   "ar": "الفيزياء",
+   "en": "Physics",
+   "section": "S1",
+   "keywords": [
+    "فيزياء",
+    "فيزيائي",
+    "فيزيائية",
+    "physics",
+    "relativity",
+    "نسبية",
+    "النظرية النسبية",
+    "أينشتاين",
+    "einstein"
+   ]
+  },
+  "02.01": {
+   "ar": "الميكانيكا الكلاسيكية",
+   "en": "Classical Mechanics",
+   "parent": "02",
+   "keywords": [
+    "classical mechanics",
+    "قوانين نيوتن",
+    "قانون نيوتن",
+    "newton's laws",
+    "newton",
+    "نيوتن",
+    "حركة",
+    "motion",
+    "قوة",
+    "force",
+    "كتلة",
+    "mass",
+    "تسارع",
+    "acceleration",
+    "سرعة",
+    "velocity"
+   ]
+  },
+  "02.02": {
+   "ar": "الديناميكا",
+   "en": "Dynamics",
+   "parent": "02",
+   "keywords": [
+    "dynamics",
+    "ديناميكا",
+    "زخم",
+    "momentum",
+    "عزم"
+   ]
+  },
+  "02.03": {
+   "ar": "الكهرباء والمغناطيسية",
+   "en": "Electricity and Magnetism",
+   "parent": "02",
+   "keywords": [
+    "electromagnetism",
+    "كهرومغناطيسية",
+    "مجال مغناطيسي",
+    "magnetic field",
+    "مجال كهربائي",
+    "electric field",
+    "شحنة كهربائية",
+    "charge",
+    "ماكسويل",
+    "maxwell",
+    "حث كهرومغناطيسي"
+   ]
+  },
+  "02.04": {
+   "ar": "الديناميكا الحرارية",
+   "en": "Thermodynamics",
+   "parent": "02",
+   "keywords": [
+    "thermodynamics",
+    "ديناميكا حرارية",
+    "حرارة",
+    "heat",
+    "إنتروبيا",
+    "entropy",
+    "القانون الأول للديناميكا",
+    "درجة الحرارة",
+    "temperature"
+   ]
+  },
+  "02.05": {
+   "ar": "البصريات",
+   "en": "Optics",
+   "parent": "02",
+   "keywords": [
+    "optics",
+    "بصريات",
+    "ضوء",
+    "light",
+    "عدسة",
+    "عدسات",
+    "lens",
+    "انكسار",
+    "refraction",
+    "ليزر",
+    "laser",
+    "ألياف بصرية",
+    "optical fiber",
+    "fiber optics"
+   ]
+  },
+  "02.06": {
+   "ar": "فيزياء الكم",
+   "en": "Quantum Physics",
+   "parent": "02",
+   "keywords": [
+    "quantum",
+    "كمومية",
+    "كمومي",
+    "ميكانيكا الكم",
+    "quantum mechanics",
+    "فوتون",
+    "photon"
+   ]
+  },
+  "02.07": {
+   "ar": "الفيزياء النووية",
+   "en": "Nuclear Physics",
+   "parent": "02",
+   "keywords": [
+    "nuclear",
+    "نووي",
+    "نووية",
+    "انشطار",
+    "fission",
+    "اندماج نووي",
+    "fusion",
+    "إشعاع",
+    "radiation",
+    "نواة"
+   ]
+  },
+  "02.08": {
+   "ar": "فيزياء المواد",
+   "en": "Materials Physics",
+   "parent": "02",
+   "keywords": [
+    "materials physics",
+    "solid state",
+    "الحالة الصلبة",
+    "فيزياء الحالة الصلبة"
+   ]
+  },
+  "02.09": {
+   "ar": "ميكانيكا الموائع",
+   "en": "Fluid Mechanics",
+   "parent": "02",
+   "keywords": [
+    "fluid mechanics",
+    "موائع",
+    "سوائل",
+    "fluid",
+    "fluids",
+    "برنولي",
+    "bernoulli",
+    "لزوجة",
+    "viscosity"
+   ]
+  },
+  "02.10": {
+   "ar": "الموجات والاهتزازات",
+   "en": "Waves and Oscillations",
+   "parent": "02",
+   "keywords": [
+    "موجة",
+    "موجات",
+    "wave",
+    "waves",
+    "اهتزاز",
+    "اهتزازات",
+    "oscillation",
+    "رنين",
+    "resonance",
+    "صوت",
+    "sound"
+   ]
+  },
+  "03": {
+   "ar": "الكيمياء",
+   "en": "Chemistry",
+   "section": "S1",
+   "keywords": [
+    "كيمياء",
+    "كيميائي",
+    "كيميائية",
+    "chemistry",
+    "chemical",
+    "تفاعل كيميائي",
+    "chemical reaction",
+    "عنصر كيميائي",
+    "جزيء",
+    "molecule"
+   ]
+  },
+  "03.01": {
+   "ar": "الكيمياء العامة",
+   "en": "General Chemistry",
+   "parent": "03",
+   "keywords": [
+    "general chemistry",
+    "ذرة",
+    "atom",
+    "جدول دوري",
+    "periodic table",
+    "رابطة",
+    "روابط",
+    "bond",
+    "bonds",
+    "تساهمية",
+    "covalent",
+    "أيونية",
+    "ionic"
+   ]
+  },
+  "03.02": {
+   "ar": "الكيمياء العضوية",
+   "en": "Organic Chemistry",
+   "parent": "03",
+   "keywords": [
+    "organic chemistry",
+    "عضوية",
+    "organic",
+    "هيدروكربون",
+    "hydrocarbon",
+    "كربون"
+   ]
+  },
+  "03.03": {
+   "ar": "الكيمياء غير العضوية",
+   "en": "Inorganic Chemistry",
+   "parent": "03",
+   "keywords": [
+    "inorganic chemistry",
+    "غير العضوية",
+    "inorganic",
+    "فلزات",
+    "metals"
+   ]
+  },
+  "03.04": {
+   "ar": "الكيمياء الفيزيائية",
+   "en": "Physical Chemistry",
+   "parent": "03",
+   "keywords": [
+    "physical chemistry",
+    "حركية كيميائية",
+    "kinetics",
+    "اتزان كيميائي",
+    "equilibrium"
+   ]
+  },
+  "03.05": {
+   "ar": "الكيمياء التحليلية",
+   "en": "Analytical Chemistry",
+   "parent": "03",
+   "keywords": [
+    "analytical chemistry",
+    "معايرة كيميائية",
+    "titration",
+    "كروماتوغرافيا",
+    "chromatography",
+    "طيف",
+    "spectroscopy"
+   ]
+  },
+  "03.06": {
+   "ar": "الكيمياء الكهربائية",
+   "en": "Electrochemistry",
+   "parent": "03",
+   "keywords": [
+    "electrochemistry",
+    "أكسدة",
+    "اختزال",
+    "oxidation",
+    "reduction",
+    "redox",
+    "بطارية",
+    "battery",
+    "خلية جلفانية"
+   ]
+  },
+  "03.07": {
+   "ar": "كيمياء المواد",
+   "en": "Materials Chemistry",
+   "parent": "03",
+   "keywords": [
+    "materials chemistry",
+    "بوليمر",
+    "polymer",
+    "polymers"
+   ]
+  },
+  "03.08": {
+   "ar": "الكيمياء الصناعية",
+   "en": "Industrial Chemistry",
+   "parent": "03",
+   "keywords": [
+    "industrial chemistry",
+    "بتروكيماويات",
+    "petrochemicals"
+   ]
+  },
+  "03.09": {
+   "ar": "الكيمياء الحيوية",
+   "en": "Biochemistry",
+   "parent": "03",
+   "keywords": [
+    "biochemistry",
+    "إنزيم",
+    "إنزيمات",
+    "enzyme",
+    "بروتين",
+    "protein"
+   ]
+  },
+  "04": {
+   "ar": "علوم الأرض والبيئة",
+   "en": "Earth and Environmental Sciences",
+   "section": "S1",
+   "keywords": [
+    "earth science",
+    "environment",
+    "environmental",
+    "بيئة",
+    "بيئي"
+   ]
+  },
+  "04.01": {
+   "ar": "الجيولوجيا",
+   "en": "Geology",
+   "parent": "04",
+   "keywords": [
+    "geology",
+    "جيولوجيا",
+    "صخور",
+    "صخرية",
+    "rocks",
+    "rock",
+    "رسوبية",
+    "sedimentary",
+    "زلزال",
+    "زلازل",
+    "earthquake",
+    "earthquakes",
+    "بركان",
+    "volcano"
+   ]
+  },
+  "04.02": {
+   "ar": "الجيوفيزياء",
+   "en": "Geophysics",
+   "parent": "04",
+   "keywords": [
+    "geophysics",
+    "جيوفيزياء",
+    "سيزمي",
+    "seismic"
+   ]
+  },
+  "04.03": {
+   "ar": "علم المعادن",
+   "en": "Mineralogy",
+   "parent": "04",
+   "keywords": [
+    "mineralogy",
+    "معادن",
+    "minerals",
+    "بلورات",
+    "crystals"
+   ]
+  },
+  "04.04": {
+   "ar": "علوم المحيطات",
+   "en": "Oceanography",
+   "parent": "04",
+   "keywords": [
+    "oceanography",
+    "محيط",
+    "محيطات",
+    "ocean",
+    "oceans",
+    "بحار"
+   ]
+  },
+  "04.05": {
+   "ar": "علوم الغلاف الجوي",
+   "en": "Atmospheric Sciences",
+   "parent": "04",
+   "keywords": [
+    "atmosphere",
+    "atmospheric",
+    "غلاف جوي",
+    "طقس",
+    "weather",
+    "أرصاد"
+   ]
+  },
+  "04.06": {
+   "ar": "المناخ",
+   "en": "Climate",
+   "parent": "04",
+   "keywords": [
+    "climate",
+    "مناخ",
+    "مناخية",
+    "احتباس حراري",
+    "الاحتباس الحراري",
+    "global warming",
+    "تغير المناخ",
+    "climate change"
+   ]
+  },
+  "04.07": {
+   "ar": "الهيدرولوجيا",
+   "en": "Hydrology",
+   "parent": "04",
+   "keywords": [
+    "hydrology",
+    "هيدرولوجيا",
+    "مياه جوفية",
+    "groundwater",
+    "أمطار"
+   ]
+  },
+  "04.08": {
+   "ar": "علوم البيئة",
+   "en": "Environmental Science",
+   "parent": "04",
+   "keywords": [
+    "environmental science",
+    "تلوث",
+    "pollution",
+    "استدامة",
+    "sustainability"
+   ]
+  },
+  "04.09": {
+   "ar": "الطاقة والموارد الطبيعية",
+   "en": "Energy and Natural Resources",
+   "parent": "04",
+   "keywords": [
+    "energy",
+    "طاقة",
+    "طاقة شمسية",
+    "solar energy",
+    "شمسية",
+    "شمسي",
+    "solar",
+    "طاقة متجددة",
+    "renewable",
+    "renewable energy",
+    "رياح",
+    "wind",
+    "نفط",
+    "oil",
+    "موارد طبيعية"
+   ]
+  },
+  "05": {
+   "ar": "الهندسة الميكانيكية",
+   "en": "Mechanical Engineering",
+   "section": "S2",
+   "keywords": [
+    "mechanical engineering",
+    "ميكانيكية",
+    "ميكانيكي",
+    "mechanical",
+    "آلة",
+    "آلات",
+    "machine"
+   ]
+  },
+  "05.01": {
+   "ar": "الميكانيكا الهندسية",
+   "en": "Engineering Mechanics",
+   "parent": "05",
+   "keywords": [
+    "engineering mechanics",
+    "إجهاد",
+    "stress",
+    "انفعال",
+    "strain"
+   ]
+  },
+  "05.02": {
+   "ar": "الديناميكا والاستاتيكا",
+   "en": "Dynamics and Statics",
+   "parent": "05",
+   "keywords": [
+    "statics",
+    "استاتيكا",
+    "اتزان",
+    "حمل",
+    "loads"
+   ]
+  },
+  "05.03": {
+   "ar": "تصميم الآلات",
+   "en": "Machine Design",
+   "parent": "05",
+   "keywords": [
+    "machine design",
+    "تروس",
+    "gears",
+    "عمود دوران",
+    "shaft",
+    "محامل",
+    "bearings"
+   ]
+  },
+  "05.04": {
+   "ar": "علم المواد",
+   "en": "Materials Science",
+   "parent": "05",
+   "keywords": [
+    "materials science",
+    "مواد هندسية",
+    "سبائك",
+    "alloys",
+    "صلابة",
+    "hardness"
+   ]
+  },
+  "05.05": {
+   "ar": "انتقال الحرارة",
+   "en": "Heat Transfer",
+   "parent": "05",
+   "keywords": [
+    "heat transfer",
+    "انتقال الحرارة",
+    "توصيل حراري",
+    "conduction",
+    "حمل حراري",
+    "بالحمل",
+    "convection",
+    "إشعاع حراري",
+    "مبادل حراري",
+    "heat exchanger"
+   ]
+  },
+  "05.06": {
+   "ar": "ميكانيكا الموائع",
+   "en": "Fluid Mechanics",
+   "parent": "05",
+   "keywords": [
+    "fluid mechanics",
+    "مضخة",
+    "مضخات",
+    "pump",
+    "pumps",
+    "أنابيب",
+    "pipes"
+   ]
+  },
+  "05.07": {
+   "ar": "أنظمة الحركة",
+   "en": "Motion Systems",
+   "parent": "05",
+   "keywords": [
+    "motion systems",
+    "نقل الحركة",
+    "mechanisms",
+    "آليات"
+   ]
+  },
+  "05.08": {
+   "ar": "المحركات والمولدات",
+   "en": "Engines and Generators",
+   "parent": "05",
+   "keywords": [
+    "engine",
+    "engines",
+    "محرك احتراق",
+    "internal combustion",
+    "توربين",
+    "turbine"
+   ]
+  },
+  "05.09": {
+   "ar": "الاهتزازات والتحليل الميكانيكي",
+   "en": "Vibrations and Mechanical Analysis",
+   "parent": "05",
+   "keywords": [
+    "mechanical vibration",
+    "اهتزازات ميكانيكية"
+   ]
+  },
+  "05.10": {
+   "ar": "التصنيع والإنتاج الهندسي",
+   "en": "Manufacturing and Production Engineering",
+   "parent": "05",
+   "keywords": [
+    "manufacturing",
+    "تصنيع",
+    "cnc",
+    "خراطة",
+    "لحام",
+    "welding",
+    "طباعة ثلاثية الأبعاد",
+    "3d printing"
+   ]
+  },
+  "06": {
+   "ar": "الهندسة الكهربائية",
+   "en": "Electrical Engineering",
+   "section": "S2",
+   "keywords": [
+    "electrical engineering",
+    "كهربائية",
+    "كهربائي",
+    "كهرباء",
+    "electrical",
+    "electric",
+    "electricity"
+   ]
+  },
+  "06.01": {
+   "ar": "الدوائر الكهربائية",
+   "en": "Electric Circuits",
+   "parent": "06",
+   "keywords": [
+    "circuit",
+    "circuits",
+    "دائرة كهربائية",
+    "دوائر",
+    "دائرة",
+    "أوم",
+    "ohm",
+    "ohm's",
+    "مقاومة",
+    "resistance",
+    "resistor",
+    "جهد",
+    "voltage",
+    "كيرشوف",
+    "kirchhoff"
+   ]
+  },
+  "06.02": {
+   "ar": "التيار المتردد والمستمر",
+   "en": "AC and DC Current",
+   "parent": "06",
+   "keywords": [
+    "تيار",
+    "current",
+    "تيار متردد",
+    "تيار مستمر",
+    "ac",
+    "dc",
+    "alternating current",
+    "direct current"
+   ]
+  },
+  "06.03": {
+   "ar": "تحليل القدرة والطاقة",
+   "en": "Power and Energy Analysis",
+   "parent": "06",
+   "keywords": [
+    "power analysis",
+    "قدرة كهربائية",
+    "power factor",
+    "معامل القدرة",
+    "واط",
+    "watt",
+    "kw",
+    "kwh"
+   ]
+  },
+  "06.04": {
+   "ar": "المحركات الكهربائية",
+   "en": "Electric Motors",
+   "parent": "06",
+   "keywords": [
+    "electric motor",
+    "electric motors",
+    "محرك كهربائي",
+    "محركات كهربائية",
+    "motor",
+    "motors"
+   ]
+  },
+  "06.05": {
+   "ar": "المولدات",
+   "en": "Generators",
+   "parent": "06",
+   "keywords": [
+    "generator",
+    "generators",
+    "مولد",
+    "مولد كهربائي"
+   ]
+  },
+  "06.06": {
+   "ar": "المحولات",
+   "en": "Transformers",
+   "parent": "06",
+   "keywords": [
+    "transformer",
+    "transformers",
+    "محول",
+    "محولات",
+    "محول كهربائي"
+   ]
+  },
+  "06.07": {
+   "ar": "أنظمة الطاقة",
+   "en": "Power Systems",
+   "parent": "06",
+   "keywords": [
+    "power systems",
+    "power grid",
+    "شبكة كهربائية",
+    "شبكة الكهرباء",
+    "شحن",
+    "charging",
+    "charging station",
+    "محطة شحن",
+    "سيارة كهربائية",
+    "electric car",
+    "electric vehicle",
+    "ev"
+   ]
+  },
+  "06.08": {
+   "ar": "الإلكترونيات",
+   "en": "Electronics",
+   "parent": "06",
+   "keywords": [
+    "electronics",
+    "إلكترونيات"
+   ]
+  },
+  "06.09": {
+   "ar": "أنظمة الحماية",
+   "en": "Protection Systems",
+   "parent": "06",
+   "keywords": [
+    "protection systems",
+    "قاطع",
+    "circuit breaker",
+    "فيوز",
+    "fuse",
+    "تأريض",
+    "grounding"
+   ]
+  },
+  "06.10": {
+   "ar": "القياس والتحكم الكهربائي",
+   "en": "Electrical Measurement and Control",
+   "parent": "06",
+   "keywords": [
+    "electrical measurement",
+    "ملتيميتر",
+    "multimeter"
+   ]
+  },
+  "07": {
+   "ar": "الهندسة الإلكترونية",
+   "en": "Electronics Engineering",
+   "section": "S2",
+   "keywords": [
+    "electronics engineering",
+    "إلكترونية",
+    "إلكتروني",
+    "electronic"
+   ]
+  },
+  "07.01": {
+   "ar": "أشباه الموصلات",
+   "en": "Semiconductors",
+   "parent": "07",
+   "keywords": [
+    "semiconductor",
+    "semiconductors",
+    "أشباه موصلات",
+    "شبه موصل",
+    "سيليكون",
+    "silicon",
+    "خلية شمسية",
+    "الخلية الشمسية",
+    "solar cell",
+    "solar cells",
+    "ألواح شمسية",
+    "solar panel",
+    "diode",
+    "دايود",
+    "صمام ثنائي",
+    "conductor",
+    "conductors",
+    "موصل",
+    "موصلات",
+    "موصلية"
+   ]
+  },
+  "07.02": {
+   "ar": "الدوائر التناظرية",
+   "en": "Analog Circuits",
+   "parent": "07",
+   "keywords": [
+    "analog",
+    "تناظرية",
+    "مضخم",
+    "amplifier",
+    "op amp"
+   ]
+  },
+  "07.03": {
+   "ar": "الدوائر الرقمية",
+   "en": "Digital Circuits",
+   "parent": "07",
+   "keywords": [
+    "digital circuits",
+    "دوائر رقمية",
+    "بوابات منطقية",
+    "logic gates",
+    "flip flop",
+    "fpga"
+   ]
+  },
+  "07.04": {
+   "ar": "الترانزستورات",
+   "en": "Transistors",
+   "parent": "07",
+   "keywords": [
+    "transistor",
+    "transistors",
+    "ترانزستور",
+    "ترانزستورات",
+    "mosfet"
+   ]
+  },
+  "07.05": {
+   "ar": "المعالجات الدقيقة",
+   "en": "Microprocessors",
+   "parent": "07",
+   "keywords": [
+    "microprocessor",
+    "microcontroller",
+    "متحكم دقيق",
+    "أردوينو",
+    "arduino"
+   ]
+  },
+  "07.06": {
+   "ar": "المستشعرات",
+   "en": "Sensors",
+   "parent": "07",
+   "keywords": [
+    "sensor",
+    "sensors",
+    "مستشعر",
+    "مستشعرات",
+    "حساس",
+    "حساسات",
+    "حساسية"
+   ]
+  },
+  "07.07": {
+   "ar": "أنظمة الإشارات",
+   "en": "Signal Systems",
+   "parent": "07",
+   "keywords": [
+    "signals",
+    "إشارات",
+    "إشارة"
+   ]
+  },
+  "07.08": {
+   "ar": "تصميم الدوائر المطبوعة",
+   "en": "Printed Circuit Design",
+   "parent": "07",
+   "keywords": [
+    "pcb",
+    "لوحة دوائر مطبوعة",
+    "printed circuit"
+   ]
+  },
+  "07.09": {
+   "ar": "إلكترونيات القدرة",
+   "en": "Power Electronics",
+   "parent": "07",
+   "keywords": [
+    "power electronics",
+    "إلكترونيات القدرة",
+    "محول تيار مستمر",
+    "dc-dc",
+    "inverter",
+    "عاكس",
+    "منظم جهد"
+   ]
+  },
+  "08": {
+   "ar": "هندسة الحاسوب",
+   "en": "Computer Engineering",
+   "section": "S2",
+   "keywords": [
+    "computer engineering",
+    "هندسة الحاسوب",
+    "عتاد",
+    "hardware"
+   ]
+  },
+  "08.01": {
+   "ar": "معمارية الحاسوب",
+   "en": "Computer Architecture",
+   "parent": "08",
+   "keywords": [
+    "computer architecture",
+    "معمارية الحاسوب",
+    "معمارية المعالج"
+   ]
+  },
+  "08.02": {
+   "ar": "المعالجات CPU",
+   "en": "Processors (CPU)",
+   "parent": "08",
+   "keywords": [
+    "cpu",
+    "processor",
+    "processors",
+    "معالج",
+    "معالجات"
+   ]
+  },
+  "08.03": {
+   "ar": "وحدات GPU",
+   "en": "GPUs",
+   "parent": "08",
+   "keywords": [
+    "gpu",
+    "gpus",
+    "cuda",
+    "بطاقة رسومية"
+   ]
+  },
+  "08.04": {
+   "ar": "الذاكرة RAM وVRAM",
+   "en": "Memory (RAM and VRAM)",
+   "parent": "08",
+   "keywords": [
+    "ram",
+    "vram",
+    "ذاكرة عشوائية",
+    "cache",
+    "ذاكرة مخبئية"
+   ]
+  },
+  "08.05": {
+   "ar": "أنظمة الإدخال والإخراج",
+   "en": "Input and Output Systems",
+   "parent": "08",
+   "keywords": [
+    "input output",
+    "i/o",
+    "usb"
+   ]
+  },
+  "08.06": {
+   "ar": "أنظمة التشغيل",
+   "en": "Operating Systems",
+   "parent": "08",
+   "keywords": [
+    "operating system"
+   ]
+  },
+  "08.07": {
+   "ar": "هندسة التعليمات",
+   "en": "Instruction Set Engineering",
+   "parent": "08",
+   "keywords": [
+    "instruction set",
+    "isa",
+    "risc-v",
+    "arm",
+    "x86",
+    "مجموعة التعليمات"
+   ]
+  },
+  "08.08": {
+   "ar": "المعالجات متعددة الأنوية",
+   "en": "Multi-core Processors",
+   "parent": "08",
+   "keywords": [
+    "multicore",
+    "multi-core",
+    "متعدد الأنوية",
+    "أنوية",
+    "cores"
+   ]
+  },
+  "08.09": {
+   "ar": "الأنظمة المدمجة",
+   "en": "Embedded Systems",
+   "parent": "08",
+   "keywords": [
+    "embedded",
+    "مدمجة",
+    "أنظمة مدمجة",
+    "firmware"
+   ]
+  },
+  "08.10": {
+   "ar": "هندسة الأداء والطاقة",
+   "en": "Performance and Power Engineering",
+   "parent": "08",
+   "keywords": [
+    "performance engineering",
+    "استهلاك الطاقة"
+   ]
+  },
+  "09": {
+   "ar": "هندسة التحكم والأتمتة",
+   "en": "Control and Automation Engineering",
+   "section": "S2",
+   "keywords": [
+    "control engineering",
+    "تحكم",
+    "control",
+    "automation",
+    "أتمتة"
+   ]
+  },
+  "09.01": {
+   "ar": "نظرية التحكم",
+   "en": "Control Theory",
+   "parent": "09",
+   "keywords": [
+    "control theory",
+    "نظرية التحكم",
+    "دالة نقل",
+    "transfer function"
+   ]
+  },
+  "09.02": {
+   "ar": "أنظمة التحكم المفتوحة والمغلقة",
+   "en": "Open and Closed Loop Control",
+   "parent": "09",
+   "keywords": [
+    "closed loop",
+    "open loop",
+    "حلقة مغلقة",
+    "حلقة مفتوحة"
+   ]
+  },
+  "09.03": {
+   "ar": "التغذية الراجعة",
+   "en": "Feedback",
+   "parent": "09",
+   "keywords": [
+    "feedback",
+    "تغذية راجعة",
+    "التغذية الراجعة",
+    "pid"
+   ]
+  },
+  "09.04": {
+   "ar": "الاستقرار",
+   "en": "Stability",
+   "parent": "09",
+   "keywords": [
+    "stability",
+    "استقرار"
+   ]
+  },
+  "09.05": {
+   "ar": "التحكم التكيفي",
+   "en": "Adaptive Control",
+   "parent": "09",
+   "keywords": [
+    "adaptive control",
+    "تحكم تكيفي"
+   ]
+  },
+  "09.06": {
+   "ar": "التحكم الرقمي",
+   "en": "Digital Control",
+   "parent": "09",
+   "keywords": [
+    "digital control",
+    "plc"
+   ]
+  },
+  "09.07": {
+   "ar": "الروبوتات",
+   "en": "Robotics",
+   "parent": "09",
+   "keywords": [
+    "robot",
+    "robots",
+    "robotics",
+    "روبوت",
+    "روبوتات",
+    "ذراع آلية"
+   ]
+  },
+  "09.08": {
+   "ar": "الأتمتة الصناعية",
+   "en": "Industrial Automation",
+   "parent": "09",
+   "keywords": [
+    "industrial automation",
+    "scada",
+    "خط إنتاج آلي"
+   ]
+  },
+  "09.09": {
+   "ar": "أنظمة الاستشعار",
+   "en": "Sensing Systems",
+   "parent": "09",
+   "keywords": [
+    "sensing systems",
+    "شبكة حساسات"
+   ]
+  },
+  "09.10": {
+   "ar": "أنظمة التشغيل الذكية",
+   "en": "Smart Operating Systems",
+   "parent": "09",
+   "keywords": [
+    "smart systems",
+    "ذكي",
+    "ذكية",
+    "smart",
+    "ري ذكي",
+    "smart irrigation"
+   ]
+  },
+  "10": {
+   "ar": "الهندسة المدنية والمعمارية",
+   "en": "Civil and Architectural Engineering",
+   "section": "S2",
+   "keywords": [
+    "civil engineering",
+    "مدنية",
+    "civil",
+    "إنشائي"
+   ]
+  },
+  "10.01": {
+   "ar": "هندسة الإنشاءات",
+   "en": "Structural Engineering",
+   "parent": "10",
+   "keywords": [
+    "structural engineering",
+    "إنشاءات",
+    "خرسانة",
+    "concrete",
+    "جسر",
+    "جسور",
+    "bridge"
+   ]
+  },
+  "10.02": {
+   "ar": "ميكانيكا التربة",
+   "en": "Soil Mechanics",
+   "parent": "10",
+   "keywords": [
+    "soil mechanics",
+    "تربة",
+    "soil",
+    "أساسات"
+   ]
+  },
+  "10.03": {
+   "ar": "هندسة الطرق",
+   "en": "Road Engineering",
+   "parent": "10",
+   "keywords": [
+    "roads",
+    "طرق سريعة",
+    "رصف",
+    "asphalt"
+   ]
+  },
+  "10.04": {
+   "ar": "هندسة المياه",
+   "en": "Water Engineering",
+   "parent": "10",
+   "keywords": [
+    "water engineering",
+    "تحلية",
+    "تحلية مياه",
+    "desalination",
+    "صرف صحي",
+    "محطة مياه"
+   ]
+  },
+  "10.05": {
+   "ar": "هندسة المباني",
+   "en": "Building Engineering",
+   "parent": "10",
+   "keywords": [
+    "buildings",
+    "مبنى",
+    "مباني",
+    "building"
+   ]
+  },
+  "10.06": {
+   "ar": "هندسة المواد الإنشائية",
+   "en": "Structural Materials Engineering",
+   "parent": "10",
+   "keywords": [
+    "construction materials",
+    "إسمنت",
+    "cement",
+    "حديد تسليح"
+   ]
+  },
+  "10.07": {
+   "ar": "التصميم المعماري",
+   "en": "Architectural Design",
+   "parent": "10",
+   "keywords": [
+    "architecture design",
+    "معماري",
+    "معمارية المبنى",
+    "architect"
+   ]
+  },
+  "10.08": {
+   "ar": "نمذجة معلومات البناء",
+   "en": "Building Information Modeling",
+   "parent": "10",
+   "keywords": [
+    "bim"
+   ]
+  },
+  "11": {
+   "ar": "هندسة الطيران والفضاء",
+   "en": "Aerospace Engineering",
+   "section": "S2",
+   "keywords": [
+    "aerospace",
+    "طيران",
+    "فضاء",
+    "طائرة",
+    "طائرات",
+    "aircraft",
+    "airplane"
+   ]
+  },
+  "11.01": {
+   "ar": "الديناميكا الهوائية",
+   "en": "Aerodynamics",
+   "parent": "11",
+   "keywords": [
+    "aerodynamics",
+    "ديناميكا هوائية",
+    "رفع",
+    "lift",
+    "سحب هوائي",
+    "drag",
+    "ترتفع"
+   ]
+  },
+  "11.02": {
+   "ar": "ميكانيكا الطيران",
+   "en": "Flight Mechanics",
+   "parent": "11",
+   "keywords": [
+    "flight mechanics",
+    "طيران الطائرة",
+    "flight"
+   ]
+  },
+  "11.03": {
+   "ar": "أنظمة الدفع",
+   "en": "Propulsion Systems",
+   "parent": "11",
+   "keywords": [
+    "propulsion",
+    "دفع",
+    "thrust",
+    "محرك نفاث",
+    "jet engine",
+    "jet",
+    "صاروخ",
+    "rocket"
+   ]
+  },
+  "11.04": {
+   "ar": "هياكل الطائرات",
+   "en": "Aircraft Structures",
+   "parent": "11",
+   "keywords": [
+    "airframe",
+    "هيكل الطائرة"
+   ]
+  },
+  "11.05": {
+   "ar": "أنظمة الملاحة",
+   "en": "Navigation Systems",
+   "parent": "11",
+   "keywords": [
+    "navigation",
+    "ملاحة",
+    "gps"
+   ]
+  },
+  "11.06": {
+   "ar": "التحكم بالطيران",
+   "en": "Flight Control",
+   "parent": "11",
+   "keywords": [
+    "flight control",
+    "autopilot",
+    "طيار آلي"
+   ]
+  },
+  "11.07": {
+   "ar": "هندسة الفضاء والأقمار الصناعية",
+   "en": "Space and Satellite Engineering",
+   "parent": "11",
+   "keywords": [
+    "satellite",
+    "satellites",
+    "قمر صناعي",
+    "أقمار صناعية",
+    "مدار",
+    "orbit"
+   ]
+  },
+  "12": {
+   "ar": "الهندسة الصناعية والنظم",
+   "en": "Industrial and Systems Engineering",
+   "section": "S2",
+   "keywords": [
+    "industrial engineering",
+    "صناعية",
+    "industrial",
+    "مصنع",
+    "مصانع",
+    "factory"
+   ]
+  },
+  "12.01": {
+   "ar": "بحوث العمليات",
+   "en": "Operations Research",
+   "parent": "12",
+   "keywords": [
+    "operations research",
+    "بحوث العمليات",
+    "جدولة",
+    "scheduling"
+   ]
+  },
+  "12.02": {
+   "ar": "تحسين العمليات",
+   "en": "Process Improvement",
+   "parent": "12",
+   "keywords": [
+    "process improvement",
+    "تحسين العمليات",
+    "كفاءة",
+    "efficiency"
+   ]
+  },
+  "12.03": {
+   "ar": "تخطيط الموارد",
+   "en": "Resource Planning",
+   "parent": "12",
+   "keywords": [
+    "resource planning",
+    "erp",
+    "تخطيط الموارد"
+   ]
+  },
+  "12.04": {
+   "ar": "تحليل الأنظمة",
+   "en": "Systems Analysis",
+   "parent": "12",
+   "keywords": [
+    "systems analysis"
+   ]
+  },
+  "12.05": {
+   "ar": "إدارة الجودة",
+   "en": "Quality Management",
+   "parent": "12",
+   "keywords": [
+    "quality management"
+   ]
+  },
+  "12.06": {
+   "ar": "هندسة الإنتاج",
+   "en": "Production Engineering",
+   "parent": "12",
+   "keywords": [
+    "production",
+    "إنتاج",
+    "خط الإنتاج",
+    "خط إنتاج",
+    "production line"
+   ]
+  },
+  "12.07": {
+   "ar": "سلاسل الإمداد",
+   "en": "Supply Chains",
+   "parent": "12",
+   "keywords": [
+    "supply chain",
+    "سلسلة الإمداد",
+    "سلاسل الإمداد",
+    "سلسلة إمداد",
+    "لوجستيات",
+    "logistics",
+    "مخزون",
+    "inventory"
+   ]
+  },
+  "12.08": {
+   "ar": "المحاكاة الصناعية",
+   "en": "Industrial Simulation",
+   "parent": "12",
+   "keywords": [
+    "industrial simulation",
+    "محاكاة صناعية"
+   ]
+  },
+  "12.09": {
+   "ar": "الاعتمادية والصيانة",
+   "en": "Reliability and Maintenance",
+   "parent": "12",
+   "keywords": [
+    "maintenance",
+    "صيانة"
+   ]
+  },
+  "13": {
+   "ar": "علوم الحاسوب",
+   "en": "Computer Science",
+   "section": "S3",
+   "keywords": [
+    "computer science",
+    "علوم الحاسوب",
+    "حاسوب",
+    "حاسب",
+    "كمبيوتر",
+    "computer"
+   ]
+  },
+  "13.01": {
+   "ar": "الخوارزميات",
+   "en": "Algorithms",
+   "parent": "13",
+   "keywords": [
+    "algorithm",
+    "algorithms",
+    "خوارزمية",
+    "خوارزميات",
+    "sorting",
+    "فرز",
+    "ترتيب",
+    "تعقيد زمني",
+    "complexity"
+   ]
+  },
+  "13.02": {
+   "ar": "هياكل البيانات",
+   "en": "Data Structures",
+   "parent": "13",
+   "keywords": [
+    "data structure",
+    "data structures",
+    "هياكل البيانات",
+    "شجرة",
+    "شجرية",
+    "tree",
+    "trees",
+    "binary search tree",
+    "قائمة مترابطة",
+    "linked list",
+    "hash table",
+    "مكدس",
+    "stack"
+   ]
+  },
+  "13.03": {
+   "ar": "نظرية الحوسبة",
+   "en": "Theory of Computation",
+   "parent": "13",
+   "keywords": [
+    "theory of computation",
+    "آلة تورنج",
+    "turing machine",
+    "automata",
+    "أوتوماتا"
+   ]
+  },
+  "13.04": {
+   "ar": "لغات البرمجة",
+   "en": "Programming Languages",
+   "parent": "13",
+   "keywords": [
+    "programming language",
+    "programming languages",
+    "لغات البرمجة",
+    "لغة برمجة",
+    "بايثون",
+    "python",
+    "java",
+    "جافا",
+    "c++"
+   ]
+  },
+  "13.05": {
+   "ar": "المترجمات",
+   "en": "Compilers",
+   "parent": "13",
+   "keywords": [
+    "compiler",
+    "compilers",
+    "مترجم",
+    "مترجمات",
+    "parser",
+    "interpreter"
+   ]
+  },
+  "13.06": {
+   "ar": "نظم التشغيل",
+   "en": "Operating Systems",
+   "parent": "13",
+   "keywords": [
+    "operating system",
+    "operating systems",
+    "نظام التشغيل",
+    "نظم التشغيل",
+    "linux",
+    "لينكس",
+    "windows",
+    "kernel",
+    "نواة النظام"
+   ]
+  },
+  "13.07": {
+   "ar": "قواعد البيانات",
+   "en": "Databases",
+   "parent": "13",
+   "keywords": [
+    "database",
+    "databases",
+    "قاعدة بيانات",
+    "قواعد البيانات",
+    "sql",
+    "علائقية",
+    "relational",
+    "nosql"
+   ]
+  },
+  "13.08": {
+   "ar": "الشبكات",
+   "en": "Networks",
+   "parent": "13",
+   "keywords": [
+    "computer networks",
+    "شبكات الحاسوب"
+   ]
+  },
+  "13.09": {
+   "ar": "الحوسبة الموزعة",
+   "en": "Distributed Computing",
+   "parent": "13",
+   "keywords": [
+    "distributed computing",
+    "حوسبة موزعة",
+    "موزعة",
+    "cluster",
+    "عنقود"
+   ]
+  },
+  "13.10": {
+   "ar": "الحوسبة المتوازية",
+   "en": "Parallel Computing",
+   "parent": "13",
+   "keywords": [
+    "parallel computing",
+    "حوسبة متوازية",
+    "متوازية",
+    "mpi",
+    "openmp"
+   ]
+  },
+  "13.11": {
+   "ar": "الأمن السيبراني",
+   "en": "Cybersecurity",
+   "parent": "13",
+   "keywords": [
+    "cybersecurity",
+    "security",
+    "أمن سيبراني",
+    "اختراق",
+    "اختراقات",
+    "hacking",
+    "حماية البيانات",
+    "تشفير",
+    "encryption",
+    "sql injection",
+    "حقن sql"
+   ]
+  },
+  "14": {
+   "ar": "هندسة البرمجيات",
+   "en": "Software Engineering",
+   "section": "S3",
+   "keywords": [
+    "software engineering",
+    "هندسة البرمجيات",
+    "برمجيات",
+    "برنامج",
+    "برمجة",
+    "software",
+    "programming",
+    "تطبيق",
+    "application",
+    "app",
+    "كود",
+    "code"
+   ]
+  },
+  "14.01": {
+   "ar": "تحليل المتطلبات",
+   "en": "Requirements Analysis",
+   "parent": "14",
+   "keywords": [
+    "requirements analysis",
+    "تحليل المتطلبات"
+   ]
+  },
+  "14.02": {
+   "ar": "تصميم البرمجيات",
+   "en": "Software Design",
+   "parent": "14",
+   "keywords": [
+    "software design",
+    "تصميم البرمجيات",
+    "uml"
+   ]
+  },
+  "14.03": {
+   "ar": "معمارية الأنظمة",
+   "en": "Systems Architecture",
+   "parent": "14",
+   "keywords": [
+    "software architecture",
+    "microservices",
+    "خدمات مصغرة"
+   ]
+  },
+  "14.04": {
+   "ar": "أنماط التصميم",
+   "en": "Design Patterns",
+   "parent": "14",
+   "keywords": [
+    "design patterns",
+    "design pattern",
+    "أنماط التصميم",
+    "نمط تصميم",
+    "singleton",
+    "observer"
+   ]
+  },
+  "14.05": {
+   "ar": "إدارة الإصدارات",
+   "en": "Release Management",
+   "parent": "14",
+   "keywords": [
+    "release management",
+    "versioning",
+    "git",
+    "إصدار",
+    "إصدارات",
+    "release"
+   ]
+  },
+  "14.06": {
+   "ar": "الاختبارات البرمجية",
+   "en": "Software Testing",
+   "parent": "14",
+   "keywords": [
+    "software testing",
+    "اختبار البرنامج",
+    "اختبارات برمجية",
+    "unit test",
+    "test plan",
+    "خطة اختبار",
+    "testing",
+    "اختبار",
+    "اختبارات",
+    "tests"
+   ]
+  },
+  "14.07": {
+   "ar": "التحقق والتصديق",
+   "en": "Verification and Validation",
+   "parent": "14",
+   "keywords": [
+    "verification and validation"
+   ]
+  },
+  "14.08": {
+   "ar": "هندسة الصيانة",
+   "en": "Maintenance Engineering",
+   "parent": "14",
+   "keywords": [
+    "software maintenance",
+    "refactoring"
+   ]
+  },
+  "14.09": {
+   "ar": "جودة البرمجيات",
+   "en": "Software Quality",
+   "parent": "14",
+   "keywords": [
+    "software quality",
+    "code quality",
+    "bugs",
+    "أخطاء برمجية"
+   ]
+  },
+  "14.10": {
+   "ar": "DevOps وCI/CD",
+   "en": "DevOps and CI/CD",
+   "parent": "14",
+   "keywords": [
+    "devops",
+    "ci/cd",
+    "ci",
+    "cd",
+    "pipeline",
+    "docker",
+    "kubernetes"
+   ]
+  },
+  "15": {
+   "ar": "علوم البيانات",
+   "en": "Data Science",
+   "section": "S3",
+   "keywords": [
+    "data science",
+    "علوم البيانات",
+    "بيانات",
+    "data"
+   ]
+  },
+  "15.01": {
+   "ar": "جمع البيانات",
+   "en": "Data Collection",
+   "parent": "15",
+   "keywords": [
+    "data collection",
+    "جمع البيانات",
+    "استبيان",
+    "survey",
+    "scraping"
+   ]
+  },
+  "15.02": {
+   "ar": "معالجة البيانات",
+   "en": "Data Processing",
+   "parent": "15",
+   "keywords": [
+    "data processing",
+    "معالجة البيانات",
+    "etl"
+   ]
+  },
+  "15.03": {
+   "ar": "تنظيف البيانات",
+   "en": "Data Cleaning",
+   "parent": "15",
+   "keywords": [
+    "data cleaning",
+    "تنظيف البيانات",
+    "أنظف",
+    "تنظيف",
+    "missing values",
+    "البيانات المفقودة",
+    "قيم مفقودة",
+    "مفقودة"
+   ]
+  },
+  "15.04": {
+   "ar": "تحليل البيانات",
+   "en": "Data Analysis",
+   "parent": "15",
+   "keywords": [
+    "data analysis",
+    "تحليل البيانات",
+    "pandas",
+    "excel"
+   ]
+  },
+  "15.05": {
+   "ar": "الإحصاء التطبيقي",
+   "en": "Applied Statistics",
+   "parent": "15",
+   "keywords": [
+    "applied statistics",
+    "regression",
+    "انحدار"
+   ]
+  },
+  "15.06": {
+   "ar": "التنقيب عن البيانات",
+   "en": "Data Mining",
+   "parent": "15",
+   "keywords": [
+    "data mining",
+    "تنقيب",
+    "clustering",
+    "تجميع"
+   ]
+  },
+  "15.07": {
+   "ar": "قواعد البيانات التحليلية",
+   "en": "Analytical Databases",
+   "parent": "15",
+   "keywords": [
+    "data warehouse",
+    "مستودع بيانات",
+    "olap"
+   ]
+  },
+  "15.08": {
+   "ar": "تصور البيانات",
+   "en": "Data Visualization",
+   "parent": "15",
+   "keywords": [
+    "data visualization",
+    "visualization",
+    "تصور البيانات",
+    "رسم بياني",
+    "chart",
+    "charts",
+    "dashboard"
+   ]
+  },
+  "15.09": {
+   "ar": "هندسة البيانات",
+   "en": "Data Engineering",
+   "parent": "15",
+   "keywords": [
+    "data engineering",
+    "data pipeline"
+   ]
+  },
+  "15.10": {
+   "ar": "البيانات الضخمة",
+   "en": "Big Data",
+   "parent": "15",
+   "keywords": [
+    "big data",
+    "بيانات ضخمة",
+    "البيانات الضخمة",
+    "hadoop",
+    "spark"
+   ]
+  },
+  "16": {
+   "ar": "الذكاء الاصطناعي",
+   "en": "Artificial Intelligence",
+   "section": "S3",
+   "keywords": [
+    "artificial intelligence",
+    "ذكاء اصطناعي",
+    "الذكاء الاصطناعي",
+    "اصطناعي",
+    "اصطناعية",
+    "ai",
+    "نموذج ذكاء"
+   ]
+  },
+  "16.01": {
+   "ar": "أسس الذكاء الاصطناعي",
+   "en": "Foundations of AI",
+   "parent": "16",
+   "keywords": [
+    "ai foundations",
+    "بحث استدلالي",
+    "search algorithms"
+   ]
+  },
+  "16.02": {
+   "ar": "التعلم الآلي",
+   "en": "Machine Learning",
+   "parent": "16",
+   "keywords": [
+    "machine learning",
+    "تعلم آلي",
+    "التعلم الآلي",
+    "ml",
+    "تصنيف",
+    "classification",
+    "gradient descent",
+    "انحدار التدرج",
+    "تدريب",
+    "نظام توصية",
+    "recommendation system",
+    "recommender",
+    "توصية",
+    "recommendation"
+   ]
+  },
+  "16.03": {
+   "ar": "التعلم العميق",
+   "en": "Deep Learning",
+   "parent": "16",
+   "keywords": [
+    "deep learning",
+    "تعلم عميق",
+    "التعلم العميق",
+    "transformer model",
+    "cnn",
+    "rnn"
+   ]
+  },
+  "16.04": {
+   "ar": "الشبكات العصبية",
+   "en": "Neural Networks",
+   "parent": "16",
+   "keywords": [
+    "neural network",
+    "neural networks",
+    "شبكة عصبية",
+    "شبكات عصبية",
+    "الشبكات العصبية",
+    "عصبية اصطناعية"
+   ]
+  },
+  "16.05": {
+   "ar": "معالجة اللغات الطبيعية",
+   "en": "Natural Language Processing",
+   "parent": "16",
+   "keywords": [
+    "nlp",
+    "natural language processing",
+    "معالجة اللغات",
+    "معالجة اللغة الطبيعية",
+    "تحليل النصوص"
+   ]
+  },
+  "16.06": {
+   "ar": "الرؤية الحاسوبية",
+   "en": "Computer Vision",
+   "parent": "16",
+   "keywords": [
+    "computer vision",
+    "رؤية حاسوبية",
+    "تعرف على الصور",
+    "image recognition",
+    "opencv"
+   ]
+  },
+  "16.07": {
+   "ar": "التعلم المعزز",
+   "en": "Reinforcement Learning",
+   "parent": "16",
+   "keywords": [
+    "reinforcement learning",
+    "تعلم معزز",
+    "التعلم المعزز",
+    "معزز",
+    "reward",
+    "مكافأة"
+   ]
+  },
+  "16.08": {
+   "ar": "النماذج اللغوية الكبيرة",
+   "en": "Large Language Models",
+   "parent": "16",
+   "keywords": [
+    "llm",
+    "llms",
+    "large language model",
+    "نموذج لغوي",
+    "نماذج لغوية",
+    "gpt",
+    "chatgpt"
+   ]
+  },
+  "16.09": {
+   "ar": "الوكلاء الذكيون",
+   "en": "Intelligent Agents",
+   "parent": "16",
+   "keywords": [
+    "agent",
+    "agents",
+    "وكيل ذكي",
+    "وكلاء"
+   ]
+  },
+  "16.10": {
+   "ar": "أنظمة الاستدلال",
+   "en": "Reasoning Systems",
+   "parent": "16",
+   "keywords": [
+    "reasoning",
+    "استدلال آلي",
+    "inference engine"
+   ]
+  },
+  "16.11": {
+   "ar": "أنظمة الذاكرة والاسترجاع",
+   "en": "Memory and Retrieval Systems",
+   "parent": "16",
+   "keywords": [
+    "retrieval",
+    "استرجاع",
+    "embeddings",
+    "vector database",
+    "قاعدة متجهات"
+   ]
+  },
+  "16.12": {
+   "ar": "RAG",
+   "en": "RAG",
+   "parent": "16",
+   "keywords": [
+    "rag",
+    "retrieval-augmented generation",
+    "retrieval augmented generation",
+    "توليد معزز بالاسترجاع"
+   ]
+  },
+  "16.13": {
+   "ar": "هندسة النماذج",
+   "en": "Model Engineering",
+   "parent": "16",
+   "keywords": [
+    "model architecture",
+    "هندسة النماذج"
+   ]
+  },
+  "16.14": {
+   "ar": "تدريب النماذج وضبطها",
+   "en": "Model Training and Fine-tuning",
+   "parent": "16",
+   "keywords": [
+    "fine-tuning",
+    "fine tuning",
+    "ضبط دقيق",
+    "lora",
+    "تدريب النموذج"
+   ]
+  },
+  "16.15": {
+   "ar": "تقييم النماذج",
+   "en": "Model Evaluation",
+   "parent": "16",
+   "keywords": [
+    "model evaluation",
+    "تقييم النموذج",
+    "benchmark",
+    "دقة النموذج"
+   ]
+  },
+  "17": {
+   "ar": "هندسة الشبكات والاتصالات",
+   "en": "Networking and Telecommunications",
+   "section": "S3",
+   "keywords": [
+    "networking",
+    "telecommunications",
+    "شبكات",
+    "شبكة",
+    "network",
+    "اتصالات",
+    "internet",
+    "إنترنت"
+   ]
+  },
+  "17.01": {
+   "ar": "بروتوكولات الاتصال",
+   "en": "Communication Protocols",
+   "parent": "17",
+   "keywords": [
+    "protocol",
+    "protocols",
+    "بروتوكول",
+    "بروتوكولات",
+    "tcp",
+    "ip",
+    "tcp/ip",
+    "udp",
+    "http",
+    "https",
+    "dns"
+   ]
+  },
+  "17.02": {
+   "ar": "الشبكات السلكية واللاسلكية",
+   "en": "Wired and Wireless Networks",
+   "parent": "17",
+   "keywords": [
+    "wireless",
+    "لاسلكية",
+    "wifi",
+    "wi-fi",
+    "ethernet",
+    "ألياف بصرية",
+    "fiber optics",
+    "optical fiber"
+   ]
+  },
+  "17.03": {
+   "ar": "التوجيه والتحويل",
+   "en": "Routing and Switching",
+   "parent": "17",
+   "keywords": [
+    "routing",
+    "switching",
+    "موجه",
+    "راوتر",
+    "router",
+    "switch"
+   ]
+  },
+  "17.04": {
+   "ar": "هندسة الاتصالات",
+   "en": "Communications Engineering",
+   "parent": "17",
+   "keywords": [
+    "communications engineering",
+    "هوائي",
+    "antenna"
+   ]
+  },
+  "17.05": {
+   "ar": "معالجة الإشارات",
+   "en": "Signal Processing",
+   "parent": "17",
+   "keywords": [
+    "signal processing",
+    "معالجة الإشارات",
+    "fft",
+    "فورييه",
+    "fourier",
+    "filter",
+    "مرشح"
+   ]
+  },
+  "17.06": {
+   "ar": "الاتصالات الرقمية",
+   "en": "Digital Communications",
+   "parent": "17",
+   "keywords": [
+    "digital communications",
+    "تضمين",
+    "modulation"
+   ]
+  },
+  "17.07": {
+   "ar": "شبكات المحمول",
+   "en": "Mobile Networks",
+   "parent": "17",
+   "keywords": [
+    "mobile network",
+    "5g",
+    "4g",
+    "lte",
+    "جوال"
+   ]
+  },
+  "17.08": {
+   "ar": "إنترنت الأشياء",
+   "en": "Internet of Things",
+   "parent": "17",
+   "keywords": [
+    "iot",
+    "internet of things",
+    "إنترنت الأشياء"
+   ]
+  },
+  "17.09": {
+   "ar": "الحوسبة الطرفية",
+   "en": "Edge Computing",
+   "parent": "17",
+   "keywords": [
+    "edge computing",
+    "حوسبة طرفية",
+    "الحوسبة الطرفية",
+    "طرفية"
+   ]
+  },
+  "17.10": {
+   "ar": "أمن الشبكات",
+   "en": "Network Security",
+   "parent": "17",
+   "keywords": [
+    "network security",
+    "أمن الشبكات",
+    "جدار ناري",
+    "firewall",
+    "vpn",
+    "اختراق"
+   ]
+  },
+  "18": {
+   "ar": "علوم الأحياء",
+   "en": "Biology",
+   "section": "S4",
+   "keywords": [
+    "biology",
+    "أحياء",
+    "حيوي",
+    "حيوية",
+    "كائن حي",
+    "كائنات حية"
+   ]
+  },
+  "18.01": {
+   "ar": "علم الخلية",
+   "en": "Cell Biology",
+   "parent": "18",
+   "keywords": [
+    "cell biology",
+    "خلية حية",
+    "الخلية الحية",
+    "خلايا",
+    "cells",
+    "غشاء خلوي"
+   ]
+  },
+  "18.02": {
+   "ar": "علم الوراثة",
+   "en": "Genetics",
+   "parent": "18",
+   "keywords": [
+    "genetics",
+    "وراثة",
+    "وراثية",
+    "جين",
+    "جينات",
+    "gene",
+    "genes",
+    "صفات وراثية",
+    "dna",
+    "حمض نووي",
+    "كروموسوم"
+   ]
+  },
+  "18.03": {
+   "ar": "الأحياء الجزيئية",
+   "en": "Molecular Biology",
+   "parent": "18",
+   "keywords": [
+    "molecular biology",
+    "جزيئية",
+    "rna",
+    "بروتينات"
+   ]
+  },
+  "18.04": {
+   "ar": "الأحياء الدقيقة",
+   "en": "Microbiology",
+   "parent": "18",
+   "keywords": [
+    "microbiology",
+    "بكتيريا",
+    "bacteria",
+    "فيروس",
+    "فيروسات",
+    "virus",
+    "ميكروب"
+   ]
+  },
+  "18.05": {
+   "ar": "علم الأنسجة",
+   "en": "Histology",
+   "parent": "18",
+   "keywords": [
+    "histology",
+    "نسيج",
+    "أنسجة"
+   ]
+  },
+  "18.06": {
+   "ar": "علم المناعة",
+   "en": "Immunology",
+   "parent": "18",
+   "keywords": [
+    "immunology",
+    "مناعة",
+    "immune",
+    "مضادات حيوية",
+    "لقاح"
+   ]
+  },
+  "18.07": {
+   "ar": "علم الأعصاب",
+   "en": "Neuroscience",
+   "parent": "18",
+   "keywords": [
+    "neuroscience",
+    "أعصاب",
+    "عصبون",
+    "عصبونات",
+    "neuron",
+    "neurons",
+    "دماغ",
+    "brain"
+   ]
+  },
+  "18.08": {
+   "ar": "علم البيئة الحيوية",
+   "en": "Ecology",
+   "parent": "18",
+   "keywords": [
+    "ecology",
+    "نظام بيئي",
+    "ecosystem"
+   ]
+  },
+  "19": {
+   "ar": "التقنيات الحيوية",
+   "en": "Biotechnology",
+   "section": "S4",
+   "keywords": [
+    "biotechnology",
+    "تقنيات حيوية",
+    "تقنية حيوية",
+    "biotech"
+   ]
+  },
+  "19.01": {
+   "ar": "الهندسة الوراثية",
+   "en": "Genetic Engineering",
+   "parent": "19",
+   "keywords": [
+    "genetic engineering",
+    "هندسة وراثية",
+    "تعديل جيني",
+    "التعديل الجيني",
+    "gene editing",
+    "crispr",
+    "كريسبر"
+   ]
+  },
+  "19.02": {
+   "ar": "التكنولوجيا الحيوية الجزيئية",
+   "en": "Molecular Biotechnology",
+   "parent": "19",
+   "keywords": [
+    "molecular biotechnology",
+    "pcr"
+   ]
+  },
+  "19.03": {
+   "ar": "التقنيات الحيوية الصناعية",
+   "en": "Industrial Biotechnology",
+   "parent": "19",
+   "keywords": [
+    "industrial biotechnology",
+    "تخمير",
+    "fermentation"
+   ]
+  },
+  "19.04": {
+   "ar": "التقنيات الحيوية الطبية",
+   "en": "Medical Biotechnology",
+   "parent": "19",
+   "keywords": [
+    "medical biotechnology",
+    "أدوية حيوية"
+   ]
+  },
+  "19.05": {
+   "ar": "المعلوماتية الحيوية",
+   "en": "Bioinformatics",
+   "parent": "19",
+   "keywords": [
+    "bioinformatics",
+    "معلوماتية حيوية",
+    "تسلسل جيني",
+    "sequencing",
+    "genome",
+    "جينوم"
+   ]
+  },
+  "19.06": {
+   "ar": "زراعة الخلايا",
+   "en": "Cell Culture",
+   "parent": "19",
+   "keywords": [
+    "cell culture",
+    "زراعة الخلايا",
+    "خلايا جذعية",
+    "stem cells"
+   ]
+  },
+  "19.07": {
+   "ar": "التحليل الجيني",
+   "en": "Genetic Analysis",
+   "parent": "19",
+   "keywords": [
+    "genetic analysis",
+    "تحليل جيني",
+    "فحص جيني"
+   ]
+  },
+  "20": {
+   "ar": "العلوم الطبية والهندسة الطبية الحيوية",
+   "en": "Medical Sciences and Biomedical Engineering",
+   "section": "S4",
+   "keywords": [
+    "biomedical",
+    "طبي",
+    "طبية",
+    "medical",
+    "هندسة طبية"
+   ]
+  },
+  "20.01": {
+   "ar": "التشريح ووظائف الأعضاء",
+   "en": "Anatomy and Physiology",
+   "parent": "20",
+   "keywords": [
+    "anatomy",
+    "physiology",
+    "تشريح",
+    "وظائف الأعضاء",
+    "قلب",
+    "heart"
+   ]
+  },
+  "20.02": {
+   "ar": "الأجهزة الطبية",
+   "en": "Medical Devices",
+   "parent": "20",
+   "keywords": [
+    "medical device",
+    "medical devices",
+    "جهاز طبي",
+    "أجهزة طبية",
+    "نبض القلب",
+    "heart rate",
+    "pulse",
+    "نبض"
+   ]
+  },
+  "20.03": {
+   "ar": "التصوير الطبي",
+   "en": "Medical Imaging",
+   "parent": "20",
+   "keywords": [
+    "medical imaging",
+    "تصوير طبي",
+    "رنين مغناطيسي",
+    "الرنين المغناطيسي",
+    "mri",
+    "أشعة سينية",
+    "x-ray",
+    "ct",
+    "أشعة مقطعية",
+    "ultrasound"
+   ]
+  },
+  "20.04": {
+   "ar": "معالجة الإشارات الحيوية",
+   "en": "Biosignal Processing",
+   "parent": "20",
+   "keywords": [
+    "biosignal",
+    "ecg",
+    "eeg",
+    "تخطيط القلب"
+   ]
+  },
+  "20.05": {
+   "ar": "الأطراف الصناعية",
+   "en": "Prosthetics",
+   "parent": "20",
+   "keywords": [
+    "prosthetics",
+    "أطراف صناعية",
+    "prosthesis"
+   ]
+  },
+  "20.06": {
+   "ar": "هندسة الأنسجة",
+   "en": "Tissue Engineering",
+   "parent": "20",
+   "keywords": [
+    "tissue engineering",
+    "هندسة الأنسجة"
+   ]
+  },
+  "20.07": {
+   "ar": "الأنظمة الطبية الرقمية",
+   "en": "Digital Health Systems",
+   "parent": "20",
+   "keywords": [
+    "digital health",
+    "سجل طبي إلكتروني",
+    "telemedicine"
+   ]
+  },
+  "21": {
+   "ar": "فلسفة العلوم",
+   "en": "Philosophy of Science",
+   "section": "S5",
+   "keywords": [
+    "philosophy of science",
+    "فلسفة العلوم",
+    "فلسفة العلم"
+   ]
+  },
+  "21.01": {
+   "ar": "المعرفة العلمية",
+   "en": "Scientific Knowledge",
+   "parent": "21",
+   "keywords": [
+    "scientific knowledge",
+    "المعرفة العلمية",
+    "epistemology"
+   ]
+  },
+  "21.02": {
+   "ar": "النظرية العلمية",
+   "en": "Scientific Theory",
+   "parent": "21",
+   "keywords": [
+    "scientific theory",
+    "النظرية العلمية"
+   ]
+  },
+  "21.03": {
+   "ar": "القانون العلمي",
+   "en": "Scientific Law",
+   "parent": "21",
+   "keywords": [
+    "scientific law",
+    "القانون العلمي"
+   ]
+  },
+  "21.04": {
+   "ar": "الفرضية",
+   "en": "Hypothesis",
+   "parent": "21",
+   "keywords": [
+    "hypothesis",
+    "فرضية",
+    "فرضيات",
+    "hypotheses"
+   ]
+  },
+  "21.05": {
+   "ar": "الدليل العلمي",
+   "en": "Scientific Evidence",
+   "parent": "21",
+   "keywords": [
+    "scientific evidence",
+    "الدليل العلمي",
+    "دليل علمي"
+   ]
+  },
+  "21.06": {
+   "ar": "الاستدلال والاستقراء والاستنباط",
+   "en": "Reasoning, Induction and Deduction",
+   "parent": "21",
+   "keywords": [
+    "استقراء",
+    "الاستقراء",
+    "استنباط",
+    "الاستنباط",
+    "induction",
+    "deduction",
+    "inductive",
+    "deductive"
+   ]
+  },
+  "21.07": {
+   "ar": "قابلية الاختبار والتفنيد",
+   "en": "Testability and Falsifiability",
+   "parent": "21",
+   "keywords": [
+    "falsifiability",
+    "falsifiable",
+    "تفنيد",
+    "قابلية التفنيد",
+    "بوبر",
+    "popper",
+    "قابلة للاختبار",
+    "testable"
+   ]
+  },
+  "22": {
+   "ar": "المنهج العلمي",
+   "en": "Scientific Method",
+   "section": "S5",
+   "keywords": [
+    "scientific method",
+    "المنهج العلمي",
+    "منهج علمي"
+   ]
+  },
+  "22.01": {
+   "ar": "تحديد المشكلة",
+   "en": "Problem Definition",
+   "parent": "22",
+   "keywords": [
+    "problem statement",
+    "مشكلة البحث"
+   ]
+  },
+  "22.02": {
+   "ar": "صياغة السؤال البحثي",
+   "en": "Formulating the Research Question",
+   "parent": "22",
+   "keywords": [
+    "research question",
+    "سؤال بحثي",
+    "السؤال البحثي"
+   ]
+  },
+  "22.03": {
+   "ar": "بناء الفرضيات",
+   "en": "Building Hypotheses",
+   "parent": "22",
+   "keywords": [
+    "فرضية بحثية",
+    "أصوغ فرضية",
+    "صياغة فرضية",
+    "hypothesis formulation"
+   ]
+  },
+  "22.04": {
+   "ar": "تحديد المتغيرات",
+   "en": "Defining Variables",
+   "parent": "22",
+   "keywords": [
+    "variables",
+    "متغيرات",
+    "متغير مستقل",
+    "متغير تابع",
+    "independent variable"
+   ]
+  },
+  "22.05": {
+   "ar": "تصميم التجارب",
+   "en": "Experimental Design",
+   "parent": "22",
+   "keywords": [
+    "experimental design",
+    "design of experiments",
+    "تصميم التجربة",
+    "تصميم التجارب",
+    "تجربة",
+    "experiment",
+    "تجارب"
+   ]
+  },
+  "22.06": {
+   "ar": "جمع البيانات",
+   "en": "Data Collection",
+   "parent": "22",
+   "keywords": [
+    "data collection"
+   ]
+  },
+  "22.07": {
+   "ar": "تحليل النتائج",
+   "en": "Analysis of Results",
+   "parent": "22",
+   "keywords": [
+    "analyzing results",
+    "تحليل النتائج"
+   ]
+  },
+  "22.08": {
+   "ar": "الاستنتاج",
+   "en": "Conclusion",
+   "parent": "22",
+   "keywords": [
+    "conclusion",
+    "استنتاج"
+   ]
+  },
+  "22.09": {
+   "ar": "التكرار وإعادة الإنتاج",
+   "en": "Replication and Reproducibility",
+   "parent": "22",
+   "keywords": [
+    "reproducibility",
+    "replication",
+    "إعادة الإنتاج",
+    "تكرار التجربة"
+   ]
+  },
+  "23": {
+   "ar": "منهجيات البحث",
+   "en": "Research Methodologies",
+   "section": "S5",
+   "keywords": [
+    "research methodology",
+    "research methods",
+    "منهجية البحث",
+    "مناهج البحث"
+   ]
+  },
+  "23.01": {
+   "ar": "البحث الكمي",
+   "en": "Quantitative Research",
+   "parent": "23",
+   "keywords": [
+    "quantitative research",
+    "البحث الكمي",
+    "بحث كمي",
+    "كمي"
+   ]
+  },
+  "23.02": {
+   "ar": "البحث النوعي",
+   "en": "Qualitative Research",
+   "parent": "23",
+   "keywords": [
+    "qualitative research",
+    "البحث النوعي",
+    "بحث نوعي",
+    "نوعي",
+    "مقابلات",
+    "interviews"
+   ]
+  },
+  "23.03": {
+   "ar": "البحث التجريبي",
+   "en": "Experimental Research",
+   "parent": "23",
+   "keywords": [
+    "experimental research",
+    "البحث التجريبي"
+   ]
+  },
+  "23.04": {
+   "ar": "البحث الوصفي",
+   "en": "Descriptive Research",
+   "parent": "23",
+   "keywords": [
+    "descriptive research",
+    "البحث الوصفي"
+   ]
+  },
+  "23.05": {
+   "ar": "البحث التحليلي",
+   "en": "Analytical Research",
+   "parent": "23",
+   "keywords": [
+    "analytical research",
+    "البحث التحليلي"
+   ]
+  },
+  "23.06": {
+   "ar": "البحث المقارن",
+   "en": "Comparative Research",
+   "parent": "23",
+   "keywords": [
+    "comparative research",
+    "البحث المقارن"
+   ]
+  },
+  "23.07": {
+   "ar": "البحث التطبيقي",
+   "en": "Applied Research",
+   "parent": "23",
+   "keywords": [
+    "applied research",
+    "البحث التطبيقي"
+   ]
+  },
+  "23.08": {
+   "ar": "البحث النظري",
+   "en": "Theoretical Research",
+   "parent": "23",
+   "keywords": [
+    "theoretical research",
+    "البحث النظري"
+   ]
+  },
+  "23.09": {
+   "ar": "البحث متعدد التخصصات",
+   "en": "Interdisciplinary Research",
+   "parent": "23",
+   "keywords": [
+    "interdisciplinary",
+    "متعدد التخصصات"
+   ]
+  },
+  "24": {
+   "ar": "القياس والتحليل العلمي",
+   "en": "Scientific Measurement and Analysis",
+   "section": "S5",
+   "keywords": [
+    "measure",
+    "measuring",
+    "measurement",
+    "قياس",
+    "القياس",
+    "قياسات",
+    "measurements"
+   ]
+  },
+  "24.01": {
+   "ar": "وحدات القياس",
+   "en": "Units of Measurement",
+   "parent": "24",
+   "keywords": [
+    "units",
+    "وحدات القياس",
+    "وحدات قياس",
+    "si units",
+    "النظام الدولي للوحدات"
+   ]
+  },
+  "24.02": {
+   "ar": "الدقة والضبط",
+   "en": "Accuracy and Precision",
+   "parent": "24",
+   "keywords": [
+    "accuracy",
+    "precision",
+    "دقة القياس"
+   ]
+  },
+  "24.03": {
+   "ar": "معايرة الأجهزة",
+   "en": "Instrument Calibration",
+   "parent": "24",
+   "keywords": [
+    "calibration",
+    "معايرة",
+    "معايرة الأجهزة"
+   ]
+  },
+  "24.04": {
+   "ar": "تحليل الأخطاء",
+   "en": "Error Analysis",
+   "parent": "24",
+   "keywords": [
+    "error analysis",
+    "تحليل الأخطاء",
+    "خطأ القياس",
+    "measurement error"
+   ]
+  },
+  "24.05": {
+   "ar": "عدم اليقين",
+   "en": "Uncertainty",
+   "parent": "24",
+   "keywords": [
+    "uncertainty",
+    "عدم اليقين",
+    "عدم يقين"
+   ]
+  },
+  "24.06": {
+   "ar": "الإحصاء الاستدلالي",
+   "en": "Inferential Statistics",
+   "parent": "24",
+   "keywords": [
+    "inferential statistics",
+    "الإحصاء الاستدلالي",
+    "فترة الثقة",
+    "confidence interval"
+   ]
+  },
+  "24.07": {
+   "ar": "اختبار الفرضيات",
+   "en": "Hypothesis Testing",
+   "parent": "24",
+   "keywords": [
+    "hypothesis testing",
+    "اختبار الفرضيات",
+    "p-value",
+    "t-test"
+   ]
+  },
+  "24.08": {
+   "ar": "تحليل الحساسية",
+   "en": "Sensitivity Analysis",
+   "parent": "24",
+   "keywords": [
+    "sensitivity analysis",
+    "تحليل الحساسية"
+   ]
+  },
+  "25": {
+   "ar": "البحث والتطوير والابتكار",
+   "en": "Research, Development and Innovation",
+   "section": "S5",
+   "keywords": [
+    "research and development",
+    "r&d",
+    "البحث والتطوير",
+    "ابتكار",
+    "innovation"
+   ]
+  },
+  "25.01": {
+   "ar": "البحث الأساسي",
+   "en": "Basic Research",
+   "parent": "25",
+   "keywords": [
+    "basic research",
+    "البحث الأساسي"
+   ]
+  },
+  "25.02": {
+   "ar": "البحث التطبيقي",
+   "en": "Applied Research",
+   "parent": "25",
+   "keywords": [
+    "applied research"
+   ]
+  },
+  "25.03": {
+   "ar": "التطوير التجريبي",
+   "en": "Experimental Development",
+   "parent": "25",
+   "keywords": [
+    "experimental development",
+    "التطوير التجريبي"
+   ]
+  },
+  "25.04": {
+   "ar": "النماذج الأولية",
+   "en": "Prototypes",
+   "parent": "25",
+   "keywords": [
+    "prototype",
+    "prototypes",
+    "prototyping",
+    "نموذج أولي",
+    "نماذج أولية"
+   ]
+  },
+  "25.05": {
+   "ar": "إثبات المفهوم",
+   "en": "Proof of Concept",
+   "parent": "25",
+   "keywords": [
+    "proof of concept",
+    "poc",
+    "إثبات المفهوم",
+    "إثبات مفهوم"
+   ]
+  },
+  "25.06": {
+   "ar": "التحقق من الفكرة",
+   "en": "Idea Validation",
+   "parent": "25",
+   "keywords": [
+    "idea validation",
+    "التحقق من الفكرة"
+   ]
+  },
+  "25.07": {
+   "ar": "تقييم الجدة",
+   "en": "Novelty Assessment",
+   "parent": "25",
+   "keywords": [
+    "novelty",
+    "الجدة"
+   ]
+  },
+  "25.08": {
+   "ar": "نقل التقنية",
+   "en": "Technology Transfer",
+   "parent": "25",
+   "keywords": [
+    "technology transfer",
+    "نقل التقنية"
+   ]
+  },
+  "25.09": {
+   "ar": "الملكية الفكرية",
+   "en": "Intellectual Property",
+   "parent": "25",
+   "keywords": [
+    "intellectual property",
+    "الملكية الفكرية",
+    "براءة اختراع",
+    "براءات",
+    "patent",
+    "patents"
+   ]
+  },
+  "25.10": {
+   "ar": "الجاهزية التقنية TRL",
+   "en": "Technology Readiness (TRL)",
+   "parent": "25",
+   "keywords": [
+    "trl",
+    "technology readiness",
+    "technology readiness level",
+    "الجاهزية التقنية",
+    "مستويات الجاهزية",
+    "جاهزية تقنية"
+   ]
+  },
+  "26": {
+   "ar": "هندسة الأنظمة",
+   "en": "Systems Engineering",
+   "section": "S6",
+   "keywords": [
+    "systems engineering",
+    "هندسة الأنظمة"
+   ]
+  },
+  "26.01": {
+   "ar": "تعريف النظام",
+   "en": "System Definition",
+   "parent": "26",
+   "keywords": [
+    "system definition",
+    "تعريف النظام"
+   ]
+  },
+  "26.02": {
+   "ar": "حدود النظام",
+   "en": "System Boundaries",
+   "parent": "26",
+   "keywords": [
+    "system boundaries",
+    "حدود النظام"
+   ]
+  },
+  "26.03": {
+   "ar": "المدخلات والمخرجات",
+   "en": "Inputs and Outputs",
+   "parent": "26",
+   "keywords": [
+    "inputs and outputs",
+    "المدخلات والمخرجات",
+    "مدخلات",
+    "مخرجات"
+   ]
+  },
+  "26.04": {
+   "ar": "المكونات",
+   "en": "Components",
+   "parent": "26",
+   "keywords": [
+    "components",
+    "مكونات النظام"
+   ]
+  },
+  "26.05": {
+   "ar": "الواجهات",
+   "en": "Interfaces",
+   "parent": "26",
+   "keywords": [
+    "interfaces",
+    "واجهات",
+    "واجهة"
+   ]
+  },
+  "26.06": {
+   "ar": "الاعتماديات",
+   "en": "Dependencies",
+   "parent": "26",
+   "keywords": [
+    "dependencies",
+    "اعتماديات"
+   ]
+  },
+  "26.07": {
+   "ar": "التفاعلات",
+   "en": "Interactions",
+   "parent": "26",
+   "keywords": [
+    "interactions",
+    "تفاعلات النظام"
+   ]
+  },
+  "26.08": {
+   "ar": "التغذية الراجعة",
+   "en": "Feedback",
+   "parent": "26",
+   "keywords": [
+    "feedback loop"
+   ]
+  },
+  "26.09": {
+   "ar": "سلوك النظام",
+   "en": "System Behavior",
+   "parent": "26",
+   "keywords": [
+    "system behavior",
+    "سلوك النظام"
+   ]
+  },
+  "26.10": {
+   "ar": "تحليل الأنظمة المعقدة",
+   "en": "Complex Systems Analysis",
+   "parent": "26",
+   "keywords": [
+    "complex systems",
+    "أنظمة معقدة"
+   ]
+  },
+  "27": {
+   "ar": "هندسة المتطلبات",
+   "en": "Requirements Engineering",
+   "section": "S6",
+   "keywords": [
+    "requirements engineering",
+    "هندسة المتطلبات",
+    "متطلبات",
+    "requirements"
+   ]
+  },
+  "27.01": {
+   "ar": "المتطلبات الوظيفية",
+   "en": "Functional Requirements",
+   "parent": "27",
+   "keywords": [
+    "functional requirements",
+    "المتطلبات الوظيفية",
+    "متطلبات وظيفية",
+    "وظيفية"
+   ]
+  },
+  "27.02": {
+   "ar": "المتطلبات غير الوظيفية",
+   "en": "Non-functional Requirements",
+   "parent": "27",
+   "keywords": [
+    "non-functional requirements",
+    "non-functional",
+    "غير الوظيفية",
+    "غير وظيفية"
+   ]
+  },
+  "27.03": {
+   "ar": "القيود",
+   "en": "Constraints",
+   "parent": "27",
+   "keywords": [
+    "constraints",
+    "قيود"
+   ]
+  },
+  "27.04": {
+   "ar": "المواصفات",
+   "en": "Specifications",
+   "parent": "27",
+   "keywords": [
+    "specification",
+    "specifications",
+    "مواصفات"
+   ]
+  },
+  "27.05": {
+   "ar": "تتبع المتطلبات",
+   "en": "Requirements Traceability",
+   "parent": "27",
+   "keywords": [
+    "traceability",
+    "تتبع المتطلبات"
+   ]
+  },
+  "27.06": {
+   "ar": "تحليل التعارضات",
+   "en": "Conflict Analysis",
+   "parent": "27",
+   "keywords": [
+    "conflict analysis",
+    "تعارض المتطلبات"
+   ]
+  },
+  "27.07": {
+   "ar": "إدارة التغيير",
+   "en": "Change Management",
+   "parent": "27",
+   "keywords": [
+    "change management",
+    "إدارة التغيير",
+    "طلب تغيير"
+   ]
+  },
+  "28": {
+   "ar": "هندسة التصميم والمعمارية",
+   "en": "Design and Architecture Engineering",
+   "section": "S6",
+   "keywords": [
+    "design engineering",
+    "هندسة التصميم"
+   ]
+  },
+  "28.01": {
+   "ar": "التصميم المفاهيمي",
+   "en": "Conceptual Design",
+   "parent": "28",
+   "keywords": [
+    "conceptual design",
+    "التصميم المفاهيمي"
+   ]
+  },
+  "28.02": {
+   "ar": "التصميم الوظيفي",
+   "en": "Functional Design",
+   "parent": "28",
+   "keywords": [
+    "functional design",
+    "التصميم الوظيفي"
+   ]
+  },
+  "28.03": {
+   "ar": "التصميم التفصيلي",
+   "en": "Detailed Design",
+   "parent": "28",
+   "keywords": [
+    "detailed design",
+    "التصميم التفصيلي"
+   ]
+  },
+  "28.04": {
+   "ar": "معمارية الأنظمة",
+   "en": "Systems Architecture",
+   "parent": "28",
+   "keywords": [
+    "systems architecture",
+    "معمارية الأنظمة",
+    "system architecture"
+   ]
+  },
+  "28.05": {
+   "ar": "تقسيم المكونات",
+   "en": "Component Decomposition",
+   "parent": "28",
+   "keywords": [
+    "decomposition",
+    "تقسيم المكونات"
+   ]
+  },
+  "28.06": {
+   "ar": "واجهات الربط",
+   "en": "Integration Interfaces",
+   "parent": "28",
+   "keywords": [
+    "integration interfaces",
+    "واجهات الربط"
+   ]
+  },
+  "28.07": {
+   "ar": "اختيار البدائل",
+   "en": "Selecting Alternatives",
+   "parent": "28",
+   "keywords": [
+    "alternatives",
+    "البدائل",
+    "اختيار البدائل",
+    "بديل"
+   ]
+  },
+  "28.08": {
+   "ar": "تحليل المفاضلات",
+   "en": "Trade-off Analysis",
+   "parent": "28",
+   "keywords": [
+    "trade-off",
+    "tradeoff",
+    "trade-offs",
+    "المفاضلات",
+    "مفاضلة"
+   ]
+  },
+  "29": {
+   "ar": "هندسة التكامل والاختبار",
+   "en": "Integration and Test Engineering",
+   "section": "S6",
+   "keywords": [
+    "integration and testing",
+    "التكامل والاختبار"
+   ]
+  },
+  "29.01": {
+   "ar": "تكامل المكونات",
+   "en": "Component Integration",
+   "parent": "29",
+   "keywords": [
+    "component integration",
+    "تكامل المكونات"
+   ]
+  },
+  "29.02": {
+   "ar": "تكامل الأنظمة",
+   "en": "System Integration",
+   "parent": "29",
+   "keywords": [
+    "system integration",
+    "تكامل الأنظمة"
+   ]
+  },
+  "29.03": {
+   "ar": "اختبار الوحدات",
+   "en": "Unit Testing",
+   "parent": "29",
+   "keywords": [
+    "unit testing",
+    "unit tests",
+    "اختبار الوحدات"
+   ]
+  },
+  "29.04": {
+   "ar": "اختبار التكامل",
+   "en": "Integration Testing",
+   "parent": "29",
+   "keywords": [
+    "integration testing",
+    "اختبار التكامل"
+   ]
+  },
+  "29.05": {
+   "ar": "اختبار النظام",
+   "en": "System Testing",
+   "parent": "29",
+   "keywords": [
+    "system testing",
+    "اختبار النظام"
+   ]
+  },
+  "29.06": {
+   "ar": "اختبار الأداء",
+   "en": "Performance Testing",
+   "parent": "29",
+   "keywords": [
+    "performance testing",
+    "اختبار الأداء",
+    "load testing"
+   ]
+  },
+  "29.07": {
+   "ar": "اختبار التحمل",
+   "en": "Endurance and Stress Testing",
+   "parent": "29",
+   "keywords": [
+    "stress testing",
+    "اختبار التحمل",
+    "تحمل",
+    "ضغط عال",
+    "stress test"
+   ]
+  },
+  "29.08": {
+   "ar": "اختبار الاعتمادية",
+   "en": "Reliability Testing",
+   "parent": "29",
+   "keywords": [
+    "reliability testing",
+    "اختبار الاعتمادية"
+   ]
+  },
+  "29.09": {
+   "ar": "التحقق Verification",
+   "en": "Verification",
+   "parent": "29",
+   "keywords": [
+    "verification",
+    "التحقق"
+   ]
+  },
+  "29.10": {
+   "ar": "التصديق Validation",
+   "en": "Validation",
+   "parent": "29",
+   "keywords": [
+    "validation",
+    "التصديق"
+   ]
+  },
+  "30": {
+   "ar": "أساسيات المشاريع",
+   "en": "Project Fundamentals",
+   "section": "S7",
+   "keywords": [
+    "project basics",
+    "مشروع",
+    "project"
+   ]
+  },
+  "30.01": {
+   "ar": "تعريف المشروع",
+   "en": "Project Definition",
+   "parent": "30",
+   "keywords": [
+    "project definition",
+    "تعريف المشروع"
+   ]
+  },
+  "30.02": {
+   "ar": "أهداف المشروع",
+   "en": "Project Objectives",
+   "parent": "30",
+   "keywords": [
+    "project objectives",
+    "project goals",
+    "أهداف المشروع"
+   ]
+  },
+  "30.03": {
+   "ar": "النطاق",
+   "en": "Scope",
+   "parent": "30",
+   "keywords": [
+    "scope",
+    "نطاق",
+    "النطاق",
+    "نطاق المشروع"
+   ]
+  },
+  "30.04": {
+   "ar": "المخرجات",
+   "en": "Deliverables",
+   "parent": "30",
+   "keywords": [
+    "deliverables",
+    "مخرجات المشروع"
+   ]
+  },
+  "30.05": {
+   "ar": "أصحاب المصلحة",
+   "en": "Stakeholders",
+   "parent": "30",
+   "keywords": [
+    "stakeholders",
+    "stakeholder",
+    "أصحاب المصلحة",
+    "أصحاب مصلحة"
+   ]
+  },
+  "30.06": {
+   "ar": "القيود والافتراضات",
+   "en": "Constraints and Assumptions",
+   "parent": "30",
+   "keywords": [
+    "assumptions",
+    "الافتراضات",
+    "افتراضات"
+   ]
+  },
+  "30.07": {
+   "ar": "مراحل دورة الحياة",
+   "en": "Life-cycle Phases",
+   "parent": "30",
+   "keywords": [
+    "project life cycle",
+    "دورة حياة المشروع"
+   ]
+  },
+  "31": {
+   "ar": "إدارة المشاريع",
+   "en": "Project Management",
+   "section": "S7",
+   "keywords": [
+    "project management",
+    "إدارة المشاريع",
+    "إدارة مشروع",
+    "إدارة المشروع",
+    "مدير مشروع"
+   ]
+  },
+  "31.01": {
+   "ar": "إدارة التكامل",
+   "en": "Integration Management",
+   "parent": "31",
+   "keywords": [
+    "integration management",
+    "إدارة التكامل"
+   ]
+  },
+  "31.02": {
+   "ar": "إدارة النطاق",
+   "en": "Scope Management",
+   "parent": "31",
+   "keywords": [
+    "scope management",
+    "إدارة النطاق"
+   ]
+  },
+  "31.03": {
+   "ar": "إدارة الوقت",
+   "en": "Time Management",
+   "parent": "31",
+   "keywords": [
+    "schedule",
+    "جدول زمني",
+    "جدول تنفيذ",
+    "الجدول الزمني",
+    "إدارة الوقت",
+    "timeline",
+    "gantt",
+    "مخطط جانت",
+    "milestones"
+   ]
+  },
+  "31.04": {
+   "ar": "إدارة التكلفة",
+   "en": "Cost Management",
+   "parent": "31",
+   "keywords": [
+    "cost management",
+    "إدارة التكلفة",
+    "ميزانية",
+    "budget"
+   ]
+  },
+  "31.05": {
+   "ar": "إدارة الجودة",
+   "en": "Quality Management",
+   "parent": "31",
+   "keywords": [
+    "project quality"
+   ]
+  },
+  "31.06": {
+   "ar": "إدارة الموارد",
+   "en": "Resource Management",
+   "parent": "31",
+   "keywords": [
+    "resource management",
+    "إدارة الموارد"
+   ]
+  },
+  "31.07": {
+   "ar": "إدارة الاتصالات",
+   "en": "Communications Management",
+   "parent": "31",
+   "keywords": [
+    "communications management",
+    "إدارة الاتصالات"
+   ]
+  },
+  "31.08": {
+   "ar": "إدارة المخاطر",
+   "en": "Risk Management",
+   "parent": "31",
+   "keywords": [
+    "risk management",
+    "إدارة المخاطر",
+    "مخاطر",
+    "risks",
+    "risk"
+   ]
+  },
+  "31.09": {
+   "ar": "إدارة المشتريات",
+   "en": "Procurement Management",
+   "parent": "31",
+   "keywords": [
+    "procurement",
+    "مشتريات",
+    "إدارة المشتريات"
+   ]
+  },
+  "31.10": {
+   "ar": "إدارة أصحاب المصلحة",
+   "en": "Stakeholder Management",
+   "parent": "31",
+   "keywords": [
+    "stakeholder management",
+    "إدارة أصحاب المصلحة"
+   ]
+  },
+  "32": {
+   "ar": "إدارة المشاريع البحثية",
+   "en": "Research Project Management",
+   "section": "S7",
+   "keywords": [
+    "research project management",
+    "مشروع بحثي",
+    "مشاريع بحثية"
+   ]
+  },
+  "32.01": {
+   "ar": "إدارة فرق البحث",
+   "en": "Research Team Management",
+   "parent": "32",
+   "keywords": [
+    "research team",
+    "فريق بحث",
+    "فريق بحثي",
+    "فرق البحث"
+   ]
+  },
+  "32.02": {
+   "ar": "إدارة المختبرات",
+   "en": "Laboratory Management",
+   "parent": "32",
+   "keywords": [
+    "laboratory",
+    "lab",
+    "مختبر",
+    "مختبرات",
+    "معمل"
+   ]
+  },
+  "32.03": {
+   "ar": "إدارة البيانات البحثية",
+   "en": "Research Data Management",
+   "parent": "32",
+   "keywords": [
+    "research data",
+    "البيانات البحثية"
+   ]
+  },
+  "32.04": {
+   "ar": "إدارة التمويل البحثي",
+   "en": "Research Funding Management",
+   "parent": "32",
+   "keywords": [
+    "research funding",
+    "grant",
+    "منحة بحثية",
+    "تمويل بحثي"
+   ]
+  },
+  "32.05": {
+   "ar": "إدارة النشر العلمي",
+   "en": "Scientific Publishing Management",
+   "parent": "32",
+   "keywords": [
+    "publishing",
+    "نشر علمي",
+    "مجلة علمية",
+    "journal"
+   ]
+  },
+  "32.06": {
+   "ar": "أخلاقيات البحث",
+   "en": "Research Ethics",
+   "parent": "32",
+   "keywords": [
+    "research ethics",
+    "أخلاقيات البحث"
+   ]
+  },
+  "32.07": {
+   "ar": "إدارة التعاون العلمي",
+   "en": "Scientific Collaboration Management",
+   "parent": "32",
+   "keywords": [
+    "scientific collaboration",
+    "تعاون علمي"
+   ]
+  },
+  "32.08": {
+   "ar": "إدارة الملكية الفكرية",
+   "en": "Intellectual Property Management",
+   "parent": "32",
+   "keywords": [
+    "ip management",
+    "إدارة الملكية الفكرية"
+   ]
+  },
+  "33": {
+   "ar": "إدارة المشاريع الهندسية",
+   "en": "Engineering Project Management",
+   "section": "S7",
+   "keywords": [
+    "engineering project",
+    "مشروع هندسي",
+    "المشاريع الهندسية",
+    "مشاريع هندسية"
+   ]
+  },
+  "33.01": {
+   "ar": "إدارة المتطلبات",
+   "en": "Requirements Management",
+   "parent": "33",
+   "keywords": [
+    "requirements management",
+    "إدارة المتطلبات"
+   ]
+  },
+  "33.02": {
+   "ar": "إدارة التصميم",
+   "en": "Design Management",
+   "parent": "33",
+   "keywords": [
+    "design management",
+    "إدارة التصميم"
+   ]
+  },
+  "33.03": {
+   "ar": "إدارة النماذج الأولية",
+   "en": "Prototype Management",
+   "parent": "33",
+   "keywords": [
+    "prototype management",
+    "إدارة النماذج الأولية"
+   ]
+  },
+  "33.04": {
+   "ar": "إدارة التغييرات الهندسية",
+   "en": "Engineering Change Management",
+   "parent": "33",
+   "keywords": [
+    "engineering change",
+    "إدارة التغييرات الهندسية"
+   ]
+  },
+  "33.05": {
+   "ar": "إدارة التكوين",
+   "en": "Configuration Management",
+   "parent": "33",
+   "keywords": [
+    "configuration management",
+    "إدارة التكوين"
+   ]
+  },
+  "33.06": {
+   "ar": "إدارة التكامل",
+   "en": "Integration Management",
+   "parent": "33",
+   "keywords": [
+    "engineering integration"
+   ]
+  },
+  "33.07": {
+   "ar": "إدارة المخاطر التقنية",
+   "en": "Technical Risk Management",
+   "parent": "33",
+   "keywords": [
+    "technical risk",
+    "المخاطر التقنية"
+   ]
+  },
+  "33.08": {
+   "ar": "إدارة الاختبارات",
+   "en": "Test Management",
+   "parent": "33",
+   "keywords": [
+    "test management",
+    "إدارة الاختبارات"
+   ]
+  },
+  "33.09": {
+   "ar": "إدارة دورة حياة المنتج",
+   "en": "Product Life-cycle Management",
+   "parent": "33",
+   "keywords": [
+    "plm",
+    "product lifecycle",
+    "دورة حياة المنتج"
+   ]
+  },
+  "34": {
+   "ar": "منهجيات إدارة المشاريع",
+   "en": "Project Management Methodologies",
+   "section": "S7",
+   "keywords": [
+    "project management methodology",
+    "منهجيات إدارة المشاريع"
+   ]
+  },
+  "34.01": {
+   "ar": "Waterfall",
+   "en": "Waterfall",
+   "parent": "34",
+   "keywords": [
+    "waterfall",
+    "الشلال"
+   ]
+  },
+  "34.02": {
+   "ar": "Agile",
+   "en": "Agile",
+   "parent": "34",
+   "keywords": [
+    "agile",
+    "أجايل",
+    "رشيقة"
+   ]
+  },
+  "34.03": {
+   "ar": "Scrum",
+   "en": "Scrum",
+   "parent": "34",
+   "keywords": [
+    "scrum",
+    "سكرم",
+    "sprint"
+   ]
+  },
+  "34.04": {
+   "ar": "Kanban",
+   "en": "Kanban",
+   "parent": "34",
+   "keywords": [
+    "kanban",
+    "كانبان"
+   ]
+  },
+  "34.05": {
+   "ar": "Iterative Development",
+   "en": "Iterative Development",
+   "parent": "34",
+   "keywords": [
+    "iterative",
+    "تكراري"
+   ]
+  },
+  "34.06": {
+   "ar": "Incremental Development",
+   "en": "Incremental Development",
+   "parent": "34",
+   "keywords": [
+    "incremental",
+    "تزايدي"
+   ]
+  },
+  "34.07": {
+   "ar": "Hybrid Project Management",
+   "en": "Hybrid Project Management",
+   "parent": "34",
+   "keywords": [
+    "hybrid methodology",
+    "هجين"
+   ]
+  },
+  "34.08": {
+   "ar": "Stage-Gate",
+   "en": "Stage-Gate",
+   "parent": "34",
+   "keywords": [
+    "stage-gate",
+    "stage gate"
+   ]
+  },
+  "34.09": {
+   "ar": "Systems Engineering Lifecycle",
+   "en": "Systems Engineering Lifecycle",
+   "parent": "34",
+   "keywords": [
+    "v-model",
+    "دورة حياة هندسة الأنظمة"
+   ]
+  },
+  "35": {
+   "ar": "إدارة الجودة",
+   "en": "Quality Management",
+   "section": "S8",
+   "keywords": [
+    "quality",
+    "جودة",
+    "الجودة"
+   ]
+  },
+  "35.01": {
+   "ar": "مبادئ الجودة",
+   "en": "Quality Principles",
+   "parent": "35",
+   "keywords": [
+    "quality principles",
+    "iso 9001"
+   ]
+  },
+  "35.02": {
+   "ar": "ضمان الجودة",
+   "en": "Quality Assurance",
+   "parent": "35",
+   "keywords": [
+    "quality assurance",
+    "qa",
+    "ضمان الجودة"
+   ]
+  },
+  "35.03": {
+   "ar": "ضبط الجودة",
+   "en": "Quality Control",
+   "parent": "35",
+   "keywords": [
+    "quality control",
+    "qc",
+    "ضبط الجودة",
+    "مراقبة الجودة"
+   ]
+  },
+  "35.04": {
+   "ar": "التحسين المستمر",
+   "en": "Continuous Improvement",
+   "parent": "35",
+   "keywords": [
+    "continuous improvement",
+    "التحسين المستمر",
+    "kaizen",
+    "كايزن"
+   ]
+  },
+  "35.05": {
+   "ar": "تحليل أسباب المشكلات",
+   "en": "Root Cause Analysis",
+   "parent": "35",
+   "keywords": [
+    "root cause",
+    "root cause analysis",
+    "السبب الجذري"
+   ]
+  },
+  "35.06": {
+   "ar": "Six Sigma",
+   "en": "Six Sigma",
+   "parent": "35",
+   "keywords": [
+    "six sigma",
+    "سيكس سيجما",
+    "dmaic"
+   ]
+  },
+  "35.07": {
+   "ar": "Lean",
+   "en": "Lean",
+   "parent": "35",
+   "keywords": [
+    "lean",
+    "التصنيع الرشيق"
+   ]
+  },
+  "35.08": {
+   "ar": "إدارة العيوب",
+   "en": "Defect Management",
+   "parent": "35",
+   "keywords": [
+    "defects",
+    "عيوب",
+    "إدارة العيوب"
+   ]
+  },
+  "36": {
+   "ar": "الاعتمادية والصيانة",
+   "en": "Reliability and Maintenance",
+   "section": "S8",
+   "keywords": [
+    "reliability",
+    "اعتمادية",
+    "الاعتمادية",
+    "موثوقية"
+   ]
+  },
+  "36.01": {
+   "ar": "Reliability",
+   "en": "Reliability",
+   "parent": "36",
+   "keywords": [
+    "mtbf",
+    "معدل الأعطال"
+   ]
+  },
+  "36.02": {
+   "ar": "Availability",
+   "en": "Availability",
+   "parent": "36",
+   "keywords": [
+    "availability",
+    "uptime",
+    "إتاحية",
+    "توافر"
+   ]
+  },
+  "36.03": {
+   "ar": "Maintainability",
+   "en": "Maintainability",
+   "parent": "36",
+   "keywords": [
+    "maintainability",
+    "قابلية الصيانة"
+   ]
+  },
+  "36.04": {
+   "ar": "Failure Analysis",
+   "en": "Failure Analysis",
+   "parent": "36",
+   "keywords": [
+    "failure analysis",
+    "تحليل الفشل",
+    "أعطال",
+    "عطل"
+   ]
+  },
+  "36.05": {
+   "ar": "FMEA",
+   "en": "FMEA",
+   "parent": "36",
+   "keywords": [
+    "fmea",
+    "أنماط الفشل",
+    "تحليل أنماط الفشل",
+    "failure modes"
+   ]
+  },
+  "36.06": {
+   "ar": "Fault Tree Analysis",
+   "en": "Fault Tree Analysis",
+   "parent": "36",
+   "keywords": [
+    "fault tree",
+    "fta",
+    "شجرة الأعطال"
+   ]
+  },
+  "36.07": {
+   "ar": "الصيانة الوقائية",
+   "en": "Preventive Maintenance",
+   "parent": "36",
+   "keywords": [
+    "preventive maintenance",
+    "الصيانة الوقائية",
+    "صيانة وقائية"
+   ]
+  },
+  "36.08": {
+   "ar": "الصيانة التنبؤية",
+   "en": "Predictive Maintenance",
+   "parent": "36",
+   "keywords": [
+    "predictive maintenance",
+    "الصيانة التنبؤية",
+    "صيانة تنبؤية"
+   ]
+  },
+  "37": {
+   "ar": "السلامة والمخاطر التقنية",
+   "en": "Safety and Technical Risk",
+   "section": "S8",
+   "keywords": [
+    "safety",
+    "سلامة",
+    "السلامة"
+   ]
+  },
+  "37.01": {
+   "ar": "تحديد المخاطر",
+   "en": "Hazard Identification",
+   "parent": "37",
+   "keywords": [
+    "hazard identification",
+    "تحديد المخاطر",
+    "hazards"
+   ]
+  },
+  "37.02": {
+   "ar": "تحليل المخاطر",
+   "en": "Risk Analysis",
+   "parent": "37",
+   "keywords": [
+    "risk analysis",
+    "تحليل المخاطر"
+   ]
+  },
+  "37.03": {
+   "ar": "تقييم التأثير",
+   "en": "Impact Assessment",
+   "parent": "37",
+   "keywords": [
+    "impact assessment",
+    "تقييم التأثير"
+   ]
+  },
+  "37.04": {
+   "ar": "أنظمة الحماية",
+   "en": "Protection Systems",
+   "parent": "37",
+   "keywords": [
+    "safety systems",
+    "أنظمة السلامة"
+   ]
+  },
+  "37.05": {
+   "ar": "السلامة الوظيفية",
+   "en": "Functional Safety",
+   "parent": "37",
+   "keywords": [
+    "functional safety",
+    "السلامة الوظيفية",
+    "iec 61508",
+    "sil"
+   ]
+  },
+  "37.06": {
+   "ar": "تحليل الأعطال",
+   "en": "Fault Analysis",
+   "parent": "37",
+   "keywords": [
+    "fault analysis",
+    "تحليل الأعطال"
+   ]
+  },
+  "37.07": {
+   "ar": "إدارة المخاطر المتبقية",
+   "en": "Residual Risk Management",
+   "parent": "37",
+   "keywords": [
+    "residual risk",
+    "المخاطر المتبقية"
+   ]
+  },
+  "38": {
+   "ar": "الاقتصاد الهندسي",
+   "en": "Engineering Economics",
+   "section": "S9",
+   "keywords": [
+    "engineering economics",
+    "الاقتصاد الهندسي",
+    "اقتصاد هندسي"
+   ]
+  },
+  "38.01": {
+   "ar": "التكلفة والمنفعة",
+   "en": "Cost and Benefit",
+   "parent": "38",
+   "keywords": [
+    "cost benefit",
+    "cost-benefit",
+    "التكلفة والمنفعة",
+    "تكلفة",
+    "cost"
+   ]
+  },
+  "38.02": {
+   "ar": "القيمة الزمنية للنقود",
+   "en": "Time Value of Money",
+   "parent": "38",
+   "keywords": [
+    "time value of money",
+    "القيمة الزمنية للنقود"
+   ]
+  },
+  "38.03": {
+   "ar": "تحليل الاستثمار",
+   "en": "Investment Analysis",
+   "parent": "38",
+   "keywords": [
+    "investment analysis",
+    "تحليل الاستثمار",
+    "استثمار",
+    "investment"
+   ]
+  },
+  "38.04": {
+   "ar": "العائد على الاستثمار",
+   "en": "Return on Investment",
+   "parent": "38",
+   "keywords": [
+    "roi",
+    "return on investment",
+    "العائد على الاستثمار"
+   ]
+  },
+  "38.05": {
+   "ar": "صافي القيمة الحالية",
+   "en": "Net Present Value",
+   "parent": "38",
+   "keywords": [
+    "npv",
+    "net present value",
+    "صافي القيمة الحالية",
+    "القيمة الحالية"
+   ]
+  },
+  "38.06": {
+   "ar": "معدل العائد الداخلي",
+   "en": "Internal Rate of Return",
+   "parent": "38",
+   "keywords": [
+    "irr",
+    "internal rate of return",
+    "معدل العائد الداخلي",
+    "العائد الداخلي"
+   ]
+  },
+  "38.07": {
+   "ar": "تكلفة دورة الحياة",
+   "en": "Life-cycle Cost",
+   "parent": "38",
+   "keywords": [
+    "life cycle cost",
+    "lifecycle cost",
+    "تكلفة دورة الحياة"
+   ]
+  },
+  "39": {
+   "ar": "الجدوى التقنية",
+   "en": "Technical Feasibility",
+   "section": "S9",
+   "keywords": [
+    "technical feasibility",
+    "الجدوى التقنية",
+    "جدوى",
+    "feasibility",
+    "feasible"
+   ]
+  },
+  "39.01": {
+   "ar": "إمكانية التنفيذ",
+   "en": "Implementability",
+   "parent": "39",
+   "keywords": [
+    "ممكن التنفيذ",
+    "إمكانية التنفيذ",
+    "قابل للتنفيذ",
+    "implementable"
+   ]
+  },
+  "39.02": {
+   "ar": "توفر التقنيات",
+   "en": "Availability of Technologies",
+   "parent": "39",
+   "keywords": [
+    "available technologies",
+    "التقنيات المتاحة",
+    "توفر التقنيات"
+   ]
+  },
+  "39.03": {
+   "ar": "نضج التقنية",
+   "en": "Technology Maturity",
+   "parent": "39",
+   "keywords": [
+    "technology maturity",
+    "نضج التقنية"
+   ]
+  },
+  "39.04": {
+   "ar": "القيود الهندسية",
+   "en": "Engineering Constraints",
+   "parent": "39",
+   "keywords": [
+    "engineering constraints",
+    "القيود الهندسية"
+   ]
+  },
+  "39.05": {
+   "ar": "الموارد المطلوبة",
+   "en": "Required Resources",
+   "parent": "39",
+   "keywords": [
+    "required resources",
+    "الموارد المطلوبة"
+   ]
+  },
+  "39.06": {
+   "ar": "قابلية التوسع",
+   "en": "Scalability",
+   "parent": "39",
+   "keywords": [
+    "scalability",
+    "scalable",
+    "قابلية التوسع"
+   ]
+  },
+  "39.07": {
+   "ar": "قابلية الصيانة",
+   "en": "Maintainability",
+   "parent": "39",
+   "keywords": [
+    "maintainability feasibility"
+   ]
+  },
+  "39.08": {
+   "ar": "الأداء المتوقع",
+   "en": "Expected Performance",
+   "parent": "39",
+   "keywords": [
+    "expected performance",
+    "الأداء المتوقع"
+   ]
+  },
+  "40": {
+   "ar": "تقييم الابتكار",
+   "en": "Innovation Evaluation",
+   "section": "S9",
+   "keywords": [
+    "innovation evaluation",
+    "تقييم الابتكار",
+    "ابتكارية",
+    "فكرة ابتكارية"
+   ]
+  },
+  "40.01": {
+   "ar": "الجدة",
+   "en": "Novelty",
+   "parent": "40",
+   "keywords": [
+    "novelty assessment",
+    "جدة الفكرة"
+   ]
+  },
+  "40.02": {
+   "ar": "الأصالة",
+   "en": "Originality",
+   "parent": "40",
+   "keywords": [
+    "originality",
+    "أصالة",
+    "الأصالة",
+    "أصيلة"
+   ]
+  },
+  "40.03": {
+   "ar": "الاختلاف عن الحلول الموجودة",
+   "en": "Difference from Existing Solutions",
+   "parent": "40",
+   "keywords": [
+    "prior art",
+    "الحلول الموجودة"
+   ]
+  },
+  "40.04": {
+   "ar": "القيمة التقنية",
+   "en": "Technical Value",
+   "parent": "40",
+   "keywords": [
+    "technical value",
+    "القيمة التقنية"
+   ]
+  },
+  "40.05": {
+   "ar": "القيمة العلمية",
+   "en": "Scientific Value",
+   "parent": "40",
+   "keywords": [
+    "scientific value",
+    "القيمة العلمية"
+   ]
+  },
+  "40.06": {
+   "ar": "قابلية التطبيق",
+   "en": "Applicability",
+   "parent": "40",
+   "keywords": [
+    "applicability",
+    "قابلية التطبيق"
+   ]
+  },
+  "40.07": {
+   "ar": "حدود الابتكار",
+   "en": "Limits of the Innovation",
+   "parent": "40",
+   "keywords": [
+    "innovation limits",
+    "حدود الابتكار"
+   ]
+  },
+  "40.08": {
+   "ar": "الأدلة التجريبية",
+   "en": "Experimental Evidence",
+   "parent": "40",
+   "keywords": [
+    "experimental evidence",
+    "الأدلة التجريبية"
+   ]
+  }
+ },
+ "links": [
+  {
+   "from": "02.09",
+   "to": "05.06",
+   "type": "shared"
+  },
+  {
+   "from": "06.09",
+   "to": "37.04",
+   "type": "shared"
+  },
+  {
+   "from": "09.03",
+   "to": "26.08",
+   "type": "shared"
+  },
+  {
+   "from": "12.05",
+   "to": "31.05",
+   "type": "shared"
+  },
+  {
+   "from": "12.05",
+   "to": "35",
+   "type": "shared"
+  },
+  {
+   "from": "31.05",
+   "to": "35",
+   "type": "shared"
+  },
+  {
+   "from": "12.09",
+   "to": "36",
+   "type": "shared"
+  },
+  {
+   "from": "14.03",
+   "to": "28.04",
+   "type": "shared"
+  },
+  {
+   "from": "15.01",
+   "to": "22.06",
+   "type": "shared"
+  },
+  {
+   "from": "23.07",
+   "to": "25.02",
+   "type": "shared"
+  },
+  {
+   "from": "31.01",
+   "to": "33.06",
+   "type": "shared"
+  },
+  {
+   "from": "01.04",
+   "to": "01.03",
+   "type": "requires"
+  },
+  {
+   "from": "02.01",
+   "to": "01.03",
+   "type": "requires"
+  },
+  {
+   "from": "02.03",
+   "to": "01.03",
+   "type": "requires"
+  },
+  {
+   "from": "02.06",
+   "to": "01.01",
+   "type": "requires"
+  },
+  {
+   "from": "02.06",
+   "to": "01.04",
+   "type": "requires"
+  },
+  {
+   "from": "09.01",
+   "to": "01.04",
+   "type": "requires"
+  },
+  {
+   "from": "07.02",
+   "to": "06.01",
+   "type": "requires"
+  },
+  {
+   "from": "07.09",
+   "to": "06.01",
+   "type": "requires"
+  },
+  {
+   "from": "07.03",
+   "to": "01.08",
+   "type": "requires"
+  },
+  {
+   "from": "07.04",
+   "to": "07.01",
+   "type": "requires"
+  },
+  {
+   "from": "06.07",
+   "to": "06.03",
+   "type": "requires"
+  },
+  {
+   "from": "16.02",
+   "to": "01.09",
+   "type": "requires"
+  },
+  {
+   "from": "16.02",
+   "to": "01.01",
+   "type": "requires"
+  },
+  {
+   "from": "16.03",
+   "to": "16.02",
+   "type": "requires"
+  },
+  {
+   "from": "16.04",
+   "to": "16.02",
+   "type": "requires"
+  },
+  {
+   "from": "16.08",
+   "to": "16.05",
+   "type": "requires"
+  },
+  {
+   "from": "16.08",
+   "to": "16.03",
+   "type": "requires"
+  },
+  {
+   "from": "16.12",
+   "to": "16.11",
+   "type": "requires"
+  },
+  {
+   "from": "13.01",
+   "to": "01.05",
+   "type": "requires"
+  },
+  {
+   "from": "13.05",
+   "to": "13.04",
+   "type": "requires"
+  },
+  {
+   "from": "13.05",
+   "to": "13.03",
+   "type": "requires"
+  },
+  {
+   "from": "24.07",
+   "to": "01.09",
+   "type": "requires"
+  },
+  {
+   "from": "38.05",
+   "to": "38.02",
+   "type": "requires"
+  },
+  {
+   "from": "36.05",
+   "to": "36.04",
+   "type": "requires"
+  },
+  {
+   "from": "02.03",
+   "to": "06",
+   "type": "applied_in"
+  },
+  {
+   "from": "02.04",
+   "to": "05.05",
+   "type": "applied_in"
+  },
+  {
+   "from": "04.09",
+   "to": "06.07",
+   "type": "applied_in"
+  },
+  {
+   "from": "01.11",
+   "to": "16.02",
+   "type": "applied_in"
+  },
+  {
+   "from": "17.05",
+   "to": "07.07",
+   "type": "applied_in"
+  }
+ ]
+}

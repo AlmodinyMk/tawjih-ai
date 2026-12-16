@@ -45,10 +45,14 @@ from .plus import (
 )
 from .router import PRIVATE_TAGS, provider_tier
 from .styles import (
-    answer_schema, collect, is_arabic, load_styles, pick_style, render,
+    answer_schema, collect, is_arabic, load_styles, pick_style_by, render,
     reply_text, terminal,
 )
 from .saved import keep as keep_saved
+from .sci import (
+    attach_saved, line as sci_line, locate as sci_locate, prompt_line,
+    record as sci_record, stage_style,
+)
 
 ASSIST_SCHEMA = "tawjih.assist.v1"
 HUMAN_SIDES = {"human": "human", "reading": "reading", "science": "reading",
@@ -635,13 +639,16 @@ class Assistant:
 
     def ask(self, message, show=None, style=None):
         show = show or (lambda s: None)
-        name = pick_style(self.root, message, style or self.style)
+        loc = self.locate(message)
+        name, by = pick_style_by(self.root, message, style or self.style,
+                                 stage_style(loc, message))
         sty = load_styles(self.root)[name]
         self.schema = answer_schema(sty)
-        reply = reply_text(name, sty)
+        reply = reply_text(name, sty) + prompt_line(loc)
         self.history.append(("person", message))
         entry = {"person": mask_secrets(message), "calls": [],
-                 "answer": None, "style": name}
+                 "answer": None, "style": name, "style_by": by,
+                 "location": loc}
         last = None
         for _ in range(self.turns):
             self.compact()
@@ -686,16 +693,37 @@ class Assistant:
         else:
             entry["answer"] = "(stopped after %d calls: max_agent_turns)" % \
                 self.turns
+        if loc and loc.get("parts"):        # inside the registry: say where
+            entry["answer"] = sci_line(loc, name, by, is_arabic(message),
+                                       self.root) + "\n\n" + \
+                entry["answer"]
         self.record["messages"].append(entry)
         if self.keep and entry.get("parts"):
-            entry["saved"] = self.keep_last()
+            entry["saved"] = self.keep_last(record=False)
             entry["answer"] += "\n\n%s %s" % (
                 "حُفظ" if is_arabic(message) else "saved", entry["saved"])
+        if loc:
+            try:
+                sci_record(self.root, loc, message, name, by,
+                           entry.get("saved"))
+            except OSError:
+                pass
         self.save()
         return entry["answer"]
 
-    def keep_last(self, topic=None):
-        """Save the last styled answer with its own id (tawjih saved)."""
+    def locate(self, message):
+        """Where the request sits (sci), or None: turned off in
+        tawjih.assist.json ("sci": {"off": true}), or not found."""
+        if (load_assist(self.root).get("sci") or {}).get("off"):
+            return None
+        try:
+            return sci_locate(self.root, message)
+        except Exception:               # never stops an answer
+            return None
+
+    def keep_last(self, topic=None, record=True):
+        """Save the last styled answer with its own id (tawjih saved),
+        with where its request sits."""
         for entry in reversed(self.record["messages"]):
             if entry.get("parts"):
                 break
@@ -703,8 +731,11 @@ class Assistant:
             return None
         topic = topic or " ".join(entry["person"].split()[:12])
         nid = keep_saved(self.st, topic, entry["style"], entry["parts"],
-                         entry.get("collected") or {}, "assistant")
+                         entry.get("collected") or {}, "assistant",
+                         location=entry.get("location"))
         entry["saved"] = nid
+        if record and entry.get("location"):
+            attach_saved(self.root, entry["location"]["id"], nid)
         return nid
 
     def compact(self, limit=None, keep=6):

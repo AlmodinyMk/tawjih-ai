@@ -242,6 +242,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, solve, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل, احسب, استنتج | analyze, laws, order, convert, examples, solve, expr, libs, say | `/study` |
 | `styles` | `قوالب` | the assistant's answer styles: structured, note, prose, research, report, steps, table, lesson, brief, and your own; list, show, default | list, show, default | — | `/styles` |
 | `saved` | `محفوظات` | saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm | list, show, export, bring, link, rm | list, show, bring, link | `/saved` |
+| `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry | — | `/sci` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2277,6 +2278,24 @@ tawjih saved [{list,show,export,bring,link,rm}] [ID [FILE] ...] [options]
 | `--parent REF` | link: under this file |
 | `--format {text,md,json}` | show: how |
 | `--rtl` | show: lay Arabic out for a terminal that does not (python-bidi) |
+
+</details>
+
+<details><summary><code>sci</code> (علوم): where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry</summary>
+
+```
+tawjih sci [{locate,parts,fix,registry}] [TEXT|ID ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[{locate,parts,fix,registry}]` | — |
+| `[TEXT\|ID ...]` | — |
+| `--json` | as JSON |
+| `--linked` | parts: also the parts linked to it |
+| `--part ID` | fix: the right parts (numbers from the registry) |
+| `--stage N` | fix: the right stages (1, 2, 3) |
+| `--check` | registry: check it |
 
 </details>
 
