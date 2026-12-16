@@ -203,3 +203,66 @@ class TestInTheAssistant(Cards):
         c = K.load(self.root, cid)
         self.assertEqual(c["part"], "06.07")
         self.assertEqual(c["definition"]["evidence"], "unverified")
+
+
+class TestTheStyleFromTheCard(Cards):
+    def ask(self, message, reply, **kw):
+        prompts = []
+        replies = [json.dumps({"answer": reply}, ensure_ascii=False)]
+
+        def ask(p):
+            prompts.append(p)
+            return replies.pop(0)
+        bot = A.Assistant(self.root, self.runner, backend="fake", ask=ask,
+                          **kw)
+        return bot, bot.ask(message), prompts[0]
+
+    def worked(self):
+        cid = self.heat()
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=110,Ta=35", "--expect", "1181.25",
+                  "--tol", "0.01")
+        self.card("check", cid)
+        return cid
+
+    def test_a_lesson_from_the_card(self):
+        cid = self.worked()
+        bot, out, prompt = self.ask("اشرح انتقال الحرارة بالحمل", {
+            "explanation": ["الحرارة تنتقل من الأسخن"],
+            "exercise": "احسب Q عند Ts=100"})
+        self.assertIn("already written these parts from card %s: example, "
+                      "explanation, idea, summary" % cid, prompt)
+        self.assertIn("الفكرة\nمعدل انتقال الحرارة من سطح إلى مائع "
+                      "(غير موثق)", out)
+        self.assertIn("Q = h A (Ts - Ta) (محسوب)", out)
+        self.assertIn("الحرارة تنتقل من الأسخن (من النموذج، غير موثق)",
+                      out)
+        self.assertIn("✓ C1: h=45, A=0.35, Ts=110, Ta=35 — Q = 1181.25، "
+                      "كما هو متوقع", out)
+        self.assertIn("من البطاقة: الفكرة، الشرح، مثال، للتذكر · من "
+                      "النموذج: الشرح، تمرين · لم يُكتب: رسم توضيحي", out)
+        self.assertNotIn("لم يُغطَّ: المفاهيم", out)    # the card covers
+        e = bot.record["messages"][0]
+        self.assertEqual(e["from_card"], ["example", "explanation", "idea",
+                                          "summary"])
+
+    def test_a_table_keeps_the_model_rows_apart(self):
+        self.worked()
+        _, out, _ = self.ask("انتقال الحرارة بالحمل على شكل جدول", {
+            "summary": "s", "table": [["a", "b"], ["تجربة", "x"]]})
+        self.assertRegex(out, r"قانون\s+Q = h A \(Ts - Ta\)\s+محسوب")
+        self.assertRegex(out, r"تجربة\s+x\s+من النموذج، غير موثق")
+        self.assertIn("من البطاقة: الجدول ·", out)
+
+    def test_the_persons_style_still_comes_first(self):
+        self.worked()
+        bot, out, _ = self.ask("انتقال الحرارة بالحمل على شكل مختصر", {
+            "answer": ""})
+        self.assertEqual(bot.record["messages"][0]["style"], "brief")
+        self.assertIn("معدل انتقال الحرارة من سطح إلى مائع (غير موثق)", out)
+
+    def test_no_card_no_filling(self):
+        _, out, prompt = self.ask("اشرح انتقال الحرارة بالحمل", {
+            "idea": "x"})
+        self.assertNotIn("already written", prompt)
+        self.assertNotIn("من البطاقة", out)

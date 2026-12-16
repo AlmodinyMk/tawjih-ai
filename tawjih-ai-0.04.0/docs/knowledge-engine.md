@@ -18,8 +18,8 @@ current: change a goal's state when its work is merged.
 | 3 | The output in the template the person chooses, among the ten; else the one for the stage · المخرج بالقالب المختار من العشرة، وإلا قالب المرحلة | done · تم | `styles.pick_style_by`, PR #8 |
 | 4 | The request's elements: kind (concept, fundamental, requirement, clause, rule), need (mandatory, optional, alternative), stage, links · عناصر الطلب: النوع والإلزام والمحل والارتباط | done · تم | `sci.check_elements`, PR #9 |
 | 5 | Control and development, independent of the stages and working on them · التحكم والتطوير، مستقل عن المراحل ويعمل عليها | done · تم | `track`, PR #10 |
-| 6 | The concept card · بطاقة المفهوم | in part · جزئياً | `cards`, PR #11 — see below |
-| 7 | The template's sections filled from the card's fields (lesson: idea ← definition …) · ملء أقسام القالب من حقول البطاقة | not yet · لم يُبنَ | the cards reach the model and are named; the field-to-section map is to come |
+| 6 | The concept card · بطاقة المفهوم | in part (16 of 24 fields) · جزئياً (16 من 24) | `cards`, PR #11 — see below |
+| 7 | The template's sections filled from the card's fields (lesson: idea ← definition …) · ملء أقسام القالب من حقول البطاقة | done · تم | `cards.FILL`, `cards.merge`, PR #12 |
 | 8 | Prerequisite Knowledge Engine · محرك المتطلبات السابقة | done · تم | `card order`, registry `requires` |
 | 9 | Knowledge Gap Engine · محرك الفجوات | done · تم | `card gaps`, `sci.missing` |
 | 10 | Evidence Confidence Engine · محرك موثوقية الأدلة | done · تم | `cards` levels, raised only by rules |

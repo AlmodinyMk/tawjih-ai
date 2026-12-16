@@ -362,8 +362,15 @@ built to fail is checked as such.
 | Show, list | `card show ID`, `card list --part 06` |
 
 When a message names a card, the built-in assistant is given that card
-with its levels, uses it first, and names it under the answer. Only you
-change cards; the assistant reads them.
+with its levels. **The card writes the parts of the chosen style it can**:
+a lesson's idea from the definition, its explanation from the laws, its
+example from the worked cases, and its summary from the assumptions and
+limits. A research paper takes its introduction, findings and discussion
+from the card, a table takes its rows, and so on for the ten styles. The
+model writes the other parts, and anything it adds to a card's part is
+marked as its own and unverified. Under the answer a line says which
+parts came from the card, which from the model, and which are not
+written. Only you change cards; the assistant reads them.
 
 ## Reading, writing, search and reasoning
 

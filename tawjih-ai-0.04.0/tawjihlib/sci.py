@@ -58,7 +58,7 @@ RESEARCH_WORDS = re.compile(
 GENERIC_WORDS = """هندسة إدارة تحليل أنظمة نظام نظم علم علوم علمي علمية نظرية
 أساسيات أساس تصميم عام عامة تطبيقي تطبيقية بحث أبحاث بحثي طرق أساليب تقنية
 تقنيات تكنولوجيا قانون قوانين مبدأ مبادئ دراسة أريد نريد اشرح كيف اكتب خطة
-عمل يعمل تعمل الفرق كم ما هل جديد جيد أفضل احسب حدد قارن مثال أحسب أختار أطبق أحسن
+عمل يعمل تعمل الفرق كم ما هل جدول جدولة جديد جيد أفضل احسب حدد قارن مثال أحسب أختار أطبق أحسن
 engineering management analysis system systems science sciences scientific
 theory design general applied basic basics fundamentals methods method
 technology technologies research law laws principle principles study
@@ -600,13 +600,16 @@ def check_elements(raw, loc=None, reg=None):
     return out, notes
 
 
-def missing(elements, loc):
-    """What the request's stage needs that the elements do not name."""
+def missing(elements, loc, covered=()):
+    """What the request's stage needs that the elements do not name (kinds
+    in covered are already given, such as by a concept card)."""
     if not loc or not loc.get("parts") or not loc.get("primary"):
         return []
     out = []
     for n in loc["stage"]:
         kinds, need, label = MUST[n]
+        if need is None and kinds & set(covered):
+            continue
         if not any(e["kind"] in kinds and (need is None or e["need"] == need)
                    for e in elements):
             out.append(label)
