@@ -5,6 +5,7 @@ stand-in engine."""
 import contextlib
 import http.server
 import io
+import warnings
 import json
 import os
 import socket
@@ -83,7 +84,10 @@ class ProviderOptions(Base):
 
     def call(self, name, prompt="hello"):
         err = io.StringIO()
-        with contextlib.redirect_stderr(err):
+        # a socket left by an earlier test may be collected here; its
+        # ResourceWarning is not this call's message
+        with contextlib.redirect_stderr(err), warnings.catch_warnings():
+            warnings.simplefilter("ignore", ResourceWarning)
             answer, _ = providers.call_model(self.dir, name, prompt,
                                              model="m")
         return answer, err.getvalue()
