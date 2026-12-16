@@ -23,8 +23,9 @@ Every command in one place: Tawjih's command line, its statement language (`do`)
 git clone https://github.com/AlmodinyMk/tawjih-ai
 mkdir كتبي && cd كتبي
 python ../tawjih-ai/tawjih-ai.py init
-python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen2.5:7b
+python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen3:8b
 python ../tawjih-ai/tawjih-ai.py provider default local
+python ../tawjih-ai/tawjih-ai.py index --model bge-m3      # للبحث بالمعنى (اختياري)
 ```
 
 اختصار (لينكس وماك) في `~/.bashrc`، فتكتب `tawjih` بدل المسار كاملاً:
@@ -48,8 +49,17 @@ alias tawjih="python ~/tawjih-ai/tawjih-ai.py"
 | أمراً من أوامر A0 Lite (القسم 5) | `tawjih a0 goal "..."` |
 | الرجوع عن تغيير أجراه المساعد | `tawjih release list` ثم `tawjih release rollback الاسم --yes` |
 | السماح بالبحث في الإنترنت وMCP | `tawjih policy set --allow-web true --yes` و`--allow-mcp true --yes` |
-| قاعدة دائمة للمساعد | `tawjih assist rules add "اكتب بالفصحى"` |
-| الإصدار 0.20.0 القديم | `tawjih --tawjih 0.20.0 tree` |
+| قاعدة دائمة للمساعد | `tawjih rules add "اكتب بالفصحى"`، وما يقترحه المساعد: `tawjih rules pending` |
+| إجابة بقالب | «… على شكل ملاحظة» في الرسالة، أو `tawjih assist --style research`، والقوالب: `tawjih styles` |
+| حفظ الإجابات | `tawjih assist --keep` أو `/keep` في المحادثة، ثم `tawjih saved` |
+| محفوظة إلى وجه أو إلى الشجرة | `tawjih saved bring e1d13b --to 1.2 --side science` أو `tawjih saved link e1d13b --parent 1.1` |
+| ملف Word أو PDF من محفوظة | `tawjih saved export e1d13b answer.docx` (يحتاج Pandoc) |
+| دراسة بحث | `tawjih study analyze 1.2` ثم `study laws` و`study order` و`study examples --verify` |
+| استدلال من القوانين | `tawjih study solve --for Wk --given m=2 a=3 d=4` |
+| البحث بالمعنى والكلمات | `tawjih search "سؤال" --hybrid` (بعد `index --model bge-m3`) |
+| بحث في الإنترنت، وقائمته | `tawjih research web "موضوع"` ثم `research items` و`deep 1 --style note` و`bring 1` و`drop 1` |
+| سؤال عن توجيه نفسه | `tawjih about "كيف أطبق التعديلات"` |
+| الإصدار 0.20.0 (المرجع) | `tawjih --tawjih 0.20.0 tree` |
 
 **داخل Agent Zero Lite (لينكس وماك، بايثون 3.12+):** شغّله دائماً عبر توجيه (`tawjih`)، لا
 `a0lite` مباشرة، وإلا بقيت إضافة توجيه نائمة. في أول مرة اختر النموذج بـ`/provider` ثم
@@ -72,8 +82,9 @@ example Ollama on your computer):
 git clone https://github.com/AlmodinyMk/tawjih-ai
 mkdir books && cd books
 python ../tawjih-ai/tawjih-ai.py init
-python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen2.5:7b
+python ../tawjih-ai/tawjih-ai.py provider add local --kind ollama --model qwen3:8b
 python ../tawjih-ai/tawjih-ai.py provider default local
+python ../tawjih-ai/tawjih-ai.py index --model bge-m3      # search by meaning (optional)
 ```
 
 With `alias tawjih="python ~/tawjih-ai/tawjih-ai.py"` (Linux, macOS) or
@@ -90,8 +101,17 @@ With `alias tawjih="python ~/tawjih-ai/tawjih-ai.py"` (Linux, macOS) or
 | an A0 Lite command (section 5) | `tawjih a0 goal "..."` |
 | to undo a change it made | `tawjih release list`, `tawjih release rollback NAME --yes` |
 | research on the web, MCP servers | `tawjih policy set --allow-web true --yes`, `--allow-mcp true --yes` |
-| a standing rule | `tawjih assist rules add "Write briefly"` |
-| the old 0.20.0 | `tawjih --tawjih 0.20.0 tree` |
+| a standing rule | `tawjih rules add "Write briefly"`; what the assistant proposed: `tawjih rules pending` |
+| an answer in a style | "... as a note" in the message, or `tawjih assist --style research`; the styles: `tawjih styles` |
+| to keep answers | `tawjih assist --keep` or `/keep` in a chat, then `tawjih saved` |
+| a saved answer into a face or the tree | `tawjih saved bring e1d13b --to 1.2 --side science`, `tawjih saved link e1d13b --parent 1.1` |
+| a Word or PDF file of it | `tawjih saved export e1d13b answer.docx` (needs Pandoc) |
+| to study a paper | `tawjih study analyze 1.2`, then `study laws`, `study order`, `study examples --verify` |
+| to reason through its laws | `tawjih study solve --for Wk --given m=2 a=3 d=4` |
+| search by words and meaning | `tawjih search "question" --hybrid` (after `index --model bge-m3`) |
+| web research, and its list | `tawjih research web "topic"`, then `research items`, `deep 1 --style note`, `bring 1`, `drop 1` |
+| a question about Tawjih itself | `tawjih about "how do I apply staged changes"` |
+| 0.20.0, the reference | `tawjih --tawjih 0.20.0 tree` |
 
 **Inside Agent Zero Lite** (Linux, macOS, Python 3.12+): start it through
 Tawjih (`tawjih`), never `a0lite` directly, or Tawjih's plugin stays off.

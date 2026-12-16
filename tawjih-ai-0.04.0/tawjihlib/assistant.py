@@ -777,7 +777,7 @@ PROJECT = %(project)r
 LIB = %(lib)r
 RULES = %(rules)r
 COMMANDS = %(commands)r   # Tawjih's commands, for the person to type
-STYLES = %(styles)r       # answer styles: name -> how to write it
+STYLES = %(styles)r       # answer styles: name -> [sections, how to write]
 ON = os.environ.get("TAWJIH_ASSIST") == "1"
 START = ["-c", "import sys; sys.path.insert(0, %%r); "
          "from tawjihlib.cli import main; main()" %% LIB, "-p", PROJECT]
@@ -869,8 +869,11 @@ def style_note():
             "as «على شكل ملاحظة», 'as a research paper'). The styles, with "
             "their sections in order (a section with nothing real in it is "
             "left out; sources and what changed list only what your tool "
-            "calls really did):\\n%%s" %% (name, "\\n".join(
-                "- %%s: %%s" %% (k, v) for k, v in STYLES.items())))
+            "calls really did). Yours, %%s: %%s %%s\\nThe others, if the "
+            "person asks for one: %%s" %% (
+                name, name, STYLES[name][0], STYLES[name][1], "; ".join(
+                    "%%s (%%s)" %% (k, v[0]) for k, v in STYLES.items()
+                    if k != name)))
 
 
 def standing():
@@ -948,10 +951,9 @@ def _style_lines(project):
     """{name: its sections in order, and how to write them} for A0 Lite."""
     out = {}
     for name, s in load_styles(project).items():
-        heads = " > ".join("%s (%s)" % (t_en or key, t_ar or "-")
-                           for key, t_ar, t_en, _, _ in s["sections"])
-        out[name] = "%s / %s: %s. %s" % (s["en"], s["ar"], heads,
-                                         s["guide"])
+        heads = " > ".join(t_en or key for key, _, t_en, _, _ in
+                           s["sections"])
+        out[name] = [heads, s["guide"]]
     return out
 
 
