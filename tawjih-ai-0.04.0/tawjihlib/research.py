@@ -420,6 +420,17 @@ def reference(p):
     return line
 
 
+def _ref_note(p):
+    """A paper's reference without its title (the list shows that)."""
+    names = p.get("authors") or []
+    who_ = ", ".join(names[:3]) + (" et al." if len(names) > 3 else "")
+    bits = ["%s (%s)" % (who_ or "(no author)", p.get("year") or "n.d."),
+            p.get("venue") or ""]
+    if p.get("doi"):
+        bits.append("https://doi.org/" + p["doi"])
+    return ". ".join(b for b in bits if b)
+
+
 def bibtex(p):
     first = (p.get("authors") or ["anon"])[0].split()[-1:] or ["anon"]
     key = re.sub(r"\W", "", first[0].lower()) + (p.get("year") or "")
@@ -477,10 +488,185 @@ def _save(st, ref, text, why):
                                             st.number(n.id)))
 
 
+# ------------------------------------------------------ the results list
+# What web and papers find goes into one list (قائمة النتائج): each item
+# with its title, the topic it was found for, its address and a note; and
+# tools on it: open, deep (a deeper look, in an answer style), bring (into
+# the library or a reading side), drop, note.
+DEEP = [None]   # set by tawjih.styles: (st, item, a, fetch, record) -> text
+
+
+def _list_file(root):
+    return Path(root) / "history" / "research" / "list.json"
+
+
+def load_list(root):
+    f = _list_file(root)
+    if not f.is_file():
+        return []
+    try:
+        data = json.loads(f.read_text(encoding="utf-8"))
+    except ValueError:
+        die("%s is not readable JSON" % f)
+    return data if isinstance(data, list) else []
+
+
+def save_list(root, items):
+    f = _list_file(root)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n",
+                 encoding="utf-8")
+
+
+def add_to_list(root, topic, hits, kind, rid):
+    """Add what a search found; an address already there is not added
+    again. Returns the items added (or found again)."""
+    items = load_list(root)
+    by_url = {i["url"]: i for i in items if i.get("url")}
+    n = max([i["n"] for i in items] or [0])
+    out = []
+    for h in hits:
+        url = h.get("url") or ""
+        if url in by_url:
+            out.append(by_url[url])
+            continue
+        n += 1
+        item = {"n": n, "title": _norm_space(h.get("title") or url),
+                "topic": topic, "url": url, "kind": kind, "from": rid,
+                "note": _norm_space(h.get("note") or h.get("snippet") or
+                                    "")[:400],
+                "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+        items.append(item)
+        by_url[url] = item
+        out.append(item)
+    save_list(root, items)
+    return out
+
+
+def list_item(root, ref):
+    try:
+        n = int(str(ref).lstrip("#"))
+    except ValueError:
+        die("give the item's number (tawjih research items)")
+    for i in load_list(root):
+        if i["n"] == n:
+            return i
+    die("no item %s in the list (tawjih research items)" % ref)
+
+
+TOOLS = ("الأدوات / tools: research open N (افتح) · research deep N "
+         "[--style S] (تعمّق) · research bring N [--save REF] (اجلب) · "
+         "research drop N (أزل) · research note N TEXT (ملاحظة)")
+
+
+def show_items(items, topic=None):
+    """The list as the person sees it: number, title, topic, address,
+    note; the tools once at the end."""
+    if topic:
+        items = [i for i in items if topic.casefold() in (
+            i.get("topic") or "").casefold()]
+    if not items:
+        return "القائمة فارغة / the list is empty (research web QUERY)"
+    lines = []
+    for i in items:
+        lines.append("%d. %s" % (i["n"], i["title"]))
+        lines.append("   الموضوع / topic: %s" % i.get("topic", ""))
+        lines.append("   الرابط / link: %s" % i.get("url", ""))
+        if i.get("note"):
+            lines.append("   ملاحظة / note: %s" % i["note"])
+        if i.get("brought"):
+            lines.append("   جُلب / brought: %s" % i["brought"])
+    return "\n".join(lines) + "\n\n" + TOOLS
+
+
+def _bring(st, item, a):
+    """The page's text into the library (a book the study and query
+    commands can read), or staged for a file's reading side (--save)."""
+    page = fetch(item["url"], 200000)
+    text = "# %s\n\nSource: %s (%s)\n\n%s\n" % (
+        page["title"], page["url"], time.strftime("%Y-%m-%d"), page["text"])
+    if a.save:
+        _save(st, a.save, text, "research bring %d: %s" % (item["n"],
+                                                           item["title"]))
+        return "reading side of %s (staged)" % a.save
+    import argparse
+    import tempfile
+    from .library import cmd_deposit
+    safe = re.sub(r"[^\w\-]+", "_", item["title"])[:60] or "page"
+    d = Path(tempfile.mkdtemp(prefix="tawjih-bring-"))
+    f = d / (safe + ".md")
+    f.write_text(text, encoding="utf-8")
+    try:
+        cmd_deposit(argparse.Namespace(project=str(st.root), file=str(f),
+                                       part=None))
+    finally:
+        f.unlink()
+        d.rmdir()
+    return "library"
+
+
+def cmd_list_action(a, st):
+    root = st.root
+    act = a.action
+    if act == "items":
+        print(show_items(load_list(root), " ".join(a.words).strip() or
+                         None))
+        return 0
+    if not a.words:
+        die("research %s needs an item's number" % act)
+    item = list_item(root, a.words[0])
+    if act == "drop":
+        save_list(root, [i for i in load_list(root) if i["n"] != item["n"]])
+        print("أُزيل من القائمة / dropped %d: %s" % (item["n"],
+                                                     item["title"]))
+        return 0
+    if act == "note":
+        text = " ".join(a.words[1:]).strip()
+        items = load_list(root)
+        for i in items:
+            if i["n"] == item["n"]:
+                i["note"] = text
+        save_list(root, items)
+        print("ملاحظة %d / note %d: %s" % (item["n"], item["n"], text))
+        return 0
+    if act == "open":
+        if os.environ.get("TAWJIH_ASSISTANT"):
+            die("opening a page in the browser is the person's")
+        check_url(item["url"])
+        import webbrowser
+        if not webbrowser.open(item["url"]):
+            print(item["url"])
+        print("فُتح / opened: %s" % item["url"])
+        return 0
+    require_web(root)
+    guard(st, item["url"])
+    if act == "bring":
+        where = _bring(st, item, a)
+        items = load_list(root)
+        for i in items:
+            if i["n"] == item["n"]:
+                i["brought"] = where
+        save_list(root, items)
+        record(root, "bring", item["url"], [{"title": item["title"],
+                                             "url": item["url"]}],
+               to=where)
+        print("جُلب / brought %d: %s -> %s" % (item["n"], item["title"],
+                                               where))
+        return 0
+    if act == "deep":
+        if DEEP[0] is None:
+            die("deep needs Tawjih's answer styles (tawjih styles)")
+        print(DEEP[0](st, item, a, fetch, record))
+        return 0
+    die("unknown list action %s" % act)
+
+
 # ------------------------------------------------------------------ CLI
 def cmd_research(a):
     st = Store(a.project)
     root = st.root
+    if a.action in ("items", "open", "deep", "bring", "drop", "note"):
+        return cmd_list_action(a, st)
     if a.action == "list":
         for r in research_records(root)[-(a.top or 30):]:
             print("%s  %-6s  %s  (%d sources)" % (
@@ -517,10 +703,8 @@ def cmd_research(a):
         engine, hits = web(asked, a.engine, top, a.lang)
         srcs = [{"title": h["title"], "url": h["url"]} for h in hits]
         rid = record(root, "web", asked, srcs, engine=engine)
-        text = "\n".join("%d. %s\n   %s\n   %s" % (i, h["title"], h["url"],
-                                                  _norm_space(h["snippet"])
-                                                  [:300])
-                         for i, h in enumerate(hits, 1)) or "nothing found"
+        text = show_items(add_to_list(root, asked, hits, "web", rid)) \
+            if hits else "nothing found"
         saved = "## Web: %s (%s, %s)\n\n" % (asked, engine,
                                              time.strftime("%Y-%m-%d")) + \
             "\n".join("- [%s](%s)" % (h["title"], h["url"]) for h in hits)
@@ -531,8 +715,10 @@ def cmd_research(a):
         srcs = [{"title": p["title"], "url": p["url"], "doi": p.get("doi"),
                  "source": p["source"]} for p in found]
         rid = record(root, "papers", asked, srcs, failed=failed)
-        text = "\n".join("%d. %s\n   [%s]" % (i, reference(p), p["source"])
-                         for i, p in enumerate(found, 1)) or "nothing found"
+        text = show_items(add_to_list(root, asked, [
+            {"title": p["title"], "url": p["url"],
+             "note": "%s [%s]" % (_ref_note(p), p["source"])}
+            for p in found], "papers", rid)) if found else "nothing found"
         if failed:
             text += "\n(not reached: %s)" % "; ".join(failed)
         saved = "## References: %s\n\n" % asked + "\n".join(
@@ -558,7 +744,13 @@ def add_research_parser(sub):
         "page, a DOI) with the policy's allow_web; sources are recorded; "
         "private files are never sent")
     s.add_argument("action", choices=["web", "papers", "fetch", "cite",
-                                      "list", "show"])
+                                      "list", "show", "items", "open",
+                                      "deep", "bring", "drop", "note"],
+                   help="web, papers: search, and add what is found to the "
+                   "results list; items: the list (قائمة النتائج); open N "
+                   "(افتح), deep N --style S (تعمّق), bring N (اجلب: into "
+                   "the library, or --save REF), drop N (أزل), note N "
+                   "TEXT; list, show: the research records")
     s.add_argument("words", nargs="*", metavar="QUERY|URL|DOI|ID")
     s.add_argument("--engine", choices=SEARCH_ENGINES,
                    help="web: default the first set up of SEARXNG_URL, "
@@ -573,10 +765,11 @@ def add_research_parser(sub):
                    help="fetch: characters shown (default 6000)")
     s.add_argument("--save", metavar="REF",
                    help="stage the result for REF's reading side")
+    s.add_argument("--style", help="deep: the answer style (tawjih styles)")
     s.set_defaults(fn=cmd_research)
 
 
-__all__ = ["SEARCH_ENGINES", "PAPER_SOURCES", "RESEARCH_SCHEMA", "add_research_parser",
+__all__ = ["load_list", "show_items", "SEARCH_ENGINES", "PAPER_SOURCES", "RESEARCH_SCHEMA", "add_research_parser",
            "bibtex", "check_url", "cite", "cmd_research", "fetch", "guard",
            "html_text", "papers", "private_leak", "record", "reference",
            "require_web", "research_events", "research_records", "web"]

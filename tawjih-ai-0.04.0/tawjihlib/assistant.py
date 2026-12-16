@@ -96,9 +96,10 @@ ALLOW = {
     "trace": {"opts": {"--impact": 1, "--cost": 0, "--path": 1}},
     # outside this computer: the policy's allow_web / allow_mcp decide
     "research": {"opts": {"--engine": 1, "--lang": 1, "--source": 1,
-                          "--top": 1, "--max": 1, "--save": 1},
+                          "--top": 1, "--max": 1, "--save": 1, "--style": 1},
                  "actions": ("web", "papers", "fetch", "cite", "list",
-                             "show")},
+                             "show", "items", "deep", "bring", "drop",
+                             "note")},
     "mcpc": {"opts": {"--args": 1, "--max": 1},
              "actions": ("list", "tools", "call")},
     # setting up and checking the project
@@ -163,7 +164,12 @@ question about the books"], ["release", "list"], ["delegate", "--profile",
 give the whole new text: ["propose", "1.2", "--side", "human", "--text",
 "...", "--why", "..."], or replace one part of it: ["propose", "1.2",
 "--side", "human", "--replace", "old words", "--with", "new words"];
-research results go to a reading side with "--save", "1.2". Both are staged; the person applies them with
+research results go to a reading side with "--save", "1.2". What web and
+papers find is kept in a numbered results list: ["research", "items"]
+shows it; ["research", "deep", "3", "--style", "note"] reads item 3 and
+writes it up in a style; ["research", "bring", "3"] puts its page in the
+library (or "--save", "1.2"); ["research", "drop", "3"]; ["research",
+"note", "3", "text"]. Opening a page in the browser is the person's. Both are staged; the person applies them with
 `tawjih stage --apply`, which you cannot do. Allowed commands: %s.
 Anything else is refused: do not retry it, tell the person what they can
 run themselves.
@@ -377,7 +383,8 @@ def propose(st, args):
 MUTATING = {"new", "rename", "move", "copy", "import", "deposit", "ingest",
             "filter", "init", "doctor", "provider"}
 MUTATING_ACTIONS = {"task": {"add", "start", "block", "done", "drop",
-                             "reopen", "note", "set"}}
+                             "reopen", "note", "set"},
+                    "research": {"bring"}}
 
 
 def mutating(args):
