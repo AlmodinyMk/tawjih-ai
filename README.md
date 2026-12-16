@@ -6,7 +6,32 @@ AI assistant for **managing the project's files**, **editing books**,
 references, setting up, and research advice on this computer and, when the
 project's policy allows it, on the web and through MCP servers.
 
+What the assistant can do beyond Tawjih 0.20.0:
+
+- **Study a paper** (`study`): analyze it, take its laws out, order them by
+  dependency, turn them into Tawjih files, check its examples against them,
+  and reason through them (`study solve`).
+- **Answer in the style you choose** (`styles`): structured, note, prose,
+  research paper, report, steps, table, lesson, worksheet, brief, or your
+  own. Its sources and what changed are written by Tawjih, not the model.
+- **Keep answers** (`saved`) with their own id and topic, export them
+  (Word and PDF with Pandoc), and bring them into a file's face or into the
+  tree.
+- **Search by words and meaning** (`search --hybrid`, `query`), with Arabic
+  read evenly; a **results list** for web research (`research items`,
+  `deep`, `bring`, `drop`).
+- **Standing rules** it may only propose (`rules`), a memory it keeps
+  clean, and knowledge of its own documentation (`about`).
+
+Everything runs on Python's standard library; optional libraries (Docling,
+SymPy, spaCy, CAMeL Tools, Sentence Transformers, Pydantic, XGrammar ...)
+are used when you install them.
+
 [العربية](readme_ar.md) · [All commands](COMMANDS.md) · [Benchmarks](BENCHMARKS.md) · [Who made what](NOTICE.md) · [Tawjih](https://github.com/AlmodinyMk/LLM-tawjih-Model-building) · [Agent Zero Lite](https://github.com/agent0ai/a0lite)
+
+## Contents
+
+[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Saved answers](#saved-answers-tawjih-saved) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
 
 ## Who made it
 
@@ -30,6 +55,7 @@ python /path/to/tawjih-ai/tawjih-ai.py                # talk to the assistant
 python /path/to/tawjih-ai/tawjih-ai.py "rewrite the opening of 1.2 more simply"
 python /path/to/tawjih-ai/tawjih-ai.py tree           # any tawjih command
 python /path/to/tawjih-ai/tawjih-ai.py stage --apply 1.2   # you apply what it staged
+python /path/to/tawjih-ai/tawjih-ai.py styles         # the answer styles
 ```
 
 `tawjih-ai` (Linux, macOS) and `tawjih-ai.cmd` (Windows) do the same.
@@ -38,7 +64,15 @@ python /path/to/tawjih-ai/tawjih-ai.py stage --apply 1.2   # you apply what it s
 the first run asks which provider (Ollama, LM Studio, llama.cpp on your
 computer, or OpenAI, OpenRouter and others with a key). The built-in
 assistant uses the project's Tawjih provider: `tawjih-ai.py provider add`.
-No model is shipped in this folder.
+No model is shipped in this folder. A good start on your own computer,
+Arabic and English, with Ollama:
+
+```
+ollama pull qwen3:8b && ollama pull bge-m3
+python tawjih-ai.py provider add local --kind ollama --model qwen3:8b
+python tawjih-ai.py provider default local
+python tawjih-ai.py index --model bge-m3      # search by meaning (optional)
+```
 
 ## Two Tawjih versions, each in its own folder
 
@@ -49,7 +83,7 @@ would take you back to 0.20.0). Use it from this folder.
 | Folder | Version | What it is |
 |---|---|---|
 | `tawjih-ai-0.04.0/` | 0.04.0, current | Tawjih with the assistant, tasks, research and MCP servers; what `tawjih-ai.py` runs |
-| `tawjih-0.20.0/` | 0.20.0, kept | the release of 14 December 2026, unchanged; no assistant |
+| `tawjih-0.20.0/` | 0.20.0, kept: the reference | the release of 14 December 2026, unchanged; no assistant. Tawjih AI develops the AI skills apart from it, stage by stage, and each stage is compared with it ([Benchmarks](BENCHMARKS.md)) |
 
 ```
 python tawjih-ai.py tree                    # 0.04.0
@@ -58,8 +92,9 @@ python tawjih-0.20.0/tawjih.py tree         # the same, directly
 ```
 
 The two share a project's files: a project made with one opens with the
-other. What 0.04.0 adds (tasks.json, tawjih.mcp.json, history/research/,
-history/assistant/, the policy keys allow_web and allow_mcp) is new files
+other. What 0.04.0 adds (tasks.json, tawjih.mcp.json, tawjih.assist.json,
+saved/, study/, index/, history/research/, history/assistant/,
+history/rules.jsonl, the policy keys allow_web and allow_mcp) is new files
 and keys; 0.20.0 does not read them, and refuses a policy file that has
 the new keys, so leave those out of a project you still open with 0.20.0.
 `update.py tawjih TAG` adds a newer release in a folder of its own and
@@ -81,12 +116,18 @@ does, as on Linux.
 ## What the assistant may do
 
 Its only tool runs a tawjih command that Tawjih checks first: reading
-(`tree`, `show` of the human and science faces, `read`, `search`, `log`,
-`library`, reports), managing files (`new`, `rename`, `move`, `copy`,
-`import`), books (`deposit`, `ingest`, `filter`) and writing a human or
-reading side, which is **staged** for you (`stage --show`, `stage --apply`).
-It never sees the machine side or code, never runs a path, never gives
-`--yes` or `--apply`, and never changes the policy, providers or hardware.
+(`tree`, `show` of the human and science faces, `read`, `search`, `query`,
+`about`, `log`, `library`, reports), managing files (`new`, `rename`,
+`move`, `copy`, `import`), books (`deposit`, `ingest`, `filter`), studying
+papers (`study`), web research and its results list (`research`, when the
+policy allows), saved answers (`saved list|show|bring|link`), proposing a
+standing rule (`rules propose`), and writing a human or reading side, which
+is **staged** for you (`stage --show`, `stage --apply`). It never sees the
+machine side or code, never runs a path, never gives `--yes` or `--apply`,
+never changes the policy, providers or hardware, never accepts its own
+rule, never removes a saved answer, and never opens your browser. A
+snapshot is taken before each change it makes. What it may do depends on
+its profile (`reader`, `editor`, `researcher`, `full`).
 With Agent Zero Lite, its terminal and other tools are taken away while
 Tawjih AI runs it; started on its own, A0 Lite is untouched.
 Details: [tawjih-ai-0.04.0/README.md](tawjih-ai-0.04.0/README.md#the-assistant-that-comes-with-tawjih-assist).
@@ -262,10 +303,19 @@ read Linux system files or wait on local servers that macOS runners do
 not serve in time. Tawjih itself is not verified on macOS.
 
 
-Tawjih's own tests; `update.py check`; Agent Zero Lite 0.12.0 from this
-folder against a stand-in model server (`tests/smoke_a0lite.py`): its only
-tool was `tawjih`, `tree` ran, `run` was refused. Not tested with a real
-model.
+A second CI job installs the optional libraries (SymPy, NetworkX,
+Pydantic, NLTK) and runs the tests again, so the paths that use them are
+tested too, and checks the code with pyflakes.
+
+Tawjih AI's own tests (653: the study skills, answer styles, saved
+answers, the research list, standing rules, privacy of the index, the
+DOX); Tawjih 0.20.0's own tests; `update.py check`; `COMMANDS.md` against
+the programs; Agent Zero Lite 0.12.0 from this folder against a stand-in
+model server (`tests/smoke_a0lite.py`): its only tool was `tawjih`, `tree`
+ran, `run` was refused. Not yet tested with a real model, nor Docling,
+spaCy, Stanza, CAMeL Tools, Transformers, XGrammar or TranX themselves:
+their parts are tested with stand-ins. [Benchmarks](BENCHMARKS.md) has the
+numbers, and a harness for a real model.
 
 ## License
 

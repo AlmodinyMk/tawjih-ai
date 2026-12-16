@@ -136,4 +136,5 @@ class TestA0Lite(Styles):
              ns)
         note = ns["style_note"]()
         self.assertIn("in the style lesson", note)
-        self.assertIn("research: Research paper", note)
+        self.assertIn("research (title > Abstract", note)
+        self.assertIn("lesson: The idea > Explanation", note)
