@@ -1332,6 +1332,10 @@ def build_parser():
                    "anthropic, gemini: in the request, e.g. top_p=0.9 or "
                    "generationConfig={\"temperature\": 0.2}); an empty "
                    "value removes it (repeatable)")
+    s.add_argument("--think", choices=["on", "off", "auto"],
+                   help="ollama: a thinking model (Qwen3 ...) thinks before "
+                   "it answers (on), or answers at once (off: faster, and "
+                   "its JSON comes clean); auto: the model's own default")
     s.add_argument("--structured", choices=["on", "off", "auto"],
                    help="ask the provider to hold a reply to the JSON shape "
                    "the caller wants (ollama: format; openai-style: "

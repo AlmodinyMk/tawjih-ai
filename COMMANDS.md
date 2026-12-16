@@ -2320,6 +2320,7 @@ tawjih provider {list,add,set,policy,rm,default,fallback,test,breaker} [NAME] [F
 | `--backoff-seconds BACKOFF_SECONDS` | — |
 | `--num-ctx TOKENS` | ollama: the context to load the model with; without it Ollama may cut a long prompt without an error (0 removes it) |
 | `--option KEY=VALUE` | any setting the server takes, sent as it is (ollama: in options, e.g. temperature=0.2; openai and anthropic, gemini: in the request, e.g. top_p=0.9 or generationConfig={"temperature": 0.2}); an empty value removes it (repeatable) |
+| `--think {on,off,auto}` | ollama: a thinking model (Qwen3 ...) thinks before it answers (on), or answers at once (off: faster, and its JSON comes clean); auto: the model's own default |
 | `--structured {on,off,auto}` | ask the provider to hold a reply to the JSON shape the caller wants (ollama: format; openai-style: response_format, as vLLM and SGLang give with XGrammar); auto: ollama on, others off |
 | `--rate N/UNIT` | at most N calls in each window, waited for instead of a 429: 60/min, 2/s, 1000/h, 10000/day (none removes it) |
 | `--breaker FAILURES[/SECONDS]` | after FAILURES failed calls in a row (each after its retries) skip the provider for SECONDS (60), going to its fallback; one call is tried after that (0 removes it) |

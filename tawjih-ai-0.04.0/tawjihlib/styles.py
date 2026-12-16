@@ -247,7 +247,10 @@ STYLE_PHRASE = re.compile(
     r"(?:على|علي|في|ب)\s*(?:شكل|هيئة|هيئه|صيغة|صيغه|صوره|صورة|قالب|نمط)\s+"
     r"(\S+(?:\s+\S+)?)|بشكل\s+(\S+(?:\s+\S+)?)|"
     r"\b(?:as|in)\s+(?:a|an|the)?\s*(\w+(?:\s+\w+)?)\s*(?:style|form|format)?"
-    r"\s*$|\bstyle[:=]\s*(\w+)", re.I)
+    r"\s*$|\bstyle[:=]\s*(\w+)|"
+    r"^\s*(?:اصنع|اكتب|أعد|اعد|حضّر|حضر|جهّز|جهز|أنشئ|انشئ|make|write|"
+    r"create|prepare|draft)\s+(?:لي\s+|me\s+)?(?:an?\s+)?(\S+(?:\s+\S+)?)",
+    re.I)
 
 
 def find_style(root, message):
@@ -343,11 +346,14 @@ def _ref_of(root, args, titles):
         st = Store(str(root))
     except SystemExit:
         return None
+    import contextlib
+    import io
     for a in args[1:]:
         if a.startswith("-"):
             continue
         try:
-            nid = st.resolve(a)
+            with contextlib.redirect_stderr(io.StringIO()):
+                nid = st.resolve(a)     # quietly: most words are no file
         except SystemExit:
             continue
         return "ملف توجيه / Tawjih file %s [%s]: %s" % (

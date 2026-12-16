@@ -51,6 +51,10 @@ class TestStructured(Plus):
         rf = self.call("openai", {"structured": True})["response_format"]
         self.assertEqual(rf["json_schema"]["schema"], A.REPLY_SCHEMA)
 
+    def test_think_off_for_ollama(self):
+        self.assertIs(self.call("ollama", {"think": False})["think"], False)
+        self.assertNotIn("think", self.call("ollama"))
+
     def test_no_schema_left_behind(self):
         self.call("ollama")
         self.assertIsNone(getattr(PR._conf, "schema", None))
