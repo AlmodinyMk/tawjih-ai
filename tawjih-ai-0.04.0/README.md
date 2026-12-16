@@ -1121,6 +1121,44 @@ state of r-3f9a1c?"), the built-in assistant shows its report first and
 comments on it in your chosen style. Only you change this layer; the
 assistant reads it.
 
+### Concept cards: `tawjih card`
+
+A card is the project's own record of a concept, in Arabic and English. It
+cannot lack six fields: its id, its domain and discipline (from the
+registry part it sits in), its parent concept, its definition and its
+version. The rest grows: laws (with an equation), assumptions, limitations
+(`Ts <= 130` can be checked), alternatives, applications, references,
+prerequisites (other cards) and worked cases. Every change raises its
+version.
+
+**Every claim has an evidence level, raised only by rules:**
+
+| Level | How it is reached |
+|---|---|
+| unverified (غير موثق) | the default; anything a model wrote |
+| estimate, hypothesis (تقدير، فرضية) | your label |
+| **computed** (محسوب) | `card check`: every worked case of the law agrees with its equation (Tawjih works it with the safe evaluator; no code runs). A case that disagrees takes it back down |
+| **empirical** (تجريبي) | your label, **with the measurement as its source** |
+| **proven** (مثبت) | your label, **with the reference as its source** |
+
+A worked case gives inputs and what must come out: a number (with a
+tolerance), or `violates` when the case must break a limitation, so a case
+built to fail is checked as such.
+
+| | Command |
+|---|---|
+| A card | `card new "قانون أوم" --en "Ohm's law" --part 06.01 --def "..."` |
+| A law, a limitation, a prerequisite | `card add ID law "V = I R" --equation "V = I*R"`, `card add ID limitation "I <= 10"`, `card add ID prerequisite OTHER` |
+| A worked case, and checking | `card case ID --law L1 --inputs I=2,R=5 --expect 10`, then `card check ID` |
+| A level | `card evidence ID L1 proven --source "..."` |
+| What it lacks; what to understand first | `card gaps ID`, `card order ID` |
+| From a request's element | `card from r-3f9a1c E2` |
+| Show, list | `card show ID`, `card list --part 06` |
+
+When a message names a card, the built-in assistant is given that card
+with its levels, uses it first, and names it under the answer. Only you
+change cards; the assistant reads them.
+
 ## Agent Zero Lite +
 
 What Agent Zero 2.16 has and Agent Zero Lite 0.12.0 has not, rebuilt for

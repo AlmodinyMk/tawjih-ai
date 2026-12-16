@@ -244,6 +244,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `saved` | `محفوظات` | saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm | list, show, export, bring, link, rm | list, show, bring, link | `/saved` |
 | `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry | — | `/sci` |
 | `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
+| `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list | — | `/card` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2323,6 +2324,34 @@ tawjih track RID [options]
 | `--why WHY` | change: why |
 | `--decide ('CID', 'approve\|reject')` | — |
 | `--improve ('accept\|dismiss', 'DID')` | — |
+| `--format {text,md}` | — |
+| `--lang {ar,en}` | — |
+| `--json` | — |
+
+</details>
+
+<details><summary><code>card</code> (بطاقة): concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules</summary>
+
+```
+tawjih card [{new,add,case,check,evidence,gaps,order,from,show,list}] [ID|TEXT ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[{new,add,case,check,evidence,gaps,order,from,show,list}]` | — |
+| `[ID\|TEXT ...]` | — |
+| `--part PART` | new: the registry part (such as 06.01); list: only these |
+| `--en EN` | new: the English name |
+| `--parent PARENT` | new: the parent concept's card |
+| `--def DEFINITION` | new: the definition |
+| `--def-en DEF_EN` | new: the definition in English |
+| `--source SOURCE` | where a claim comes from |
+| `--equation EQUATION` | add law: NAME = EXPRESSION |
+| `--law LAW` | case: the law (L1) |
+| `--inputs INPUTS` | case: a=1,b=2 |
+| `--expect EXPECT` | case: the number, or violates |
+| `--tol TOL` | case: the tolerance |
+| `--note NOTE` | case: a note |
 | `--format {text,md}` | — |
 | `--lang {ar,en}` | — |
 | `--json` | — |
