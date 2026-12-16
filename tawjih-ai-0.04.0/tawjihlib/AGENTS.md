@@ -47,6 +47,7 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | `saved` | Saved answers (محفوظات): each its own id and topic, apart from the files; `export` (Pandoc for docx, odt, pdf), `bring` into a face (staged), `link` into the tree with the same id (`Store.new_node(nid=)`); sets `research.KEEP`. |
 | `study` | The study skills: analyze, laws, order, convert, examples, solve, expr; optional libraries through `lib()`. |
 | `sci` | Where a request sits (محل الطلب): the registry (`sci_registry.json`: 9 sections, 40 disciplines, 357 branches, fixed numbers, links) and `check_registry`, `stages_of` (the request's form), `parts_of` (whole-word matching, Arabic evened), `locate` (the envelope), `stage_style`, the record (`sci/requests.jsonl`), the person's `fix` (`sci/corrections.json`); the request's elements: `check_elements` (kinds, needs, parts, links checked; every element unverified), `missing` (what the stage needs), `elements_block`. No network, no model call of its own, nothing for the assistant to call. |
+| `track` | The control and development layer (طبقة التحكم والتطوير), apart from the stages and working on them: per placed request `sci/track/RID.json` with each element's status, indicators (deviation by Tawjih), gates (no later-stage element goes active or done until the gate passes), changes (applied only when a person approves; a new version, the old in its history), improvements proposed by fixed rules (accepted as a new request linked to this one). `report` is written from the records; `reports_for` gives the assistant the reports a message names. Changed by a person only. |
 | `assistant` | The assistant: `ALLOW`, `NEVER`, `RULES`, `check_args`, `run_tool`, the built-in loop (with compaction), the A0 Lite plugin. |
 | `cli` | The parser and `main()`. |
 
@@ -70,6 +71,8 @@ Modules in their chain order (`MODULES` in `__init__.py`):
   a snapshot before a change, output masked and framed. A new check goes
   there, not into a prompt.
 - Every model call goes through `providers.call_model`.
+- **The control layer** is a person's: `track` refuses changes under
+  `TAWJIH_ASSISTANT`, and its report is never the model's text.
 - **The registry** is data (`sci_registry.json`), edited by a person. A
   number is never reused; `tawjih sci registry --check` must pass. Words
   are added as keywords of a part, not as code.

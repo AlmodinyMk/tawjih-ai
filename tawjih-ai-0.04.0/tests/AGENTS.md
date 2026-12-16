@@ -24,6 +24,10 @@
   against `data/sci_requests.json` (used to tune the registry's words) and
   `data/sci_requests_unseen.json` (not used for tuning; keep it so). Its
   floors keep the measures from going back.
+- `test_track.py` covers the control and development layer: the record
+  made from a placed request, status, gates holding later stages,
+  indicators, changes and versions, proposed improvements, that only a
+  person changes it, and the report the assistant reads.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

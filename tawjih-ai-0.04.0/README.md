@@ -1100,6 +1100,27 @@ mandatory requirement, stage 2 a concept or fundamental, stage 3 an item
 or rule, for example "Not covered: mandatory requirements". The record and
 a saved answer keep them.
 
+### Control and development: `tawjih track`
+
+A layer apart from the three stages that works on them. For a placed
+request (its id, such as `r-3f9a1c`) and its elements it keeps:
+
+| | What | Command |
+|---|---|---|
+| Status | each element: planned, active, done, blocked, dropped | `track r-3f9a1c --status E2=done` |
+| Indicators | target, actual, unit; **Tawjih works out the deviation** | `track r-3f9a1c --indicator "charging time" --target 4 --actual 5 --unit h` |
+| Gates | a criterion guarding a stage: **while it has not passed, no element of a later stage may become active or done** | `track r-3f9a1c --gate "design review" --criterion "requirements approved" --stage 1 --result pass` |
+| Changes | to an element, with why; applied only when you approve, as a new version (the old one stays in its history) | `track r-3f9a1c --change E3 --what "..." --why "..."`, then `--decide C1 approve` |
+| Development | improvements Tawjih proposes by fixed rules: a gate that failed, a deviation over 10%, a blocked element (or its alternative), what the stage needs and is missing. One you accept becomes a new request linked to this one | `track r-3f9a1c --improve accept D1a29` |
+
+`tawjih track r-3f9a1c` shows the report (`--lang en`, `--format md`,
+`--json`). **The report is written by Tawjih from the records, not by the
+model**, so no model can make up progress or a gate's result. Nothing
+measured is said as such. When a message names a request ("what is the
+state of r-3f9a1c?"), the built-in assistant shows its report first and
+comments on it in your chosen style. Only you change this layer; the
+assistant reads it.
+
 ## Agent Zero Lite +
 
 What Agent Zero 2.16 has and Agent Zero Lite 0.12.0 has not, rebuilt for
