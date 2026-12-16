@@ -283,8 +283,21 @@ hand-labeled requests: 99 of 100 placed right in the set used to tune the
 registry's words, and 30 of 40 in a set not used for tuning, which is the
 honest estimate (`tests/data/`). The labels are a first draft for review.
 This is in the built-in assistant; A0 Lite does not place requests yet.
-The model is not used for placing yet. The elements of a request (their
-kind and whether each is needed) come next.
+The model is not used for placing.
+
+**The request's elements.** For a request inside the registry, the model
+also lists the request's elements. Each element has a kind (concept,
+fundamental, requirement, clause, rule · مفهوم، أساس، متطلب، بند، قاعدة), a
+need (mandatory, optional, alternative · ضروري، غير ضروري، بديل, with what it
+replaces), a stage, a part of the registry, and the elements it requires.
+Tawjih checks each field against these sets and the registry, numbers the
+elements E1, E2 and so on, leaves out what does not hold with a note, and
+marks every element **unverified**: what the model writes is never
+evidence. They follow the answer as a table, except in the brief style.
+Then comes what the stage needs and they do not name. Stage 1 needs a
+mandatory requirement, stage 2 a concept or fundamental, stage 3 an item
+or rule, for example "Not covered: mandatory requirements". The record and
+a saved answer keep them.
 
 ## Reading, writing, search and reasoning
 

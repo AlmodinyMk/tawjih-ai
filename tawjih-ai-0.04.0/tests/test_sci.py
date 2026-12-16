@@ -312,3 +312,100 @@ class TestLocateCli(Plus):
         self.assertEqual(loc["parts"][0]["id"], "01.03")
         self.assertEqual(loc["style_for_stage"], "lesson")
         self.assertEqual(sci.records(self.root), [])   # locate keeps nothing
+
+
+class TestElements(Plus):
+    RAW = [{"id": "a", "text": "قدرة شحن 7 kW", "kind": "متطلب",
+            "need": "ضروري", "part": "06.07", "requires": ["b"]},
+           {"id": "b", "text": "قانون أوم", "kind": "fundamental",
+            "need": "mandatory", "part": "06.01", "evidence": "proven"},
+           {"id": "c", "text": "بطارية تخزين", "kind": "clause",
+            "alternative_to": "a"},
+           {"id": "d", "text": "ربط بالشبكة", "kind": "clause",
+            "need": "alternative"},
+           {"id": "x", "text": "شيء", "kind": "idea", "part": "99.01",
+            "requires": ["zz"]},
+           {"id": "y", "text": "قانون أوم", "kind": "concept"}]
+
+    def test_checked_not_trusted(self):
+        els, notes = sci.check_elements(self.RAW)
+        self.assertEqual([e["id"] for e in els], ["E1", "E2", "E3", "E4",
+                                                  "E5"])   # a twin dropped
+        self.assertEqual(els[0]["kind"], "requirement")    # Arabic label
+        self.assertEqual(els[0]["requires"], ["E2"])        # renumbered
+        self.assertEqual(els[2]["need"], "alternative")
+        self.assertEqual(els[2]["alternative_to"], "E1")
+        self.assertTrue(all(e["evidence"] == "unverified" for e in els))
+        self.assertIsNone(els[4]["kind"])
+        self.assertIsNone(els[4]["part"])
+        text = " ".join(notes)
+        for want in ("E4: an alternative, but to what", "the kind 'idea'",
+                     "no part 99.01", "requires zz"):
+            self.assertIn(want, text)
+
+    def test_at_most_twelve(self):
+        els, notes = sci.check_elements(
+            [{"text": "e%d" % i, "kind": "concept"} for i in range(20)])
+        self.assertEqual(len(els), 12)
+        self.assertIn("the first 12 kept", notes[0])
+        self.assertEqual(sci.check_elements("not a list")[1],
+                         ["elements: not a list"])
+
+    def test_what_the_stage_needs(self):
+        loc = where("أريد تصميم محطة شحن شمسية لسيارة كهربائية")
+        els, _ = sci.check_elements(self.RAW)
+        self.assertEqual(sci.missing(els, loc), [])
+        only = [e for e in els if e["kind"] != "requirement"]
+        self.assertEqual(sci.missing(only, loc)[0][0], "متطلبات ضرورية")
+        self.assertEqual(sci.missing([], where("ما هو قانون أوم؟"))[0][1],
+                         "concepts and fundamentals")
+        self.assertEqual(sci.missing([], where("كم عمرك؟")), [])
+
+
+PLAN = json.dumps({"answer": {
+    "summary": "محطة شحن شمسية.", "details": ["ألواح ومحول وشاحن"],
+    "elements": TestElements.RAW[:4]}}, ensure_ascii=False)
+
+
+class TestElementsInTheAssistant(Plus):
+    bot = TestInTheAssistant.bot
+
+    def test_the_table_after_the_answer(self):
+        bot = self.bot([PLAN])
+        out = bot.ask("أريد تصميم محطة شحن شمسية لسيارة كهربائية")
+        self.assertIn("elements", bot.schema["properties"]["answer"][
+            "properties"])
+        self.assertIn('"elements"', self.prompts[0])
+        self.assertIn("عناصر الطلب", out)
+        self.assertIn("قدرة شحن 7 kW", out)
+        self.assertIn("غير موثق", out)
+        self.assertNotIn("لم يُغطَّ", out)
+        rec = sci.records(self.root)[-1]
+        self.assertEqual(len(rec["elements"]), 4)
+        self.assertEqual(rec["missing"], [])
+        self.assertNotIn("elements", bot.record["messages"][0]["parts"])
+
+    def test_brief_says_only_what_is_missing(self):
+        bot = self.bot([json.dumps({"answer": {"answer": "نعم"}})])
+        out = bot.ask("أريد تصميم محطة شحن شمسية باختصار")
+        self.assertNotIn("عناصر الطلب", out)
+        self.assertIn("لم يُغطَّ: متطلبات ضرورية", out)
+
+    def test_outside_no_elements_asked(self):
+        bot = self.bot(['{"answer": "hello"}'])
+        bot.ask("كم عمرك؟")
+        self.assertNotIn("elements", bot.schema["properties"]["answer"][
+            "properties"])
+
+    def test_saved_with_its_elements(self):
+        bot = self.bot([PLAN])
+        bot.keep = True
+        bot.ask("أريد تصميم محطة شحن شمسية لسيارة كهربائية")
+        nid = bot.record["messages"][0]["saved"]
+        self.assertIn("عناصر الطلب", self.cli("saved", "show", nid)[1])
+        obj = json.loads(self.cli("saved", "show", nid, "--format",
+                                  "json")[1].split("\n", 2)[2])
+        self.assertEqual(obj["elements"][0]["id"], "E1")
+        md = (self.root / "saved" / nid / "answer.md").read_text(
+            encoding="utf-8")
+        self.assertIn("| E1 | قدرة شحن 7 kW", md)

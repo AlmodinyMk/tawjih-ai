@@ -50,8 +50,9 @@ from .styles import (
 )
 from .saved import keep as keep_saved
 from .sci import (
-    attach_saved, line as sci_line, locate as sci_locate, prompt_line,
-    record as sci_record, stage_style,
+    attach_saved, check_elements, elements_block, elements_guide,
+    elements_schema, line as sci_line, locate as sci_locate, missing,
+    prompt_line, record as sci_record, stage_style,
 )
 
 ASSIST_SCHEMA = "tawjih.assist.v1"
@@ -645,6 +646,10 @@ class Assistant:
         sty = load_styles(self.root)[name]
         self.schema = answer_schema(sty)
         reply = reply_text(name, sty) + prompt_line(loc)
+        if loc and loc.get("parts"):    # the request's elements, checked
+            self.schema["properties"]["answer"]["properties"][
+                "elements"] = elements_schema()
+            reply += elements_guide(loc)
         self.history.append(("person", message))
         entry = {"person": mask_secrets(message), "calls": [],
                  "answer": None, "style": name, "style_by": by,
@@ -677,6 +682,7 @@ class Assistant:
             if isinstance(ans, dict):
                 # the style's parts from the model; sources and changes from
                 # the calls Tawjih really ran
+                raw = ans.pop("elements", None)
                 parts = {k: (mask_secrets(v) if isinstance(v, str) else
                              [mask_secrets(x) if isinstance(x, str) else x
                               for x in v] if isinstance(v, list) else v)
@@ -686,6 +692,9 @@ class Assistant:
                 entry["answer"] = render(
                     sty, parts, entry["collected"], is_arabic(message),
                     self.fmt)
+                if loc and loc.get("parts"):
+                    self.add_elements(entry, raw, loc, name,
+                                      is_arabic(message))
             else:
                 entry["answer"] = mask_secrets(str(ans))
             self.history.append(("assistant", entry["answer"]))
@@ -705,11 +714,29 @@ class Assistant:
         if loc:
             try:
                 sci_record(self.root, loc, message, name, by,
-                           entry.get("saved"))
+                           entry.get("saved"), entry.get("elements"),
+                           entry.get("missing"))
             except OSError:
                 pass
         self.save()
         return entry["answer"]
+
+    def add_elements(self, entry, raw, loc, style, arabic):
+        """The model's elements, checked (sci), shown after the answer:
+        a table (not in the brief style), what the stage needs and they
+        do not name, and what the check left out."""
+        els, notes = check_elements(raw, loc)
+        gaps = missing(els, loc)
+        entry["elements"], entry["missing"] = els, [g[1] for g in gaps]
+        entry["element_notes"] = notes
+        shown = [] if style == "brief" else els
+        block = elements_block(shown, gaps, notes, arabic, self.fmt)
+        if block:
+            entry["answer"] += "\n\n" + block
+        entry["extra"] = {
+            "elements": els, "missing": entry["missing"], "notes": notes,
+            "text": elements_block(shown, gaps, notes, arabic, "text"),
+            "md": elements_block(shown, gaps, notes, arabic, "md")}
 
     def locate(self, message):
         """Where the request sits (sci), or None: turned off in
@@ -732,7 +759,8 @@ class Assistant:
         topic = topic or " ".join(entry["person"].split()[:12])
         nid = keep_saved(self.st, topic, entry["style"], entry["parts"],
                          entry.get("collected") or {}, "assistant",
-                         location=entry.get("location"))
+                         location=entry.get("location"),
+                         extra=entry.get("extra"))
         entry["saved"] = nid
         if record and entry.get("location"):
             attach_saved(self.root, entry["location"]["id"], nid)

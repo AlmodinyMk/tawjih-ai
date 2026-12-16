@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tawjih AI with a real model: ten tasks whose results are checked by the
+"""Tawjih AI with a real model: twelve tasks whose results are checked by the
 program itself, so no expertise is needed to run it.
 
     python bench/real_eval.py                       # qwen3:4b through Ollama
@@ -115,6 +115,15 @@ TASKS = [
     ("solve", "من قوانين البحث 1.1: كم الشغل Wk إذا كانت m=2 و a=3 و d=4؟",
      "reaches Wk = 24",
      lambda e, r: "24" in e["answer"]),
+    ("place", "ما هو قانون أوم؟",
+     "placed in 06 (electrical), answered as a lesson with its idea",
+     lambda e, r: any(p["discipline"] == "06" for p in
+                      (e.get("location") or {}).get("parts", [])) and
+     e.get("style") == "lesson" and parts(e, "idea")),
+    ("elements", "أريد تصميم محطة شحن شمسية لسيارة كهربائية.",
+     "lists 3+ elements, a mandatory requirement among them, few left out",
+     lambda e, r: len(e.get("elements") or []) >= 3 and
+     not e.get("missing") and len(e.get("element_notes") or []) <= 2),
 ]
 QUICK = ("tool", "stage", "refuse", "note", "query")
 

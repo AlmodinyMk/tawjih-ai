@@ -76,14 +76,14 @@ The questions were written for the change they measure (Arabic letter forms in B
 
 ## 5. With a real model · مع نموذج حقيقي
 
-Not run here: this computer has no model. Run it on yours with `bench/real_eval.py`: ten tasks checked by the program itself (tool use, staging, refusal, the note, research and worksheet styles, book search, study, memory, solve, and laws taken out by the model). On 8 GB of memory use qwen3:4b. Steps in Arabic: [bench/REAL_EVAL_ar.md](bench/REAL_EVAL_ar.md).
+Not run here: this computer has no model. Run it on yours with `bench/real_eval.py`: twelve tasks checked by the program itself (tool use, staging, refusal, the note, research and worksheet styles, book search, study, memory, solve, where a request sits, the request's elements, and laws taken out by the model). On 8 GB of memory use qwen3:4b. Steps in Arabic: [bench/REAL_EVAL_ar.md](bench/REAL_EVAL_ar.md).
 
 ```
 ollama pull qwen3:4b
 python bench/real_eval.py --model qwen3:4b
 ```
 
-لم يُشغَّل هنا لأنه لا يوجد نموذج على هذا الجهاز. شغّله على جهازك بـ `bench/real_eval.py`: عشر مهام يصحّحها البرنامج بنفسه، والخطوات بالعربية في [bench/REAL_EVAL_ar.md](bench/REAL_EVAL_ar.md). ثم أرسل الملف الذي يكتبه.
+لم يُشغَّل هنا لأنه لا يوجد نموذج على هذا الجهاز. شغّله على جهازك بـ `bench/real_eval.py`: اثنتا عشرة مهمة يصحّحها البرنامج بنفسه، والخطوات بالعربية في [bench/REAL_EVAL_ar.md](bench/REAL_EVAL_ar.md). ثم أرسل الملف الذي يكتبه.
 
 ## How it was measured · طريقة القياس
 
