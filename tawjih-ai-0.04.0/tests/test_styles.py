@@ -32,6 +32,10 @@ class TestChoosing(Styles):
                           ("answer as a research paper", "research"),
                           ("explain it in prose", "prose"),
                           ("style: brief", "brief"),
+                          ("اصنع ورقة عمل عن الحركة", "worksheet"),
+                          ("اكتب ملاحظة عن الفصل", "note"),
+                          ("اكتب مقدمة للفصل", None),
+                          ("make a worksheet on motion", "worksheet"),
                           ("what is in chapter one?", None)]:
             self.assertEqual(S.find_style(self.root, msg), want, msg)
 
@@ -63,7 +67,7 @@ class TestAnswers(Styles):
                 "details": ["قرأتُ الشجرة", "رحّلتُ النص"],
                 "open": [], "next": "tawjih stage --apply 1.1",
                 "sources": ["a made-up source"]}}, ensure_ascii=False)])
-        out = bot.ask("اكتب ملاحظات للملف 1.1")
+        out = bot.ask("اقترح نصاً للملف 1.1")
         self.assertTrue(out.startswith("الخلاصة\nاقترحتُ"))
         self.assertIn("الأدلة والمصادر\n• tawjih tree", out)
         self.assertIn("ما تغيّر\n• رُحّل / staged: tawjih propose", out)

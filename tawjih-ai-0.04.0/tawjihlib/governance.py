@@ -1411,6 +1411,8 @@ def _provider_line(name, cfg, data):
         bits.append("num_ctx %s" % cfg["num_ctx"])
     if "structured" in cfg:
         bits.append("structured %s" % ("on" if cfg["structured"] else "off"))
+    if "think" in cfg:
+        bits.append("think %s" % ("on" if cfg["think"] else "off"))
     if cfg.get("options"):
         bits.append("options " + json.dumps(cfg["options"],
                                             ensure_ascii=False))
@@ -1539,6 +1541,11 @@ def cmd_provider(a):
             else:
                 cfg["breaker"] = {"failures": int(m.group(1)),
                                   "cooldown": float(m.group(2) or 60)}
+        if getattr(a, "think", None):
+            if a.think == "auto":
+                cfg.pop("think", None)
+            else:
+                cfg["think"] = a.think == "on"
         if getattr(a, "structured", None):
             if a.structured == "auto":
                 cfg.pop("structured", None)

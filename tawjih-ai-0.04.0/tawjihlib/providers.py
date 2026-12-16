@@ -175,6 +175,9 @@ def backend_ollama(prompt, model=""):
     schema = _schema_wanted("ollama")
     if schema:
         body["format"] = schema         # Ollama holds the reply to it
+    think = (getattr(_conf, "cfg", None) or {}).get("think")
+    if think is not None:               # thinking models such as Qwen3
+        body["think"] = bool(think)
     data = _post(host + "/api/chat", body, {})
     _note_usage(data.get("prompt_eval_count"), data.get("eval_count"),
                 data.get("model"))
@@ -286,7 +289,8 @@ DEFAULT_POLICY = {"timeout": 600, "retries": 2,
                   "backoff": "exponential", "backoff_seconds": 2.0}
 PROVIDER_KEYS = ("kind", "base_url", "model", "api_key_env", "timeout",
                  "retries", "retry_status", "backoff", "backoff_seconds",
-                 "num_ctx", "options", "rate", "breaker", "structured")
+                 "num_ctx", "options", "rate", "breaker", "structured",
+                 "think")
 
 
 # ------------------------------------------------------------- rate limits
