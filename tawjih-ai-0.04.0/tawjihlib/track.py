@@ -417,9 +417,12 @@ def report(t, arabic=True, fmt="text"):
     return "\n\n".join(x for x in L if x)
 
 
-def reports_for(root, text, arabic=True, fmt="text"):
+def reports_for(root, text, arabic=None, fmt="text"):
     """The reports of the placed requests a message names (r-xxxxxx), for
-    the assistant to read."""
+    the assistant to read; in the message's language (its ids left out,
+    since their Latin letters would tip the count)."""
+    if arabic is None:
+        arabic = is_arabic(RID.sub(" ", text or ""))
     out = []
     for rid in dict.fromkeys(RID.findall(text or "")):
         t = load(root, rid)

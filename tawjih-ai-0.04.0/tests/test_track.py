@@ -176,6 +176,13 @@ class TestOnlyAPerson(Track):
         self.assertIn("do not change their numbers", prompts[0])
         self.assertTrue(bot.record["messages"][0]["control"])
 
+    def test_the_ids_latin_letters_do_not_decide_the_language(self):
+        # «ما حالة» has fewer letters than r-abcdef: still Arabic
+        self.assertIn("تقرير المتابعة", T.reports_for(
+            self.root, "ما حالة %s؟" % self.rid)[0])
+        self.assertIn("Control report", T.reports_for(
+            self.root, "what is the state of %s?" % self.rid)[0])
+
 
 class TestReport(Track):
     def test_english_md_json(self):
