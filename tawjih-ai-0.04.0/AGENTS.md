@@ -37,6 +37,9 @@
 - The control and development layer (`track`) is independent of the
   stages and works on them. A person changes it; the assistant only reads
   its report, which Tawjih writes from the records.
+- A concept card's evidence is raised only by rules (`cards`): never by a
+  model, `computed` only from worked cases, `empirical` and `proven` only
+  from a person with a source.
 
 ## Work Guidance
 

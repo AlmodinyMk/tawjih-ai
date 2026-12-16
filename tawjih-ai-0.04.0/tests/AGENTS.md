@@ -28,6 +28,10 @@
   made from a placed request, status, gates holding later stages,
   indicators, changes and versions, proposed improvements, that only a
   person changes it, and the report the assistant reads.
+- `test_cards.py` covers concept cards: the fields a card cannot lack,
+  worked cases (agreeing, built to break a limit, disagreeing), the
+  evidence rules, gaps, prerequisites in order, that only a person changes
+  them, and the assistant reading the cards a message names.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

@@ -1,0 +1,205 @@
+"""Concept cards: six fields a card cannot lack, claims with evidence
+levels raised only by rules, worked cases checked by the safe evaluator
+(a case built to break a limit included), gaps, prerequisites, and the
+assistant reading the cards a message names.
+
+The heat case is the one a submitted trainer got wrong: its passing case
+never ran (a quote in the assertion broke the script), its overheat case
+counted as a failure, and two passes made a law "proven"."""
+
+import json
+import os
+from unittest import mock
+
+from test_plus import Plus
+
+from tawjihlib import assistant as A
+from tawjihlib import cards as K
+
+
+class Cards(Plus):
+    def card(self, *args):
+        code, out, err = self.cli("card", *args)
+        self.assertEqual(code, 0, err)
+        return out
+
+    def heat(self):
+        out = self.card("new", "انتقال الحرارة بالحمل", "--en",
+                        "Convective heat transfer", "--part", "05.05",
+                        "--def", "معدل انتقال الحرارة من سطح إلى مائع",
+                        "--def-en", "Rate of heat from a surface to a fluid")
+        cid = out.split()[1].rstrip(":")
+        self.card("add", cid, "law", "Q = h A (Ts - Ta)", "--equation",
+                  "Q = h*A*(Ts - Ta)")
+        self.card("add", cid, "assumption", "معامل الحمل h ثابت")
+        self.card("add", cid, "limitation", "Ts <= 130")
+        return cid
+
+
+class TestTheCard(Cards):
+    def test_six_fields_it_cannot_lack(self):
+        cid = self.heat()
+        c = K.load(self.root, cid)
+        self.assertRegex(c["id"], r"^[0-9a-f]{6}$")
+        self.assertEqual((c["part"], c["discipline"], c["section"]),
+                         ("05.05", "05", "S2"))
+        self.assertIsNone(c["parent"])
+        self.assertEqual(c["definition"]["evidence"], "unverified")
+        self.assertEqual(c["version"], 4)
+        self.assertEqual(c["laws"][0]["equation"]["python"],
+                         "h * A * (Ts - Ta)")
+        self.assertEqual(c["limitations"][0]["condition"],
+                         ["Ts", "<=", "130"])
+        self.assertNotEqual(self.cli("card", "new", "x", "--part",
+                                     "99.99", "--def", "y")[0], 0)
+        self.assertNotEqual(self.cli("card", "new", "x", "--part",
+                                     "05.05")[0], 0)        # no definition
+
+    def test_show_list(self):
+        cid = self.heat()
+        out = self.card("show", cid)
+        self.assertIn("انتقال الحرارة", out)
+        self.assertIn("غير موثق", out)
+        self.assertIn(cid, self.card("list"))
+        self.assertIn(cid, self.card("list", "--part", "05"))
+        self.assertNotIn(cid, self.card("list", "--part", "06"))
+        self.assertIn("Convective", self.card("show", cid, "--lang", "en"))
+
+
+class TestWorkedCases(Cards):
+    def test_a_case_that_agrees_makes_it_computed(self):
+        cid = self.heat()
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=110,Ta=35", "--expect", "1181.25",
+                  "--tol", "0.01")
+        out = self.card("check", cid)
+        self.assertIn("✓ C1 L1  Q = 1181.25, as expected", out)
+        law = K.load(self.root, cid)["laws"][0]
+        self.assertEqual(law["evidence"], "computed")      # not proven
+
+    def test_a_case_built_to_break_a_limit(self):
+        cid = self.heat()
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=145,Ta=35", "--expect", "violates")
+        out = self.card("check", cid)
+        self.assertIn("breaks M1, as expected", out)
+
+    def test_a_case_that_disagrees_takes_it_back(self):
+        cid = self.heat()
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=110,Ta=35", "--expect", "1181.25",
+                  "--tol", "0.01")
+        self.card("check", cid)
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=120,Ta=35", "--expect", "9999")
+        code, out, _ = self.cli("card", "check", cid)
+        self.assertEqual(code, 1)
+        self.assertIn("not 9999", out)
+        self.assertEqual(K.load(self.root, cid)["laws"][0]["evidence"],
+                         "unverified")
+
+    def test_inside_the_limit_or_not(self):
+        cid = self.heat()
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=145,Ta=35", "--expect", "1732.5")
+        out = self.cli("card", "check", cid)[1]
+        self.assertIn("breaks M1", out)             # a number, but out
+        self.assertNotEqual(self.cli("card", "case", cid, "--law", "L1",
+                                     "--inputs", "h=1", "--expect",
+                                     "1")[0], 0)    # needs A, Ts, Ta
+        self.assertNotEqual(self.cli("card", "case", cid, "--law", "L9",
+                                     "--inputs", "h=1", "--expect",
+                                     "1")[0], 0)
+
+    def test_no_code_is_run(self):
+        cid = self.heat()
+        self.assertNotEqual(self.cli(
+            "card", "add", cid, "law", "x", "--equation",
+            "Q = __import__('os').system('true')")[0], 0)
+
+
+class TestEvidence(Cards):
+    def test_the_rules(self):
+        cid = self.heat()
+        self.card("evidence", cid, "A1", "hypothesis")
+        self.assertNotEqual(self.cli("card", "evidence", cid, "L1",
+                                     "proven")[0], 0)        # no source
+        self.assertNotEqual(self.cli("card", "evidence", cid, "L1",
+                                     "computed")[0], 0)      # check's
+        self.card("evidence", cid, "L1", "proven", "--source",
+                  "Incropera, Fundamentals of Heat and Mass Transfer")
+        c = K.load(self.root, cid)
+        self.assertEqual(c["assumptions"][0]["evidence"], "hypothesis")
+        self.assertEqual(c["laws"][0]["evidence"], "proven")
+        self.card("evidence", cid, "D", "empirical", "--source", "lab 3")
+        self.assertEqual(K.load(self.root, cid)["definition"]["evidence"],
+                         "empirical")
+
+    def test_only_a_person(self):
+        cid = self.heat()
+        with mock.patch.dict(os.environ, {"TAWJIH_ASSISTANT": "builtin"}):
+            code, _, err = self.cli("card", "evidence", cid, "L1",
+                                    "proven", "--source", "x")
+            self.assertNotEqual(code, 0)
+            self.assertIn("person", err)
+            self.assertEqual(self.cli("card", "show", cid)[0], 0)
+        self.assertEqual(self.tool("card", "show", cid)[0], 2)  # not ALLOW
+
+
+class TestGapsAndOrder(Cards):
+    def test_gaps(self):
+        cid = self.heat()
+        out = self.card("gaps", cid, "--lang", "en")
+        self.assertIn("L1 has no worked case", out)
+        self.assertIn("no references", out)
+        self.assertIn("no source: D, L1, A1, M1", out)
+
+    def test_prerequisites_in_order(self):
+        def mk(name, part):
+            return self.card("new", name, "--part", part, "--def",
+                             name).split()[1].rstrip(":")
+        energy = mk("حفظ الطاقة", "02.04")
+        heat = mk("انتقال الحرارة", "05.05")
+        motor = mk("تبريد المحرك", "06.04")
+        self.card("add", heat, "prerequisite", energy)
+        self.card("add", motor, "prerequisite", heat)
+        out = self.card("order", motor)
+        self.assertLess(out.index(energy), out.index(heat))
+        self.assertLess(out.index(heat), out.index(motor))
+        code, _, err = self.cli("card", "add", energy, "prerequisite",
+                                motor)
+        self.assertNotEqual(code, 0)
+        self.assertIn("go round", err)
+
+
+class TestInTheAssistant(Cards):
+    def test_the_cards_a_message_names(self):
+        self.card("new", "قانون أوم", "--en", "Ohm's law", "--part",
+                  "06.01", "--def", "الجهد يساوي التيار في المقاومة")
+        prompts = []
+        replies = [json.dumps({"answer": {"idea": "V = I R"}})]
+
+        def ask(p):
+            prompts.append(p)
+            return replies.pop(0)
+        bot = A.Assistant(self.root, self.runner, backend="fake", ask=ask)
+        out = bot.ask("ما هو قانون أوم؟")
+        self.assertIn("concept cards", prompts[0])
+        self.assertIn("الجهد يساوي التيار في المقاومة (غير موثق)",
+                      prompts[0])
+        self.assertIn("البطاقات:", out)
+        self.assertEqual(len(bot.record["messages"][0]["cards"]), 1)
+
+    def test_a_card_from_an_element(self):
+        replies = [json.dumps({"answer": {"summary": "s", "elements": [
+            {"id": "a", "text": "قدرة شحن 7 kW", "kind": "requirement",
+             "need": "mandatory", "part": "06.07"}]}}, ensure_ascii=False)]
+        bot = A.Assistant(self.root, self.runner, backend="fake",
+                          ask=lambda p: replies.pop(0))
+        bot.ask("أريد تصميم محطة شحن شمسية لسيارة كهربائية")
+        rid = bot.record["messages"][0]["location"]["id"]
+        out = self.card("from", rid, "E1")
+        cid = out.split()[1]
+        c = K.load(self.root, cid)
+        self.assertEqual(c["part"], "06.07")
+        self.assertEqual(c["definition"]["evidence"], "unverified")
