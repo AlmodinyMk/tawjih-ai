@@ -985,7 +985,27 @@ tawjih.py mcpc call fetch fetch url=https://example.org   # (Arabic: موصل)
   list, when given, limits what may be called. The assistant can list and
   call them, never add one.
 
-### Agent Zero Lite +
+### Answer styles: `tawjih styles`
+
+The assistant answers in the style the person chooses: **structured**
+(the default: summary, details, evidence and sources, what changed, not
+settled, next step), **note**, **prose**, **research** (title, abstract,
+introduction, method, findings, discussion, conclusion, references),
+**report**, **steps**, **table**, **lesson**, **brief**, or the project's
+own (in `tawjih.assist.json` under `"styles"`).
+
+- In the message itself: «… على شكل ملاحظة», "… as a research paper".
+- For a conversation: `tawjih assist --style research`, or `/style NAME`
+  in a chat. For the project: `tawjih styles default NAME`.
+- `--format md` or `json` prints a styled answer as Markdown or JSON.
+
+The model writes only the style's own parts, as JSON held to the style's
+schema. **The sources and what changed are written by Tawjih** from the
+calls really made, so an answer cannot cite what it did not read or claim
+a change that did not happen. A0 Lite is told the styles in words (it shows
+the model's text as it is); the built-in assistant holds the model to them.
+
+## Agent Zero Lite +
 
 What Agent Zero 2.16 has and Agent Zero Lite 0.12.0 has not, rebuilt for
 Tawjih with Python's standard library, for both the built-in assistant and

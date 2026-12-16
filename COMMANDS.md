@@ -220,6 +220,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `about` | `عن` | Tawjih's own documentation: the sections that answer a question about Tawjih (its commands, rules, files), with where they are |  | yes | `/about` |
 | `rules` | `قواعد` | standing rules for the assistant: the person adds and removes them; the assistant only proposes one, which waits for the person (accept, reject); a rule can be for one command or face (--scope) | list, add, rm, propose, pending, accept, reject, history | list, pending, propose | `/rules` |
 | `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, solve, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل, احسب, استنتج | analyze, laws, order, convert, examples, solve, expr, libs, say | `/study` |
+| `styles` | `قوالب` | the assistant's answer styles: structured, note, prose, research, report, steps, table, lesson, brief, and your own; list, show, default | list, show, default | — | `/styles` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2058,6 +2059,8 @@ tawjih assist [[ACTION] MESSAGE ...] [options]
 | `--backend BACKEND` | provider for the built-in assistant (default: the project's) |
 | `--model MODEL` | — |
 | `--profile PROFILE` | what the assistant may do: reader, editor, researcher, full, or one in tawjih.assist.json (assist profiles lists them) |
+| `--style STYLE` | the answers' style: structured, note, prose, research, report, steps, table, lesson, brief, or your own (tawjih styles); in a chat, /style NAME |
+| `--format {text,md,json}` | how a styled answer is printed (text) |
 
 </details>
 
@@ -2217,6 +2220,20 @@ tawjih study {analyze,laws,order,convert,examples,expr,libs,say,solve,حلل,ا�
 | `--for SYMBOL` | solve: the symbol to reach |
 | `--given NAME=NUMBER` | solve: what is known, such as m=2 a=3 |
 | `--light` | no spaCy or Stanza pipeline, even if installed |
+
+</details>
+
+<details><summary><code>styles</code> (قوالب): the assistant's answer styles: structured, note, prose, research, report, steps, table, lesson, brief, and your own; list, show, default</summary>
+
+```
+tawjih styles [{list,show,default}] [NAME ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[{list,show,default}]` | — |
+| `[NAME ...]` | — |
+| `--json` | show: the style as JSON, to copy into your own |
 
 </details>
 

@@ -43,6 +43,7 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | `reports` | `tawjih report`. |
 | `control` | `ctl` and `ps`. |
 | `plus` | Agent Zero Lite +: memory (kept, merged), profiles, snapshots, injection framing, query (hybrid), standing rules, catch-up, cleanup, `about`. |
+| `styles` | Answer styles (قوالب): the built-in ones and the project's own, `pick_style`, the reply schema per style, `collect` (sources and changes from the calls), `render` (text, md, json). |
 | `study` | The study skills: analyze, laws, order, convert, examples, solve, expr; optional libraries through `lib()`. |
 | `assistant` | The assistant: `ALLOW`, `NEVER`, `RULES`, `check_args`, `run_tool`, the built-in loop (with compaction), the A0 Lite plugin. |
 | `cli` | The parser and `main()`. |
