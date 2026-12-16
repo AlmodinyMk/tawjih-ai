@@ -33,7 +33,7 @@ from pathlib import Path
 
 from .core import Store, die, who
 from .plus import mask_secrets
-from .styles import is_arabic, load_styles
+from .styles import _table, is_arabic, load_styles
 from .study import STOP, norm, stem, tokens
 
 REGISTRY = Path(__file__).with_name("sci_registry.json")
@@ -465,14 +465,207 @@ def prompt_line(loc):
             "correct): %s; parts: %s." % (s, p))
 
 
+# ------------------------------------------------------------ the elements
+# A request's elements (عناصر الطلب): the model lists them as JSON; Tawjih
+# checks every field against these sets and the registry, numbers them,
+# and marks them unverified: what the model writes is never evidence.
+KINDS = {"concept": ("مفهوم", "Concept"),
+         "fundamental": ("أساس", "Fundamental"),
+         "requirement": ("متطلب", "Requirement"),
+         "clause": ("بند", "Clause"),
+         "rule": ("قاعدة", "Rule")}
+NEEDS = {"mandatory": ("ضروري", "Mandatory"),
+         "optional": ("غير ضروري", "Optional"),
+         "alternative": ("بديل", "Alternative")}
+EVIDENCE = {"unverified": ("غير موثق", "unverified")}
+KIND_STAGE = {"requirement": 1, "clause": 1, "concept": 2, "fundamental": 2,
+              "rule": 3}
+MAX_ELEMENTS = 12
+# what an answer at each stage has to name, else it is said to be missing
+MUST = {1: ({"requirement"}, "mandatory",
+            ("متطلبات ضرورية", "mandatory requirements")),
+        2: ({"concept", "fundamental"}, None,
+            ("المفاهيم والأسس", "concepts and fundamentals")),
+        3: ({"clause", "rule"}, None,
+            ("بنود التنفيذ وقواعده", "the work's items and rules"))}
+
+
+def _label_key(value, table):
+    v = norm(str(value or "")).strip()
+    for k, (ar, en) in table.items():
+        if v in (k, norm(ar), en.lower()):
+            return k
+    return None
+
+
+def elements_schema():
+    return {"type": "array", "items": {"type": "object", "properties": {
+        "id": {"type": "string"}, "text": {"type": "string"},
+        "kind": {"type": "string", "enum": list(KINDS)},
+        "need": {"type": "string", "enum": list(NEEDS)},
+        "stage": {"type": "integer"}, "part": {"type": "string"},
+        "requires": {"type": "array", "items": {"type": "string"}},
+        "alternative_to": {"type": "string"}}}}
+
+
+def elements_guide(loc):
+    """For the model, when the request is inside the registry."""
+    if not loc or not loc.get("parts"):
+        return ""
+    near = [p["id"] for p in loc["parts"]]
+    near += [x for ln in loc.get("links", []) for x in (ln["from"], ln["to"])
+             if x not in near]
+    return ('\nAlso list the request\'s elements in "elements" (at most %d), '
+            'each {"id": "E1", "text": "...", "kind": %s, "need": %s, '
+            '"stage": 1|2|3, "part": a number such as %s or "", '
+            '"requires": ["E2"], "alternative_to": "E3" when need is '
+            'alternative}. Tawjih checks them and marks them unverified; '
+            'do not present them as proven.' % (
+                MAX_ELEMENTS, "|".join(KINDS), "|".join(NEEDS),
+                ", ".join(near[:6])))
+
+
+def check_elements(raw, loc=None, reg=None):
+    """The model's elements, checked: (elements, notes). Unknown kinds,
+    needs, parts and links are left out with a note; ids become E1, E2 ..."""
+    if reg is None:
+        reg, _ = load_registry()
+    notes = []
+    if raw in (None, "", []):
+        return [], notes
+    if not isinstance(raw, list):
+        return [], ["elements: not a list"]
+    items, seen = [], set()
+    for x in raw:
+        if not isinstance(x, dict):
+            continue
+        text = " ".join(str(x.get("text") or "").split())[:200]
+        if not text or text in seen:
+            continue
+        seen.add(text)
+        items.append(x)
+    if len(items) > MAX_ELEMENTS:
+        notes.append("elements: %d given, the first %d kept" % (
+            len(items), MAX_ELEMENTS))
+        items = items[:MAX_ELEMENTS]
+    new_id = {}
+    for i, x in enumerate(items, 1):
+        if x.get("id") is not None:
+            new_id.setdefault(str(x["id"]).strip(), "E%d" % i)
+    out = []
+    primary = (loc or {}).get("primary")
+    for i, x in enumerate(items, 1):
+        eid = "E%d" % i
+        kind = _label_key(x.get("kind"), KINDS)
+        if x.get("kind") and not kind:
+            notes.append("%s: the kind %r is not one of %s" % (
+                eid, x.get("kind"), ", ".join(KINDS)))
+        need = _label_key(x.get("need"), NEEDS)
+        if x.get("need") and not need:
+            notes.append("%s: the need %r is not one of %s" % (
+                eid, x.get("need"), ", ".join(NEEDS)))
+        try:
+            stage = int(x.get("stage"))
+        except (TypeError, ValueError):
+            stage = None
+        if stage not in STAGES:
+            stage = KIND_STAGE.get(kind) or primary
+        part = str(x.get("part") or "").strip() or None
+        if part and part not in reg["parts"]:
+            notes.append("%s: no part %s in the registry" % (eid, part))
+            part = None
+        reqs = []
+        for r in x.get("requires") or []:
+            m = new_id.get(str(r).strip())
+            if m and m != eid:
+                reqs.append(m)
+            else:
+                notes.append("%s: requires %s, which is not an element" %
+                             (eid, r))
+        alt = None
+        if x.get("alternative_to"):
+            alt = new_id.get(str(x["alternative_to"]).strip())
+            if not alt or alt == eid:
+                notes.append("%s: an alternative to %s, which is not an "
+                             "element" % (eid, x["alternative_to"]))
+                alt = None
+            elif need is None:
+                need = "alternative"
+        if need == "alternative" and alt is None:
+            notes.append("%s: an alternative, but to what is not said" % eid)
+        out.append({"id": eid, "text": mask_secrets(" ".join(
+            str(x.get("text")).split())[:200]), "kind": kind, "need": need,
+            "stage": stage, "part": part, "requires": reqs,
+            "alternative_to": alt, "evidence": "unverified"})
+    return out, notes
+
+
+def missing(elements, loc):
+    """What the request's stage needs that the elements do not name."""
+    if not loc or not loc.get("parts") or not loc.get("primary"):
+        return []
+    out = []
+    for n in loc["stage"]:
+        kinds, need, label = MUST[n]
+        if not any(e["kind"] in kinds and (need is None or e["need"] == need)
+                   for e in elements):
+            out.append(label)
+    return out
+
+
+def elements_block(elements, gaps=(), notes=(), arabic=True, fmt="text",
+                   reg=None):
+    """The elements as a table, then what is missing; for an answer."""
+    if fmt == "json" or not (elements or gaps):
+        return ""
+    if reg is None:
+        reg, _ = load_registry()
+    i = 0 if arabic else 1
+    head = (["المعرف", "العنصر", "النوع", "الإلزام", "المرحلة", "الجزء",
+             "الدليل", "الارتباط"] if arabic else
+            ["ID", "Element", "Kind", "Need", "Stage", "Part", "Evidence",
+             "Links"])
+    rows = [head]
+    for e in elements:
+        links = ["%s %s" % ("يتطلب" if arabic else "requires", r)
+                 for r in e["requires"]]
+        if e["alternative_to"]:
+            links.append("%s %s" % ("بديل عن" if arabic else "instead of",
+                                    e["alternative_to"]))
+        rows.append([e["id"], e["text"],
+                     KINDS[e["kind"]][i] if e["kind"] else "?",
+                     NEEDS[e["need"]][i] if e["need"] else "?",
+                     str(e["stage"] or "?"),
+                     e["part"] or "-", EVIDENCE[e["evidence"]][i],
+                     "، ".join(links) if arabic else ", ".join(links)])
+    md = fmt == "md"
+    parts = []
+    if elements:
+        title = "عناصر الطلب" if arabic else "The request's elements"
+        parts.append(("## %s\n%s" if md else "%s\n%s") % (
+            title, _table(rows, md)))
+    if gaps:
+        parts.append("%s %s" % ("لم يُغطَّ:" if arabic else "Not covered:",
+                                ("، " if arabic else ", ").join(
+                                    g[i] for g in gaps)))
+    if notes:
+        parts.append("%s %s" % ("فحص توجيه:" if arabic else "Tawjih's check:",
+                                "; ".join(notes)))
+    return "\n\n".join(parts)
+
+
 # ------------------------------------------------------------ the record
-def record(root, loc, text, style=None, by=None, saved=None):
-    """Keep the envelope in sci/requests.jsonl (the text masked and cut)."""
+def record(root, loc, text, style=None, by=None, saved=None,
+           elements=None, gaps=None):
+    """Keep the envelope in sci/requests.jsonl (the text masked and cut),
+    with the request's checked elements and what they left out."""
     d = _sci(root)
     d.mkdir(parents=True, exist_ok=True)
     rec = dict(loc, text=mask_secrets(" ".join((text or "").split()))[:300],
                style=style, style_by=by, saved=saved,
                at=time.strftime("%Y-%m-%d %H:%M:%S"))
+    if elements is not None:
+        rec["elements"], rec["missing"] = elements, gaps or []
     with open(d / "requests.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     return rec

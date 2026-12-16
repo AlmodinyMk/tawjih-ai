@@ -46,7 +46,7 @@ def new_id(st):
 
 
 def keep(st, topic, style, parts, collected, origin, arabic=None,
-         location=None):
+         location=None, extra=None):
     """Keep an answer: saved/ID/ with head.json, parts.json and answer.md.
     Returns its id."""
     nid = new_id(st)
@@ -64,12 +64,16 @@ def keep(st, topic, style, parts, collected, origin, arabic=None,
             "trail": collected.get("trail", []), "linked": None}
     if location:                         # where its request sits (sci)
         head["location"] = location
+    if extra:                            # its elements, checked (sci)
+        head["extra"] = extra
     (d / "head.json").write_text(json.dumps(head, ensure_ascii=False,
                                             indent=2), encoding="utf-8")
     (d / "parts.json").write_text(json.dumps(parts, ensure_ascii=False,
                                              indent=2), encoding="utf-8")
-    (d / "answer.md").write_text(render(sty, parts, collected, arabic, "md")
-                                 + "\n", encoding="utf-8")
+    md = render(sty, parts, collected, arabic, "md")
+    if (extra or {}).get("md"):
+        md += "\n\n" + extra["md"]
+    (d / "answer.md").write_text(md + "\n", encoding="utf-8")
     return nid
 
 
@@ -105,8 +109,17 @@ def _write_head(root, head):
 def show(root, head, fmt="text"):
     styles = load_styles(root)
     sty = styles.get(head["style"]) or styles["structured"]
-    return render(sty, _parts(root, head["id"]), head, head.get("arabic",
-                                                                True), fmt)
+    out = render(sty, _parts(root, head["id"]), head,
+                 head.get("arabic", True), fmt)
+    extra = head.get("extra") or {}
+    if fmt == "json" and extra.get("elements"):
+        obj = json.loads(out)
+        obj["elements"] = extra["elements"]
+        obj["missing"] = extra.get("missing", [])
+        return json.dumps(obj, ensure_ascii=False, indent=2)
+    if extra.get(fmt):
+        out += "\n\n" + extra[fmt]
+    return out
 
 
 def references(head):

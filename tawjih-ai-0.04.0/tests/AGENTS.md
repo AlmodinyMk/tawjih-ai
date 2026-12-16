@@ -19,7 +19,8 @@
   answers (their own id, bring, link, export).
 - `test_sci.py` covers where a request sits: the registry, the stage, the
   parts (with the cases a letter-matching wrapper got wrong), the style
-  for the stage, corrections, and the assistant's use of it. It measures
+  for the stage, corrections, the request's elements (checked, never
+  trusted), and the assistant's use of it. It measures
   against `data/sci_requests.json` (used to tune the registry's words) and
   `data/sci_requests_unseen.json` (not used for tuning; keep it so). Its
   floors keep the measures from going back.
