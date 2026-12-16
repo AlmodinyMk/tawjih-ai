@@ -74,6 +74,7 @@ from .mcpclient import add_mcpc_parser
 from .plus import add_plus_parsers
 from .study import add_study_parser
 from .styles import add_styles_parser
+from .saved import add_saved_parser
 from .router import add_router_parser
 from .runtimes import KINDS as RUNTIME_KINDS, TEMPLATES as RUNTIME_TEMPLATES, cmd_runtime  # noqa: E501
 from .home import TOPICS, cmd_home
@@ -1295,6 +1296,7 @@ def build_parser():
     add_plus_parsers(sub)
     add_study_parser(sub)
     add_styles_parser(sub)
+    add_saved_parser(sub)
     add_router_parser(sub)
 
     s = sub.add_parser("provider", help="named providers (providers.json): "

@@ -696,6 +696,26 @@ tawjih.py mcpc call fetch fetch url=https://example.org   # (بالعربية: �
 | أزل من القائمة | `research drop N` |
 | ملاحظتك عليه | `research note N TEXT` |
 
+### الإجابات المحفوظة: `tawjih saved`
+
+يمكن حفظ الإجابة **بمعرّف خاص بها** (مثل `e1d13b`) و**اسم موضوعها**، منفصلةً
+عن ملفات توجيه الثلاثية: بـ `assist --keep`، أو `/keep [الموضوع]` أثناء
+المحادثة، أو `research deep N --keep`. وبعدها:
+
+| | الأمر |
+|---|---|
+| المحفوظات | `saved` |
+| واحدة بقالبها | `saved show e1d13b` |
+| ملف: md وhtml وjson، ومع Pandoc docx وodt وpdf (من اليمين لليسار للعربية) | `saved export e1d13b answer.docx` |
+| إلى الوجه البشري أو العلمي لملف (مرحّلة) | `saved bring e1d13b --to 1.2 --side science` |
+| إلى الشجرة: ملف برقم و**بالمعرّف نفسه** (1.1.7 مع e1d13b) | `saved link e1d13b --parent 1.1` |
+| الحذف (لك وحدك) | `saved rm e1d13b` |
+
+المراجع في الإجابة تسمّي ما قُرئ فعلاً: ملف توجيه برقمه وعنوانه، وصفحة أو بحث
+بعنوانه ورابطه. ويمكن أن يحمل قالبا البحث العلمي والشرح التعليمي رسماً
+(Mermaid). و`--rtl` يرتّب العربية للطرفية التي لا ترتّبها (python-bidi
+وarabic-reshaper إن كانتا مثبّتتين).
+
 ## Agent Zero Lite +
 
 ما يوجد في Agent Zero 2.16 ولا يوجد في Agent Zero Lite 0.12.0، أُعيد بناؤه لتوجيه بمكتبة

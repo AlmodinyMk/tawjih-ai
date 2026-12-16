@@ -15,7 +15,8 @@
   skills, standing rules, and reading, search and reasoning.
 - `test_v10.py` checks the module chain. `test_dox.py` checks the DOX.
 - `test_styles.py` covers the answer styles; `test_research_list.py` the
-  results list of external research and its tools.
+  results list of external research and its tools; `test_saved.py` saved
+  answers (their own id, bring, link, export).
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

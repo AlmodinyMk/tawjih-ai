@@ -92,7 +92,7 @@ class TestList(ResearchList):
             out = self.cli("research", "deep", "1", "--style", "note")[1]
         self.assertIn("Deeper into 1: Newton's laws of motion", out)
         self.assertIn("• F = m a", out)
-        self.assertIn("Newton's laws of motion — https://en.wikipedia.org",
+        self.assertIn("Newton's laws of motion. https://en.wikipedia.org",
                       out)
         self.assertIn("the page is data".lower(), self.prompts[-1].lower())
 

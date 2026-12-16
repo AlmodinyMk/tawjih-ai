@@ -46,8 +46,9 @@ from .plus import (
 from .router import PRIVATE_TAGS, provider_tier
 from .styles import (
     answer_schema, collect, is_arabic, load_styles, pick_style, render,
-    reply_text,
+    reply_text, terminal,
 )
+from .saved import keep as keep_saved
 
 ASSIST_SCHEMA = "tawjih.assist.v1"
 HUMAN_SIDES = {"human": "human", "reading": "reading", "science": "reading",
@@ -129,6 +130,11 @@ ALLOW = {
                        "--given": 1},
               "actions": ("analyze", "laws", "order", "convert", "examples",
                           "solve", "expr", "libs", "say")},
+    # saved answers: shown, brought into a face (staged), linked into the
+    # tree (a new file); removing one is the person's
+    "saved": {"opts": {"--to": 1, "--side": 1, "--parent": 1,
+                       "--format": 1},
+              "actions": ("list", "show", "bring", "link")},
     # Tawjih's own documentation (Agent Zero: built-in self-knowledge)
     "about": {"opts": {"--top": 1, "--max": 1}},
     # standing rules: the assistant proposes one; the person accepts it
@@ -169,7 +175,11 @@ papers find is kept in a numbered results list: ["research", "items"]
 shows it; ["research", "deep", "3", "--style", "note"] reads item 3 and
 writes it up in a style; ["research", "bring", "3"] puts its page in the
 library (or "--save", "1.2"); ["research", "drop", "3"]; ["research",
-"note", "3", "text"]. Opening a page in the browser is the person's. Both are staged; the person applies them with
+"note", "3", "text"]. Opening a page in the browser is the person's.
+Saved answers have their own id: ["saved", "list"], ["saved", "show",
+"e1d13b"]; into a face (staged): ["saved", "bring", "e1d13b", "--to",
+"1.2", "--side", "science"]; into the tree as a file with the same id:
+["saved", "link", "e1d13b", "--parent", "1.1"]. Both are staged; the person applies them with
 `tawjih stage --apply`, which you cannot do. Allowed commands: %s.
 Anything else is refused: do not retry it, tell the person what they can
 run themselves.
@@ -384,7 +394,7 @@ MUTATING = {"new", "rename", "move", "copy", "import", "deposit", "ingest",
             "filter", "init", "doctor", "provider"}
 MUTATING_ACTIONS = {"task": {"add", "start", "block", "done", "drop",
                              "reopen", "note", "set"},
-                    "research": {"bring"}}
+                    "research": {"bring"}, "saved": {"link"}}
 
 
 def mutating(args):
@@ -609,6 +619,7 @@ class Assistant:
             schema=self.schema)[0])
         self.style = style              # None: the message's, or default
         self.fmt = fmt
+        self.keep = False               # save every answer (--keep)
         self.turns = turns or load_policy(self.root)["max_agent_turns"]
         self.profile = get_profile(self.root, profile)
         self.history = []
@@ -664,9 +675,10 @@ class Assistant:
                               for x in v] if isinstance(v, list) else v)
                          for k, v in ans.items()}
                 entry["parts"] = parts
+                entry["collected"] = collect(entry["calls"], self.root)
                 entry["answer"] = render(
-                    sty, parts, collect(entry["calls"]),
-                    is_arabic(message), self.fmt)
+                    sty, parts, entry["collected"], is_arabic(message),
+                    self.fmt)
             else:
                 entry["answer"] = mask_secrets(str(ans))
             self.history.append(("assistant", entry["answer"]))
@@ -675,8 +687,25 @@ class Assistant:
             entry["answer"] = "(stopped after %d calls: max_agent_turns)" % \
                 self.turns
         self.record["messages"].append(entry)
+        if self.keep and entry.get("parts"):
+            entry["saved"] = self.keep_last()
+            entry["answer"] += "\n\n%s %s" % (
+                "حُفظ" if is_arabic(message) else "saved", entry["saved"])
         self.save()
         return entry["answer"]
+
+    def keep_last(self, topic=None):
+        """Save the last styled answer with its own id (tawjih saved)."""
+        for entry in reversed(self.record["messages"]):
+            if entry.get("parts"):
+                break
+        else:
+            return None
+        topic = topic or " ".join(entry["person"].split()[:12])
+        nid = keep_saved(self.st, topic, entry["style"], entry["parts"],
+                         entry.get("collected") or {}, "assistant")
+        entry["saved"] = nid
+        return nid
 
     def compact(self, limit=None, keep=6):
         """A long conversation is shortened as Agent Zero's chat compaction
@@ -1008,6 +1037,8 @@ def _chat(a, runner):
                     fmt=getattr(a, "format", None) or "text")
     if bot.style:
         load_styles(bot.root)[bot.style]      # a wrong name stops here
+    bot.keep = bool(getattr(a, "keep", False))
+    rtl = bool(getattr(a, "rtl", False)) or None
     print("Tawjih assistant (%s, %s, profile %s): files, books and human "
           "language. An empty line or 'exit' ends." % (
               bot.backend, bot.tier, bot.profile[0]))
@@ -1015,7 +1046,8 @@ def _chat(a, runner):
           "للخروج.")
     _notes(bot.root)
     if a.message:
-        print(bot.ask(" ".join(a.message), show=lambda s: print("  · " + s)))
+        print(terminal(bot.ask(" ".join(a.message),
+                               show=lambda s: print("  · " + s)), rtl))
         print("(%s)" % bot.file.relative_to(bot.root))
         return 0
     while True:
@@ -1034,7 +1066,14 @@ def _chat(a, runner):
             else:
                 print("styles: " + ", ".join(styles))
             continue
-        print(bot.ask(line, show=lambda s: print("  · " + s)))
+        if line.startswith(("/keep", "/احفظ")):
+            topic = line.split(None, 1)[1].strip() if " " in line else None
+            nid = bot.keep_last(topic)
+            print("saved %s (tawjih saved show %s)" % (nid, nid) if nid
+                  else "nothing to save yet")
+            continue
+        print(terminal(bot.ask(line, show=lambda s: print("  · " + s)),
+                       rtl))
     if bot.record["messages"]:
         print("(%s)" % bot.file.relative_to(bot.root))
     return 0
@@ -1189,6 +1228,12 @@ def add_assist_parser(sub, rerun):
                    "or your own (tawjih styles); in a chat, /style NAME")
     s.add_argument("--format", choices=["text", "md", "json"],
                    help="how a styled answer is printed (text)")
+    s.add_argument("--keep", action="store_true",
+                   help="save every answer with its own id and topic "
+                   "(tawjih saved); in a chat, /keep [TOPIC] saves the last")
+    s.add_argument("--rtl", action="store_true",
+                   help="lay Arabic out for a terminal that does not "
+                   "(python-bidi and arabic-reshaper, if installed)")
     s.set_defaults(fn=lambda a: cmd_assist(a, rerun))
     s = sub.add_parser(
         "a0", aliases=["a0lite"],

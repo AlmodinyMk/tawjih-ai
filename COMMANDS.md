@@ -221,6 +221,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `rules` | `قواعد` | standing rules for the assistant: the person adds and removes them; the assistant only proposes one, which waits for the person (accept, reject); a rule can be for one command or face (--scope) | list, add, rm, propose, pending, accept, reject, history | list, pending, propose | `/rules` |
 | `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, solve, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل, احسب, استنتج | analyze, laws, order, convert, examples, solve, expr, libs, say | `/study` |
 | `styles` | `قوالب` | the assistant's answer styles: structured, note, prose, research, report, steps, table, lesson, brief, and your own; list, show, default | list, show, default | — | `/styles` |
+| `saved` | `محفوظات` | saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm | list, show, export, bring, link, rm | list, show, bring, link | `/saved` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2061,6 +2062,8 @@ tawjih assist [[ACTION] MESSAGE ...] [options]
 | `--profile PROFILE` | what the assistant may do: reader, editor, researcher, full, or one in tawjih.assist.json (assist profiles lists them) |
 | `--style STYLE` | the answers' style: structured, note, prose, research, report, steps, table, lesson, brief, or your own (tawjih styles); in a chat, /style NAME |
 | `--format {text,md,json}` | how a styled answer is printed (text) |
+| `--keep` | save every answer with its own id and topic (tawjih saved); in a chat, /keep [TOPIC] saves the last |
+| `--rtl` | lay Arabic out for a terminal that does not (python-bidi and arabic-reshaper, if installed) |
 
 </details>
 
@@ -2116,6 +2119,7 @@ tawjih research {web,papers,fetch,cite,list,show,items,open,deep,bring,drop,note
 | `--max MAX` | fetch: characters shown (default 6000) |
 | `--save REF` | stage the result for REF's reading side |
 | `--style STYLE` | deep: the answer style (tawjih styles) |
+| `--keep` | deep: save the answer with its own id (tawjih saved) |
 
 </details>
 
@@ -2235,6 +2239,24 @@ tawjih styles [{list,show,default}] [NAME ...] [options]
 | `[{list,show,default}]` | — |
 | `[NAME ...]` | — |
 | `--json` | show: the style as JSON, to copy into your own |
+
+</details>
+
+<details><summary><code>saved</code> (محفوظات): saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm</summary>
+
+```
+tawjih saved [{list,show,export,bring,link,rm}] [ID [FILE] ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `[{list,show,export,bring,link,rm}]` | — |
+| `[ID [FILE] ...]` | — |
+| `--to REF` | bring: the file |
+| `--side SIDE` | bring: human or science (default) |
+| `--parent REF` | link: under this file |
+| `--format {text,md,json}` | show: how |
+| `--rtl` | show: lay Arabic out for a terminal that does not (python-bidi) |
 
 </details>
 
@@ -2411,6 +2433,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `release` | — | list, diff |
 | `delegate` | `--profile` | — |
 | `study` | `--side`, `--book`, `--to`, `--parent`, `--verify`, `--ai`, `--light`, `--for`, `--given` | analyze, laws, order, convert, examples, solve, expr, libs, say |
+| `saved` | `--to`, `--side`, `--parent`, `--format` | list, show, bring, link |
 | `about` | `--top`, `--max` | — |
 | `rules` | `--scope`, `--why` | list, pending, propose |
 
@@ -2437,9 +2460,9 @@ Profiles (`tawjih assist --profile NAME`; your own in `tawjih.assist.json`):
 | Profile | Allows | Denies |
 |---|---|---|
 | `full` | * | — |
-| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
-| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose | — |
-| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
+| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
+| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose, saved.bring, saved.link | — |
+| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
 
 ## 5. Agent Zero Lite's commands
 

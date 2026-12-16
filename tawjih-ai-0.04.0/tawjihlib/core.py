@@ -1008,11 +1008,21 @@ class Store:
             nid = self.nodes[nid].parent
         return list(reversed(chain))
 
-    def new_node(self, title, level, parent):
-        nid = uuid.uuid4().hex[:6]
-        while nid in self.nodes or (self.root / "archive" / (
-                nid + ".md")).exists() or (self.fdir / nid).exists():
+    def id_taken(self, nid):
+        return nid in self.nodes or (self.root / "archive" / (
+            nid + ".md")).exists() or (self.fdir / nid).exists() or (
+            self.root / "saved" / nid).exists()
+
+    def new_node(self, title, level, parent, nid=None):
+        """A new file; nid keeps an id already given (a saved answer that
+        is linked into the tree keeps its own)."""
+        if nid is not None:
+            if nid in self.nodes or (self.fdir / nid).exists():
+                die("the id %s is already a file's" % nid)
+        else:
             nid = uuid.uuid4().hex[:6]
+            while self.id_taken(nid):
+                nid = uuid.uuid4().hex[:6]
         order = max([s.order for s in self.children(parent)] + [0]) + 1
         title = " ".join(title.split())
         if not title:
