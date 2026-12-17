@@ -1,0 +1,25 @@
+{
+ "about": "The four questions qwen3:4b-instruct failed in the first run (2026-12-17), asked again after bench/judge_cards.py has made their concept cards: the same ids, to compare with the run without cards.",
+ "items": [
+  {
+   "id": "q01",
+   "question": "ما قانون أوم؟",
+   "reference": "الجهد يساوي التيار مضروباً في المقاومة: V = I × R."
+  },
+  {
+   "id": "q05",
+   "question": "ما قانون نيوتن الثاني؟",
+   "reference": "القوة المحصلة تساوي الكتلة مضروبة في التسارع: F = m × a."
+  },
+  {
+   "id": "q06",
+   "question": "ما وظيفة المحول الكهربائي؟",
+   "reference": "رفع الجهد المتردد أو خفضه بالحث الكهرومغناطيسي بين ملفين، ولا يعمل على التيار المستمر."
+  },
+  {
+   "id": "q07",
+   "question": "What does the first law of thermodynamics state?",
+   "reference": "Energy is conserved: the change in a system's internal energy equals the heat added to it minus the work it does (ΔU = Q − W)."
+  }
+ ]
+}
