@@ -2135,7 +2135,12 @@ tawjih research {web,papers,fetch,cite,list,show,items,open,deep,bring,drop,note
 |---|---|
 | `{web,papers,fetch,cite,list,show,items,open,deep,bring,drop,note}` | web, papers: search, and add what is found to the results list; items: the list (قائمة النتائج); open N (افتح), deep N --style S (تعمّق), bring N (اجلب: into the library, or --save REF), drop N (أزل), note N TEXT; list, show: the research records |
 | `[QUERY\|URL\|DOI\|ID ...]` | — |
-| `--engine {wikipedia,searxng,brave,tavily}` | web: default the first set up of SEARXNG_URL, BRAVE_API_KEY, TAVILY_API_KEY, else Wikipedia |
+| `--engine {wikipedia,searxng,brave,tavily,exa}` | web: default the first set up of SEARXNG_URL, BRAVE_API_KEY, TAVILY_API_KEY, EXA_API_KEY, else Wikipedia |
+| `--chain CHAIN` | web: engines to try in order, such as searxng,brave,tavily (within the policy's search_chain) |
+| `--on-fail {stop,next,local}` | web: on a failure stop (default), next (the next engine, said), local (this computer's files only) |
+| `--merge` | web: ask every engine of the chain; addresses found twice shown once |
+| `--full` | web: each result's page too, fetched by Tawjih |
+| `--extract {jina}` | web: fetch the pages through r.jina.ai (a third party; recorded) |
 | `--lang LANG` | web with Wikipedia: its language (en, ar ...) |
 | `--source {arxiv,crossref,openalex}` | papers: only these (repeat) |
 | `--top TOP` | results (default 5) |
@@ -2427,6 +2432,8 @@ tawjih policy {show,set,reset} [options]
 | `--max-agent-turns MAX_AGENT_TURNS` | — |
 | `--allow-web {true,false}` | tawjih research (and the assistant) may look things up outside this computer; sources are recorded |
 | `--allow-mcp {true,false}` | tawjih mcpc may call the MCP servers in tawjih.mcp.json |
+| `--search-chain a,b,c` | the web engines tawjih research may use, in order (searxng, brave, tavily, exa, wikipedia); "" for any |
+| `--search-on-fail {stop,local,next}` | when an engine fails: stop, local (this computer's files only) or next (the next engine of the chain) |
 | `--yes` | allow loosening a limit, or removing the file |
 
 </details>

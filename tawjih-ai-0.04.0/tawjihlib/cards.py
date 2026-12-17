@@ -292,32 +292,35 @@ def _limits_broken(card, env):
     return broken
 
 
-def work(card, case):
-    """One case: (passed, what happened)."""
+def work(card, case, arabic=False):
+    """One case: (passed, what happened), in English or Arabic."""
     law = next(x for x in card["laws"] if x["id"] == case["law"])
     eq = law["equation"]
     env = dict(case["inputs"])
+    say = (lambda ar, en: ar) if arabic else (lambda ar, en: en)
     try:
         value = evaluate(eq["python"], env)
     except (KeyError, ValueError, ZeroDivisionError, OverflowError) as e:
-        return False, "cannot work it: %s" % e
+        return False, say("لا تُحل: %s", "cannot work it: %s") % e
     env[eq["left"]] = value
     broken = _limits_broken(card, env)
+    v = "%s = %g" % (eq["left"], value)
     if case["expect"] == "violates":
         if broken:
-            return True, "%s = %g breaks %s, as expected" % (
-                eq["left"], value, ", ".join(broken))
-        return False, "%s = %g breaks no limitation; it was to" % (
-            eq["left"], value)
+            return True, say("%s يخرق %s، كما هو متوقع",
+                             "%s breaks %s, as expected") % (
+                v, ", ".join(broken))
+        return False, say("%s لا يخرق قيداً، وكان يجب",
+                          "%s breaks no limitation; it was to") % v
     tol = case.get("tol")
     tol = float(tol) if tol is not None else 1e-6 * max(1.0, abs(
         case["expect"]))
     if broken:
-        return False, "%s = %g breaks %s" % (eq["left"], value,
-                                              ", ".join(broken))
+        return False, say("%s يخرق %s", "%s breaks %s") % (
+            v, ", ".join(broken))
     if abs(value - case["expect"]) <= tol:
-        return True, "%s = %g, as expected" % (eq["left"], value)
-    return False, "%s = %g, not %g" % (eq["left"], value, case["expect"])
+        return True, say("%s، كما هو متوقع", "%s, as expected") % v
+    return False, say("%s، لا %g", "%s, not %g") % (v, case["expect"])
 
 
 def check(root, card):
@@ -440,6 +443,122 @@ def from_element(root, rid, eid, reg=None):
     return new(root, e["text"], part, None if ar else e["text"],
                definition=e["text"] if ar else None,
                definition_en=None if ar else e["text"], reg=reg)
+
+
+# ------------------------------------------- the style's parts from a card
+# Which of a style's parts a card writes, and from which of its fields
+# (the person's template keeps its shape; the card fills what it can).
+FILL = {
+    "structured": {"summary": ["definition"],
+                   "details": ["laws", "assumptions", "limitations"],
+                   "open": ["gaps"]},
+    "note": {"points": ["definition", "laws", "limitations"]},
+    "prose": {"body": ["definition", "laws"]},
+    "research": {"title": ["name"],
+                 "introduction": ["definition", "prerequisites"],
+                 "findings": ["laws"],
+                 "discussion": ["assumptions", "limitations"]},
+    "report": {"summary": ["definition"], "findings": ["laws"]},
+    "steps": {"check": ["limitations"]},
+    "table": {"table": ["laws", "assumptions", "limitations"]},
+    "lesson": {"idea": ["definition"], "explanation": ["laws"],
+               "example": ["cases"],
+               "summary": ["assumptions", "limitations"]},
+    "worksheet": {"title": ["name"], "objectives": ["laws"],
+                  "practice": ["cases"], "checklist": ["limitations"]},
+    "brief": {"answer": ["definition"]},
+}
+FIELD_TITLES = {"laws": ("قانون", "law"), "assumptions": ("افتراض",
+                                                         "assumption"),
+                "limitations": ("قيد", "limitation")}
+
+
+def _lines(root, card, field, arabic):
+    """A card field as lines, each with its evidence level."""
+    i = 0 if arabic else 1
+    lv = LEVEL_NAMES
+    if field == "name":
+        return [card["name"]["ar" if arabic else "en"] or card["name"]["ar"]]
+    if field == "definition":
+        d = card["definition"]
+        text = d["ar"] if arabic and d["ar"] else (d["en"] or d["ar"])
+        return ["%s (%s)" % (text, lv[d["evidence"]][i])] if text else []
+    if field in ("laws", "assumptions", "limitations"):
+        return ["%s (%s)" % (x["text"], lv[x["evidence"]][i])
+                for x in card[field]]
+    if field == "cases":
+        out = []
+        for c in card["cases"]:
+            if not c.get("result"):         # only cases card check worked
+                continue
+            ok, what = work(card, c, arabic)
+            out.append("%s %s: %s — %s" % ("✓" if ok else "✗", c["id"],
+                                           ", ".join("%s=%g" % kv for kv in
+                                                     c["inputs"].items()),
+                                           what))
+        return out
+    if field == "prerequisites":
+        names = [p["name"]["ar" if arabic else "en"] or p["name"]["ar"]
+                 for p in order(root, card)]
+        return ["%s %s" % ("يُفهم قبله:" if arabic else "first:",
+                           "، ".join(names))] if names else []
+    if field == "gaps":
+        return [g[i] for g in gaps(root, card)]
+    return []
+
+
+def fill(root, card, style_name, style, arabic=True):
+    """The parts of a style a card writes: {key: value in the part's
+    kind}. Only parts the style has, and only with something in them."""
+    kinds = {s[0]: s[4] for s in style["sections"] if s[3] == "model"}
+    out = {}
+    for key, fields in FILL.get(style_name, {}).items():
+        kind = kinds.get(key)
+        if not kind:
+            continue
+        if kind == "table":
+            i = 0 if arabic else 1
+            rows = []
+            for f in fields:
+                for x in card[f]:
+                    rows.append([FIELD_TITLES[f][i], x["text"],
+                                 LEVEL_NAMES[x["evidence"]][i]])
+            if rows:
+                out[key] = [["", "النص" if arabic else "text",
+                             "الدليل" if arabic else "evidence"]] + rows
+            continue
+        lines = [x for f in fields for x in _lines(root, card, f, arabic)]
+        if not lines:
+            continue
+        out[key] = lines if kind in ("bullets", "numbered", "paragraphs") \
+            else " ".join(lines)
+    return out
+
+
+def merge(filled, parts, arabic=True):
+    """The card's parts first, then what the model added to them, marked
+    as the model's (unverified); the model's other parts as they are.
+    Returns (parts, from_card, from_model): part keys."""
+    who_ = "من النموذج، غير موثق" if arabic else "the model's, unverified"
+    out = dict(parts)
+    added = set()
+    for key, value in filled.items():
+        extra = parts.get(key)
+        if value and isinstance(value[0], list):          # a table
+            rows = [r for r in (extra or [])[1:] if isinstance(r, list)]
+            out[key] = value + [list(r) + [who_] for r in rows]
+        elif isinstance(value, list):
+            more = extra if isinstance(extra, list) else \
+                ([extra] if isinstance(extra, str) and extra.strip() else [])
+            out[key] = value + ["%s (%s)" % (x, who_) for x in more
+                                if str(x).strip()]
+        else:
+            more = extra.strip() if isinstance(extra, str) else ""
+            out[key] = value + (" %s (%s)" % (more, who_) if more else "")
+        if out[key] != value:
+            added.add(key)
+    model = {k for k, v in parts.items() if v and k not in filled} | added
+    return out, sorted(filled), sorted(model)
 
 
 # ------------------------------------------------------------- reading

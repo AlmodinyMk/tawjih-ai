@@ -1694,6 +1694,8 @@ def cmd_policy(a):
         "max_agent_turns": getattr(a, "max_agent_turns", None),
         "allow_web": getattr(a, "allow_web", None),
         "allow_mcp": getattr(a, "allow_mcp", None),
+        "search_chain": getattr(a, "search_chain", None),
+        "search_on_fail": getattr(a, "search_on_fail", None),
     }
     given = {k: v for k, v in given.items() if v is not None}
     if not given:
@@ -1701,6 +1703,20 @@ def cmd_policy(a):
     conv = {"true": True, "false": False}
     for k, v in given.items():
         v = conv.get(v, v)
+        if k == "search_chain":
+            v = [e.strip() for e in v.split(",") if e.strip()] or None
+            if v is None:                   # "" removes it: any engine
+                if "search_chain" in data and not a.yes:
+                    die("removing search_chain loosens the project's "
+                        "policy; add --yes")
+                data.pop("search_chain", None)
+                continue
+            old = data.get("search_chain")
+            if old is not None and set(v) - set(old) and not a.yes:
+                die("search_chain=%s allows engines it did not; add --yes"
+                    % ",".join(v))
+            data[k] = v
+            continue
         if v not in POLICY_KEYS[k]:
             die("%s cannot be %s" % (k, v))
         looser = _looser(k, data.get(k, POLICY_DEFAULT[k]), v)
@@ -1724,6 +1740,7 @@ _STRICT = {
     "sandbox_isolation": ["none", "process", "strict"],
     "allow_web": [True, False],
     "allow_mcp": [True, False],
+    "search_on_fail": ["next", "local", "stop"],
 }
 
 

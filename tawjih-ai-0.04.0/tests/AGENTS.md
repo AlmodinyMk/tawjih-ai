@@ -31,7 +31,11 @@
 - `test_cards.py` covers concept cards: the fields a card cannot lack,
   worked cases (agreeing, built to break a limit, disagreeing), the
   evidence rules, gaps, prerequisites in order, that only a person changes
-  them, and the assistant reading the cards a message names.
+  them, the assistant reading the cards a message names, and a style's
+  parts written from a card (the model's additions kept apart).
+- `test_search.py` covers web search across engines: Exa, the chain and
+  the policy's, stop, next and local on a failure, merged results, full
+  text (and Jina only when asked), every result unverified.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

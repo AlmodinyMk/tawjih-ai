@@ -1,7 +1,17 @@
 """tawjih research: looking things up outside this computer, with sources.
 
-    research web QUERY       the web: Wikipedia (no key), SearXNG, Brave or
-                             Tavily (with their address or key)
+    research web QUERY       the web: Wikipedia (no key), SearXNG, Brave,
+                             Tavily or Exa (with their address or key)
+        --chain a,b,c        the engines to try, in order (the policy's
+                             search_chain, when set, is the most allowed)
+        --on-fail stop|next|local   on a failure: stop (the default), the
+                             next engine of the chain (said), or this
+                             computer's files and books only
+        --merge              ask every engine of the chain; one address
+                             found twice is shown once, with both engines
+        --full               each result's page, fetched by Tawjih itself
+        --extract jina       ... through r.jina.ai instead (a third party;
+                             only when asked, and recorded)
     research papers QUERY    arXiv, Crossref and OpenAlex (no key)
     research fetch URL       one page, as text
     research cite DOI        a reference for a DOI (Crossref)
@@ -19,6 +29,9 @@ Three rules hold for every one:
   URL that carries text of a file tagged private (five words or more in a
   row), its id or its long title, is refused before anything is sent.
 
+Every result is unverified: a page or a snippet is not evidence until a
+person raises it with a source (tawjih card evidence).
+
 Results are only shown, never written to a file; --save REF stages them
 for REF's reading side, which a person applies with tawjih stage --apply.
 
@@ -26,8 +39,10 @@ Part of Tawjih. Copyright (c) 2026 Mohammed Khalid Almodiny
 SPDX-License-Identifier: CC-BY-NC-SA-4.0
 """
 
+import contextlib
 import html
 import html.parser
+import io
 import ipaddress
 import json
 import os
@@ -43,6 +58,7 @@ from pathlib import Path
 
 from .core import Store, __version__, die
 from .providers import POLICY_FILE, load_policy
+from .outputs import search_ranked
 from .commands import stage_change
 from .router import PRIVATE_TAGS
 from .tasks import actor
@@ -59,8 +75,11 @@ URLS = {  # each can be moved with TAWJIH_<NAME>_URL (a mirror, or a test)
     "openalex": "https://api.openalex.org/works",
     "brave": "https://api.search.brave.com/res/v1/web/search",
     "tavily": "https://api.tavily.com/search",
+    "exa": "https://api.exa.ai/search",
+    "jina": "https://r.jina.ai/",
 }
-SEARCH_ENGINES = ("wikipedia", "searxng", "brave", "tavily")
+SEARCH_ENGINES = ("wikipedia", "searxng", "brave", "tavily", "exa")
+ON_FAIL = ("stop", "next", "local")
 
 
 def url_of(name, **kv):
@@ -156,11 +175,20 @@ def _local_host(host):
     return False
 
 
+def _own_searxng(url):
+    """The person's own SearXNG (SEARXNG_URL: its host and port) may be on
+    this computer."""
+    own = urllib.parse.urlparse(os.environ.get("SEARXNG_URL") or "")
+    u = urllib.parse.urlparse(url)
+    return bool(own.hostname) and (u.hostname, u.port) == (own.hostname,
+                                                         own.port)
+
+
 def check_url(url):
     u = urllib.parse.urlparse(url)
     if u.scheme not in ("http", "https") or not u.hostname:
         die("research reaches http and https addresses only, not %s" % url)
-    if _local_host(u.hostname):
+    if _local_host(u.hostname) and not _own_searxng(url):
         die("%s is on this computer or its local network: research is for "
             "outside it" % u.hostname)
 
@@ -257,7 +285,8 @@ def web(query, engine=None, top=5, lang="en"):
     engine = engine or os.environ.get("TAWJIH_SEARCH") or (
         "searxng" if os.environ.get("SEARXNG_URL") else
         "brave" if os.environ.get("BRAVE_API_KEY") else
-        "tavily" if os.environ.get("TAVILY_API_KEY") else "wikipedia")
+        "tavily" if os.environ.get("TAVILY_API_KEY") else
+        "exa" if os.environ.get("EXA_API_KEY") else "wikipedia")
     if engine == "wikipedia":
         d = get_json(url_of("wikipedia", lang=lang), {
             "action": "query", "list": "search", "srsearch": query,
@@ -299,8 +328,130 @@ def web(query, engine=None, top=5, lang="en"):
         return engine, [{"title": r.get("title"), "url": r.get("url"),
                          "snippet": r.get("content", "")}
                         for r in d.get("results", [])[:top]]
+    if engine == "exa":
+        key = os.environ.get("EXA_API_KEY")
+        if not key:
+            die("exa needs EXA_API_KEY")
+        d = get_json(url_of("exa"), headers={"x-api-key": key},
+                     data={"query": query, "numResults": top})
+        return engine, [{"title": r.get("title") or r.get("url"),
+                         "url": r.get("url"),
+                         "snippet": (r.get("text") or " ".join(
+                             r.get("highlights") or []))[:400]}
+                        for r in d.get("results", [])[:top]]
     die("engine is one of: " + ", ".join(SEARCH_ENGINES))
     return engine, []
+
+
+def _policy_file_value(root, key):
+    """A key the project's policy file itself sets (not a default)."""
+    f = Path(root) / POLICY_FILE
+    try:
+        return json.loads(f.read_text(encoding="utf-8-sig")).get(key)
+    except (OSError, ValueError):
+        return None
+
+
+def search_chain(root, asked=None):
+    """The engines a search may use, in order: what the person asked
+    (--chain), within the policy's search_chain when it has one."""
+    pol = load_policy(root)
+    allowed = pol.get("search_chain")
+    if allowed is not None:
+        if not isinstance(allowed, list) or not allowed:
+            die("the policy's search_chain is a list of engines")
+        bad = [e for e in allowed if e not in SEARCH_ENGINES]
+        if bad:
+            die("the policy's search_chain names %s; engines are %s" % (
+                ", ".join(bad), ", ".join(SEARCH_ENGINES)))
+    if asked:
+        chain = [e.strip() for e in asked.split(",") if e.strip()]
+        bad = [e for e in chain if e not in SEARCH_ENGINES]
+        if bad:
+            die("no engine %s; there are %s" % (", ".join(bad),
+                                                ", ".join(SEARCH_ENGINES)))
+        if allowed is not None:
+            out = [e for e in chain if e not in allowed]
+            if out:
+                die("the policy's search_chain (%s) does not allow %s" % (
+                    ", ".join(allowed), ", ".join(out)))
+        return chain
+    return list(allowed) if allowed else None
+
+
+def _one(engine, query, top, lang):
+    """One engine: (hits, None), or (None, why it failed)."""
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            return web(query, engine, top, lang)[1], None
+    except SystemExit:
+        return None, re.sub(r"^error:\s*", "", err.getvalue().strip()) or \
+            "failed"
+
+
+def _key(url):
+    u = urllib.parse.urlparse(url or "")
+    return (u.netloc.lower().removeprefix("www."), u.path.rstrip("/"),
+            u.query)
+
+
+def web_chain(query, chain, on_fail="stop", top=5, lang="en", merge=False):
+    """The engines of the chain in order. Returns (used, hits, failures):
+    used the engines that answered, failures (engine, why). A hit found by
+    two engines is kept once, with both named."""
+    used, hits, failures, seen = [], [], [], {}
+    for engine in chain:
+        got, why = _one(engine, query, top, lang)
+        if got is None:
+            failures.append((engine, why))
+            if on_fail == "next":
+                continue
+            break
+        used.append(engine)
+        for h in got:
+            k = _key(h.get("url"))
+            if k in seen:
+                if engine not in seen[k]["engines"]:
+                    seen[k]["engines"].append(engine)
+                continue
+            h = dict(h, engines=[engine], evidence="unverified")
+            seen[k] = h
+            hits.append(h)
+        if not merge:
+            break
+    return used, hits, failures
+
+
+def full_text(hits, how="tawjih", limit=1500):
+    """Each hit's page as text: fetched by Tawjih itself, or through
+    r.jina.ai when the person asks for it. Returns what failed."""
+    failed = []
+    for h in hits:
+        try:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                if how == "jina":
+                    text, _, _ = get(url_of("jina") + h["url"])
+                    h["full"] = text[:limit]
+                else:
+                    h["full"] = fetch(h["url"], limit)["text"]
+        except SystemExit:
+            failed.append(h["url"])
+    return failed
+
+
+def local_hits(st, query, top=5):
+    """This computer's files and books, by words (for --on-fail local)."""
+    out = []
+    for score, c in search_ranked(st, query, list(st.nodes), (
+            "title", "human", "reading", "instructions"), False, top):
+        n = st.nodes.get(c[0])
+        out.append({"title": "%s %s" % (st.number(c[0]), n.title if n
+                                         else c[0]),
+                    "url": "", "snippet": c[2][:300], "engines": ["local"],
+                    "evidence": "unverified"})
+    return out
 
 
 def _arxiv(query, top):
@@ -701,13 +852,69 @@ def cmd_research(a):
             page["title"], page["url"], time.strftime("%Y-%m-%d"),
             page["text"])
     elif a.action == "web":
-        engine, hits = web(asked, a.engine, top, a.lang)
-        srcs = [{"title": h["title"], "url": h["url"]} for h in hits]
-        rid = record(root, "web", asked, srcs, engine=engine)
-        text = show_items(add_to_list(root, asked, hits, "web", rid)) \
-            if hits else "nothing found"
-        saved = "## Web: %s (%s, %s)\n\n" % (asked, engine,
-                                             time.strftime("%Y-%m-%d")) + \
+        pol = load_policy(root)
+        if a.engine and a.chain:
+            die("--engine or --chain, not both")
+        # --chain, or the policy's search_chain; one --engine is a chain
+        # of one, still within the policy's
+        chain = search_chain(root, a.chain or a.engine)
+        on_fail = a.on_fail or pol.get("search_on_fail") or "stop"
+        if on_fail not in ON_FAIL:
+            die("on a failure: %s" % ", ".join(ON_FAIL))
+        own = _policy_file_value(root, "search_on_fail")
+        strict = ["next", "local", "stop"]
+        if own and strict.index(on_fail) < strict.index(own):
+            die("the policy's search_on_fail is %s; --on-fail %s would "
+                "loosen it" % (own, on_fail))
+        if chain:
+            used, hits, failures = web_chain(asked, chain, on_fail, top,
+                                             a.lang, a.merge)
+        else:
+            engine, hits = web(asked, a.engine, top, a.lang)
+            used, failures = [engine], []
+            hits = [dict(h, engines=[engine], evidence="unverified")
+                    for h in hits]
+        local = False
+        if not used and failures:
+            if on_fail != "local":
+                die("no engine answered: %s" % "; ".join(
+                    "%s: %s" % f for f in failures))
+            hits, local = local_hits(st, asked, top), True
+        fetched = []
+        if (a.full or a.extract) and hits and not local:
+            how = a.extract or "tawjih"
+            failed = full_text(hits, how)
+            fetched = [h["url"] for h in hits if h.get("full")]
+        srcs = [{"title": h["title"], "url": h["url"],
+                 "engines": h.get("engines")} for h in hits]
+        rid = record(root, "web", asked, srcs,
+                     engine=",".join(used) or ("local" if local else None),
+                     chain=chain, failed=["%s: %s" % f for f in failures],
+                     extract=(a.extract or "tawjih") if fetched else None,
+                     fetched=fetched)
+        for h in hits:
+            if len(h.get("engines", [])) > 1:
+                h["snippet"] = "[%s] %s" % ("+".join(h["engines"]),
+                                            h.get("snippet", ""))
+        if local:
+            text = "\n".join("%s\n  %s" % (h["title"], h["snippet"])
+                             for h in hits) or "nothing found here either"
+            text = "(no engine answered; this computer's files only)\n" + \
+                text
+        else:
+            text = show_items(add_to_list(root, asked, hits, "web", rid)) \
+                if hits else "nothing found"
+        for h in hits:
+            if h.get("full"):
+                text += "\n\n## %s\n%s\n%s" % (h["title"], h["url"],
+                                                h["full"])
+        if failures:
+            text += "\n(%s %s)" % (
+                "answered: %s;" % ", ".join(used) if used else "",
+                "failed: " + "; ".join("%s: %s" % f for f in failures))
+        text += "\n(every result is unverified until a person raises it)"
+        saved = "## Web: %s (%s, %s)\n\n" % (
+            asked, ",".join(used) or "local", time.strftime("%Y-%m-%d")) + \
             "\n".join("- [%s](%s)" % (h["title"], h["url"]) for h in hits)
     elif a.action == "papers":
         srcs_ = tuple(a.source) if a.source else ("arxiv", "crossref",
@@ -755,7 +962,21 @@ def add_research_parser(sub):
     s.add_argument("words", nargs="*", metavar="QUERY|URL|DOI|ID")
     s.add_argument("--engine", choices=SEARCH_ENGINES,
                    help="web: default the first set up of SEARXNG_URL, "
-                   "BRAVE_API_KEY, TAVILY_API_KEY, else Wikipedia")
+                   "BRAVE_API_KEY, TAVILY_API_KEY, EXA_API_KEY, else "
+                   "Wikipedia")
+    s.add_argument("--chain", help="web: engines to try in order, such as "
+                   "searxng,brave,tavily (within the policy's search_chain)")
+    s.add_argument("--on-fail", choices=ON_FAIL,
+                   help="web: on a failure stop (default), next (the next "
+                   "engine, said), local (this computer's files only)")
+    s.add_argument("--merge", action="store_true",
+                   help="web: ask every engine of the chain; addresses found "
+                   "twice shown once")
+    s.add_argument("--full", action="store_true",
+                   help="web: each result's page too, fetched by Tawjih")
+    s.add_argument("--extract", choices=["jina"],
+                   help="web: fetch the pages through r.jina.ai (a third "
+                   "party; recorded)")
     s.add_argument("--lang", default="en", help="web with Wikipedia: its "
                    "language (en, ar ...)")
     s.add_argument("--source", action="append",

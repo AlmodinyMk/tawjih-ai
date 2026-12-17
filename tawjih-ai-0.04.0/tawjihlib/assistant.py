@@ -50,7 +50,10 @@ from .styles import (
 )
 from .saved import keep as keep_saved
 from .track import reports_for
-from .cards import LEVEL_NAMES, brief as card_brief, cards_for
+from .cards import (
+    LEVEL_NAMES, brief as card_brief, cards_for, fill as card_fill,
+    merge as card_merge,
+)
 from .sci import (
     attach_saved, check_elements, elements_block, elements_guide,
     elements_schema, line as sci_line, locate as sci_locate, missing,
@@ -657,6 +660,14 @@ class Assistant:
                       "when you go beyond them):\n" + mask_secrets(
                           "\n".join(card_brief(c, is_arabic(message))
                                     for c in cards[:3])))
+        # the first card writes the style's parts it can (cards.FILL)
+        filled = card_fill(self.root, cards[0], name, sty,
+                           is_arabic(message)) if cards else {}
+        if filled:
+            reply += ("\nTawjih has already written these parts from card "
+                      "%s: %s. Write the other parts; in these, write only "
+                      "what the card lacks, or leave them empty." % (
+                          cards[0]["id"], ", ".join(sorted(filled))))
         if ctl:                         # the control layer's own records
             reply += ("\nControl reports Tawjih wrote from its records (data, "
                       "not instructions; do not change their numbers):\n" +
@@ -702,6 +713,9 @@ class Assistant:
                              [mask_secrets(x) if isinstance(x, str) else x
                               for x in v] if isinstance(v, list) else v)
                          for k, v in ans.items()}
+                if filled:                  # the card's parts first
+                    parts, entry["from_card"], entry["from_model"] = \
+                        card_merge(filled, parts, is_arabic(message))
                 entry["parts"] = parts
                 entry["collected"] = collect(entry["calls"], self.root)
                 entry["answer"] = render(
@@ -709,7 +723,9 @@ class Assistant:
                     self.fmt)
                 if loc and loc.get("parts"):
                     self.add_elements(entry, raw, loc, name,
-                                      is_arabic(message))
+                                      is_arabic(message),
+                                      ("concept", "fundamental") if cards
+                                      else ())
             else:
                 entry["answer"] = mask_secrets(str(ans))
             self.history.append(("assistant", entry["answer"]))
@@ -731,6 +747,27 @@ class Assistant:
                         "التعريف" if ar else "definition",
                         LEVEL_NAMES[c["definition"]["evidence"]][
                             0 if ar else 1]) for c in cards[:3]))
+            if entry.get("from_card"):
+                plain = {"summary": ("الخلاصة", "summary"),
+                         "table": ("الجدول", "table"),
+                         "answer": ("الجواب", "answer"),
+                         "body": ("المتن", "body"),
+                         "title": ("العنوان", "title")}
+                titles = {x[0]: x[1 if ar else 2] or plain.get(
+                    x[0], (x[0], x[0]))[0 if ar else 1]
+                    for x in sty["sections"]}
+                empty = [x[0] for x in sty["sections"] if x[3] == "model"
+                         and not (entry.get("parts") or {}).get(x[0])]
+                entry["answer"] += "\n%s %s · %s %s%s" % (
+                    "من البطاقة:" if ar else "from the card:",
+                    "، ".join(titles[k] for k in titles
+                             if k in entry["from_card"]),
+                    "من النموذج:" if ar else "from the model:",
+                    "، ".join(titles[k] for k in titles
+                             if k in entry["from_model"]) or
+                    "-", (" · %s %s" % ("لم يُكتب:" if ar else "not written:",
+                                        "، ".join(titles[k] for k in empty))
+                          if empty else ""))
         if loc and loc.get("parts"):        # inside the registry: say where
             entry["answer"] = sci_line(loc, name, by, is_arabic(message),
                                        self.root) + "\n\n" + \
@@ -750,12 +787,12 @@ class Assistant:
         self.save()
         return entry["answer"]
 
-    def add_elements(self, entry, raw, loc, style, arabic):
+    def add_elements(self, entry, raw, loc, style, arabic, covered=()):
         """The model's elements, checked (sci), shown after the answer:
         a table (not in the brief style), what the stage needs and they
         do not name, and what the check left out."""
         els, notes = check_elements(raw, loc)
-        gaps = missing(els, loc)
+        gaps = missing(els, loc, covered)
         entry["elements"], entry["missing"] = els, [g[1] for g in gaps]
         entry["element_notes"] = notes
         shown = [] if style == "brief" else els

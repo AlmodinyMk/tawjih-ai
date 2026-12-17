@@ -18,8 +18,8 @@ current: change a goal's state when its work is merged.
 | 3 | The output in the template the person chooses, among the ten; else the one for the stage · المخرج بالقالب المختار من العشرة، وإلا قالب المرحلة | done · تم | `styles.pick_style_by`, PR #8 |
 | 4 | The request's elements: kind (concept, fundamental, requirement, clause, rule), need (mandatory, optional, alternative), stage, links · عناصر الطلب: النوع والإلزام والمحل والارتباط | done · تم | `sci.check_elements`, PR #9 |
 | 5 | Control and development, independent of the stages and working on them · التحكم والتطوير، مستقل عن المراحل ويعمل عليها | done · تم | `track`, PR #10 |
-| 6 | The concept card · بطاقة المفهوم | in part · جزئياً | `cards`, PR #11 — see below |
-| 7 | The template's sections filled from the card's fields (lesson: idea ← definition …) · ملء أقسام القالب من حقول البطاقة | not yet · لم يُبنَ | the cards reach the model and are named; the field-to-section map is to come |
+| 6 | The concept card · بطاقة المفهوم | in part (16 of 24 fields) · جزئياً (16 من 24) | `cards`, PR #11 — see below |
+| 7 | The template's sections filled from the card's fields (lesson: idea ← definition …) · ملء أقسام القالب من حقول البطاقة | done · تم | `cards.FILL`, `cards.merge`, PR #12 |
 | 8 | Prerequisite Knowledge Engine · محرك المتطلبات السابقة | done · تم | `card order`, registry `requires` |
 | 9 | Knowledge Gap Engine · محرك الفجوات | done · تم | `card gaps`, `sci.missing` |
 | 10 | Evidence Confidence Engine · محرك موثوقية الأدلة | done · تم | `cards` levels, raised only by rules |
@@ -31,6 +31,7 @@ current: change a goal's state when its work is merged.
 | 16 | A0 Lite places requests too · أن يحدد A0 Lite محل الطلب أيضاً | waiting for the person · ينتظر قرارك | it widens what the assistant may do |
 | 17 | Measured with a real model on the person's computer · القياس بنموذج حقيقي على جهاز صاحب المشروع | waiting for the person · ينتظر تشغيلك | `bench/real_eval.py`, 12 tasks |
 | 18 | The labeled requests reviewed by the person · مراجعة الطلبات المصنفة | waiting for the person · ينتظر مراجعتك | `tests/data/` |
+| 19 | Web search across engines (Exa; a chain within the policy; stop, next or local on a failure; merged; full text), each result unverified · البحث عبر عدة محركات، وكل نتيجة غير موثقة | done · تم | `research`, PR #12 |
 | — | The path language · لغة المسارات | postponed by the person · أجّلتها | |
 
 ## The 24 fields of the card · حقول البطاقة الأربعة والعشرون

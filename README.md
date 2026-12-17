@@ -29,7 +29,9 @@ What the assistant can do beyond Tawjih 0.20.0:
   tree.
 - **Search by words and meaning** (`search --hybrid`, `query`), with Arabic
   read evenly; a **results list** for web research (`research items`,
-  `deep`, `bring`, `drop`).
+  `deep`, `bring`, `drop`); **web search across engines** (Wikipedia,
+  SearXNG, Brave, Tavily, Exa) in a chain you choose, each result
+  unverified.
 - **Standing rules** it may only propose (`rules`), a memory it keeps
   clean, and knowledge of its own documentation (`about`).
 
@@ -41,7 +43,7 @@ are used when you install them.
 
 ## Contents
 
-[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Saved answers](#saved-answers-tawjih-saved) · [Where a request sits](#where-a-request-sits-tawjih-sci) · [Control](#control-and-development-tawjih-track) · [Concept cards](#concept-cards-tawjih-card) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
+[Who made it](#who-made-it) · [Start](#start) · [Two Tawjih versions](#two-tawjih-versions-each-in-its-own-folder) · [Which assistant](#which-assistant-where) · [What it may do](#what-the-assistant-may-do) · [Agent Zero Lite +](#agent-zero-lite-) · [Studying a paper](#studying-a-paper-tawjih-study) · [Answer styles](#answer-styles-tawjih-styles) · [Research list](#the-results-list-of-external-research) · [Web search](#web-search-across-engines) · [Saved answers](#saved-answers-tawjih-saved) · [Where a request sits](#where-a-request-sits-tawjih-sci) · [Control](#control-and-development-tawjih-track) · [Concept cards](#concept-cards-tawjih-card) · [Reading, search, reasoning](#reading-writing-search-and-reasoning) · [Outside this computer](#outside-this-computer-and-commands-side-by-side) · [Updating](#updating) · [Tested](#what-was-tested) · [License](#license)
 
 ## Who made it
 
@@ -228,6 +230,27 @@ an item:
 | Remove from the list | `research drop N` |
 | Your note on it | `research note N TEXT` |
 
+### Web search across engines
+
+`research web` can use more than one engine, and says which answered:
+
+| | Command |
+|---|---|
+| Exa (with `EXA_API_KEY`), besides Wikipedia, SearXNG, Brave and Tavily | `research web "..." --engine exa` |
+| A chain, tried in order | `research web "..." --chain searxng,brave,exa` |
+| On a failure: stop (the default), the next engine (said in the result and the record), or this computer's files only | `--on-fail stop\|next\|local` |
+| Ask every engine of the chain; an address two engines found is shown once, with both named | `--merge` |
+| Each result's page too, fetched by Tawjih itself | `--full` |
+| ... through r.jina.ai instead (a third party: only when asked, and recorded) | `--extract jina` |
+| The engines the project allows, and what a failure does (the policy can only restrict) | `policy set --search-chain searxng,brave` and `policy set --search-on-fail stop` |
+
+Every engine is a company the query goes to, so none is tried that the
+chain does not name, and a person's own SearXNG may be on this computer
+(the address in `SEARXNG_URL`), which is the most private choice. Each
+result is **unverified**: a snippet or a page is not evidence until you
+raise it with a source (`card evidence`). Permission (`allow_web`), the
+check for private text, and the record hold for every engine.
+
 ### Saved answers: `tawjih saved`
 
 An answer can be kept with **its own id** (such as `e1d13b`) and its
@@ -362,8 +385,15 @@ built to fail is checked as such.
 | Show, list | `card show ID`, `card list --part 06` |
 
 When a message names a card, the built-in assistant is given that card
-with its levels, uses it first, and names it under the answer. Only you
-change cards; the assistant reads them.
+with its levels. **The card writes the parts of the chosen style it can**:
+a lesson's idea from the definition, its explanation from the laws, its
+example from the worked cases, and its summary from the assumptions and
+limits. A research paper takes its introduction, findings and discussion
+from the card, a table takes its rows, and so on for the ten styles. The
+model writes the other parts, and anything it adds to a card's part is
+marked as its own and unverified. Under the answer a line says which
+parts came from the card, which from the model, and which are not
+written. Only you change cards; the assistant reads them.
 
 ## Reading, writing, search and reasoning
 
