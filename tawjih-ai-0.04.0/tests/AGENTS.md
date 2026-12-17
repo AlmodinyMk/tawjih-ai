@@ -44,6 +44,11 @@
   `data/sci_requests_unseen.json` and `data/sci_elements_unseen.json` (not
   used in training; keep them so) against the rules and a baseline; shown
   beside the rules' place; a person's to train and export.
+- `test_judge.py` covers the measured judge: items, the order swapped,
+  agreement and kappa against the person's labels, trust only with enough
+  labels, its own answers and length apart, Tawjih's assistant answering
+  and being graded, the person's labels (refused to the assistant), the
+  report (text, Arabic, HTML), and that its verdicts feed nothing.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

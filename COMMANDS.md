@@ -232,6 +232,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `ps` | `حالة` | every operation's state: runs (running, paused, stopped), jobs, servers, schedules |  | yes | `/ps` |
 | `assist` | `مساعد` | the assistant that comes with Tawjih: files, books and human language only; what it writes is staged |  | — | — |
 | `a0` | `a0lite` | Agent Zero Lite's own commands in this project (Linux, macOS): a0 lists them; a0 goal ..., a0 model ...; names Tawjih also has stay apart |  | — | — |
+| `judge` | `حكم` | a measured judge: a model grades or compares answers (verdicts unverified), and the judge is measured against your labels (agreement, kappa, position, length, its own answers) | run, label, show, list | — | `/judge` |
 | `task` | `tasks`, `مهمة`, `مهام` | the project's tasks: add, list, start, block, done, drop, reopen, note, set, show, report, rm | add, list, show, start, block, done, drop, reopen, note, set, report, rm | add, list, show, start, block, done, drop, reopen, note, set, report | `/task` |
 | `research` | `بحث` | look things up outside this computer (the web, papers, a page, a DOI) with the policy's allow_web; sources are recorded; private files are never sent | web, papers, fetch, cite, list, show, items, open, deep, bring, drop, note | web, papers, fetch, cite, list, show, items, deep, bring, drop, note | `/research` |
 | `mcpc` | `موصل` | Tawjih as a client of MCP servers (tawjih.mcp.json): list, tools, call; add and rm for a person; needs the policy's allow_mcp | list, tools, call, add, rm | list, tools, call | `/mcpc` |
@@ -2101,6 +2102,29 @@ tawjih a0 [COMMAND ARGS ...]
 | Argument | What it does |
 |---|---|
 | `[COMMAND ARGS ...]` | — |
+
+</details>
+
+<details><summary><code>judge</code> (حكم): a measured judge: a model grades or compares answers (verdicts unverified), and the judge is measured against your labels (agreement, kappa, position, length, its own answers)</summary>
+
+```
+tawjih judge {run,label,show,list} [FILE|NAME ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{run,label,show,list}` | — |
+| `[FILE\|NAME ...]` | — |
+| `--judge MODEL` | run: the model that grades |
+| `--judge-backend PROVIDER` | run: its provider (default: the project's) |
+| `--name NAME` | run: the run's name |
+| `--resume` | run: go on with the run of this --name: keep what has a verdict, judge again what has an answer only |
+| `--tawjih` | run: Tawjih's assistant answers the questions that have no answer, then the judge grades them |
+| `--backend PROVIDER` | run --tawjih: the assistant's provider |
+| `--model MODEL` | run --tawjih: the assistant's model |
+| `--html FILE` | show: one page |
+| `--json` | show: the measures |
+| `--arabic` | the report in Arabic |
 
 </details>
 

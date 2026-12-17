@@ -1,0 +1,55 @@
+{
+ "about": "Questions with reference answers to test Tawjih AI with a judge: tawjih judge run bench/judge_questions.json --tawjih --judge MODEL. Then label a sample yourself (tawjih judge label) to measure the judge.",
+ "items": [
+  {
+   "id": "q01",
+   "question": "ما قانون أوم؟",
+   "reference": "الجهد يساوي التيار مضروباً في المقاومة: V = I × R."
+  },
+  {
+   "id": "q02",
+   "question": "ما وحدة قياس المقاومة الكهربائية؟",
+   "reference": "الأوم (Ω)."
+  },
+  {
+   "id": "q03",
+   "question": "ما القدرة الكهربائية لجهاز يعمل على 220 فولت ويسحب 2 أمبير؟",
+   "reference": "440 واط (P = V × I)."
+  },
+  {
+   "id": "q04",
+   "question": "ما الفرق بين التيار المتردد والتيار المستمر؟",
+   "reference": "التيار المستمر يسري في اتجاه واحد ثابت، والمتردد يعكس اتجاهه دورياً (50 أو 60 هرتز في الشبكات)."
+  },
+  {
+   "id": "q05",
+   "question": "ما قانون نيوتن الثاني؟",
+   "reference": "القوة المحصلة تساوي الكتلة مضروبة في التسارع: F = m × a."
+  },
+  {
+   "id": "q06",
+   "question": "ما وظيفة المحول الكهربائي؟",
+   "reference": "رفع الجهد المتردد أو خفضه بالحث الكهرومغناطيسي بين ملفين، ولا يعمل على التيار المستمر."
+  },
+  {
+   "id": "q07",
+   "question": "What does the first law of thermodynamics state?",
+   "reference": "Energy is conserved: the change in a system's internal energy equals the heat added to it minus the work it does (ΔU = Q − W)."
+  },
+  {
+   "id": "q08",
+   "question": "What is the time complexity of binary search on a sorted array?",
+   "reference": "O(log n)."
+  },
+  {
+   "id": "q09",
+   "question": "What is the difference between a list and a tuple in Python?",
+   "reference": "A list is mutable; a tuple is immutable (and can be hashed if its items can)."
+  },
+  {
+   "id": "q10",
+   "question": "What does a capacitor store?",
+   "reference": "Energy in an electric field, as separated charge; Q = C × V."
+  }
+ ]
+}

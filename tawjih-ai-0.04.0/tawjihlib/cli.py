@@ -79,6 +79,7 @@ from .sci import add_sci_parser
 from .track import add_track_parser
 from .cards import add_card_parser
 from .weights import add_weights_parser
+from .judge import add_judge_parser
 from .router import add_router_parser
 from .runtimes import KINDS as RUNTIME_KINDS, TEMPLATES as RUNTIME_TEMPLATES, cmd_runtime  # noqa: E501
 from .home import TOPICS, cmd_home
@@ -1300,6 +1301,7 @@ def build_parser():
     add_report_parser(sub)
     add_control_parsers(sub, rerun=_rerun)
     add_assist_parser(sub, rerun=_rerun)
+    add_judge_parser(sub, rerun=_rerun)
     add_task_parser(sub)
     add_research_parser(sub)
     add_mcpc_parser(sub)
