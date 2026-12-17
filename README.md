@@ -477,7 +477,10 @@ label for the weights, evidence on a card, or a dataset row).
 | The report: text, Arabic, Markdown, one page | `judge show NAME [--arabic] [--html report.html]` |
 
 While it runs, a line per question shows its number, the time, and how
-long the answer and the grading took; the run is kept after each one. The
+long the answer and the grading took; the run is kept after each one. A
+busy judge leaves that question without a verdict and the run goes on;
+the same command with `--resume` tries those again, without asking
+Tawjih to answer twice. The
 report gives the judge's agreement with your labels (with a 95%
 interval and Cohen's kappa), how often it changed its mind when two answers
 were swapped, whether it passes failed long answers more than short ones,
@@ -554,7 +557,7 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (773: the study skills, answer styles, saved
+Tawjih AI's own tests (775: the study skills, answer styles, saved
 answers, the research list and web search across engines, standing rules,
 privacy of the index, the DOX, where a request sits and its elements, the
 control layer, concept cards, their drafts and the training pairs made

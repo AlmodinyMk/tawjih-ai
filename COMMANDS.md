@@ -2118,6 +2118,7 @@ tawjih judge {run,label,show,list} [FILE|NAME ...] [options]
 | `--judge MODEL` | run: the model that grades |
 | `--judge-backend PROVIDER` | run: its provider (default: the project's) |
 | `--name NAME` | run: the run's name |
+| `--resume` | run: go on with the run of this --name: keep what has a verdict, judge again what has an answer only |
 | `--tawjih` | run: Tawjih's assistant answers the questions that have no answer, then the judge grades them |
 | `--backend PROVIDER` | run --tawjih: the assistant's provider |
 | `--model MODEL` | run --tawjih: the assistant's model |

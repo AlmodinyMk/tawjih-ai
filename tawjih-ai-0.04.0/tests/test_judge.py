@@ -209,23 +209,79 @@ class TestProgress(Judge):
         m = J.measure(rows)["time"]
         self.assertEqual((m["slowest"], m["answer_avg"]), ("q2", 45.0))
 
-    def test_a_run_cut_short_keeps_what_was_done(self):
+    def test_a_busy_judge_leaves_no_verdict_and_the_run_goes_on(self):
         rows = [{"id": "a", "question": "q", "answer": "x"},
-                {"id": "b", "question": "q", "answer": "y"}]
-        self.replies = ["PASS\n."]             # the second call fails
+                {"id": "b", "question": "q", "answer": "y"},
+                {"id": "c", "question": "q", "answer": "z"}]
         import tawjih
+        from tawjihlib.providers import ProviderError
+        calls, state = [], {"up": False}
 
-        def boom(prompt, model=""):
-            if self.replies:
-                return self.replies.pop(0)
-            raise SystemExit(1)
-        tawjih.BACKENDS["fake"] = boom
-        code, out, _ = self.run_cli(rows)
-        self.assertNotEqual(code, 0)
-        self.assertIn("1/2 a", out)
+        def busy(prompt, model=""):         # busy for b, every retry
+            calls.append(prompt)
+            if "\ny" in prompt and not state["up"]:
+                raise ProviderError("HTTP 503: high demand")
+            return "PASS\n."
+        tawjih.BACKENDS["fake"] = busy
+        code, out, err = self.run_cli(rows)
+        self.assertEqual(code, 0, err)
         r = J.load_run(self.dir, "t")
-        self.assertEqual([x["id"] for x in r["rows"]], ["a"])
-        self.assertNotIn("finished", r)
+        self.assertEqual([x["verdict"] for x in r["rows"]],
+                         ["pass", None, "pass"])
+        self.assertIn("the judge failed", r["rows"][1]["why"])
+        self.assertIn("--resume", out)
+        # the same name again is refused without --resume
+        self.assertNotEqual(self.run_cli(rows)[0], 0)
+        state["up"] = True
+        before = len(calls)
+        code, out, _ = self.run_cli(rows, "--resume")
+        self.assertEqual(code, 0)
+        self.assertIn("resuming t: 2 of 3", out)
+        self.assertEqual(len(calls) - before, 1)    # only b judged again
+        r = J.load_run(self.dir, "t")
+        self.assertEqual([x["verdict"] for x in r["rows"]],
+                         ["pass", "pass", "pass"])
+
+    def test_resume_judges_again_without_a_new_answer(self):
+        rows = [{"id": "q1", "question": "ما قانون أوم؟"}]
+        import tawjih
+        from tawjihlib.providers import ProviderError
+        state = {"judge_up": False, "answers": 0}
+
+        def fake(prompt, model=""):
+            if "PASS or FAIL" in prompt:
+                if not state["judge_up"]:
+                    raise ProviderError("HTTP 503")
+                return "PASS\n."
+            state["answers"] += 1
+            return '{"answer": {"summary": "V = I R"}}'
+        tawjih.BACKENDS["fake"] = fake
+        f = self.items(rows)
+        args = ("judge", "run", f, "--judge", "m1", "--judge-backend", "fake",
+                "--name", "t", "--tawjih", "--backend", "fake", "--model",
+                "small")
+        self.assertEqual(self.cli(*args)[0], 0)
+        self.assertEqual(state["answers"], 1)
+        self.assertIsNone(J.load_run(self.dir, "t")["rows"][0]["verdict"])
+        state["judge_up"] = True
+        self.assertEqual(self.cli(*args, "--resume")[0], 0)
+        self.assertEqual(state["answers"], 1)       # not answered twice
+        row = J.load_run(self.dir, "t")["rows"][0]
+        self.assertEqual(row["verdict"], "pass")
+        self.assertIn("V = I R", row["answer"])
+
+    def test_a_failed_answer_is_not_judged(self):
+        items = J.read_items(self.items([{"id": "q1", "question": "a?"}]),
+                             asked=True)
+        judged = []
+
+        def down(q):
+            raise SystemExit("Ollama is not running")
+        rows = J.run(items, lambda p: judged.append(p) or "PASS", "j",
+                     answer=down)
+        self.assertEqual(judged, [])
+        self.assertIsNone(rows[0]["verdict"])
+        self.assertIn("the answer failed", rows[0]["why"])
 
 
 class TestUnverified(Judge):

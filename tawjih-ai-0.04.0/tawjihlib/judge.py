@@ -50,7 +50,7 @@ from pathlib import Path
 import os
 
 from .core import Store, die, who
-from .providers import call_model
+from .providers import ProviderError, call_model
 from .evaluate import JUDGE_PROMPT
 from .assistant import Assistant, captured
 
@@ -167,20 +167,40 @@ def _clock():
     return time.strftime("%H:%M:%S")
 
 
+FAILED = (ProviderError, OSError, SystemExit)
+
+
+def _why(e):
+    return " ".join(str(e).split())[:200] or type(e).__name__
+
+
 def run(items, ask, judge_model="", answer=None, by="", progress=None,
-        after=None, now=time.monotonic):
+        after=None, now=time.monotonic, done=None):
     """Each item in turn: answered first when it has no answer and answer
     is given (Tawjih's assistant), then judged. progress(line) is told of
     each step; after(rows) is called when each item is done (to keep the
     run so far). Every row keeps when it started and how long each part
-    took."""
+    took. A call that fails (the model busy, the network down) leaves that
+    item without a verdict and goes on; done: rows of an earlier run of the
+    same items, by id: those with a verdict are kept as they are, those
+    with an answer but no verdict are judged again without a new answer."""
     out = []
     n = len(items)
     t_all = now()
+    done = done or {}
     for k, it in enumerate(items, 1):
+        old = done.get(it["id"])
+        if old and old.get("verdict"):
+            out.append(old)
+            continue
+        if old and old.get("answer") and it["mode"] == "graded" \
+                and it.get("answer") is None:
+            it["answer"] = old["answer"]
+            it["answer_by"] = old.get("answer_by")
         started = _clock()
         t0 = now()
         took_answer = None
+        failed = None
         if (answer is not None and it["mode"] == "graded"
                 and it.get("answer") is None):
             if progress:
@@ -188,12 +208,20 @@ def run(items, ask, judge_model="", answer=None, by="", progress=None,
                     started, k, n, it["id"], "answering ..."))
             try:
                 it["answer"] = answer(it["question"]) or ""
-            except SystemExit:
+            except FAILED as e:
                 it["answer"] = ""
+                failed = "the answer failed: " + _why(e)
             it["answer_by"] = by
             took_answer = round(now() - t0, 1)
         t1 = now()
-        r = judge_item(it, ask)
+        if failed:
+            r = {"verdict": None, "why": failed, "failed": "answer"}
+        else:
+            try:
+                r = judge_item(it, ask)
+            except FAILED as e:
+                r = {"verdict": None, "why": "the judge failed: " + _why(e),
+                     "failed": "judge"}
         took_judge = round(now() - t1, 1)
         bys = [b for b in (it.get("answer_by"), it.get("a_by"),
                            it.get("b_by")) if b]
@@ -208,7 +236,8 @@ def run(items, ask, judge_model="", answer=None, by="", progress=None,
                   if it["mode"] == "graded" else None,
                   "answer_by": it.get("answer_by"),
                   "own_model": bool(own), "evidence": "unverified",
-                  "lengths": ([len(it["answer"])] if it["mode"] == "graded"
+                  "lengths": ([len(it.get("answer") or "")]
+                              if it["mode"] == "graded"
                               else [len(it["a"]), len(it["b"])])})
         out.append(r)
         if progress:
@@ -224,6 +253,11 @@ def run(items, ask, judge_model="", answer=None, by="", progress=None,
         total = now() - t_all
         progress("done: %d items in %s (%.1f s each on average)" % (
             n, _dur(total), total / n))
+        missing = [r["id"] for r in out if r.get("failed")]
+        if missing:
+            progress("no verdict for %d (%s): run the same command with "
+                     "--resume to try them again" % (
+                         len(missing), ", ".join(missing[:10])))
     return out
 
 
@@ -689,6 +723,17 @@ def cmd_judge(a, rerun=None):
             reply, _ = call_model(root, backend, prompt, a.judge)
             return reply
         name = _name_ok(a.name or time.strftime("run-%Y%m%d-%H%M%S"))
+        old = _dir(root) / (name + ".json")
+        done = None
+        if old.is_file():
+            if not a.resume:
+                die("a run named '%s' exists: --resume to go on with it, "
+                    "or another --name" % name)
+            prev = json.loads(old.read_text(encoding="utf-8"))
+            done = {x["id"]: x for x in prev["rows"]}
+            print("resuming %s: %d of %d have a verdict" % (
+                name, sum(1 for x in prev["rows"] if x.get("verdict")),
+                len(items)), flush=True)
         r = {"name": name, "judge": a.judge, "backend": backend or "",
              "file": Path(a.args[0]).name, "by": who(),
              "at": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -702,7 +747,8 @@ def cmd_judge(a, rerun=None):
         print("%s · %d %s · %s %s" % (
             r["at"], len(items), "items", "judge", a.judge), flush=True)
         run(items, ask, a.judge, answer=answer_fn, by=by,
-            progress=lambda line: print(line, flush=True), after=keep)
+            progress=lambda line: print(line, flush=True), after=keep,
+            done=done)
         r["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
         save_run(root, r)
         print()
@@ -761,6 +807,9 @@ def add_judge_parser(sub, rerun=None):
     s.add_argument("--judge-backend", metavar="PROVIDER",
                    help="run: its provider (default: the project's)")
     s.add_argument("--name", help="run: the run's name")
+    s.add_argument("--resume", action="store_true",
+                   help="run: go on with the run of this --name: keep what "
+                   "has a verdict, judge again what has an answer only")
     s.add_argument("--tawjih", action="store_true",
                    help="run: Tawjih's assistant answers the questions that "
                    "have no answer, then the judge grades them")
