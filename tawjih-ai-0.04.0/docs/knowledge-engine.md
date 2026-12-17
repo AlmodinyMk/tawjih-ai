@@ -33,6 +33,7 @@ current: change a goal's state when its work is merged.
 | 18 | The labeled requests reviewed by the person · مراجعة الطلبات المصنفة | waiting for the person · ينتظر مراجعتك | `tests/data/` |
 | 19 | Web search across engines (Exa; a chain within the policy; stop, next or local on a failure; merged; full text), each result unverified · البحث عبر عدة محركات، وكل نتيجة غير موثقة | done · تم | `research`, PR #12 |
 | 20 | The envelope's weighted input and output system: input (stage, discipline, branch; element kind and need) and output (the answer's style), trained from verified examples, measured against the rules · نظام الإدخال والإخراج في التغليف بالأوزان | done, growing with the person's corrections · تم، ويكبر بتصحيحاتك | `weights`; the paper `docs/weights-paper.md` (`_ar`), `bench/weights_cv.py` |
+| 21 | A measured judge that tests Tawjih AI: verdicts unverified, the judge measured against the person's labels (agreement, kappa, position, length, its own model) · مُقيِّم مقاس يختبر توجيه الذكي | done · تم | `judge` |
 | — | The path language · لغة المسارات | postponed by the person · أجّلتها | |
 
 ## The 24 fields of the card · حقول البطاقة الأربعة والعشرون
