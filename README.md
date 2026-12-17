@@ -483,7 +483,7 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (737: the study skills, answer styles, saved
+Tawjih AI's own tests (740: the study skills, answer styles, saved
 answers, the research list and web search across engines, standing rules,
 privacy of the index, the DOX, where a request sits and its elements, the
 control layer, concept cards, their drafts and the training pairs made

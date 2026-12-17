@@ -2637,7 +2637,7 @@ the token saved on the far side) went through the real `huggingface_hub`
 2.4 to a stand-in Hub server; the `--serverless` flags were checked against
 vLLM 0.32's source.
 
-Since Tawjih AI 0.04.0, the tests (737, in `tests/`) also cover the
+Since Tawjih AI 0.04.0, the tests (740, in `tests/`) also cover the
 assistant and its limits (as refusals), the study skills, the answer styles,
 saved answers, the research list and web search across engines (against a
 stand-in server for each engine), standing rules, the privacy of the index,

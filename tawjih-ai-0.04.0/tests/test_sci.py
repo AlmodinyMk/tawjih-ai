@@ -280,6 +280,23 @@ class TestInTheAssistant(Plus):
         self.assertEqual(code, 2)
 
 
+class TestOfPart(Plus):
+    def test_linked_is_one_step_whatever_the_order_of_links(self):
+        reg = {"parts": {"01": {}, "02": {}, "03": {}},
+               "links": [{"from": "02", "to": "03", "type": "requires"},
+                         {"from": "01", "to": "02", "type": "requires"}]}
+        for i, pid in enumerate(("01", "02", "03")):
+            sci.record(self.root, {"id": "r-00000%d" % i, "stage": [2],
+                                   "primary": 2, "parts": [
+                                       {"id": pid, "discipline": pid}]},
+                       "x")
+        got = {r["id"] for r in sci.of_part(self.root, "01", True, reg)}
+        self.assertEqual(got, {"r-000000", "r-000001"})   # not 03
+        reg["links"].reverse()
+        got = {r["id"] for r in sci.of_part(self.root, "01", True, reg)}
+        self.assertEqual(got, {"r-000000", "r-000001"})
+
+
 class TestCorrections(Plus):
     def placed(self, text="كيف يعمل المحول في الشبكة؟"):
         replies = ['{"answer": {"idea": "x"}}']

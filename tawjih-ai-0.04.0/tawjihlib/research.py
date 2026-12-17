@@ -442,10 +442,14 @@ def full_text(hits, how="tawjih", limit=1500):
 
 
 def local_hits(st, query, top=5):
-    """This computer's files and books, by words (for --on-fail local)."""
+    """This computer's files, by words (for --on-fail local): their titles
+    and human and science faces only. The machine face, and files tagged
+    private, are left out: this output may reach the assistant's model."""
     out = []
-    for score, c in search_ranked(st, query, list(st.nodes), (
-            "title", "human", "reading", "instructions"), False, top):
+    ids = [i for i, n in st.nodes.items()
+           if not ({t.lower() for t in n.tags} & PRIVATE_TAGS)]
+    for score, c in search_ranked(st, query, ids, (
+            "title", "human", "reading"), False, top):
         n = st.nodes.get(c[0])
         out.append({"title": "%s %s" % (st.number(c[0]), n.title if n
                                          else c[0]),

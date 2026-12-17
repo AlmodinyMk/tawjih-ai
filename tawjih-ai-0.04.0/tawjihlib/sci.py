@@ -623,13 +623,10 @@ def missing(elements, loc, covered=()):
     return out
 
 
-def elements_block(elements, gaps=(), notes=(), arabic=True, fmt="text",
-                   reg=None):
+def elements_block(elements, gaps=(), notes=(), arabic=True, fmt="text"):
     """The elements as a table, then what is missing; for an answer."""
     if fmt == "json" or not (elements or gaps):
         return ""
-    if reg is None:
-        reg, _ = load_registry()
     i = 0 if arabic else 1
     head = (["المعرف", "العنصر", "النوع", "الإلزام", "المرحلة", "الجزء",
              "الدليل", "الارتباط"] if arabic else
@@ -769,11 +766,12 @@ def of_part(root, pid, linked=False, reg=None):
     want = {pid}
     if "." not in pid:
         want |= {p for p in reg["parts"] if discipline_of(p) == pid}
-    if linked:
+    if linked:                          # one step, from the part itself
+        base = set(want)
         for ln in reg.get("links", []):
-            if ln["from"] in want:
+            if ln["from"] in base:
                 want.add(ln["to"])
-            elif ln["to"] in want:
+            if ln["to"] in base:
                 want.add(ln["from"])
 
     def hit(loc):
