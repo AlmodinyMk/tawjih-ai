@@ -15,7 +15,10 @@
 - `linux/` holds the four-window desk for Linux (GTK and Tkinter).
 - `docs/` holds guides (`study.md`), the knowledge engine's goals and
   where they stand (`knowledge-engine.md`: change a goal's state when its
-  work is merged), and PyPI and screenshot notes.
+  work is merged), the paper on the envelope's weights
+  (`weights-paper.md`, `weights-paper_ar.md`: its numbers come from
+  `../bench/weights_cv.py`; rerun it and update both when they change),
+  and PyPI and screenshot notes.
 - `SPEC.md` is the specification. `paper.md` and `paper.bib` are the paper.
 - `README.md` and `readme_ar.md` are the same text in English and Arabic.
 

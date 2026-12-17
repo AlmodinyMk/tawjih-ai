@@ -414,6 +414,54 @@ marked as its own and unverified. Under the answer a line says which
 parts came from the card, which from the model, and which are not
 written. Only you change cards; the assistant reads them.
 
+### The envelope's weighted input and output system: `tawjih weights`
+
+(نظام الإدخال والإخراج في التغليف بالأوزان.) The envelope (where a request
+sits, and its content) also has **weights**: a model Tawjih trains from
+labeled examples, in Python's standard library (multinomial Naive Bayes).
+On the input side it learns a request's stage, discipline and branch, and
+an element's kind and need; on the output side, the answer's style, from
+the styles you chose yourself. The weights are a JSON file of
+counts (`sci/weights.json`), readable by anyone, and ready to go to Hugging
+Face with a model card.
+
+Its examples: the registry's names and keywords, labeled files (`--data`),
+the requests you placed or corrected (`sci fix`), the styles you chose,
+and your concept cards (a
+definition is a concept, a law a rule, an assumption a fundamental, a
+limitation a clause). **What a model wrote is never an example.**
+
+The weights **suggest**: `sci locate` shows their guess beside the rules'
+place, and the place an answer uses stays the rules' or yours. Training and
+exporting are yours; the assistant cannot call them.
+
+| | Command |
+|---|---|
+| Train, and measure on other requests | `weights train --data tests/data/sci_requests.json --eval tests/data/sci_requests_unseen.json` |
+| Measure: the rules, the weights, both | `weights eval --data FILE` |
+| A request, an element | `weights locate "TEXT"`, `weights element "TEXT"` |
+| For Hugging Face | `weights export DIR` (weights.json and README.md) |
+
+Measured on 40 requests and 16 elements not used in training (2026-12-17):
+
+| | top1 | top3 | stage |
+|---|---|---|---|
+| rules | 75% | 78% | 100% |
+| weights | 75% | 78% | 98% |
+| both (the rules, else the weights) | **78%** | **80%** | 100% |
+
+The gain of "both" is one request of 40 (the rules' 95% interval is 60%
+to 86%): not yet a significant gain. In five-fold cross-validation over
+all 140 labeled requests the weights alone reach 83% top1 (116 of 140),
+the rules 92% (but they were tuned on 100 of them), and both 92%.
+Reproduce with `python bench/weights_cv.py`; the method and the
+references are in the paper, `tawjih-ai-0.04.0/docs/weights-paper.md`
+(Arabic: `weights-paper_ar.md`).
+
+Element kind: 62% (always the commonest kind: 31%). Element need: 75%,
+below always answering "mandatory" (81%): too few examples yet. The
+weights grow with your corrections and cards.
+
 ## Reading, writing, search and reasoning
 
 - **Replies in the expected shape.** When Tawjih asks a model for JSON (the
@@ -483,7 +531,7 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (740: the study skills, answer styles, saved
+Tawjih AI's own tests (758: the study skills, answer styles, saved
 answers, the research list and web search across engines, standing rules,
 privacy of the index, the DOX, where a request sits and its elements, the
 control layer, concept cards, their drafts and the training pairs made

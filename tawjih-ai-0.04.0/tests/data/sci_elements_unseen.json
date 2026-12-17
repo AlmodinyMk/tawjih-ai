@@ -1,0 +1,85 @@
+{
+ "about": "Elements labeled by hand (kind: concept, fundamental, requirement, clause, rule; need: mandatory, optional, alternative) not used in training; to measure the weights for the envelope's content. A seed written with Claude: review and correct the labels.",
+ "elements": [
+  {
+   "text": "يجب أن يتحمل الهيكل حمولة 5 أطنان",
+   "kind": "requirement",
+   "need": "mandatory"
+  },
+  {
+   "text": "يمكن إضافة لوحة تحكم عن بعد",
+   "kind": "requirement",
+   "need": "optional"
+  },
+  {
+   "text": "استخدام ألواح أحادية البلورة بدلاً من متعددة البلورات",
+   "kind": "requirement",
+   "need": "alternative"
+  },
+  {
+   "text": "مفهوم التيار المتردد",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "تعريف الضغط",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "مبدأ برنولي أساس حساب التدفق",
+   "kind": "fundamental",
+   "need": "mandatory"
+  },
+  {
+   "text": "بند التسليم النهائي خلال ثلاثة أشهر",
+   "kind": "clause",
+   "need": "mandatory"
+  },
+  {
+   "text": "قاعدة: لا تتجاوز درجة الحرارة 60 درجة",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "القوة تساوي الكتلة ضرب التسارع",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "The bridge must carry 40 tonnes",
+   "kind": "requirement",
+   "need": "mandatory"
+  },
+  {
+   "text": "The report may include charts",
+   "kind": "requirement",
+   "need": "optional"
+  },
+  {
+   "text": "The concept of impedance",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "Newton's laws as the basis of the analysis",
+   "kind": "fundamental",
+   "need": "mandatory"
+  },
+  {
+   "text": "Clause 5: monthly progress reports",
+   "kind": "clause",
+   "need": "mandatory"
+  },
+  {
+   "text": "Rule: never store passwords in plain text",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "Energy equals mass times the speed of light squared",
+   "kind": "rule",
+   "need": "mandatory"
+  }
+ ]
+}

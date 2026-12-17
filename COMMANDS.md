@@ -245,6 +245,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry | — | `/sci` |
 | `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
 | `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list, draft, drafts, accept, reject | — | `/card` |
+| `weights` | `أوزان` | the envelope's weighted input and output system: a model trained from labeled examples that suggests a request's stage and parts, an element's kind and need, and the answer's style, measured against the rules | train, eval, locate, element, show, export | — | `/weights` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2372,6 +2373,26 @@ tawjih card [{new,add,case,check,evidence,gaps,order,from,show,list,draft,drafts
 | `--format {text,md}` | — |
 | `--lang {ar,en}` | — |
 | `--json` | — |
+
+</details>
+
+<details><summary><code>weights</code> (أوزان): the envelope's weighted input and output system: a model trained from labeled examples that suggests a request's stage and parts, an element's kind and need, and the answer's style, measured against the rules</summary>
+
+```
+tawjih weights {train,eval,locate,element,show,export} [TEXT|DIR ...] [options]
+```
+
+| Argument | What it does |
+|---|---|
+| `{train,eval,locate,element,show,export}` | — |
+| `[TEXT\|DIR ...]` | — |
+| `--data FILE` | labeled examples (train), or requests to measure on (eval) |
+| `--eval FILE` | train: measure on these and keep the numbers |
+| `--out PATH` | train: write here (default sci/weights.json) |
+| `--weights PATH` | use these weights, not the project's |
+| `--json` | as JSON |
+| `--with-mine` | export: also weights that learned from your own requests, cards and styles (their words are in them) |
+| `--public` | train: the registry and labeled files only, not the project's requests, cards and styles |
 
 </details>
 

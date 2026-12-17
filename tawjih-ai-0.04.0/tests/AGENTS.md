@@ -38,6 +38,12 @@
 - `test_search.py` covers web search across engines: Exa, the chain and
   the policy's, stop, next and local on a failure, merged results, full
   text (and Jina only when asked), every result unverified.
+- `test_weights.py` covers the envelope's weights: trained from the
+  registry, labeled files, the person's corrections and cards, never from
+  what a model wrote; the same examples give the same file; measured on
+  `data/sci_requests_unseen.json` and `data/sci_elements_unseen.json` (not
+  used in training; keep them so) against the rules and a baseline; shown
+  beside the rules' place; a person's to train and export.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.
