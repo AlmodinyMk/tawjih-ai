@@ -1242,6 +1242,14 @@ Measured on 40 requests and 16 elements not used in training (2026-12-17):
 | weights | 75% | 78% | 98% |
 | both (the rules, else the weights) | **78%** | **80%** | 100% |
 
+The gain of "both" is one request of 40 (the rules' 95% interval is 60%
+to 86%): not yet a significant gain. In five-fold cross-validation over
+all 140 labeled requests the weights alone reach 83% top1 (116 of 140),
+the rules 92% (but they were tuned on 100 of them), and both 92%.
+Reproduce with `python bench/weights_cv.py`; the method and the
+references are in the paper, `tawjih-ai-0.04.0/docs/weights-paper.md`
+(Arabic: `weights-paper_ar.md`).
+
 Element kind: 62% (always the commonest kind: 31%). Element need: 75%,
 below always answering "mandatory" (81%): too few examples yet. The
 weights grow with your corrections and cards.
@@ -2677,7 +2685,7 @@ the token saved on the far side) went through the real `huggingface_hub`
 2.4 to a stand-in Hub server; the `--serverless` flags were checked against
 vLLM 0.32's source.
 
-Since Tawjih AI 0.04.0, the tests (753, in `tests/`) also cover the
+Since Tawjih AI 0.04.0, the tests (758, in `tests/`) also cover the
 assistant and its limits (as refusals), the study skills, the answer styles,
 saved answers, the research list and web search across engines (against a
 stand-in server for each engine), standing rules, the privacy of the index,

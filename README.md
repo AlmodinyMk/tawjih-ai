@@ -450,6 +450,14 @@ Measured on 40 requests and 16 elements not used in training (2026-12-17):
 | weights | 75% | 78% | 98% |
 | both (the rules, else the weights) | **78%** | **80%** | 100% |
 
+The gain of "both" is one request of 40 (the rules' 95% interval is 60%
+to 86%): not yet a significant gain. In five-fold cross-validation over
+all 140 labeled requests the weights alone reach 83% top1 (116 of 140),
+the rules 92% (but they were tuned on 100 of them), and both 92%.
+Reproduce with `python bench/weights_cv.py`; the method and the
+references are in the paper, `tawjih-ai-0.04.0/docs/weights-paper.md`
+(Arabic: `weights-paper_ar.md`).
+
 Element kind: 62% (always the commonest kind: 31%). Element need: 75%,
 below always answering "mandatory" (81%): too few examples yet. The
 weights grow with your corrections and cards.
@@ -523,7 +531,7 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (753: the study skills, answer styles, saved
+Tawjih AI's own tests (758: the study skills, answer styles, saved
 answers, the research list and web search across engines, standing rules,
 privacy of the index, the DOX, where a request sits and its elements, the
 control layer, concept cards, their drafts and the training pairs made

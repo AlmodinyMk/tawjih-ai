@@ -2391,6 +2391,8 @@ tawjih weights {train,eval,locate,element,show,export} [TEXT|DIR ...] [options]
 | `--out PATH` | train: write here (default sci/weights.json) |
 | `--weights PATH` | use these weights, not the project's |
 | `--json` | as JSON |
+| `--with-mine` | export: also weights that learned from your own requests, cards and styles (their words are in them) |
+| `--public` | train: the registry and labeled files only, not the project's requests, cards and styles |
 
 </details>
 

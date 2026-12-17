@@ -6,6 +6,8 @@ Part of Tawjih. Copyright (c) 2026 Mohammed Khalid Almodiny
 SPDX-License-Identifier: CC-BY-NC-SA-4.0
 """
 
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -149,6 +151,60 @@ class TestBesideTheRules(Weights):
                                 "يجب أن يعمل الجهاز على 12 فولت")
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)["kind"], "requirement")
+
+
+class TestFoundInReview(Weights):
+    def test_a_broken_file_never_stops_a_request(self):
+        d = Path(self.root) / "sci"
+        d.mkdir(exist_ok=True)
+        (d / "weights.json").write_text("{not json", encoding="utf-8")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            loc = sci.locate(self.root, "ما هو قانون أوم؟")
+        self.assertEqual(err.getvalue(), "")
+        self.assertNotIn("model", loc)
+        self.assertTrue(loc["parts"])
+        self.assertNotEqual(self.cli("weights", "show")[0], 0)
+
+    def test_a_correction_carried_to_a_like_request_is_not_a_label(self):
+        replies = ['{"answer": {"idea": "x"}}', '{"answer": {"idea": "y"}}']
+        bot = A.Assistant(self.root, self.runner, backend="fake",
+                          ask=lambda p: replies.pop(0))
+        bot.ask("كيف يعمل جهاز الطرد في المصنع؟")
+        rid = bot.record["messages"][0]["location"]["id"]
+        self.cli("sci", "fix", rid, "--part", "05", "--stage", "2")
+        bot.ask("كيف يعمل جهاز الطرد في المصنع الكبير؟")
+        self.assertTrue(sci.records(self.root)[-1]["confirmed"])
+        w = self.train()
+        self.assertEqual(w["examples"]["person"], 1)
+
+    def test_export_keeps_the_persons_words_home(self):
+        self.cli("card", "new", "قانون أوم", "--part", "06",
+                 "--def", "علاقة الجهد بالتيار")
+        self.train()
+        d = Path(self.dir) / "hf"
+        code, _, err = self.cli("weights", "export", str(d))
+        self.assertNotEqual(code, 0)
+        self.assertIn("--with-mine", err)
+        self.assertEqual(self.cli("weights", "export", str(d),
+                                  "--with-mine")[0], 0)
+        out = Path(self.dir) / "public.json"
+        self.assertEqual(self.cli("weights", "train", "--public", "--out",
+                                  str(out))[0], 0)
+        self.assertEqual(json.loads(out.read_text(
+            encoding="utf-8"))["examples"]["cards"], 0)
+
+    def test_measured_on_what_it_learned_is_said(self):
+        code, out, _ = self.cli("weights", "train", "--data", REQ, "--eval",
+                                REQ)
+        self.assertEqual(code, 0)
+        self.assertIn("تدرّبت الأوزان على هذا الملف", out)
+
+    def test_a_changed_registry_is_said(self):
+        w = self.train()
+        self.assertFalse(W.guess(w, "ما هو قانون أوم؟")["registry_changed"])
+        w2 = dict(w, registry="old")
+        self.assertTrue(W.guess(w2, "ما هو قانون أوم؟")["registry_changed"])
 
 
 class TestAPersons(Weights):

@@ -55,9 +55,9 @@ from pathlib import Path
 
 from .core import Store, die, who
 from .study import norm
-from .sci import (_generic, KINDS, NEEDS, SCI_DIR, STAGE_STRONG, STAGE_WEAK, STAGES,
-                  SUGGEST, discipline_of, keys, load_registry, locate,
-                  name_of, records)
+from .sci import (_generic, KINDS, NEEDS, SCI_DIR, STAGE_STRONG, STAGE_WEAK,
+                  STAGES, SUGGEST, corrections, discipline_of, keys,
+                  load_registry, locate, name_of, records)
 from .cards import all_cards
 
 FORMAT = "tawjih-envelope-nb/1"
@@ -206,12 +206,15 @@ def train(root=None, data=(), reg=None):
             _elem(heads, e["text"], e.get("kind"), e.get("need"))
         seen["data"] += len(reqs) + len(elems)
     if root:
+        # the requests the person corrected; a correction carried over to
+        # a request like it (sci._corrected) is not a new label
+        fixed = {c.get("rid") for c in corrections(root)}
         for r in records(root):
             if r.get("style") and r.get("style_by") == "person":
                 _add(heads["style"], r["style"],
                      features(r.get("text", "")))
                 seen["styles"] += 1
-            if not r.get("confirmed"):
+            if not r.get("confirmed") or r.get("id") not in fixed:
                 continue            # the rules' guess teaches nothing new
             by_person = r.get("stage_by") == "person"
             parts_person = any(p.get("by") == "person"
@@ -257,19 +260,32 @@ def save(w, path):
 _CACHE = {}
 
 
-def load(root=None, path=None):
-    """The weights, or None."""
+def _read(p):
+    """(weights, None) or (None, what is wrong with the file)."""
+    stamp = (str(p), p.stat().st_mtime)
+    if stamp not in _CACHE:
+        try:
+            w = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            return None, "%s: cannot be read (%s)" % (p, e)
+        if not isinstance(w, dict) or w.get("format") != FORMAT:
+            return None, "%s: not Tawjih's envelope weights (%s)" % (
+                p, FORMAT)
+        _CACHE.clear()
+        _CACHE[stamp] = w
+    return _CACHE[stamp], None
+
+
+def load(root=None, path=None, quiet=False):
+    """The weights, or None. A broken or foreign file stops the command,
+    or with quiet gives None."""
     p = Path(path) if path else (_path(root) if root else None)
     if p is None or not p.is_file():
         return None
-    stamp = (str(p), p.stat().st_mtime)
-    if stamp not in _CACHE:
-        _CACHE.clear()
-        w = json.loads(p.read_text(encoding="utf-8"))
-        if w.get("format") != FORMAT:
-            die("%s: not Tawjih's envelope weights (%s)" % (p, FORMAT))
-        _CACHE[stamp] = w
-    return _CACHE[stamp]
+    w, err = _read(p)
+    if err and not quiet:
+        die(err)
+    return w
 
 
 # ------------------------------------------------------------ the guesses
@@ -301,7 +317,8 @@ def guess(w, text, reg=None):
             "stage_p": round(st[0][1], 3) if st else None,
             "parts": parts,
             "style": sy[0][0] if sy and sy[0][1] >= MIN_P else None,
-            "by": "weights"}
+            "by": "weights",
+            "registry_changed": w.get("registry") != reg.get("version")}
 
 
 def element(w, text):
@@ -317,10 +334,11 @@ def element(w, text):
 
 
 def _suggest(root, text, reg):
-    """For sci.locate: the weights' guess, when the project has weights."""
+    """For sci.locate: the weights' guess, when the project has weights. A
+    broken or foreign file gives no guess; it never stops the request."""
     if not root or os.environ.get("TAWJIH_WEIGHTS_OFF"):
         return None
-    w = load(root)
+    w = load(root, quiet=True)
     return guess(w, text, reg) if w else None
 
 
@@ -329,8 +347,8 @@ SUGGEST.append(_suggest)
 
 # -------------------------------------------------------------- measuring
 def evaluate(w, path, reg=None):
-    """Rules, weights, and both (the rules, else the weights), on labeled
-    requests: top1, top3 (disciplines) and stage, as shares."""
+    """Rules, weights, and both (the rules' parts, else the weights'; the
+    rules' stage), on labeled requests: top1, top3 (disciplines) and stage, as shares."""
     if reg is None:
         reg, _ = load_registry()
     reqs, elems = _labeled(path)
@@ -342,9 +360,10 @@ def evaluate(w, path, reg=None):
         rules = [p["discipline"] for p in loc["parts"]]
         mine = [p["discipline"] for p in g["parts"]]
         rs, ws = loc["primary"], g["stage"]
+        # both: the rules' parts, else the weights'; the stage stays the
+        # rules' (their "none" is an answer, not a gap)
         for k, got, st in (("rules", rules, rs), ("weights", mine, ws),
-                           ("both", rules or mine,
-                            rs if rs is not None else ws)):
+                           ("both", rules or mine, rs)):
             want = r.get("parts") or []
             if want:
                 tally[k]["top1"] += bool(got) and got[0] in want
@@ -356,6 +375,7 @@ def evaluate(w, path, reg=None):
                 else st is None
     n = len(reqs) or 1
     out = {"file": Path(path).name, "requests": len(reqs),
+           "trained_on": Path(path).name in w.get("data", []),
            "at": time.strftime("%Y-%m-%d %H:%M:%S")}
     for k, t in tally.items():
         out[k] = {x: round(v / n, 3) for x, v in t.items()}
@@ -385,6 +405,9 @@ def _pc(v):
 
 def _say_eval(m, arabic=True):
     lines = [m["file"] + ":"]
+    warn = ("  (تدرّبت الأوزان على هذا الملف: القياس ليس على بيانات جديدة)"
+            if arabic else "  (the weights were trained on this file: not "
+            "a measure on new data)") if m.get("trained_on") else ""
     if m["requests"]:
         lines = ["%s: %d %s" % (m["file"], m["requests"],
                                 "طلباً" if arabic else "requests"),
@@ -400,7 +423,7 @@ def _say_eval(m, arabic=True):
                          e["count"], _pc(e["kind"]),
                          _pc(e.get("kind_baseline")), _pc(e["need"]),
                          _pc(e.get("need_baseline"))))
-    return "\n".join(lines)
+    return "\n".join(lines) + ("\n" + warn if warn else "")
 
 
 # ------------------------------------------------------------- the card
@@ -507,7 +530,7 @@ def cmd_weights(a):
         _person()
         if root is None and not a.out:
             die("weights train: in a project, or with --out PATH")
-        w = train(root, a.data or [], reg)
+        w = train(None if a.public else root, a.data or [], reg)
         w["eval"] = [evaluate(w, p, reg) for p in a.eval or []]
         path = _path(root, a.out)
         save(w, path)
@@ -572,6 +595,13 @@ def cmd_weights(a):
         _person()
         if not a.words:
             die("weights export DIR")
+        ex = w["examples"]
+        mine = ex.get("person", 0) + ex.get("cards", 0) + ex.get("styles", 0)
+        if mine and not a.with_mine:
+            die("these weights learned from your own requests, cards or "
+                "styles (%d examples): their words are in the file. Train "
+                "with --out PATH outside the project (registry and labeled "
+                "files only) for a public copy, or export --with-mine" % mine)
         d = Path(a.words[0])
         d.mkdir(parents=True, exist_ok=True)
         save(w, d / FILE)
@@ -601,6 +631,12 @@ def add_weights_parser(sub):
     s.add_argument("--weights", metavar="PATH",
                    help="use these weights, not the project's")
     s.add_argument("--json", action="store_true", help="as JSON")
+    s.add_argument("--with-mine", action="store_true",
+                   help="export: also weights that learned from your own "
+                   "requests, cards and styles (their words are in them)")
+    s.add_argument("--public", action="store_true",
+                   help="train: the registry and labeled files only, not "
+                   "the project's requests, cards and styles")
     s.set_defaults(fn=cmd_weights)
 
 
