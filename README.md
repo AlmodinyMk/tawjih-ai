@@ -23,7 +23,8 @@ What the assistant can do beyond Tawjih 0.20.0:
 - **Concept cards** (`card`): definition, laws and equations, limits,
   prerequisites and worked cases; every claim's evidence raised only by
   rules (computed from worked cases; empirical and proven only from you,
-  with a source).
+  with a source). Drafts of cards from any text (`card draft`), staged for
+  you; training pairs only from checked claims (`dataset --source cards`).
 - **Keep answers** (`saved`) with their own id and topic, export them
   (Word and PDF with Pandoc), and bring them into a file's face or into the
   tree.
@@ -482,9 +483,11 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (653: the study skills, answer styles, saved
-answers, the research list, standing rules, privacy of the index, the
-DOX); Tawjih 0.20.0's own tests; `update.py check`; `COMMANDS.md` against
+Tawjih AI's own tests (737: the study skills, answer styles, saved
+answers, the research list and web search across engines, standing rules,
+privacy of the index, the DOX, where a request sits and its elements, the
+control layer, concept cards, their drafts and the training pairs made
+from them); Tawjih 0.20.0's own tests; `update.py check`; `COMMANDS.md` against
 the programs; Agent Zero Lite 0.12.0 from this folder against a stand-in
 model server (`tests/smoke_a0lite.py`): its only tool was `tawjih`, `tree`
 ran, `run` was refused. Not yet tested with a real model, nor Docling,

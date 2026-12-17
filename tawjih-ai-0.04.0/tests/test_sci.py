@@ -225,6 +225,18 @@ class TestInTheAssistant(Plus):
         self.assertFalse(out.startswith("المحل"))
         self.assertNotIn("Where Tawjih placed", self.prompts[0])
 
+    def test_a_command_that_names_a_word_is_not_placed(self):
+        # "benchmark" is a word of 16.15, but this is a command, no stage
+        t = ("Add a task to edit chapter one, propose a clearer opening for "
+             "file 1, and remember that the benchmark ran here.")
+        self.assertTrue(where(t)["parts"])
+        self.assertFalse(sci.inside(where(t)))
+        bot = self.bot(['{"answer": "done"}'])
+        out = bot.ask(t)
+        self.assertNotIn("Where Tawjih placed", self.prompts[0])
+        self.assertNotIn('"elements"', self.prompts[0])
+        self.assertFalse(out.startswith("Where"))
+
     def test_it_can_be_turned_off(self):
         (self.root / "tawjih.assist.json").write_text(
             json.dumps({"sci": {"off": True}}), encoding="utf-8")

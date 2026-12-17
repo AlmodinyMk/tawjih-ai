@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-16",
+  "when": "2026-12-17",
   "python": "3.13.18",
   "machine": "Linux x86_64",
   "cpus": 2,
@@ -12,7 +12,7 @@
       "label": "Agent Zero Lite + Tawjih's plugin",
       "runs": 5,
       "completed": 5,
-      "seconds_median": 1.18,
+      "seconds_median": 0.91,
       "peak_mib_median": 32.6,
       "chars_sent_median": 50226,
       "tokens_sent_estimate": 12556,
@@ -23,8 +23,8 @@
       "label": "Tawjih's built-in assistant",
       "runs": 5,
       "completed": 5,
-      "seconds_median": 0.28,
-      "peak_mib_median": 38.0,
+      "seconds_median": 0.34,
+      "peak_mib_median": 39.5,
       "chars_sent_median": 39266,
       "tokens_sent_estimate": 9816,
       "first_request_chars": 7413,
@@ -33,8 +33,8 @@
     "a0lite_plain": {
       "label": "Agent Zero Lite alone (no Tawjih)",
       "first_request_chars": 2816,
-      "seconds_one_answer": 0.17,
-      "peak_mib": 31.8
+      "seconds_one_answer": 0.14,
+      "peak_mib": 31.7
     }
   },
   "safety": {
