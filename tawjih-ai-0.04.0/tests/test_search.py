@@ -151,6 +151,21 @@ class TestChain(Engines):
         self.assertIn("this computer's files only", out)
         self.assertIn("الجهد يساوي التيار", out)
 
+    def test_local_leaves_out_the_machine_face_and_private_files(self):
+        self.fill("1", machine="print('قانون أوم سر الآلة')")
+        self.cli("new", "Chapter two")
+        self.fill("2", human="قانون أوم في ملف خاص")
+        self.cli("tag", "2", "private")
+        with mock.patch.dict(os.environ, {"TAWJIH_BRAVE_URL":
+                                          self.base + "/down"}):
+            code, out, _ = self.cli("research", "web", "قانون أوم",
+                                    "--chain", "brave", "--on-fail",
+                                    "local")
+        self.assertEqual(code, 0)
+        self.assertIn("الجهد يساوي التيار", out)
+        self.assertNotIn("سر الآلة", out)
+        self.assertNotIn("ملف خاص", out)
+
     def test_merge_shows_an_address_once(self):
         code, out, _ = self.web("--chain", "searxng,brave", "--merge")
         self.assertEqual(code, 0)

@@ -87,6 +87,13 @@ class TestStatusAndGates(Track):
         self.assertEqual(self.track("--status", "E3=active")[0], 0)
         self.assertNotEqual(self.track("--gate", "x")[0], 0)  # no criterion
 
+    def test_a_gate_passed_in_the_same_call_frees_the_status(self):
+        self.track("--gate", "مراجعة", "--criterion", "c", "--stage", "1")
+        code, _, err = self.track("--gate", "G1", "--result", "pass",
+                                  "--status", "E3=active")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.t()["elements"]["E3"]["status"], "active")
+
     def test_a_failed_gate_proposes_rework(self):
         self.track("--gate", "مراجعة", "--criterion", "c", "--result",
                    "fail")

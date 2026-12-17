@@ -106,8 +106,8 @@ def _person_only():
 
 # ---------------------------------------------------------- the controls
 def _gate_holds(t, stage):
-    """The gate (passed or not) that stops work at this stage: a gate
-    guarding an earlier stage that has not passed."""
+    """The gate that stops work at this stage: one guarding an earlier
+    stage that has not passed (pending or failed); None when none does."""
     for g in t["gates"]:
         if g["stage"] < stage and g["result"] != "pass":
             return g
@@ -442,19 +442,20 @@ def cmd_track(a):
                     a.improve])
     if changing:
         _person_only()
+        # a gate passed in the same call frees the statuses after it
+        if a.gate:
+            set_gate(t, a.gate, a.criterion, a.stage, a.result)
+        if a.indicator:
+            set_indicator(t, a.indicator, a.target, a.actual, a.unit)
+        if a.change:
+            ask_change(t, a.change, a.what, a.why)
+        if a.decide:
+            decide(t, a.decide[0], a.decide[1])
         for s in a.status or []:
             if "=" not in s:
                 die("--status E2=done")
             eid, st = s.split("=", 1)
             set_status(t, eid.strip(), st.strip())
-        if a.indicator:
-            set_indicator(t, a.indicator, a.target, a.actual, a.unit)
-        if a.gate:
-            set_gate(t, a.gate, a.criterion, a.stage, a.result)
-        if a.change:
-            ask_change(t, a.change, a.what, a.why)
-        if a.decide:
-            decide(t, a.decide[0], a.decide[1])
         if a.improve:
             improve(root, t, a.improve[0], a.improve[1])
         save(root, t)
