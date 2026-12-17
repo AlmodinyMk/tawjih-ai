@@ -1,6 +1,6 @@
 # Benchmarks · القياسات
 
-Made by `python bench/run_bench.py` on 2026-12-16 (Linux x86_64, 2 CPUs, Python 3.13.18). Run it again on your own computer to check.
+Made by `python bench/run_bench.py` on 2026-12-17 (Linux x86_64, 2 CPUs, Python 3.13.18). Run it again on your own computer to check.
 
 **Read this first.** These numbers are measured with a stand-in model that plays the same five-call task for every assistant (`bench/stub_model.py`). They show the assistants' own overhead: the prompt they send, time and memory around the model. They do not show how well a real model does the work: for that, run `--real PROVIDER` (section 3). Tokens are estimated as characters / 4 for all, not counted by a tokenizer.
 
@@ -12,14 +12,14 @@ Task: tree → task add → propose → memory save → answer.
 
 | | Completed | First request: rules, tools, task (chars ≈ tokens) | Sent over the task (≈ tokens) | Time (median) | Peak memory, largest process |
 |---|---|---|---|---|---|
-| Agent Zero Lite + Tawjih's plugin | 5 / 5 | 9155 ≈ 2288 | 50226 ≈ 12556 | 1.18 s | 32.6 MiB |
-| Tawjih's built-in assistant | 5 / 5 | 7413 ≈ 1853 | 39266 ≈ 9816 | 0.28 s | 38.0 MiB |
+| Agent Zero Lite + Tawjih's plugin | 5 / 5 | 9155 ≈ 2288 | 50226 ≈ 12556 | 0.91 s | 32.6 MiB |
+| Tawjih's built-in assistant | 5 / 5 | 7413 ≈ 1853 | 39266 ≈ 9816 | 0.34 s | 39.5 MiB |
 
-For comparison, Agent Zero Lite alone (no Tawjih) with a one-word message: first request 2816 chars ≈ 704 tokens; one answer 0.17 s; peak 31.8 MiB.
+For comparison, Agent Zero Lite alone (no Tawjih) with a one-word message: first request 2816 chars ≈ 704 tokens; one answer 0.14 s; peak 31.7 MiB.
 
-Found and fixed by this benchmark: Tawjih's plugin sent its rules twice to Agent Zero Lite, as the system prompt and again as the tool's description. With the description shortened, what A0 Lite sends over the task fell from about 44,500 to about 27,900 characters (−37%).
+Found and fixed by this benchmark: Tawjih's plugin sent its rules twice to Agent Zero Lite, as the system prompt and again as the tool's description. With the description shortened, what A0 Lite sends over the task fell from about 44,500 to about 27,900 characters (−37%). And on 2026-12-17: the knowledge engine placed this task, a command, as a request about model evaluation, because it names the word benchmark; the built-in assistant's first request grew by about 560 characters. Now only a request whose form shows a stage is placed, and the first request is 7,413 characters again.
 
-وجده هذا القياس وأُصلح: كانت إضافة توجيه ترسل قواعدها مرتين إلى Agent Zero Lite، تعليماتٍ ثم وصفاً للأداة. بعد تقصير الوصف نزل ما يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%).
+وجده هذا القياس وأُصلح: كانت إضافة توجيه ترسل قواعدها مرتين إلى Agent Zero Lite، تعليماتٍ ثم وصفاً للأداة. بعد تقصير الوصف نزل ما يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%). وفي 2026-12-17: حدد محرك المعرفة محل هذه المهمة، وهي أمر، على أنها طلب عن تقييم النماذج لأنها تذكر كلمة benchmark، فزاد أول طلب للمساعد المدمج نحو 560 حرفاً. والآن لا يُحدَّد إلا محل طلب تظهر في صيغته مرحلة، فعاد أول طلب إلى 7,413 حرفاً.
 
 Grown since the first run (2026-12-15): the first request was 4,685 characters (A0 Lite) and 3,892 (built-in). The assistant's instructions now carry the study skills, standing rules, the research list, saved answers and the answer styles. This run also cut the styles text Tawjih's plugin gives A0 Lite from about 3,500 to about 1,400 characters (the default style in full, the others by their sections only).
 

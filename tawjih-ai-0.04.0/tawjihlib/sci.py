@@ -452,9 +452,16 @@ def line(loc, style=None, by=None, arabic=True, root=None):
     return "%s: %s%s" % (head, " · ".join(bits), tail)
 
 
+def inside(loc):
+    """A request the engine works on: its form shows a stage and its words
+    a part of the registry. A command such as "add a task ..." that only
+    names a word of the registry is not one."""
+    return bool(loc and loc.get("primary") and loc.get("parts"))
+
+
 def prompt_line(loc):
     """For the model: where Tawjih placed the request (two lines at most)."""
-    if not loc or not loc.get("parts"):
+    if not inside(loc):
         return ""
     s = ("stage %s (%s)" % ("+".join(str(x) for x in loc["stage"]),
                            STAGES[loc["primary"]][1])
@@ -510,7 +517,7 @@ def elements_schema():
 
 def elements_guide(loc):
     """For the model, when the request is inside the registry."""
-    if not loc or not loc.get("parts"):
+    if not inside(loc):
         return ""
     near = [p["id"] for p in loc["parts"]]
     near += [x for ln in loc.get("links", []) for x in (ln["from"], ln["to"])

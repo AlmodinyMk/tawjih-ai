@@ -12,7 +12,7 @@ Runs on your computer with Ollama, or with any OpenAI-compatible or
 Anthropic provider. Python, standard library only; Linux and Windows.
 [العربية](readme_ar.md) · [Screenshots](docs/screenshots.md)
 
-> **Status: Tawjih AI 0.04.0, experimental: a product of its own.** Tawjih 0.20.0 stays as released ([v0.20.0](https://github.com/AlmodinyMk/LLM-tawjih-Model-building/releases/tag/v0.20.0)); Tawjih AI 0.04.0 is Tawjih with the assistant, tasks, research and MCP servers, numbered on its own. The test suite passes on Linux and Windows.
+> **Status: Tawjih AI 0.04.0, experimental: a product of its own.** Tawjih 0.20.0 stays as released ([v0.20.0](https://github.com/AlmodinyMk/LLM-tawjih-Model-building/releases/tag/v0.20.0)); Tawjih AI 0.04.0 is Tawjih with the assistant, tasks, research and MCP servers, and the scientific and technical knowledge engine (`sci`, `track`, `card`), numbered on its own. The test suite passes on Linux and Windows.
 > No real AI provider, real GPU or real firmware has been used with it yet,
 > and the Linux desktop windows (including the offline results viewer for
 > `optimize`) have not been used by a person; see
@@ -2636,6 +2636,16 @@ merged model, dataset) and `pipeline` (here, and as one job over ssh with
 the token saved on the far side) went through the real `huggingface_hub`
 2.4 to a stand-in Hub server; the `--serverless` flags were checked against
 vLLM 0.32's source.
+
+Since Tawjih AI 0.04.0, the tests (737, in `tests/`) also cover the
+assistant and its limits (as refusals), the study skills, the answer styles,
+saved answers, the research list and web search across engines (against a
+stand-in server for each engine), standing rules, the privacy of the index,
+where a request sits (with two hand-labeled sets: 99 of 100 placed right on
+the set its words were tuned on, 30 of 40 on a set kept apart), the
+request's elements, the control layer (`track`), concept cards, their
+drafts and the training pairs made from them. No real model has run these
+yet; `bench/real_eval.py` is the tool for that.
 
 Not yet verified: real editors and the desktop windows (including the
 offline local viewer for `tawjihlib.optimize`) used by a person,

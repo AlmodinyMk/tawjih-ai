@@ -590,10 +590,19 @@ def report(res):
           "rules twice to Agent Zero Lite, as the system prompt and again as "
           "the tool's description. With the description shortened, what A0 "
           "Lite sends over the task fell from about 44,500 to about 27,900 "
-          "characters (−37%).", "",
+          "characters (−37%). And on 2026-12-17: the knowledge engine placed "
+          "this task, a command, as a request about model evaluation, because "
+          "it names the word benchmark; the built-in assistant's first "
+          "request grew by about 560 characters. Now only a request whose "
+          "form shows a stage is placed, and the first request is 7,413 "
+          "characters again.", "",
           "وجده هذا القياس وأُصلح: كانت إضافة توجيه ترسل قواعدها مرتين إلى "
           "Agent Zero Lite، تعليماتٍ ثم وصفاً للأداة. بعد تقصير الوصف نزل ما "
-          "يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%).", "",
+          "يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%). وفي "
+          "2026-12-17: حدد محرك المعرفة محل هذه المهمة، وهي أمر، على أنها طلب "
+          "عن تقييم النماذج لأنها تذكر كلمة benchmark، فزاد أول طلب للمساعد "
+          "المدمج نحو 560 حرفاً. والآن لا يُحدَّد إلا محل طلب تظهر في صيغته "
+          "مرحلة، فعاد أول طلب إلى 7,413 حرفاً.", "",
           "Grown since the first run (2026-12-15): the first request was "
           "4,685 characters (A0 Lite) and 3,892 (built-in). The assistant's "
           "instructions now carry the study skills, standing rules, the "
