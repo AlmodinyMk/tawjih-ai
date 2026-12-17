@@ -244,7 +244,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `saved` | `محفوظات` | saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm | list, show, export, bring, link, rm | list, show, bring, link | `/saved` |
 | `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry | — | `/sci` |
 | `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
-| `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list | — | `/card` |
+| `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list, draft, drafts, accept, reject | — | `/card` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -753,7 +753,8 @@ tawjih dataset [options]
 | Argument | What it does |
 |---|---|
 | `--out OUT` | — |
-| `--source {eval,examples,runs,steps}` | passed evaluations (default), the examples sides, finished runs, or each model step |
+| `--source {eval,examples,runs,steps,cards}` | passed evaluations (default), the examples sides, finished runs, each model step, or the concept cards (only what is checked: computed, empirical, proven) |
+| `--min-level {computed,empirical,proven}` | cards: the least evidence a claim needs to be taught (default computed) |
 | `--branch BRANCH` | examples: only this branch |
 | `--split {train,eval,ignore}` | examples: which files (default train) |
 | `--with-rules` | examples: put the file's instructions before each question |
@@ -2338,12 +2339,12 @@ tawjih track RID [options]
 <details><summary><code>card</code> (بطاقة): concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules</summary>
 
 ```
-tawjih card [{new,add,case,check,evidence,gaps,order,from,show,list}] [ID|TEXT ...] [options]
+tawjih card [{new,add,case,check,evidence,gaps,order,from,show,list,draft,drafts,accept,reject}] [ID|TEXT ...] [options]
 ```
 
 | Argument | What it does |
 |---|---|
-| `[{new,add,case,check,evidence,gaps,order,from,show,list}]` | — |
+| `[{new,add,case,check,evidence,gaps,order,from,show,list,draft,drafts,accept,reject}]` | — |
 | `[ID\|TEXT ...]` | — |
 | `--part PART` | new: the registry part (such as 06.01); list: only these |
 | `--en EN` | new: the English name |
@@ -2357,6 +2358,17 @@ tawjih card [{new,add,case,check,evidence,gaps,order,from,show,list}] [ID|TEXT .
 | `--expect EXPECT` | case: the number, or violates |
 | `--tol TOL` | case: the tolerance |
 | `--note NOTE` | case: a note |
+| `--file FILE` | draft: a file's face (1.2) |
+| `--side SIDE` | draft --file: human or science |
+| `--book BOOK` | draft: a deposited book |
+| `--doc DOC` | draft: a document on this computer |
+| `--saved SAVED` | draft: a saved answer |
+| `--text TEXT` | draft: text given here |
+| `--ai` | draft: a model reads it, window by window |
+| `--window WINDOW` | draft --ai: characters a window (2400) |
+| `--overlap OVERLAP` | draft --ai: characters shared by two windows (300) |
+| `--into INTO` | accept: a law into this card |
+| `--all` | drafts: accepted and rejected too |
 | `--format {text,md}` | — |
 | `--lang {ar,en}` | — |
 | `--json` | — |

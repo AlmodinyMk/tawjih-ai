@@ -1176,6 +1176,24 @@ built to fail is checked as such.
 | What it lacks; what to understand first | `card gaps ID`, `card order ID` |
 | From a request's element | `card from r-3f9a1c E2` |
 | Show, list | `card show ID`, `card list --part 06` |
+| Drafts of cards from any text: a file's face, a book, a document, a saved answer, or text given | `card draft --book B` (or `--file 1.2`, `--doc PATH`, `--saved ID`, `--text "..."`) |
+| ... read by a model, window by window | `card draft --book B --ai --window 2400 --overlap 300` |
+| The drafts; accept one into a new card or a law into a card; reject one | `card drafts`, `card accept D1a2b --part 02.01` (or `--into ID`), `card reject D1a2b` |
+| Training pairs from checked claims only | `dataset --source cards -o data.jsonl [--min-level computed\|empirical\|proven]` |
+
+**Drafts** are proposals: staged in `stage/cards/drafts.json`, unverified,
+each with the source it came from and the part it seems to sit in. By rules
+(the study skills) the text's definitions and laws are taken out; with
+`--ai` a model reads it in windows and the same draft found twice is kept
+once. Nothing becomes a card until you accept it, and an accepted card is
+still unverified.
+
+**Training data from the cards** (`dataset --source cards`) takes only
+claims at least as checked as `--min-level`: definitions, laws with their
+equations, and the worked cases that pass, as questions and answers.
+Unverified claims, estimates and hypotheses are never taught; the count of
+what was left out is said, and the manifest names each card and its
+version. The training itself stays with `plugins/neural_bridge.py`.
 
 When a message names a card, the built-in assistant is given that card
 with its levels. **The card writes the parts of the chosen style it can**:

@@ -25,8 +25,8 @@ current: change a goal's state when its work is merged.
 | 10 | Evidence Confidence Engine · محرك موثوقية الأدلة | done · تم | `cards` levels, raised only by rules |
 | 11 | Multidisciplinary Mapping Engine · محرك الربط بين التخصصات | in part · جزئياً | several parts per request, `shared` and `applied_in` links; no deeper mapping yet |
 | 12 | Scientific Contradiction Engine (a real contradiction told from different assumptions) · محرك التعارض | not yet · لم يُبنَ | needs cards with recorded assumptions first |
-| 13 | Learning by doing: worked cases, a case built to fail, lessons · التعلم بالتطبيق | in part · جزئياً | worked cases and `card check`; lessons through `track` improvements |
-| 14 | Training data only from what was verified and approved · بيانات تدريب مما تحقق ووُوفق عليه فقط | not yet · لم يُبنَ | through `evaluate` (the dataset compiler) |
+| 13 | Learning by doing: worked cases, a case built to fail, lessons; drafts read from any text · التعلم بالتطبيق، ومسودات من أي نص | done · تم | `card case`, `card check`, `card draft` (by rules, or a model in windows), PR #11, #13 |
+| 14 | Training data only from what was verified and approved · بيانات تدريب مما تحقق ووُوفق عليه فقط | done · تم | `dataset --source cards`, PR #13 |
 | 15 | Arabic and English throughout · اللغتان في كل شيء | done · تم | |
 | 16 | A0 Lite places requests too · أن يحدد A0 Lite محل الطلب أيضاً | waiting for the person · ينتظر قرارك | it widens what the assistant may do |
 | 17 | Measured with a real model on the person's computer · القياس بنموذج حقيقي على جهاز صاحب المشروع | waiting for the person · ينتظر تشغيلك | `bench/real_eval.py`, 12 tasks |

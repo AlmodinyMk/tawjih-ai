@@ -266,3 +266,114 @@ class TestTheStyleFromTheCard(Cards):
             "idea": "x"})
         self.assertNotIn("already written", prompt)
         self.assertNotIn("من البطاقة", out)
+
+
+TEXT = ("يُعرَّف التسارع بأنه معدل تغير السرعة، ويرمز له a.\n\n"
+        "ينص قانون نيوتن الثاني على أن القوة تساوي الكتلة مضروبة في "
+        "التسارع: $F = m a$ حيث F القوة و m الكتلة و a التسارع.\n")
+
+
+class TestDrafts(Cards):
+    def test_from_text_staged_and_unverified(self):
+        out = self.card("draft", "--text", TEXT)
+        self.assertIn("2 draft(s) staged", out)
+        ds = K.load_drafts(self.root)
+        self.assertTrue(str(K._drafts_file(self.root)).startswith(
+            str(self.root / "stage")))
+        law = next(d for d in ds if d["equation"])
+        self.assertEqual(law["equation"], "F = m * a")
+        self.assertTrue(all(d["evidence"] == "unverified" and
+                            d["state"] == "staged" for d in ds))
+        self.assertIn("text given", law["source"])
+        self.assertEqual(K.all_cards(self.root), [])   # nothing made yet
+        self.assertIn("0 draft(s)", self.card("draft", "--text", TEXT))
+
+    def test_from_any_source(self):
+        self.fill("1", reading=TEXT)
+        self.assertIn("2 draft(s)", self.card("draft", "--file", "1"))
+        doc = self.root / "paper.md"
+        doc.write_text(TEXT.replace("نيوتن", "نيوتن للحركة"),
+                       encoding="utf-8")
+        self.assertIn("draft(s) staged", self.card("draft", "--doc",
+                                                   str(doc)))
+        self.assertNotEqual(self.cli("card", "draft")[0], 0)  # one source
+
+    def test_accept_into_a_card_or_reject(self):
+        self.card("draft", "--text", TEXT)
+        ds = K.load_drafts(self.root)
+        law = next(d for d in ds if d["equation"])
+        dfn = next(d for d in ds if not d["equation"])
+        out = self.card("accept", law["id"], "--part", "02.01")
+        cid = out.split("card ")[1].split()[0]
+        c = K.load(self.root, cid)
+        self.assertEqual(c["laws"][0]["equation"]["python"], "m * a")
+        self.assertEqual(c["laws"][0]["evidence"], "unverified")
+        self.assertIn("text given", c["definition"]["source"])
+        self.card("reject", dfn["id"])
+        self.assertEqual({d["state"] for d in K.load_drafts(self.root)},
+                         {"accepted", "rejected"})
+        self.assertNotEqual(self.cli("card", "accept", law["id"])[0], 0)
+        with mock.patch.dict(os.environ, {"TAWJIH_ASSISTANT": "builtin"}):
+            self.assertNotEqual(self.cli("card", "reject", "D0000")[0], 0)
+
+    def test_by_a_model_in_windows(self):
+        self.assertEqual(len(K.windows("a. " * 2000, 1000, 100)), 7)
+        self.assertNotEqual(self.cli("card", "draft", "--text", TEXT,
+                                     "--ai", "--window", "100")[0], 0)
+        seen = []
+
+        def fake(st, src):
+            seen.append(src["text"])
+            return [{"id": "L1", "kind": "law", "name": "", "text":
+                     "القوة تساوي الكتلة في التسارع F = m*a", "where": "",
+                     "equation": {"left": "F", "python": "m * a",
+                                  "formula": "F = m*a"},
+                     "defines": ["F"], "conditions": []}], 0
+        with mock.patch.object(K, "laws_by_model", fake):
+            out = self.card("draft", "--text", "x. " * 900, "--ai",
+                            "--window", "1000", "--overlap", "100")
+        self.assertGreater(len(seen), 2)
+        self.assertIn("1 draft(s) staged", out)      # one, not one a window
+        self.assertEqual(K.load_drafts(self.root)[0]["by"], "model")
+
+
+class TestDataset(Cards):
+    def test_only_what_is_checked(self):
+        cid = self.heat()
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=110,Ta=35", "--expect", "1181.25",
+                  "--tol", "0.01")
+        self.card("case", cid, "--law", "L1", "--inputs",
+                  "h=45,A=0.35,Ts=145,Ta=35", "--expect", "violates")
+        out = self.root / "d.jsonl"
+        code, text, _ = self.cli("dataset", "--source", "cards", "-o",
+                                 str(out))
+        self.assertEqual(code, 0)
+        self.assertIn("0 example(s)", text)          # nothing checked yet
+        self.assertIn("never taught", text)
+        self.card("check", cid)
+        text = self.cli("dataset", "--source", "cards", "-o", str(out),
+                        "--meta")[1]
+        rows = [json.loads(x) for x in out.read_text(
+            encoding="utf-8").splitlines()]
+        self.assertEqual(len(rows), 3)               # the law and 2 cases
+        qs = " ".join(r["messages"][0]["content"] for r in rows)
+        ans = " ".join(r["messages"][1]["content"] for r in rows)
+        self.assertIn("احسب Q", qs)
+        self.assertIn("Q = 1181.25", ans)
+        self.assertIn("ضمن الحدود", qs)
+        self.assertNotIn("معدل انتقال الحرارة", ans)  # definition unverified
+        self.assertTrue(all(r["meta"]["evidence"] == "computed"
+                            for r in rows))
+        man = json.loads((self.root / "d.jsonl.manifest.json").read_text(
+            encoding="utf-8"))
+        self.assertEqual(man["source"], "cards")
+        self.assertIn("card " + cid, man["from"])
+        # a higher bar leaves the computed out
+        self.cli("dataset", "--source", "cards", "-o", str(out),
+                 "--min-level", "proven")
+        self.assertEqual(out.read_text(encoding="utf-8"), "")
+        self.card("evidence", cid, "D", "proven", "--source", "Incropera")
+        self.cli("dataset", "--source", "cards", "-o", str(out),
+                 "--min-level", "proven")
+        self.assertIn("معدل انتقال الحرارة", out.read_text(encoding="utf-8"))

@@ -685,9 +685,15 @@ def build_parser():
     s = sub.add_parser("dataset", help="question-answer pairs as JSONL for "
                        "fine-tuning tools")
     s.add_argument("-o", "--out", required=True)
-    s.add_argument("--source", choices=["eval", "examples", "runs", "steps"],
+    s.add_argument("--source", choices=["eval", "examples", "runs", "steps",
+                                        "cards"],
                    default="eval", help="passed evaluations (default), the "
-                   "examples sides, finished runs, or each model step")
+                   "examples sides, finished runs, each model step, or the "
+                   "concept cards (only what is checked: computed, "
+                   "empirical, proven)")
+    s.add_argument("--min-level", choices=["computed", "empirical", "proven"],
+                   default="computed", help="cards: the least evidence a "
+                   "claim needs to be taught (default computed)")
     s.add_argument("--branch", help="examples: only this branch")
     s.add_argument("--split", choices=SPLITS, help="examples: which files "
                    "(default train)")

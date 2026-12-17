@@ -33,6 +33,13 @@ case built to fail is checked as such.
     tawjih card gaps ID           what the card lacks
     tawjih card order ID          what to understand first (prerequisites)
     tawjih card from RID E2       a card from a request's element
+    tawjih card draft --book B | --file 1.2 | --doc PATH | --saved ID |
+                      --text "..." [--ai --window 2400 --overlap 300]
+                                  drafts of cards from any text, staged
+    tawjih card drafts · card accept D1a2b [--part 06.01] [--into ID]
+    tawjih card reject D1a2b
+    tawjih dataset --source cards -o data.jsonl [--min-level computed]
+                                  training pairs from checked claims only
     tawjih card show ID · tawjih card list [--part 06]
 
 Part of Tawjih. Copyright (c) 2026 Mohammed Khalid Almodiny
@@ -49,8 +56,12 @@ from pathlib import Path
 from .core import Store, die, who
 from .plus import mask_secrets
 from .styles import _table, is_arabic
-from .study import evaluate, names_in, to_python
-from .sci import discipline_of, keys, load_registry, records
+from .study import (
+    evaluate, extract_laws, laws_by_model, load_source, names_in, norm,
+    to_python,
+)
+from .evaluate import DATASET_SOURCES
+from .sci import discipline_of, keys, load_registry, locate, records
 
 CARDS_DIR = Path("sci") / "cards"
 LEVELS = ["unverified", "estimate", "hypothesis", "computed", "empirical",
@@ -561,6 +572,255 @@ def merge(filled, parts, arabic=True):
     return out, sorted(filled), sorted(model)
 
 
+# ------------------------------------------------- drafts from any text
+# A draft is a proposal: staged, unverified, made from what a text says
+# (its definitions and laws), by rules or (--ai) by a model reading it in
+# windows. A person accepts it into a card or rejects it.
+DRAFTS = Path("stage") / "cards" / "drafts.json"
+
+
+def _drafts_file(root):
+    return Path(root) / DRAFTS
+
+
+def load_drafts(root):
+    f = _drafts_file(root)
+    try:
+        return json.loads(f.read_text(encoding="utf-8")) if f.is_file() \
+            else []
+    except ValueError:
+        die("%s is not readable JSON" % f)
+
+
+def _save_drafts(root, drafts):
+    f = _drafts_file(root)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(drafts, ensure_ascii=False, indent=1),
+                 encoding="utf-8")
+
+
+def windows(text, size=2400, overlap=300):
+    """The text in pieces of about size characters, each starting a little
+    before the last one ended, cut at a paragraph or sentence end when one
+    is near."""
+    if size < 200 or overlap < 0 or overlap >= size:
+        die("--window is 200 or more, and --overlap less than it")
+    out, i, n = [], 0, len(text)
+    while i < n:
+        j = min(n, i + size)
+        if j < n:
+            cut = max(text.rfind("\n\n", i + size // 2, j),
+                      text.rfind(". ", i + size // 2, j),
+                      text.rfind("。", i + size // 2, j))
+            if cut > i:
+                j = cut + 1
+        out.append(text[i:j])
+        if j >= n:
+            break
+        i = max(j - overlap, i + 1)
+    return out
+
+
+def _source(st, a):
+    """What to draft from: a file's face, a book, a document, a saved
+    answer, or text given; any of them."""
+    given = [x for x in ("file", "book", "doc", "saved", "text")
+             if getattr(a, x, None)]
+    if len(given) != 1:
+        die("draft from one of --file REF, --book B, --doc PATH, --saved ID, "
+            "--text TEXT")
+    if a.saved:
+        d = Path(st.root) / "saved"
+        hits = [p for p in d.glob("*/answer.md")] if d.is_dir() else []
+        hits = [p for p in hits if p.parent.name.startswith(a.saved)]
+        if len(hits) != 1:
+            die("no single saved answer %s" % a.saved)
+        head = json.loads((hits[0].parent / "head.json").read_text(
+            encoding="utf-8"))
+        return {"title": head.get("topic", a.saved),
+                "where": "saved %s" % head["id"], "text": hits[0].read_text(
+                    encoding="utf-8"), "node": None, "kind": "saved",
+                "private": False, "key": head["id"]}
+    if a.text:
+        return {"title": "text", "where": "text given", "text": a.text,
+                "node": None, "kind": "text", "private": False,
+                "key": "text"}
+    return load_source(st, a.file, getattr(a, "side", None), a.book, a.doc)
+
+
+def draft(st, a):
+    """Drafts of cards from a text, added to the staged list. Returns the
+    new drafts."""
+    src = _source(st, a)
+    if a.ai:
+        items, refused = [], 0
+        for k, w in enumerate(windows(src["text"], a.window, a.overlap), 1):
+            got, bad = laws_by_model(st, dict(src, text=w))
+            refused += bad
+            for it in got:
+                it["where"] = "window %d%s" % (k, ", " + it["where"] if
+                                               it.get("where") else "")
+            items += got
+        how = "model"
+    else:
+        items, _ = extract_laws(src, st.root)
+        refused, how = 0, "rules"
+    drafts = load_drafts(st.root)
+    have = {d["id"] for d in drafts}
+    new = []
+    for it in items:
+        text = _clean(it.get("text"), 600)
+        if not text:
+            continue
+        did = "D" + uuid.uuid5(uuid.NAMESPACE_URL, norm(text)).hex[:4]
+        if did in have:
+            continue
+        have.add(did)
+        loc = locate(st.root, text)
+        eq = it.get("equation")
+        name = it.get("name") or (it.get("defines") or [""])[-1] or \
+            " ".join(text.split()[:6])
+        d = {"id": did, "kind": it.get("kind") or "law",
+             "name": _clean(name, 120), "text": text,
+             "equation": ("%s = %s" % (eq["left"], eq["python"]))
+             if eq else None,
+             "conditions": it.get("conditions") or [],
+             "part": loc["parts"][0]["id"] if loc.get("parts") else None,
+             "source": "%s — %s, %s" % (src["title"], src["where"],
+                                       it.get("where") or ""),
+             "from": {"kind": src.get("kind"), "where": src["where"],
+                      "book": src.get("book")},
+             "by": how, "evidence": "unverified", "at": _now(),
+             "state": "staged"}
+        drafts.append(d)
+        new.append(d)
+    _save_drafts(st.root, drafts)
+    return new, refused
+
+
+def take_draft(root, did, accept=True, part=None, into=None):
+    drafts = load_drafts(root)
+    d = next((x for x in drafts if x["id"] == did), None)
+    if d is None:
+        die("no draft %s (tawjih card drafts)" % did)
+    if d["state"] != "staged":
+        die("%s is already %s" % (did, d["state"]))
+    card = None
+    if accept:
+        source = d["source"]
+        if into:
+            card = load(root, into)
+            if d["kind"] == "definition":
+                die("a definition makes a card of its own; accept it "
+                    "without --into")
+            card = add(root, card, "law", d["text"], source, d["equation"])
+        else:
+            part = part or d["part"]
+            if not part:
+                die("%s sits in no part; give --part (tawjih sci registry)"
+                    % did)
+            ar = is_arabic(d["text"])
+            card = new(root, d["name"], part, None if ar else d["name"],
+                       definition=d["text"] if ar else None,
+                       definition_en=None if ar else d["text"],
+                       source=source)
+            if d["kind"] == "law" and d["equation"]:
+                card = add(root, card, "law", d["text"], source,
+                           d["equation"])
+        d["state"], d["card"] = "accepted", card["id"]
+    else:
+        d["state"] = "rejected"
+    d["decided_by"], d["decided_at"] = who(), _now()
+    _save_drafts(root, drafts)
+    return d, card
+
+
+# ------------------------------------------- training data from the cards
+def _ok(level, least):
+    return LEVELS.index(level) >= LEVELS.index(least)
+
+
+def dataset_rows(st, a):
+    """Question-answer pairs from the cards, only from claims at least as
+    checked as --min-level: definitions, laws with their equations, and
+    their worked cases that pass. Returns (rows, sources, hint)."""
+    least = getattr(a, "min_level", None) or "computed"
+    rows, sources, left = [], {}, 0
+    for c in all_cards(st.root):
+        ar = is_arabic(c["name"]["ar"] or "")
+        name = c["name"]["ar"] or c["name"]["en"]
+        used = False
+        d = c["definition"]
+        if _ok(d["evidence"], least):
+            if d["ar"]:
+                rows.append(("ما هو %s؟" % c["name"]["ar"], d["ar"],
+                             {"card": c["id"], "item": "D",
+                              "evidence": d["evidence"]}))
+            if d["en"] and c["name"]["en"]:
+                rows.append(("What is %s?" % c["name"]["en"], d["en"],
+                             {"card": c["id"], "item": "D",
+                              "evidence": d["evidence"]}))
+            used = True
+        else:
+            left += 1
+        for law in c["laws"]:
+            if not _ok(law["evidence"], least):
+                left += 1
+                continue
+            used = True
+            eq = law.get("equation")
+            rows.append((("اذكر %s %s." if ar else "State %s's %s.") % (
+                name, "القانون %s" % law["id"] if ar else "law " + law["id"]),
+                law["text"] + ("\n%s" % eq["text"] if eq and eq["text"] !=
+                               law["text"] else ""),
+                {"card": c["id"], "item": law["id"],
+                 "evidence": law["evidence"]}))
+            for case in c["cases"]:
+                r = case.get("result")
+                if case["law"] != law["id"] or not r or not r["passed"]:
+                    continue
+                vals = "، ".join("%s=%g" % kv for kv in
+                                 case["inputs"].items())
+                ok, what = work(c, case, ar)
+                if not ok:
+                    continue
+                if case["expect"] == "violates":
+                    q = ("بحسب %s: هل تقع الحالة %s ضمن الحدود؟" if ar else
+                         "By %s: is the case %s within the limits?") % (
+                        law["text"], vals)
+                    a_ = ("لا. " if ar else "No. ") + what
+                else:
+                    q = ("بحسب %s: احسب %s إذا كانت %s." if ar else
+                         "By %s: work out %s when %s.") % (
+                        law["text"], eq["left"], vals)
+                    a_ = what.split("،")[0].split(",")[0]
+                rows.append((q, a_, {"card": c["id"], "item": case["id"],
+                                     "evidence": law["evidence"]}))
+        for f in ("assumptions", "limitations"):
+            for x in c[f]:
+                if _ok(x["evidence"], least):
+                    used = True
+                    rows.append((("ما %s من %s؟" % (
+                        "افتراض" if f == "assumptions" else "حد", name)
+                        if ar else "Name an %s of %s." % (
+                            f[:-1], name)), x["text"],
+                        {"card": c["id"], "item": x["id"],
+                         "evidence": x["evidence"]}))
+                else:
+                    left += 1
+        if used:
+            sources["card " + c["id"]] = "v%d" % c["version"]
+    if left:
+        print("%d claim(s) left out: below %s (unverified, estimates, "
+              "hypotheses are never taught)" % (left, least))
+    return rows, sources, ("no card claim is %s or above; check cases "
+                           "(card check) or give levels with sources (card "
+                           "evidence)" % least)
+
+
+DATASET_SOURCES["cards"] = dataset_rows
+
+
 # ------------------------------------------------------------- reading
 def cards_for(root, text):
     """The cards a message names (every telling word of a card's name is
@@ -669,8 +929,37 @@ def cmd_card(a):
         if not cs:
             print("لا بطاقات بعد / no cards yet (tawjih card new)")
         return 0
-    if act not in ("show", "gaps", "order"):
+    if act == "drafts":
+        ds = [d for d in load_drafts(root) if a.all or d["state"] ==
+              "staged"]
+        for d in ds:
+            print("%s  %-10s %-6s %-8s %s%s\n        %s" % (
+                d["id"], d["kind"], d["part"] or "-", d["state"], d["name"],
+                "  [%s]" % d["equation"] if d["equation"] else "",
+                d["source"]))
+        if not ds:
+            print("no drafts staged (card draft)")
+        return 0
+    if act not in ("show", "gaps", "order", "draft"):
         _person()
+    if act == "draft":
+        st = Store(a.project)
+        made, refused = draft(st, a)
+        for d in made:
+            print("%s  %-10s %-6s %s" % (d["id"], d["kind"], d["part"] or "-",
+                                         d["text"][:90]))
+        print("%d draft(s) staged (unverified); accept or reject them: card "
+              "drafts, card accept ID, card reject ID%s" % (
+                  len(made), "; %d refused by the check" % refused
+                  if refused else ""))
+        return 0
+    if act in ("accept", "reject"):
+        if not w:
+            die("card %s DRAFT" % act)
+        d, c = take_draft(root, w[0], act == "accept", a.part, a.into)
+        print("%s %s%s" % (d["id"], d["state"], " -> card %s (unverified)" %
+                           c["id"] if c else ""))
+        return 0
     if act == "new":
         if not w:
             die("card new NAME --part ID --def TEXT")
@@ -739,8 +1028,8 @@ def cmd_card(a):
                              ar else (card["name"]["en"] or
                                       card["name"]["ar"])))
         return 0
-    die("card: new, add, case, check, evidence, gaps, order, from, show, "
-        "list")
+    die("card: new, add, case, check, evidence, gaps, order, from, draft, "
+        "drafts, accept, reject, show, list")
 
 
 def add_card_parser(sub):
@@ -751,7 +1040,8 @@ def add_card_parser(sub):
                        "with its evidence level, raised only by rules")
     s.add_argument("action", nargs="?", default="list",
                    choices=["new", "add", "case", "check", "evidence",
-                            "gaps", "order", "from", "show", "list"])
+                            "gaps", "order", "from", "show", "list", "draft",
+                            "drafts", "accept", "reject"])
     s.add_argument("words", nargs="*", metavar="ID|TEXT")
     s.add_argument("--part", help="new: the registry part (such as 06.01); "
                    "list: only these")
@@ -766,6 +1056,21 @@ def add_card_parser(sub):
     s.add_argument("--expect", help="case: the number, or violates")
     s.add_argument("--tol", type=float, help="case: the tolerance")
     s.add_argument("--note", help="case: a note")
+    s.add_argument("--file", help="draft: a file's face (1.2)")
+    s.add_argument("--side", help="draft --file: human or science")
+    s.add_argument("--book", help="draft: a deposited book")
+    s.add_argument("--doc", help="draft: a document on this computer")
+    s.add_argument("--saved", help="draft: a saved answer")
+    s.add_argument("--text", help="draft: text given here")
+    s.add_argument("--ai", action="store_true",
+                   help="draft: a model reads it, window by window")
+    s.add_argument("--window", type=int, default=2400,
+                   help="draft --ai: characters a window (2400)")
+    s.add_argument("--overlap", type=int, default=300,
+                   help="draft --ai: characters shared by two windows (300)")
+    s.add_argument("--into", help="accept: a law into this card")
+    s.add_argument("--all", action="store_true",
+                   help="drafts: accepted and rejected too")
     s.add_argument("--format", choices=["text", "md"])
     s.add_argument("--lang", choices=["ar", "en"])
     s.add_argument("--json", action="store_true")
