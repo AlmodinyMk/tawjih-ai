@@ -1,0 +1,255 @@
+{
+ "about": "50 questions with reference answers (Arabic and English, across the registry's fields) to test Tawjih AI with a measured judge: tawjih judge run bench/judge_questions_50.json --tawjih --judge MODEL. Then label them yourself (tawjih judge label) to measure the judge; 30 labels or more are needed before the report can call it measured. Reference answers written with an AI assistant: check any you doubt.",
+ "items": [
+  {
+   "id": "q01",
+   "question": "ما قانون أوم؟",
+   "reference": "الجهد يساوي التيار مضروباً في المقاومة: V = I × R."
+  },
+  {
+   "id": "q02",
+   "question": "ما وحدة قياس المقاومة الكهربائية؟",
+   "reference": "الأوم (Ω)."
+  },
+  {
+   "id": "q03",
+   "question": "ما القدرة الكهربائية لجهاز يعمل على 220 فولت ويسحب 2 أمبير؟",
+   "reference": "440 واط (P = V × I)."
+  },
+  {
+   "id": "q04",
+   "question": "ما الفرق بين التيار المتردد والتيار المستمر؟",
+   "reference": "التيار المستمر يسري في اتجاه واحد ثابت، والمتردد يعكس اتجاهه دورياً (50 أو 60 هرتز في الشبكات)."
+  },
+  {
+   "id": "q05",
+   "question": "ما قانون نيوتن الثاني؟",
+   "reference": "القوة المحصلة تساوي الكتلة مضروبة في التسارع: F = m × a."
+  },
+  {
+   "id": "q06",
+   "question": "ما وظيفة المحول الكهربائي؟",
+   "reference": "رفع الجهد المتردد أو خفضه بالحث الكهرومغناطيسي بين ملفين، ولا يعمل على التيار المستمر."
+  },
+  {
+   "id": "q07",
+   "question": "What does the first law of thermodynamics state?",
+   "reference": "Energy is conserved: the change in a system's internal energy equals the heat added to it minus the work it does (ΔU = Q − W)."
+  },
+  {
+   "id": "q08",
+   "question": "What is the time complexity of binary search on a sorted array?",
+   "reference": "O(log n)."
+  },
+  {
+   "id": "q09",
+   "question": "What is the difference between a list and a tuple in Python?",
+   "reference": "A list is mutable; a tuple is immutable (and can be hashed if its items can)."
+  },
+  {
+   "id": "q10",
+   "question": "What does a capacitor store?",
+   "reference": "Energy in an electric field, as separated charge; Q = C × V."
+  },
+  {
+   "id": "q11",
+   "question": "ما سرعة الضوء في الفراغ؟",
+   "reference": "نحو 3 × 10^8 متر في الثانية (299,792,458 م/ث بالضبط)."
+  },
+  {
+   "id": "q12",
+   "question": "ما قانون كولوم؟",
+   "reference": "القوة بين شحنتين تتناسب طردياً مع حاصل ضربهما وعكسياً مع مربع المسافة بينهما: F = k q1 q2 / r²."
+  },
+  {
+   "id": "q13",
+   "question": "ما وحدة قياس القدرة في النظام الدولي؟",
+   "reference": "الواط (W)، ويساوي جولاً في الثانية."
+  },
+  {
+   "id": "q14",
+   "question": "ما قانون الطاقة الحركية؟",
+   "reference": "الطاقة الحركية تساوي نصف الكتلة في مربع السرعة: KE = ½ m v²."
+  },
+  {
+   "id": "q15",
+   "question": "ما معادلة الغاز المثالي؟",
+   "reference": "PV = nRT: الضغط في الحجم يساوي عدد المولات في ثابت الغازات في درجة الحرارة المطلقة."
+  },
+  {
+   "id": "q16",
+   "question": "ما العدد الذري للكربون؟",
+   "reference": "6."
+  },
+  {
+   "id": "q17",
+   "question": "ما الرقم الهيدروجيني (pH) للماء النقي عند 25 درجة مئوية؟",
+   "reference": "7 (متعادل)."
+  },
+  {
+   "id": "q18",
+   "question": "ما مشتقة الدالة sin x؟",
+   "reference": "cos x."
+  },
+  {
+   "id": "q19",
+   "question": "ما قانون مساحة الدائرة؟",
+   "reference": "المساحة تساوي π في مربع نصف القطر: A = π r²."
+  },
+  {
+   "id": "q20",
+   "question": "ما نظرية فيثاغورس؟",
+   "reference": "في المثلث القائم، مربع الوتر يساوي مجموع مربعي الضلعين الآخرين: a² + b² = c²."
+  },
+  {
+   "id": "q21",
+   "question": "ما تكامل الدالة 1/x؟",
+   "reference": "ln|x| + C."
+  },
+  {
+   "id": "q22",
+   "question": "كيف تُحسب المقاومة الكلية لمقاومات موصولة على التوالي؟",
+   "reference": "بجمعها: R = R1 + R2 + R3 + ..."
+  },
+  {
+   "id": "q23",
+   "question": "كيف تُحسب المقاومة الكلية لمقاومات موصولة على التوازي؟",
+   "reference": "مقلوب المقاومة الكلية يساوي مجموع المقلوبات: 1/R = 1/R1 + 1/R2 + ..."
+  },
+  {
+   "id": "q24",
+   "question": "ما تردد شبكة الكهرباء في المملكة العربية السعودية؟",
+   "reference": "60 هرتز."
+  },
+  {
+   "id": "q25",
+   "question": "ما وظيفة الثنائي (الدايود) في الدائرة الكهربائية؟",
+   "reference": "يسمح بمرور التيار في اتجاه واحد ويمنعه في الاتجاه المعاكس."
+  },
+  {
+   "id": "q26",
+   "question": "ما معاوقة المكثف (المفاعلة السعوية) في التيار المتردد؟",
+   "reference": "Xc = 1 / (2π f C)، فهي تقل كلما زاد التردد أو السعة."
+  },
+  {
+   "id": "q27",
+   "question": "ما قانون هوك؟",
+   "reference": "قوة النابض تتناسب مع مقدار استطالته وتعاكسها في الاتجاه: F = −k x، ضمن حد المرونة."
+  },
+  {
+   "id": "q28",
+   "question": "ما تعريف الإجهاد في مقاومة المواد؟",
+   "reference": "القوة مقسومة على مساحة المقطع: σ = F / A، ووحدته الباسكال."
+  },
+  {
+   "id": "q29",
+   "question": "ما تمثيل العدد العشري 10 في النظام الثنائي؟",
+   "reference": "1010."
+  },
+  {
+   "id": "q30",
+   "question": "ما الفرق بين بروتوكولي TCP وUDP؟",
+   "reference": "TCP يُنشئ اتصالاً ويضمن وصول البيانات وترتيبها؛ UDP بلا اتصال ولا يضمن الوصول ولا الترتيب، لكنه أسرع."
+  },
+  {
+   "id": "q31",
+   "question": "What is the average time complexity of quicksort?",
+   "reference": "O(n log n) on average; O(n²) in the worst case."
+  },
+  {
+   "id": "q32",
+   "question": "What does HTTP status code 404 mean?",
+   "reference": "Not Found: the server cannot find the requested resource."
+  },
+  {
+   "id": "q33",
+   "question": "What is the standard deviation?",
+   "reference": "The square root of the variance; a measure of how spread out values are around the mean."
+  },
+  {
+   "id": "q34",
+   "question": "What is the mean of 2, 4, 6 and 8?",
+   "reference": "5."
+  },
+  {
+   "id": "q35",
+   "question": "What is a prime number?",
+   "reference": "A natural number greater than 1 whose only divisors are 1 and itself."
+  },
+  {
+   "id": "q36",
+   "question": "What is Avogadro's number?",
+   "reference": "About 6.022 × 10^23 particles per mole."
+  },
+  {
+   "id": "q37",
+   "question": "What is the acceleration due to gravity at Earth's surface?",
+   "reference": "About 9.81 m/s²."
+  },
+  {
+   "id": "q38",
+   "question": "Which organelle produces most of a cell's ATP?",
+   "reference": "The mitochondrion (mitochondria)."
+  },
+  {
+   "id": "q39",
+   "question": "Which gas do plants take in for photosynthesis?",
+   "reference": "Carbon dioxide (CO₂); they release oxygen."
+  },
+  {
+   "id": "q40",
+   "question": "What does Kirchhoff's current law state?",
+   "reference": "The sum of currents entering a node equals the sum leaving it (their algebraic sum is zero)."
+  },
+  {
+   "id": "q41",
+   "question": "What does a transistor do?",
+   "reference": "It amplifies or switches electrical signals, a small current or voltage controlling a larger one."
+  },
+  {
+   "id": "q42",
+   "question": "What is the boiling point of water at sea level?",
+   "reference": "100 °C (212 °F) at 1 atmosphere."
+  },
+  {
+   "id": "q43",
+   "question": "What does the second law of thermodynamics state?",
+   "reference": "The total entropy of an isolated system never decreases over time."
+  },
+  {
+   "id": "q44",
+   "question": "What is the difference between mass and weight?",
+   "reference": "Mass is the amount of matter (kg) and does not change with place; weight is the force of gravity on it (N), W = m g."
+  },
+  {
+   "id": "q45",
+   "question": "What is a primary key in a relational database?",
+   "reference": "A column or set of columns whose values uniquely identify each row; it cannot be null."
+  },
+  {
+   "id": "q46",
+   "question": "Which planet is closest to the Sun?",
+   "reference": "Mercury."
+  },
+  {
+   "id": "q47",
+   "question": "What is the derivative of e^x?",
+   "reference": "e^x."
+  },
+  {
+   "id": "q48",
+   "question": "ما وحدة قياس الضغط في النظام الدولي؟",
+   "reference": "الباسكال (Pa)، ويساوي نيوتن لكل متر مربع."
+  },
+  {
+   "id": "q49",
+   "question": "ما الفرق بين السرعة القياسية والسرعة المتجهة؟",
+   "reference": "القياسية مقدار فقط، والمتجهة مقدار واتجاه."
+  },
+  {
+   "id": "q50",
+   "question": "ما قانون كيرشوف للجهد؟",
+   "reference": "مجموع فروق الجهد حول أي حلقة مغلقة في الدائرة يساوي صفراً."
+  }
+ ]
+}
