@@ -708,6 +708,11 @@ def _eval_report(a, args):
 
 
 # ------------------------------------------------------------------ dataset
+# more sources set by later modules: name -> fn(st, a) giving (rows,
+# sources, hint); cards sets "cards" (only checked knowledge)
+DATASET_SOURCES = {}
+
+
 def cmd_dataset(a):
     """Write question-answer pairs as JSONL for fine-tuning tools (Unsloth,
     axolotl and the like): from passed evaluations (default), from finished
@@ -715,6 +720,7 @@ def cmd_dataset(a):
     before training: Tawjih does not judge their quality."""
     st = Store(a.project)
     rows, sources, prefs = [], {}, []
+    _hint = ""
     if a.source == "examples":
         ids = st.subtree_ids(st.resolve(a.branch)) if a.branch else \
             st.subtree_ids("")
@@ -742,6 +748,8 @@ def cmd_dataset(a):
                     if ex["a"]:
                         prefs.append({"prompt": prompt, "chosen": ex["a"],
                                       "rejected": bad})
+    elif a.source in DATASET_SOURCES:
+        rows, sources, _hint = DATASET_SOURCES[a.source](st, a)
     elif a.source == "eval":
         for f in sorted(st.rdir.glob("eval-*.json")) if st.rdir.is_dir() else []:
             data = json.loads(f.read_text(encoding="utf-8-sig"))
@@ -812,7 +820,7 @@ def cmd_dataset(a):
         hint = {"examples": "no file of that split has examples",
                 "eval": "run eval first", "runs": "runs made before 0.7 do "
                 "not keep their input", "steps": "answers cached before 0.7 "
-                "do not keep their prompt"}[a.source]
+                "do not keep their prompt"}.get(a.source) or _hint
         print("note: nothing found (%s)" % hint)
 
 
