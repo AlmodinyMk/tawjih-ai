@@ -375,6 +375,11 @@ def _corrected(root, text):
 
 
 # ----------------------------------------------------------- the envelope
+# later modules add a second opinion here (weights): f(root, text, reg) ->
+# a guess or None; it is shown beside the rules' place, never in its stead
+SUGGEST = []
+
+
 def locate(root, text, reg=None):
     """Where a request sits: its stages, parts and links, as a dict (the
     envelope, غلاف الطلب). The same text, registry and corrections give the
@@ -399,7 +404,7 @@ def locate(root, text, reg=None):
         f["ar"] = name_of(f["id"], reg, True)
         f["en"] = name_of(f["id"], reg, False)
     primary = stages[0] if stages else None
-    return {"id": "r-" + secrets.token_hex(3),
+    out = {"id": "r-" + secrets.token_hex(3),
             "stage": stages, "primary": primary,
             "stage_by": stage_by if stages else None,
             "next": [2, 3] if primary == 1 else [],
@@ -407,6 +412,11 @@ def locate(root, text, reg=None):
             "links": links_of([f["id"] for f in found], reg),
             "registry": reg.get("version"),
             "confirmed": bool(fixed)}
+    for fn in SUGGEST:
+        g = fn(root, text, reg)
+        if g:
+            out["model"] = g
+    return out
 
 
 def stage_style(loc, text=""):
@@ -853,6 +863,12 @@ def cmd_sci(a):
         else:
             ar = is_arabic(text)
             print(line(loc, st, "stage" if st else None, ar, root))
+            g = loc.get("model")
+            if g:
+                print("  %s: %s · %s" % (
+                    "اقتراح الأوزان" if ar else "the weights suggest",
+                    g["stage"] or "-",
+                    ", ".join(p["id"] for p in g["parts"]) or "-"))
             for ln in loc["links"]:
                 print("  %s %s %s" % (ln["from"], ln["type"], ln["to"]))
         return 0

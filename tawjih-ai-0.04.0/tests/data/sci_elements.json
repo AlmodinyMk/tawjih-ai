@@ -1,0 +1,165 @@
+{
+ "about": "Elements labeled by hand (kind: concept, fundamental, requirement, clause, rule; need: mandatory, optional, alternative) to start the weights for the envelope's content. A seed written with Claude: review and correct the labels.",
+ "elements": [
+  {
+   "text": "يجب أن يعمل النظام على جهد 220 فولت",
+   "kind": "requirement",
+   "need": "mandatory"
+  },
+  {
+   "text": "ينبغي أن يدعم التطبيق اللغة العربية",
+   "kind": "requirement",
+   "need": "mandatory"
+  },
+  {
+   "text": "يفضل أن تكون الواجهة قابلة للتخصيص",
+   "kind": "requirement",
+   "need": "optional"
+  },
+  {
+   "text": "يمكن إضافة تقارير شهرية لاحقاً",
+   "kind": "requirement",
+   "need": "optional"
+  },
+  {
+   "text": "استخدام بطارية ليثيوم بدلاً من الرصاص الحمضي",
+   "kind": "requirement",
+   "need": "alternative"
+  },
+  {
+   "text": "مفهوم الجهد الكهربائي",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "تعريف المقاومة الكهربائية",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "ما هي الطاقة الحركية",
+   "kind": "concept",
+   "need": "optional"
+  },
+  {
+   "text": "مبدأ حفظ الطاقة",
+   "kind": "fundamental",
+   "need": "mandatory"
+  },
+  {
+   "text": "قوانين نيوتن للحركة أساس التحليل",
+   "kind": "fundamental",
+   "need": "mandatory"
+  },
+  {
+   "text": "أساسيات الديناميكا الحرارية",
+   "kind": "fundamental",
+   "need": "optional"
+  },
+  {
+   "text": "نظرية الاحتمالات كأساس للنموذج",
+   "kind": "fundamental",
+   "need": "mandatory"
+  },
+  {
+   "text": "البند الأول: تسليم التصميم خلال شهر",
+   "kind": "clause",
+   "need": "mandatory"
+  },
+  {
+   "text": "بند الصيانة الدورية كل ستة أشهر",
+   "kind": "clause",
+   "need": "mandatory"
+  },
+  {
+   "text": "بند اختياري: تدريب فريق التشغيل",
+   "kind": "clause",
+   "need": "optional"
+  },
+  {
+   "text": "مرحلة الاختبار قبل التسليم",
+   "kind": "clause",
+   "need": "mandatory"
+  },
+  {
+   "text": "قاعدة: لا يتجاوز التيار 10 أمبير",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "قاعدة السلامة: فصل الكهرباء قبل الصيانة",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "V = I R",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "القدرة تساوي الجهد ضرب التيار",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "The system must run on 220 V",
+   "kind": "requirement",
+   "need": "mandatory"
+  },
+  {
+   "text": "The app should support offline mode",
+   "kind": "requirement",
+   "need": "optional"
+  },
+  {
+   "text": "Use PostgreSQL instead of MySQL",
+   "kind": "requirement",
+   "need": "alternative"
+  },
+  {
+   "text": "The concept of electric charge",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "Definition of entropy",
+   "kind": "concept",
+   "need": "mandatory"
+  },
+  {
+   "text": "Conservation of energy as a foundation",
+   "kind": "fundamental",
+   "need": "mandatory"
+  },
+  {
+   "text": "Basics of control theory",
+   "kind": "fundamental",
+   "need": "optional"
+  },
+  {
+   "text": "Clause 3: deliver the prototype in eight weeks",
+   "kind": "clause",
+   "need": "mandatory"
+  },
+  {
+   "text": "Optional clause: on-site training",
+   "kind": "clause",
+   "need": "optional"
+  },
+  {
+   "text": "Rule: the current never exceeds 10 A",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "Power equals voltage times current",
+   "kind": "rule",
+   "need": "mandatory"
+  },
+  {
+   "text": "Rule: back up the database every night",
+   "kind": "rule",
+   "need": "mandatory"
+  }
+ ]
+}
