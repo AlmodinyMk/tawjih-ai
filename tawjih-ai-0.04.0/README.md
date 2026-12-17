@@ -1268,7 +1268,9 @@ label for the weights, evidence on a card, or a dataset row).
 | Your own verdicts on a sample | `judge label NAME q01=pass q02=fail` |
 | The report: text, Arabic, Markdown, one page | `judge show NAME [--arabic] [--html report.html]` |
 
-The report gives the judge's agreement with your labels (with a 95%
+While it runs, a line per question shows its number, the time, and how
+long the answer and the grading took; the run is kept after each one. The
+report gives the judge's agreement with your labels (with a 95%
 interval and Cohen's kappa), how often it changed its mind when two answers
 were swapped, whether it passes failed long answers more than short ones,
 and its agreement on its own model's answers apart. It says the judge may be
@@ -2706,7 +2708,7 @@ the token saved on the far side) went through the real `huggingface_hub`
 2.4 to a stand-in Hub server; the `--serverless` flags were checked against
 vLLM 0.32's source.
 
-Since Tawjih AI 0.04.0, the tests (771, in `tests/`) also cover the
+Since Tawjih AI 0.04.0, the tests (773, in `tests/`) also cover the
 assistant and its limits (as refusals), the study skills, the answer styles,
 saved answers, the research list and web search across engines (against a
 stand-in server for each engine), standing rules, the privacy of the index,

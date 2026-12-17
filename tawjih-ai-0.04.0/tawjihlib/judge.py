@@ -163,26 +163,45 @@ def judge_item(it, ask):
             "why": why1, "why_swapped": why2}
 
 
-def tawjih_answers(items, answer, by):
-    """The assistant's answer to each asked item: answer(question)."""
-    for it in items:
-        if it["mode"] == "graded" and it.get("answer") is None:
+def _clock():
+    return time.strftime("%H:%M:%S")
+
+
+def run(items, ask, judge_model="", answer=None, by="", progress=None,
+        after=None, now=time.monotonic):
+    """Each item in turn: answered first when it has no answer and answer
+    is given (Tawjih's assistant), then judged. progress(line) is told of
+    each step; after(rows) is called when each item is done (to keep the
+    run so far). Every row keeps when it started and how long each part
+    took."""
+    out = []
+    n = len(items)
+    t_all = now()
+    for k, it in enumerate(items, 1):
+        started = _clock()
+        t0 = now()
+        took_answer = None
+        if (answer is not None and it["mode"] == "graded"
+                and it.get("answer") is None):
+            if progress:
+                progress("[%s] %d/%d %s · %s" % (
+                    started, k, n, it["id"], "answering ..."))
             try:
                 it["answer"] = answer(it["question"]) or ""
             except SystemExit:
                 it["answer"] = ""
             it["answer_by"] = by
-    return items
-
-
-def run(items, ask, judge_model=""):
-    out = []
-    for it in items:
+            took_answer = round(now() - t0, 1)
+        t1 = now()
         r = judge_item(it, ask)
+        took_judge = round(now() - t1, 1)
         bys = [b for b in (it.get("answer_by"), it.get("a_by"),
                            it.get("b_by")) if b]
         own = bool(judge_model) and any(
             b == judge_model or b.endswith("/" + judge_model) for b in bys)
+        r.update({"started": started, "answer_seconds": took_answer,
+                  "judge_seconds": took_judge,
+                  "seconds": round(now() - t0, 1)})
         r.update({"id": it["id"], "mode": it["mode"], "human": it["human"],
                   "question": it["question"][:2000],
                   "answer": (it.get("answer") or "")[:4000]
@@ -192,7 +211,26 @@ def run(items, ask, judge_model=""):
                   "lengths": ([len(it["answer"])] if it["mode"] == "graded"
                               else [len(it["a"]), len(it["b"])])})
         out.append(r)
+        if progress:
+            progress("[%s] %d/%d %s · %s%s %s (%s s) · %s %s s" % (
+                _clock(), k, n, it["id"],
+                "answered in %s s · " % took_answer
+                if took_answer is not None else "",
+                "judge", r["verdict"] or "-", took_judge,
+                "item", r["seconds"]))
+        if after:
+            after(out)
+    if progress and n:
+        total = now() - t_all
+        progress("done: %d items in %s (%.1f s each on average)" % (
+            n, _dur(total), total / n))
     return out
+
+
+def _dur(seconds):
+    m, s = divmod(int(round(seconds)), 60)
+    h, m = divmod(m, 60)
+    return "%d:%02d:%02d" % (h, m, s) if h else "%d:%02d" % (m, s)
 
 
 # -------------------------------------------------------------- measures
@@ -237,6 +275,20 @@ def measure(rows):
     """What the person needs to know before leaning on the judge."""
     m = {"items": len(rows),
          "no_verdict": sum(r["verdict"] is None for r in rows)}
+    timed = [r for r in rows if r.get("seconds") is not None]
+    if timed:
+        ans = [r["answer_seconds"] for r in timed
+               if r.get("answer_seconds") is not None]
+        jud = [r["judge_seconds"] for r in timed
+               if r.get("judge_seconds") is not None]
+        slow = max(timed, key=lambda r: r["seconds"])
+        m["time"] = {"total": round(sum(r["seconds"] for r in timed), 1),
+                     "answer_avg": round(sum(ans) / len(ans), 1)
+                     if ans else None,
+                     "judge_avg": round(sum(jud) / len(jud), 1)
+                     if jud else None,
+                     "slowest": slow["id"],
+                     "slowest_seconds": slow["seconds"]}
     for mode in ("graded", "compared"):
         rs = [r for r in rows if r["mode"] == mode]
         if not rs:
@@ -294,6 +346,14 @@ def measure(rows):
 
 
 # ------------------------------------------------------------- showing
+def _preview(r, n=100):
+    """The answer itself, without the placement line Tawjih puts first."""
+    text = r.get("answer") or r.get("question") or ""
+    head, _, rest = text.partition("\n\n")
+    if rest and head.startswith(("المحل:", "Where:")):
+        text = rest
+    return " ".join(text.split())[:n]
+
 def _disagreed(rows):
     """Labeled items where the judge gave another verdict (not those it
     could not decide: those count under position)."""
@@ -324,6 +384,16 @@ def report_lines(run_, arabic=False):
     L.append(("%d عنصراً، بلا حكم: %d · كل حكم غير موثق" if arabic else
               "%d items, no verdict: %d · every verdict unverified") % (
                   m["items"], m["no_verdict"]))
+    t = m.get("time")
+    if t:
+        L.append(("الوقت: %s · متوسط الإجابة %s ث · متوسط الحكم %s ث · "
+                  "الأبطأ %s (%s ث)" if arabic else
+                  "time: %s · answer %s s on average · judge %s s on "
+                  "average · slowest %s (%s s)") % (
+                      _dur(t["total"]), t["answer_avg"] if t["answer_avg"]
+                      is not None else "-", t["judge_avg"] if t["judge_avg"]
+                      is not None else "-", t["slowest"],
+                      t["slowest_seconds"]))
     for mode in ("graded", "compared"):
         a = m.get(mode)
         if not a:
@@ -399,8 +469,7 @@ def report_lines(run_, arabic=False):
         for r in todo[:20]:
             L.append("- %s: %s %s · %s" % (
                 r["id"], "الحكم" if arabic else "judge", r["verdict"] or "-",
-                (r.get("answer") or r.get("question") or "")
-                .replace("\n", " ")[:100]))
+                _preview(r)))
     dis = _disagreed(run_["rows"])
     if dis:
         L.append("")
@@ -431,11 +500,17 @@ def to_html(run_, arabic=False):
             "</details>" % (e((r.get("question") or "")[:120]),
                             e(r.get("answer") or "")) \
             if r.get("question") else ""
+        secs = lambda v: "-" if v is None else "%s" % v
         rows.append("<tr class='%s'><td>%s</td><td>%s</td><td>%s</td>"
-                    "<td>%s</td><td>%s</td><td dir='auto'>%s%s</td></tr>" % (
+                    "<td>%s</td><td>%s</td><td><bdi>%s</bdi></td>"
+                    "<td><bdi>%s</bdi></td><td><bdi>%s</bdi></td>"
+                    "<td dir='auto'>%s%s</td></tr>" % (
                         cls, e(r["id"]), e(r["mode"]), e(r["human"] or "-"),
                         e(r["verdict"] or "-"),
-                        "●" if r["own_model"] else "", qa, e(r["why"])))
+                        "●" if r["own_model"] else "",
+                        e(r.get("started") or "-"),
+                        secs(r.get("answer_seconds")),
+                        secs(r.get("judge_seconds")), qa, e(r["why"])))
     cards = []
     for mode in ("graded", "compared"):
         a = m.get(mode)
@@ -486,7 +561,7 @@ def to_html(run_, arabic=False):
                  "To label: tawjih judge label %s ID=…") % run_["name"], todo,
                 lambda r: "%s %s · %s" % (
                     "الحَكَم" if arabic else "judge", r["verdict"] or "-",
-                    (r.get("answer") or r.get("question") or "")[:160]))
+                    _preview(r, 160)))
     lines += lst("خالفك فيها" if arabic else "Where it disagreed with you",
                  _disagreed(run_["rows"]),
                  lambda r: "%s %s · %s %s · %s" % (
@@ -518,7 +593,8 @@ li{margin:.2rem 0}h2{font-size:1.05rem}
 %(cards)s
 %(lines)s
 <table><tr><th>id</th><th>%(mode)s</th><th>%(you)s</th><th>%(judge)s</th>
-<th>%(own)s</th><th>%(why)s</th></tr>
+<th>%(own)s</th><th>%(at_)s</th><th>%(ans_s)s</th><th>%(jud_s)s</th>
+<th>%(why)s</th></tr>
 %(rows)s
 </table>
 <p class="note">Tawjih · tawjih judge · %(at)s</p>
@@ -526,15 +602,19 @@ li{margin:.2rem 0}h2{font-size:1.05rem}
 """ % {"lang": "ar" if arabic else "en", "dir": "rtl" if arabic else "ltr",
        "title": e(("تقييم الحَكَم: %s" if arabic else "Judge: %s") %
                   run_["name"]),
-       "note": e("كل حكم غير موثق. الحَكَم: %s" % run_["judge"] if arabic
-                 else "Every verdict is unverified. Judge: %s" %
-                 run_["judge"]),
+       "note": e(("كل حكم غير موثق. الحَكَم: %s" % run_["judge"] if arabic
+                  else "Every verdict is unverified. Judge: %s" %
+                  run_["judge"]) + (" · " + report_lines(run_, arabic)[2]
+                                    if m.get("time") else "")),
        "cards": "\n".join(cards), "lines": lines, "rows": "\n".join(rows),
        "mode": "النوع" if arabic else "kind",
        "you": "أنت" if arabic else "you",
        "judge": "الحَكَم" if arabic else "judge",
        "own": "نموذجه" if arabic else "own model",
-       "why": "السبب" if arabic else "why", "at": e(run_["at"])}
+       "why": "السبب" if arabic else "why", "at": e(run_["at"]),
+       "at_": "البدء" if arabic else "started",
+       "ans_s": "الإجابة (ث)" if arabic else "answer (s)",
+       "jud_s": "الحكم (ث)" if arabic else "judge (s)"}
 
 
 # ------------------------------------------------------------------ CLI
@@ -589,6 +669,7 @@ def cmd_judge(a, rerun=None):
         if not a.judge:
             die("judge run: --judge MODEL (the model that grades)")
         items = read_items(a.args[0], asked=a.tawjih)
+        answer_fn, by = None, ""
         if any(it["mode"] == "graded" and it.get("answer") is None
                for it in items):
             runner = captured(rerun)
@@ -598,23 +679,33 @@ def cmd_judge(a, rerun=None):
                 bot = Assistant(root, runner, backend=a.backend or None,
                                 model=a.model or "")
                 return bot.ask(q)
-            tawjih_answers(items, answer, by)
+            answer_fn = answer
             if a.judge in (a.model or "",):
                 print("! the judge is the model that answered: its own "
-                      "answers are marked, and measured apart")
+                      "answers are marked, and measured apart", flush=True)
         backend = a.judge_backend or getattr(a, "backend", None)
 
         def ask(prompt):
             reply, _ = call_model(root, backend, prompt, a.judge)
             return reply
-        rows = run(items, ask, a.judge)
         name = _name_ok(a.name or time.strftime("run-%Y%m%d-%H%M%S"))
         r = {"name": name, "judge": a.judge, "backend": backend or "",
              "file": Path(a.args[0]).name, "by": who(),
              "at": time.strftime("%Y-%m-%d %H:%M:%S"),
-             "tawjih": bool(a.tawjih),
-             "rows": rows, "measures": measure(rows)}
+             "tawjih": bool(a.tawjih), "items": len(items),
+             "rows": [], "measures": measure([])}
+
+        def keep(rows):                 # the run so far, after each item
+            r["rows"] = rows
+            r["measures"] = measure(rows)
+            save_run(root, r)
+        print("%s · %d %s · %s %s" % (
+            r["at"], len(items), "items", "judge", a.judge), flush=True)
+        run(items, ask, a.judge, answer=answer_fn, by=by,
+            progress=lambda line: print(line, flush=True), after=keep)
+        r["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
         save_run(root, r)
+        print()
         print("\n".join(report_lines(r, ar)))
         return 0
     if a.action == "label":

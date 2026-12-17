@@ -153,6 +153,9 @@ class TestTawjihItself(Judge):
         self.assertEqual(row["answer_by"], "tawjih:fake/small")
         self.assertIn("الجهد = التيار", row["answer"])
         self.assertIn("to label (1)", out)
+        todo = out.split("to label (1)")[1]
+        self.assertIn("الجهد = التيار", todo)
+        self.assertNotIn("المحل:", todo)        # the answer, not the place
 
     def test_a_judge_grading_its_own_model_is_marked(self):
         rows = [{"id": "q1", "question": "ما قانون أوم؟"}]
@@ -182,6 +185,47 @@ class TestTawjihItself(Judge):
         with mock.patch.dict(os.environ, {"TAWJIH_ASSISTANT": "1"}):
             self.assertNotEqual(self.cli("judge", "label", "t",
                                          "a=fail")[0], 0)
+
+
+class TestProgress(Judge):
+    def test_each_item_its_number_time_and_durations(self):
+        items = J.read_items(self.items([
+            {"id": "q1", "question": "a?"}, {"id": "q2", "question": "b?"}]),
+            asked=True)
+        clock = iter([0, 0, 30, 30, 32, 32, 32, 92, 92, 95, 95, 95])
+        lines, kept = [], []
+        rows = J.run(items, lambda p: "PASS\n.", "j",
+                     answer=lambda q: "x", by="tawjih:local/m",
+                     progress=lines.append, after=lambda r: kept.append(
+                         len(r)), now=lambda: next(clock))
+        self.assertEqual(kept, [1, 2])          # kept after each item
+        self.assertEqual((rows[0]["answer_seconds"], rows[0]["judge_seconds"],
+                          rows[0]["seconds"]), (30, 2, 32))
+        self.assertEqual(rows[1]["answer_seconds"], 60)
+        self.assertRegex(lines[0], r"^\[\d\d:\d\d:\d\d\] 1/2 q1 · answering")
+        self.assertIn("2/2 q2 · answered in 60 s · judge pass (3 s)",
+                      lines[3])
+        self.assertIn("done: 2 items in 1:35", lines[-1])
+        m = J.measure(rows)["time"]
+        self.assertEqual((m["slowest"], m["answer_avg"]), ("q2", 45.0))
+
+    def test_a_run_cut_short_keeps_what_was_done(self):
+        rows = [{"id": "a", "question": "q", "answer": "x"},
+                {"id": "b", "question": "q", "answer": "y"}]
+        self.replies = ["PASS\n."]             # the second call fails
+        import tawjih
+
+        def boom(prompt, model=""):
+            if self.replies:
+                return self.replies.pop(0)
+            raise SystemExit(1)
+        tawjih.BACKENDS["fake"] = boom
+        code, out, _ = self.run_cli(rows)
+        self.assertNotEqual(code, 0)
+        self.assertIn("1/2 a", out)
+        r = J.load_run(self.dir, "t")
+        self.assertEqual([x["id"] for x in r["rows"]], ["a"])
+        self.assertNotIn("finished", r)
 
 
 class TestUnverified(Judge):
