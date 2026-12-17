@@ -1,7 +1,7 @@
 # A Weighted Input and Output System for Request Envelopes in Tawjih AI: Learned Placement Beside Rules, from Verified Examples Only
 
 **Mohammed Khalid Almodiny**
-Star Sky Readers Corporation · Tabuk, Saudi Arabia
+Independent Researcher
 Tawjih AI 0.04.0 · 17 December 2026
 License: CC BY-NC-SA 4.0 · Arabic version: [weights-paper_ar.md](weights-paper_ar.md)
 
