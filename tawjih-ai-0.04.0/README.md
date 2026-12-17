@@ -952,7 +952,7 @@ tawjih.py task start T1 / block / done / drop / reopen / note / set / show
 tawjih.py task report                   # late, open, done (Arabic: مهمة)
 
 tawjih.py policy set --allow-web true --yes      # a person allows it, once
-tawjih.py research web "hierarchical knowledge"  # Wikipedia, or SearXNG / Brave / Tavily
+tawjih.py research web "hierarchical knowledge"  # Wikipedia, or SearXNG / Brave / Tavily / Exa
 tawjih.py research papers "knowledge graphs"     # arXiv, Crossref, OpenAlex
 tawjih.py research fetch https://example.org/a   # one page, as text
 tawjih.py research cite 10.1234/abc --save 1.2   # a reference and BibTeX, staged for 1.2
@@ -978,8 +978,9 @@ tawjih.py mcpc call fetch fetch url=https://example.org   # (Arabic: موصل)
 - **Only outside addresses.** `research fetch` reaches http and https
   addresses outside this computer and its local network.
 - **Web search engines.** Without setup, `research web` searches Wikipedia
-  (`--lang ar` for Arabic). `SEARXNG_URL`, `BRAVE_API_KEY` or
-  `TAVILY_API_KEY` choose another (`--engine`).
+  (`--lang ar` for Arabic). `SEARXNG_URL`, `BRAVE_API_KEY`,
+  `TAVILY_API_KEY` or `EXA_API_KEY` choose another (`--engine`), and
+  `--chain` tries several in order (see "Web search across engines").
 - **MCP servers** are programs a person lists in `tawjih.mcp.json`; Tawjih
   starts one for each call and speaks MCP over stdio. A server's `tools`
   list, when given, limits what may be called. The assistant can list and
@@ -1021,6 +1022,27 @@ an item:
 | Bring: the page into the library, or a reading side | `research bring N [--save REF]` |
 | Remove from the list | `research drop N` |
 | Your note on it | `research note N TEXT` |
+
+### Web search across engines
+
+`research web` can use more than one engine, and says which answered:
+
+| | Command |
+|---|---|
+| Exa (with `EXA_API_KEY`), besides Wikipedia, SearXNG, Brave and Tavily | `research web "..." --engine exa` |
+| A chain, tried in order | `research web "..." --chain searxng,brave,exa` |
+| On a failure: stop (the default), the next engine (said in the result and the record), or this computer's files only | `--on-fail stop\|next\|local` |
+| Ask every engine of the chain; an address two engines found is shown once, with both named | `--merge` |
+| Each result's page too, fetched by Tawjih itself | `--full` |
+| ... through r.jina.ai instead (a third party: only when asked, and recorded) | `--extract jina` |
+| The engines the project allows, and what a failure does (the policy can only restrict) | `policy set --search-chain searxng,brave` and `policy set --search-on-fail stop` |
+
+Every engine is a company the query goes to, so none is tried that the
+chain does not name, and a person's own SearXNG may be on this computer
+(the address in `SEARXNG_URL`), which is the most private choice. Each
+result is **unverified**: a snippet or a page is not evidence until you
+raise it with a source (`card evidence`). Permission (`allow_web`), the
+check for private text, and the record hold for every engine.
 
 ### Saved answers: `tawjih saved`
 

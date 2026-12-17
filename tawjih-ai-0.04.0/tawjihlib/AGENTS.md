@@ -38,7 +38,7 @@ Modules in their chain order (`MODULES` in `__init__.py`):
 | `agents` | A bounded agent that proposes changes. |
 | `optimizer` | Trying other wordings of instructions; staging the better one. |
 | `tasks` | The project's tasks. |
-| `research` | Looking things up outside this computer, with sources; the results list (`items`, `open`, `deep`, `bring`, `drop`, `note`). |
+| `research` | Looking things up outside this computer, with sources; the results list (`items`, `open`, `deep`, `bring`, `drop`, `note`); web engines (Wikipedia, SearXNG, Brave, Tavily, Exa), `search_chain` (within the policy's), `web_chain` (stop, next, local on a failure; `--merge`), `full_text` (by Tawjih, or r.jina.ai when asked); every result unverified. |
 | `mcpclient` | Tawjih as an MCP client (`mcpc`). |
 | `reports` | `tawjih report`. |
 | `control` | `ctl` and `ps`. |

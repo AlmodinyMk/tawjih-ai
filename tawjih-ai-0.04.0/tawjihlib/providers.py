@@ -757,13 +757,18 @@ POLICY_KEYS = {"allow_code": (True, False),
                "max_agent_turns": tuple(range(1, 101)),
                # tawjih research and mcpc: off until a person allows them
                "allow_web": (False, True),
-               "allow_mcp": (False, True)}
+               "allow_mcp": (False, True),
+               # tawjih research web: the engines allowed, in order (a list;
+               # none set: any), and what a failure does
+               "search_chain": None,
+               "search_on_fail": ("stop", "local", "next")}
 POLICY_DEFAULT = {"allow_code": True, "allow_network": True,
                   "sandbox": False, "human_approval": "never",
                   "allow_hardware_control": False,
                   "allow_firmware_update": False,
                   "sandbox_isolation": "process", "max_agent_turns": 12,
-                  "allow_web": False, "allow_mcp": False}
+                  "allow_web": False, "allow_mcp": False,
+                  "search_chain": None, "search_on_fail": "stop"}
 
 
 def load_policy(root):
@@ -778,7 +783,11 @@ def load_policy(root):
         except ValueError as e:
             die("%s is not readable JSON (%s)" % (POLICY_FILE, e))
         for k, v in data.items():
-            if k not in POLICY_KEYS or v not in POLICY_KEYS[k] or (
+            if k == "search_chain":
+                if v is not None and not (isinstance(v, list) and v and all(
+                        isinstance(x, str) for x in v)):
+                    die("%s: search_chain is a list of engines" % POLICY_FILE)
+            elif k not in POLICY_KEYS or v not in POLICY_KEYS[k] or (
                     k == "max_agent_turns" and type(v) is not int):
                 die("%s: %s cannot be %r" % (POLICY_FILE, k, v))
             pol[k] = v

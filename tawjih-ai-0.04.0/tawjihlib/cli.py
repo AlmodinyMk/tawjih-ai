@@ -1380,6 +1380,12 @@ def build_parser():
     s.add_argument("--allow-mcp", choices=["true", "false"],
                    help="tawjih mcpc may call the MCP servers in "
                    "tawjih.mcp.json")
+    s.add_argument("--search-chain", metavar="a,b,c",
+                   help="the web engines tawjih research may use, in order "
+                   "(searxng, brave, tavily, exa, wikipedia); \"\" for any")
+    s.add_argument("--search-on-fail", choices=["stop", "local", "next"],
+                   help="when an engine fails: stop, local (this computer's "
+                   "files only) or next (the next engine of the chain)")
     s.add_argument("--yes", action="store_true",
                    help="allow loosening a limit, or removing the file")
     s.set_defaults(fn=cmd_policy)

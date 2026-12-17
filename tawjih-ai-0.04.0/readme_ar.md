@@ -633,7 +633,7 @@ tawjih.py task start T1 / block / done / drop / reopen / note / set / show
 tawjih.py task report                   # المتأخرة والمفتوحة والمنجزة (بالعربية: مهمة)
 
 tawjih.py policy set --allow-web true --yes      # يسمح بها إنسان، مرة واحدة
-tawjih.py research web "المعرفة الهرمية" --lang ar  # ويكيبيديا، أو SearXNG / Brave / Tavily
+tawjih.py research web "المعرفة الهرمية" --lang ar  # ويكيبيديا، أو SearXNG / Brave / Tavily / Exa
 tawjih.py research papers "knowledge graphs"     # arXiv وCrossref وOpenAlex
 tawjih.py research fetch https://example.org/a   # صفحة واحدة نصاً
 tawjih.py research cite 10.1234/abc --save 1.2   # مرجع وBibTeX، مجهّز لـ1.2
@@ -656,8 +656,9 @@ tawjih.py mcpc call fetch fetch url=https://example.org   # (بالعربية: �
 - **عناوين خارجية فقط:** `research fetch` يصل إلى عناوين http وhttps خارج هذا الحاسوب
   وشبكته المحلية.
 - **محركات البحث في الشبكة العالمية:** بلا إعداد يبحث `research web` في ويكيبيديا
-  (`--lang ar` للعربية). و`SEARXNG_URL` أو `BRAVE_API_KEY` أو `TAVILY_API_KEY` تختار غيره
-  (`--engine`).
+  (`--lang ar` للعربية). و`SEARXNG_URL` أو `BRAVE_API_KEY` أو `TAVILY_API_KEY` أو
+  `EXA_API_KEY` تختار غيره (`--engine`)، و`--chain` يجرّب عدة محركات بالترتيب (انظر «البحث
+  في الويب عبر عدة محركات»).
 - **خوادم MCP** برامج يضعها إنسان في `tawjih.mcp.json`؛ يشغّل توجيه واحداً لكل استدعاء
   ويتكلم معه MCP عبر stdio. وقائمة `tools` للخادم، إن وُجدت، تحدّ ما يُستدعى. والمساعد
   يعرضها ويستدعيها ولا يضيف خادماً أبداً.
@@ -695,6 +696,25 @@ tawjih.py mcpc call fetch fetch url=https://example.org   # (بالعربية: �
 | اجلب: الصفحة إلى المكتبة، أو إلى وجه علمي | `research bring N [--save REF]` |
 | أزل من القائمة | `research drop N` |
 | ملاحظتك عليه | `research note N TEXT` |
+
+### البحث في الويب عبر عدة محركات
+
+يستطيع `research web` أن يستعمل أكثر من محرك، ويقول أيها أجاب:
+
+| | الأمر |
+|---|---|
+| Exa (مع `EXA_API_KEY`)، إلى جانب ويكيبيديا وSearXNG وBrave وTavily | `research web "..." --engine exa` |
+| سلسلة تُجرَّب بالترتيب | `research web "..." --chain searxng,brave,exa` |
+| عند الفشل: التوقف (الافتراضي)، أو المحرك التالي (ويُذكر في النتيجة والسجل)، أو ملفات هذا الجهاز فقط | `--on-fail stop\|next\|local` |
+| سؤال كل محركات السلسلة؛ والرابط الذي وجده محركان يُعرض مرة واحدة مع اسميهما | `--merge` |
+| صفحة كل نتيجة أيضاً، يجلبها توجيه بنفسه | `--full` |
+| ... أو عبر r.jina.ai (طرف ثالث: إذا طلبته فقط، ويُسجَّل) | `--extract jina` |
+| المحركات التي يسمح بها المشروع، وما يفعله الفشل (والسياسة تقيّد فقط) | `policy set --search-chain searxng,brave` و`policy set --search-on-fail stop` |
+
+كل محرك شركة يذهب إليها سؤالك، فلا يُجرَّب محرك لم تذكره السلسلة. ويمكن أن يكون SearXNG
+الخاص بك على هذا الجهاز (العنوان في `SEARXNG_URL`)، وهو الخيار الأكثر خصوصية. وكل نتيجة
+**غير موثقة**: المقتطف أو الصفحة ليس دليلاً حتى ترفعه أنت بمصدر (`card evidence`). وإذن
+السياسة (`allow_web`)، وفحص النص الخاص، والتسجيل، كلها تبقى لكل محرك.
 
 ### الإجابات المحفوظة: `tawjih saved`
 

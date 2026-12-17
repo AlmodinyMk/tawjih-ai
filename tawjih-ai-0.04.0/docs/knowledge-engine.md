@@ -31,6 +31,7 @@ current: change a goal's state when its work is merged.
 | 16 | A0 Lite places requests too · أن يحدد A0 Lite محل الطلب أيضاً | waiting for the person · ينتظر قرارك | it widens what the assistant may do |
 | 17 | Measured with a real model on the person's computer · القياس بنموذج حقيقي على جهاز صاحب المشروع | waiting for the person · ينتظر تشغيلك | `bench/real_eval.py`, 12 tasks |
 | 18 | The labeled requests reviewed by the person · مراجعة الطلبات المصنفة | waiting for the person · ينتظر مراجعتك | `tests/data/` |
+| 19 | Web search across engines (Exa; a chain within the policy; stop, next or local on a failure; merged; full text), each result unverified · البحث عبر عدة محركات، وكل نتيجة غير موثقة | done · تم | `research`, PR #12 |
 | — | The path language · لغة المسارات | postponed by the person · أجّلتها | |
 
 ## The 24 fields of the card · حقول البطاقة الأربعة والعشرون
