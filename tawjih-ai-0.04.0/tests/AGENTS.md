@@ -60,7 +60,10 @@
   typos; a place alone is no rule; floors on the held-out half of
   `data/calc_requests.json`: never tune on it), the rules reaching the
   assistant as data, the assistant computing by `calc` (and its wrong
-  actions and options refused).
+  actions and options refused), and the request's own numbers
+  (`TestFromTheRequest`: read by Tawjih or a fake reader, a value the
+  request does not state dropped, units, the worked-problem style, the
+  line Tawjih writes and the language named in the prompt).
 - `test_launcher.py` runs the root launcher: `--tawjih VERSION` before
   the command picks a kept Tawjih, `--tawjih` after it reaches the command.
 - `test_privacy.py` checks that private files and the policy hold for

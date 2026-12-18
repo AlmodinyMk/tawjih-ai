@@ -173,6 +173,27 @@ STYLES = {
             ("practice", "تطبيق", "Practice", "model", "text"),
             ("checklist", "تقويم ذاتي", "Self-check", "model", "bullets"),
             SOURCES]},
+    "solve": {
+        "ar": "حل مسألة", "en": "Worked problem",
+        "words": ["حل مساله", "حل المساله", "worked problem", "worked "
+                  "solution", "solve"],
+        "about": "المعطيات ثم القانون ثم التعويض والحساب ثم الناتج ومعناه "
+                 "(لسؤال فيه أرقام يُطلب حسابها)",
+        "guide": "given: each value the request gives, with its unit. law: "
+                 "the rule used, its name and formula. steps: the "
+                 "substitution and each step of the arithmetic, in order; "
+                 "where Tawjih has computed the rule, use its numbers as "
+                 "they are. result: the answer with its unit, in one "
+                 "sentence. meaning: what the result means, in one or two "
+                 "sentences, with a condition or pitfall that applies.",
+        "sections": [
+            ("given", "المعطيات", "Given", "model", "bullets"),
+            ("law", "القانون", "Law", "model", "text"),
+            ("steps", "التعويض والحساب", "Substitution and working", "model",
+             "numbered"),
+            ("result", "الناتج", "Result", "model", "text"),
+            ("meaning", "المعنى", "What it means", "model", "text"),
+            SOURCES]},
     "brief": {
         "ar": "مختصر", "en": "Brief",
         "words": ["مختصر", "مختصرا", "باختصار", "brief", "short", "briefly"],

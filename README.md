@@ -563,6 +563,27 @@ numerically. `TAWJIH_STUDY_OFF=sympy,pint` turns them off.
     tawjih calc run opt_snells_law n1=1 n2=1.5 theta1=0.5236 --for theta2
     tawjih calc list --all
 
+**The request's own numbers.** The assistant does not wait for a model to
+call `calc`: when a request inside the registry gives the numbers of a
+rule Tawjih computes, Tawjih computes it before the model writes. It reads
+`NAME = number` and a list of numbers itself (`values 10, 12, 13 and 95`,
+`x = 1,2,3`); for the rest it asks the model one short question, to copy
+each value from the request without computing (a value with its unit as
+text, `27 °C`, `200 GPa`, read by Tawjih). A value the request does not
+state (as written, as a percent, with an SI prefix, or in kelvin) is
+dropped, and a rule that cannot be computed from what is left is not
+guessed. The result goes to the model as Tawjih's arithmetic, to show and
+not to redo, and under the answer Tawjih writes the line itself:
+`Computed by Tawjih: RULE (PART): inputs → results`, so the numbers are
+there even when the model leaves them out. A request that gives two
+numbers or more and asks a question takes the style **Worked problem**
+(حل مسألة): given, law, substitution and working, result, what it means
+(`tawjih styles show solve`). And the model is told the request's
+language, so an English question is answered in English even though many
+rules' notes are in Arabic. This came from the first run of
+`bench/judge_questions_rules.json` with a 4B model on a CPU: the rule was
+found and placed, but the number was not given (`r01`, `e01`).
+
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 
 A model can grade answers fast, but it has known faults: it favors the

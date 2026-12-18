@@ -551,7 +551,7 @@ def line(loc, style=None, by=None, arabic=True, root=None):
     else:
         bits.append("المرحلة غير محددة" if arabic else "stage not clear")
     if loc.get("parts"):
-        bits.append("، ".join(
+        bits.append(("، " if arabic else ", ").join(
             "%s %s" % (p["id"], p["ar" if arabic else "en"])
             for p in loc["parts"]))
     else:
@@ -562,6 +562,7 @@ def line(loc, style=None, by=None, arabic=True, root=None):
         how = {"person": ("باختيارك", "your choice"),
                "project": ("افتراضي المشروع", "the project's default"),
                "stage": ("حسب المرحلة", "for the stage"),
+               "problem": ("لمسألة حسابية", "for a problem to compute"),
                "default": ("الافتراضي", "the default")}.get(by)
         bits.append(("القالب: %s" if arabic else "style: %s") % nm +
                     (" (%s)" % how[0 if arabic else 1] if how else ""))

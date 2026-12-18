@@ -512,7 +512,8 @@ def _lines(root, card, field, arabic):
         names = [p["name"]["ar" if arabic else "en"] or p["name"]["ar"]
                  for p in order(root, card)]
         return ["%s %s" % ("يُفهم قبله:" if arabic else "first:",
-                           "، ".join(names))] if names else []
+                           ("، " if arabic else ", ").join(names))] \
+            if names else []
     if field == "gaps":
         return [g[i] for g in gaps(root, card)]
     return []
@@ -779,7 +780,7 @@ def dataset_rows(st, a):
                 r = case.get("result")
                 if case["law"] != law["id"] or not r or not r["passed"]:
                     continue
-                vals = "، ".join("%s=%g" % kv for kv in
+                vals = ("، " if ar else ", ").join("%s=%g" % kv for kv in
                                  case["inputs"].items())
                 ok, what = work(c, case, ar)
                 if not ok:
