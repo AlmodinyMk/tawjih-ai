@@ -61,6 +61,8 @@
   `data/calc_requests.json`: never tune on it), the rules reaching the
   assistant as data, the assistant computing by `calc` (and its wrong
   actions and options refused).
+- `test_launcher.py` runs the root launcher: `--tawjih VERSION` before
+  the command picks a kept Tawjih, `--tawjih` after it reaches the command.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

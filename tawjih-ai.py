@@ -28,11 +28,12 @@ VERSIONS = json.loads((HERE / "VERSIONS.json").read_text(encoding="utf-8"))
 
 def folder(args):
     """The Tawjih to run: the current one (with the assistant), or one kept
-    beside it, by --tawjih VERSION."""
-    if "--tawjih" in args:
-        i = args.index("--tawjih")
-        want = args[i + 1] if i + 1 < len(args) else ""
-        del args[i:i + 2]
+    beside it, by --tawjih VERSION before the command. After the command
+    --tawjih is the command's own (judge run --tawjih: Tawjih's assistant
+    answers), so it is left there."""
+    if args[:1] == ["--tawjih"]:
+        want = args[1] if len(args) > 1 else ""
+        del args[:2]
         for t in [VERSIONS["tawjih"]] + VERSIONS.get("tawjih_kept", []):
             if t["version"] == want:
                 return HERE / t["folder"], t is not VERSIONS["tawjih"]
