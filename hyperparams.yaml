@@ -1,0 +1,35 @@
+# Tawjih AI 0.04.0 · توجيه الذكي — the values Tawjih's own code runs with.
+# Not training settings: Tawjih trains no network. Each value is in the
+# code (file and name given); change it there, not here.
+
+matching:                     # tawjihlib/calc.py: finding a request's rules
+  top: 3                      # TOP: rules kept per request
+  bm25: {k1: 1.5, b: 0.75}    # hybrid(): BM25 on a rule's words
+  rrf_k: 60                   # RRF_K: rank fusion of the evidence
+  gate:                       # GATE, chosen by bench/calc_match.py --tune
+    bm25: 2.0
+    cosine: 0.4               # character trigrams
+    bm25_placed: 99.0         # 99: off
+    bm25_alone: 10.0
+
+computing:                    # tawjihlib/calc.py: the request's own numbers
+  model_reads_per_request: 2  # solved(): two reads by a model at most
+  value_scales: [1, 0.01, 100, 1.0e3, 1.0e6, 1.0e9, 1.0e12, 1.0e-3, 1.0e-6,
+                 1.0e-9, 8, 0.125, 1024, 1048576, 1073741824]
+                              # SCALES: a value is kept only if the request
+                              # states it, at one of these scales or in kelvin
+
+weights:                      # tawjihlib/weights.py: the envelope's weights
+  alpha: 0.5                  # ALPHA: smoothing
+  min_p: 0.35                 # MIN_P: stage, kind, need below this: not known
+  lead: 1.5                   # LEAD: a discipline this many times the next
+  floor: 0.06                 # FLOOR: and at least this probability
+  uniform_prior: [disc, branch]
+
+answer_styles:                # tawjihlib/sci.py STAGE_STYLE, styles.py
+  by_stage: {1: structured, 2: lesson, 3: steps}
+  numbers_and_a_question: solve
+
+assistant:                    # tawjihlib/providers.py: the project's policy
+  max_agent_turns: 12
+  sandbox_isolation: process
