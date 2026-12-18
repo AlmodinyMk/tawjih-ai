@@ -4967,7 +4967,18 @@
    "keywords": [
     "ai foundations",
     "بحث استدلالي",
-    "search algorithms"
+    "search algorithms",
+    "ألفا بيتا",
+    "الاستدلال المنطقي",
+    "البحث الاستكشافي",
+    "الوكيل المنطقي",
+    "خوارزمية البحث",
+    "خوارزمية البحث الموجّه",
+    "خوارزمية البحث الموجّه (A* Search)",
+    "A* Heuristic Search Cost Function",
+    "Minimax",
+    "a* search",
+    "alpha-beta"
    ]
   },
   "16.02": {
@@ -4988,7 +4999,20 @@
     "recommendation system",
     "recommender",
     "توصية",
-    "recommendation"
+    "recommendation",
+    "الانحياز والتباين",
+    "انحدار لوجستي",
+    "تعلم إشرافي",
+    "تنظيم L1 L2",
+    "شجرة قرار",
+    "غابة عشوائية",
+    "غير إشرافي",
+    "مفاضلة الانحياز والتباين",
+    "مفاضلة الانحياز والتباين (Bias-Variance Tradeoff)",
+    "Bias-Variance Decomposition of Expected Error",
+    "SVM",
+    "bias-variance",
+    "regularization"
    ]
   },
   "16.03": {
@@ -5001,7 +5025,20 @@
     "التعلم العميق",
     "transformer model",
     "cnn",
-    "rnn"
+    "rnn",
+    "الانتشار العكسي",
+    "الانتشار العكسي وتحديث الأوزان",
+    "الانتشار العكسي وتحديث الأوزان (Backpropagation & SGD)",
+    "الانحدار المتدرج",
+    "تلاشي التدرج",
+    "دالة الخسارة",
+    "Backpropagation Chain Rule & Gradient Descent",
+    "Batch Norm",
+    "Cross-Entropy",
+    "Layer Norm",
+    "SGD",
+    "backpropagation",
+    "layernorm"
    ]
   },
   "16.04": {
@@ -5014,7 +5051,16 @@
     "شبكة عصبية",
     "شبكات عصبية",
     "الشبكات العصبية",
-    "عصبية اصطناعية"
+    "عصبية اصطناعية",
+    "التحويل الخطي",
+    "دالة التنشيط",
+    "معادلة الطبقة العصبية وSoftmax والانتباه",
+    "معادلة الطبقة العصبية وSoftmax والانتباه (Scaled Dot-Product Attention)",
+    "LSTM",
+    "MLP",
+    "ReLU",
+    "Scaled Dot-Product Self-Attention",
+    "Softmax"
    ]
   },
   "16.05": {
@@ -5026,7 +5072,18 @@
     "natural language processing",
     "معالجة اللغات",
     "معالجة اللغة الطبيعية",
-    "تحليل النصوص"
+    "تحليل النصوص",
+    "الترجمة الآلية",
+    "ترميز النص",
+    "تشابه جيب التمام",
+    "تشابه جيب التمام لتضمينات النصوص",
+    "تشابه جيب التمام لتضمينات النصوص (Cosine Similarity)",
+    "تضمين الكلمات",
+    "BPE",
+    "TF-IDF",
+    "Tokenization",
+    "Vector Embedding Cosine Similarity",
+    "cosine similarity"
    ]
   },
   "16.06": {
@@ -5038,7 +5095,20 @@
     "رؤية حاسوبية",
     "تعرف على الصور",
     "image recognition",
-    "opencv"
+    "opencv",
+    "تقاطع على اتحاد (IoU) وحجم مخرج الالتفاف",
+    "تقاطع على اتحاد وحجم مخرج الالتفاف",
+    "كشف الكائنات",
+    "مصفوفة الالتفاف",
+    "معالجة الصور",
+    "Intersection over Union & Conv2D Output Size",
+    "Intersection over Union (IoU) & Conv2D Output Size",
+    "IoU",
+    "Vision Transformer",
+    "YOLO",
+    "object detection",
+    "segmentation",
+    "vit"
    ]
   },
   "16.07": {
@@ -5051,7 +5121,15 @@
     "التعلم المعزز",
     "معزز",
     "reward",
-    "مكافأة"
+    "مكافأة",
+    "استكشاف واستغلال",
+    "عملية ماركوف",
+    "معادلة بيلمان المثلى",
+    "معادلة بيلمان المثلى (Bellman Optimality Equation)",
+    "MDP",
+    "PPO",
+    "Q-Learning",
+    "RLHF"
    ]
   },
   "16.08": {
@@ -5065,7 +5143,14 @@
     "نموذج لغوي",
     "نماذج لغوية",
     "gpt",
-    "chatgpt"
+    "chatgpt",
+    "توليد الرموز",
+    "حساب ذاكرة KV Cache وحيرة النموذج",
+    "حساب ذاكرة KV Cache وحيرة النموذج (Perplexity)",
+    "Perplexity",
+    "Top-p",
+    "Transformer KV Cache Memory & Perplexity",
+    "context window"
    ]
   },
   "16.09": {
@@ -5076,7 +5161,20 @@
     "agent",
     "agents",
     "وكيل ذكي",
-    "وكلاء"
+    "وكلاء",
+    "استدعاء الأدوات",
+    "تنسيق متعدد الوكلاء",
+    "حلقات التنفيذ",
+    "موثوقية الوكيل",
+    "موثوقية مسار الوكيل متعدد الخطوات",
+    "موثوقية مسار الوكيل متعدد الخطوات (Multi-Step Reliability)",
+    "Compound Reliability & Step Latency of AI Agents",
+    "MCP",
+    "ReAct",
+    "ai agents",
+    "multi-agent",
+    "orchestration",
+    "tool calling"
    ]
   },
   "16.10": {
@@ -5086,7 +5184,21 @@
    "keywords": [
     "reasoning",
     "استدلال آلي",
-    "inference engine"
+    "inference engine",
+    "الاستدلال الرمزي",
+    "الاستدلال بالتصويت المتسق ذاتياً",
+    "الاستدلال بالتصويت المتسق ذاتياً (Self-Consistency / Majority Vote)",
+    "الحوسبة أثناء الاختبار",
+    "تحقق خطوة بخطوة",
+    "سلسلة التفكير",
+    "شجرة التفكير",
+    "CoT",
+    "Self-Consistency Scaling with k Reasoning Paths",
+    "Test-Time Compute",
+    "ToT",
+    "chain-of-thought",
+    "neuro-symbolic",
+    "tree-of-thoughts"
    ]
   },
   "16.11": {
@@ -5098,7 +5210,24 @@
     "استرجاع",
     "embeddings",
     "vector database",
-    "قاعدة متجهات"
+    "قاعدة متجهات",
+    "استرجاع هجين",
+    "الذاكرة والاسترجاع",
+    "بحث متجهي",
+    "ترتيب BM25 ودمج الترتيب المتبادل",
+    "ترتيب BM25 ودمج الترتيب المتبادل (RRF Hybrid Retrieval)",
+    "تضغط السياق",
+    "ذاكرة طويلة المدى",
+    "ذاكرة قصيرة المدى",
+    "فهرس متجهات",
+    "BM25",
+    "HNSW",
+    "Reciprocal Rank Fusion (RRF) for Hybrid Search",
+    "Reciprocal Rank Fusion for Hybrid Search",
+    "hybrid retrieval",
+    "memory systems",
+    "reranking",
+    "vector search"
    ]
   },
   "16.12": {
@@ -5109,7 +5238,18 @@
     "rag",
     "retrieval-augmented generation",
     "retrieval augmented generation",
-    "توليد معزز بالاسترجاع"
+    "توليد معزز بالاسترجاع",
+    "إعادة الترتيب",
+    "تأصيل الإجابة",
+    "تداخل المقاطع",
+    "تقطيع النصوص",
+    "دقة واسترجاع السياق في RAG",
+    "دقة واسترجاع السياق في RAG (Recall@K & Chunk Coverage)",
+    "Chunking",
+    "RAG Retrieval Recall@K & MRR",
+    "context recall",
+    "faithfulness",
+    "reranker"
    ]
   },
   "16.13": {
@@ -5118,7 +5258,17 @@
    "parent": "16",
    "keywords": [
     "model architecture",
-    "هندسة النماذج"
+    "هندسة النماذج",
+    "تقطير المعرفة",
+    "معادلة التكميم الخطي وتوفير الذاكرة",
+    "معادلة التكميم الخطي وتوفير الذاكرة (Uniform Quantization)",
+    "FP8",
+    "INT4",
+    "ONNX",
+    "Pruning",
+    "Quantization",
+    "TensorRT",
+    "Uniform Affine Quantization & Memory Footprint"
    ]
   },
   "16.14": {
@@ -5130,7 +5280,19 @@
     "fine tuning",
     "ضبط دقيق",
     "lora",
-    "تدريب النموذج"
+    "تدريب النموذج",
+    "تحضير البيانات",
+    "تدريب النماذج",
+    "تدريب موزع",
+    "ضبط النماذج منخفض الرتبة (LoRA) وقانون شينشيلا للتحجيم",
+    "ضبط النماذج منخفض الرتبة وقانون شينشيلا للتحجيم",
+    "قوانين التحجيم",
+    "DeepSpeed",
+    "FSDP",
+    "LoRA Low-Rank Adaptation & Training FLOPs",
+    "QLoRA",
+    "Scaling Laws",
+    "chinchilla"
    ]
   },
   "16.15": {
@@ -5141,7 +5303,15 @@
     "model evaluation",
     "تقييم النموذج",
     "benchmark",
-    "دقة النموذج"
+    "دقة النموذج",
+    "اختبارات معيارية",
+    "تحكيم النماذج",
+    "معدل الخطأ",
+    "مقاييس التقييم",
+    "مقاييس الدقة والاسترجاع و F1-Score",
+    "AUC-ROC",
+    "LLM-as-a-Judge",
+    "Precision, Recall & F1-Score"
    ]
   },
   "17": {
@@ -5174,7 +5344,15 @@
     "udp",
     "http",
     "https",
-    "dns"
+    "dns",
+    "إنتاجية TCP ومعادلة ماتيس",
+    "إنتاجية TCP ومعادلة ماتيس (Mathis TCP Throughput)",
+    "التحكم في الازدحام",
+    "نافذة الانزلاق",
+    "نموذج OSI",
+    "Mathis Equation for TCP Throughput",
+    "QUIC",
+    "osi model"
    ]
   },
   "17.02": {
@@ -5189,7 +5367,21 @@
     "ethernet",
     "ألياف بصرية",
     "fiber optics",
-    "optical fiber"
+    "optical fiber",
+    "ألياف ضوئية",
+    "إيثرنت",
+    "توهين الإشارة",
+    "شبكات لاسلكية",
+    "فقد المسار",
+    "معادلة فرييس",
+    "معادلة فرييس للإرسال اللاسلكي وفقد المسار الحر",
+    "معادلة فرييس للإرسال اللاسلكي وفقد المسار الحر (FSPL)",
+    "واي فاي",
+    "CSMA/CA",
+    "Friis Transmission & Free-Space Path Loss",
+    "friis",
+    "path loss",
+    "wired networks"
    ]
   },
   "17.03": {
@@ -5202,7 +5394,19 @@
     "موجه",
     "راوتر",
     "router",
-    "switch"
+    "switch",
+    "أقصر مسار",
+    "توجيه الحزم",
+    "جدول التوجيه",
+    "سويتش",
+    "معيار تكلفة التوجيه وأقصر مسار",
+    "معيار تكلفة التوجيه وأقصر مسار (OSPF / Dijkstra Metric)",
+    "BGP",
+    "OSPF",
+    "OSPF Link Cost & Shortest Path Routing",
+    "VLAN",
+    "cidr",
+    "shortest path"
    ]
   },
   "17.04": {
@@ -5212,7 +5416,16 @@
    "keywords": [
     "communications engineering",
     "هوائي",
-    "antenna"
+    "antenna",
+    "الضوضاء الحرارية وميزانية الوصلة",
+    "الضوضاء الحرارية وميزانية الوصلة (Link Budget)",
+    "تردد الحامل",
+    "ضوضاء حرارية",
+    "ميزانية الوصلة",
+    "Thermal Noise Floor & RF Link Budget",
+    "eb/n0",
+    "link budget",
+    "thermal noise"
    ]
   },
   "17.05": {
@@ -5226,7 +5439,15 @@
     "فورييه",
     "fourier",
     "filter",
-    "مرشح"
+    "مرشح",
+    "تداخل الرموز",
+    "ترشيح الإشارة",
+    "معدل نايكويست للرموز وتعامد OFDM",
+    "ISI",
+    "Nyquist Signaling Rate & OFDM Subcarrier Spacing",
+    "OFDM",
+    "equalization",
+    "nyquist"
    ]
   },
   "17.06": {
@@ -5236,7 +5457,20 @@
    "keywords": [
     "digital communications",
     "تضمين",
-    "modulation"
+    "modulation",
+    "تشفير القناة",
+    "تضمين رقمي",
+    "معدل خطأ البت",
+    "معدل خطأ البت في قناة الضوضاء البيضاء",
+    "معدل خطأ البت في قناة الضوضاء البيضاء (BER for BPSK/QPSK)",
+    "BER",
+    "BER in AWGN Channel",
+    "BER in AWGN Channel (BPSK / QPSK)",
+    "FEC",
+    "LDPC",
+    "QAM",
+    "QPSK",
+    "coding gain"
    ]
   },
   "17.07": {
@@ -5248,7 +5482,15 @@
     "5g",
     "4g",
     "lte",
-    "جوال"
+    "جوال",
+    "إعادة استخدام التردد",
+    "التسليم بين الأبراج",
+    "تقطيع الشبكة",
+    "سعة هوائيات MIMO ومعامل إعادة استخدام التردد",
+    "Handover",
+    "MIMO",
+    "Spatial Multiplexing MIMO Capacity & Cluster Size",
+    "frequency reuse"
    ]
   },
   "17.08": {
@@ -5258,7 +5500,18 @@
    "keywords": [
     "iot",
     "internet of things",
-    "إنترنت الأشياء"
+    "إنترنت الأشياء",
+    "تقدير عمر بطارية أجهزة إنترنت الأشياء",
+    "تقدير عمر بطارية أجهزة إنترنت الأشياء (Duty-Cycled IoT)",
+    "عمر البطارية",
+    "منخفض الطاقة",
+    "IoT Node Average Current & Battery Life",
+    "LPWAN",
+    "LoRaWAN",
+    "MQTT",
+    "NB-IoT",
+    "Zigbee",
+    "battery life"
    ]
   },
   "17.09": {
@@ -5269,7 +5522,15 @@
     "edge computing",
     "حوسبة طرفية",
     "الحوسبة الطرفية",
-    "طرفية"
+    "طرفية",
+    "بدون اتصال",
+    "تفريغ الحسابات",
+    "معالجة محلية",
+    "موازنة قرار المعالجة المحلية مقابل السحابة",
+    "موازنة قرار المعالجة المحلية مقابل السحابة (Edge Offloading)",
+    "Fog Computing",
+    "Local Edge vs Cloud Offloading Latency",
+    "Offloading"
    ]
   },
   "17.10": {
@@ -5282,7 +5543,14 @@
     "جدار ناري",
     "firewall",
     "vpn",
-    "اختراق"
+    "اختراق",
+    "انعدام الثقة",
+    "كشف التسلل",
+    "نموذج استنزاف الموارد وكشف هجمات DDoS",
+    "نموذج استنزاف الموارد وكشف هجمات DDoS (Rate Limiting)",
+    "DDoS",
+    "Network Capacity Saturation & Token Bucket",
+    "Zero Trust"
    ]
   },
   "18": {

@@ -70,7 +70,8 @@ AMBIGUOUS = {
     "تأخير", "توجيه", "إجماع", "تسلسلية", "تسريع", "تجزئة", "اقتران",
     "تفرع", "دمج", "فرع", "حاويات", "ليتل", "عينات", "تقييس", "معيارية",
     "ارتباط", "الثقة", "الدعم", "العنقدة", "فهرسة", "أوركسترا", "داشبورد",
-    "بايز", "شذوذ",
+    "بايز", "شذوذ", "الانتباه", "التجزئة", "سياسة", "سياق", "الهلوسة",
+    "تقليم", "التعديل", "خلية",
     # English
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
@@ -100,6 +101,9 @@ AMBIGUOUS = {
     "cp", "forecasting", "indexing", "normalization", "api", "sampling",
     "encoding", "standardization", "support", "confidence", "bi",
     "streaming", "partitioning", "bayes", "eigen", "snowflake", "shuffle",
+    "attention", "sigmoid", "adam", "ridge", "lasso", "recall", "precision",
+    "cellular", "offline", "framing", "planner", "verifier", "heuristic",
+    "ids", "ips", "rl", "ner",
 }
 
 
