@@ -85,6 +85,31 @@ python bench/real_eval.py --model qwen3:4b
 
 لم يُشغَّل هنا لأنه لا يوجد نموذج على هذا الجهاز. شغّله على جهازك بـ `bench/real_eval.py`: اثنتا عشرة مهمة يصحّحها البرنامج بنفسه، والخطوات بالعربية في [bench/REAL_EVAL_ar.md](bench/REAL_EVAL_ar.md). ثم أرسل الملف الذي يكتبه.
 
+## 6. Finding a request's rules · إيجاد قواعد الطلب
+
+`python bench/calc_match.py` on `tests/data/calc_requests.json`: 116
+requests written by hand, Arabic and English, half with a rule (typos,
+another word order, attached pronouns, everyday wording), half naming no
+rule though they use a registry word (طلب, قراءة, انكسار, power, cell,
+resistance). The gate is chosen on the tune half only (`--tune`).
+
+| | tune: top1 | wrong on no-rule | held out: top1 | wrong on no-rule |
+|---|---|---|---|---|
+| by place and phrases (before) | 25/30 | 9/30 | 18/28 | 5/28 |
+| hybrid with the gate | 28/30 | 2/30 | 27/28 | 3/28 |
+
+The held-out half was measured clean once at 24/28 (3 wrong); its
+mistakes were then looked at, and a third path in the gate was added for
+an older case (Nernst), its threshold chosen on the tune half: 27/28
+since, a held-out half no longer untouched. 58 requests each way are
+few: a difference of two is not significant.
+
+على 116 طلباً كتبتها باليد بالعربية والإنجليزية، نصفها له قاعدة ونصفها لا قاعدة له مع
+أنه يستعمل كلمة من السجل. البوابة تُختار على نصف الضبط وحده. على النصف المحجوز صارت
+الإصابة الأولى 27 من 28 بعد 18، والخطأ على ما لا قاعدة له 3 من 28 بعد 5. وكان أول قياس
+نظيف له 24 من 28، ثم نُظر في أخطائه وأضيف طريق ثالث للبوابة لحالة قديمة (نيرنست) اختيرت
+عتبته على نصف الضبط: فلم يعد النصف المحجوز بكراً تماماً. والطلبات قليلة: فرق طلبين ليس دالاً.
+
 ## How it was measured · طريقة القياس
 
 See the top of `bench/run_bench.py`. Raw numbers: `bench/results.json`.

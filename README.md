@@ -498,6 +498,13 @@ code for a rule, the numbers come from that code, never from a model:
     tawjih calc run ds_sample_size_cochran z=1.96 p=0.5 e=0.05 n_pop=1000
     tawjih calc plan "توقفات في خط الانتاج وخوف من نفاد المخزون" --with ind_oee availability=0.78 performance=0.92 quality=0.96 --with ind_reorder_point avg_daily_demand=120 lead_time_days=4 safety_stock=100
 
+A request finds its rules by evidence of each rule's own: its name or a
+phrase said, or its words in a hybrid search (BM25 on the rule's words,
+character trigrams for typos and word order, fused by their ranks), behind
+a gate chosen on labeled requests; the place a request sits in is not
+enough by itself («انكسار القلب» is not Snell's law). Measured in
+`BENCHMARKS.md` (section 6).
+
 `--then` passes the values a step leaves (here, without the outlier 95)
 to the next. `plan --with` gives the plan and computes each rule given
 its inputs in the same call; one that fails says why and the others go

@@ -56,7 +56,9 @@
   refused, every formula run without a crash, SymPy and Pint run with
   and without them (`TestWithLibraries`), `plan --with`, a common word kept from the
   registry, its inputs refused when wrong, a step's values passed on, a
-  request finding its rules and their order, the rules reaching the
+  request finding its rules and their order (word order, pronouns,
+  typos; a place alone is no rule; floors on the held-out half of
+  `data/calc_requests.json`: never tune on it), the rules reaching the
   assistant as data, the assistant computing by `calc` (and its wrong
   actions and options refused).
 - `test_privacy.py` checks that private files and the policy hold for
