@@ -230,6 +230,10 @@ def import_domain(spec, br, reg, rules):
 
 
 def main():
+    # Arabic names print on a Windows console too (cp1252 and the like)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("--into", required=True, metavar="NN.NN",
