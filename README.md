@@ -48,8 +48,8 @@ are used when you install them.
 
 ## Who made it
 
-- **Tawjih (توجيه)**, 0.04.0 in `tawjih-ai-0.04.0/` (with the assistant) and 0.20.0 in `tawjih-0.20.0/` (as released, unchanged): by **Mohammed Khalid Almodiny** (Star
-  Sky Readers Corporation). Trees of three-sided knowledge files, paths
+- **Tawjih (توجيه)**, 0.04.0 in `tawjih-ai-0.04.0/` (with the assistant) and 0.20.0 in `tawjih-0.20.0/` (as released, unchanged): by **Mohammed Khalid Almodiny** .
+-  Trees of three-sided knowledge files, paths
   across trees, evaluation, providers, model servers and more.
 - **Agent Zero Lite**, in `a0lite/`: by **Agent Zero, s.r.o.**, the makers
   of the Agent Zero framework ([agent-zero.ai](https://agent-zero.ai)). A
