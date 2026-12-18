@@ -526,6 +526,15 @@ temperature may carry its unit (`T_H=227C`) in a rule that asks for
 kelvin, and 0 K or below is refused there. In other rules `e` is a name
 you give, not Euler's number, unless the formula raises it to a power.
 
+With SymPy installed, an equation is solved by symbols and the answer
+shows the formula rearranged (`T = P*V/(R*n)`), every real root with it;
+with Pint, a value may carry any unit (`v=7.2km/h L=5cm`) and is turned
+into SI, unless the rule names units of its own (km/h in a road's rule),
+where it is refused. Without them the numbers are the same, solved
+numerically, and units other than a temperature are asked for in SI.
+Equations SymPy can hang on (fractional powers, long ones) are solved
+numerically. `TAWJIH_STUDY_OFF=sympy,pint` turns them off.
+
     tawjih calc run em_ohm_kirchhoff I=2 R=5                      V: 10
     tawjih calc run thermo_carnot_efficiency T_C=27C T_H=227C     eta_max: 0.3999
     tawjih calc run opt_snells_law n1=1 n2=1.5 theta1=0.5236 --for theta2

@@ -53,7 +53,8 @@
   hand (the production ones too: OEE, Cpk, EOQ and ROP, KV cache), the
   other spec's ids as aliases, any rule's formula read and solved (each
   answer by hand), what is not algebra left unread, conditions and kelvin
-  refused, every formula run without a crash, `plan --with`, a common word kept from the
+  refused, every formula run without a crash, SymPy and Pint run with
+  and without them (`TestWithLibraries`), `plan --with`, a common word kept from the
   registry, its inputs refused when wrong, a step's values passed on, a
   request finding its rules and their order, the rules reaching the
   assistant as data, the assistant computing by `calc` (and its wrong

@@ -159,7 +159,7 @@ class TestFormulas(unittest.TestCase):
         r = C.run("thermo_ideal_gas", {"P": 101325, "V": 0.0224, "n": 1,
                                        "R": 8.314})
         self.assertAlmostEqual(r["result"]["T"], 272.99495, 4)
-        self.assertEqual(r["steps"][0]["how"], "solved")
+        self.assertTrue(r["steps"][0]["how"].startswith("solved"))
         # Snell: sin(theta2) = sin(0.5236) / 1.5
         r = C.run("opt_snells_law", {"n1": 1, "n2": 1.5, "theta1": 0.5236},
                   "theta2")
@@ -177,8 +177,6 @@ class TestFormulas(unittest.TestCase):
         with self.assertRaises(ValueError) as e:
             C.run("thermo_carnot_efficiency", {"T_C": -300, "T_H": 500})
         self.assertIn("T_C > 0 K", str(e.exception))
-        with self.assertRaises(ValueError):    # a unit where none is read
-            C.run("em_ohm_kirchhoff", {"I": "2C", "R": 5})
 
     def test_e_is_a_name_unless_raised(self):
         # R_min = V^2 / (127 (e + f_s)): e is superelevation, not Euler's
@@ -233,6 +231,55 @@ class TestFormulas(unittest.TestCase):
                 except ValueError:
                     pass
         self.assertGreater(n, 120)
+
+
+class TestWithLibraries(unittest.TestCase):
+    """SymPy and Pint when installed (through study.lib), the same answers
+    without them, each run twice: with the library and turned off."""
+
+    def run_off(self, off, *a, **k):
+        from unittest import mock
+        with mock.patch.dict("os.environ", {"TAWJIH_STUDY_OFF": off}):
+            return C.run(*a, **k)
+
+    def test_the_same_numbers_with_and_without_sympy(self):
+        args = ("thermo_ideal_gas", {"P": 101325, "V": 0.0224, "n": 1,
+                                     "R": 8.314})
+        a, b = self.run_off("", *args), self.run_off("sympy", *args)
+        self.assertAlmostEqual(a["result"]["T"], b["result"]["T"], 6)
+        self.assertEqual(b["steps"][0]["how"], "solved")
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("sympy"),
+                         "SymPy is not installed")
+    def test_sympy_gives_the_formula_solved(self):
+        r = self.run_off("", "thermo_ideal_gas", {"P": 101325, "V": 0.0224,
+                                                  "n": 1, "R": 8.314})
+        self.assertIn("T = P*V/(R*n)", r["steps"][0]["how"])
+        r = self.run_off("", "opt_snells_law", {"n1": 1, "n2": 1.5,
+                                                "theta1": 0.5236}, "theta2")
+        self.assertAlmostEqual(r["result"]["theta2"], 0.33984, 4)
+        self.assertIn("asin", r["steps"][0]["how"])
+
+    def test_a_unit_without_pint_is_said(self):
+        with self.assertRaises(ValueError) as e:
+            self.run_off("pint", "fluid_reynolds_number", {
+                "rho": 1000, "v": "7.2km/h", "L": 0.05, "mu": 0.001})
+        self.assertIn("Pint", str(e.exception))
+
+    @unittest.skipUnless(__import__("importlib").util.find_spec("pint"),
+                         "Pint is not installed")
+    def test_pint_turns_units_into_si(self):
+        r = self.run_off("", "fluid_reynolds_number", {
+            "rho": 1000, "v": "7.2km/h", "L": "5cm", "mu": 0.001})
+        self.assertAlmostEqual(r["result"]["Re"], 100000.0, 6)  # 2 m/s, 0.05 m
+        self.assertIn("7.2km/h = 2.0 m / s", r["units"])
+        r = self.run_off("", "em_ohm_kirchhoff", {"I": "20mA",
+                                                  "R": "1kohm"})
+        self.assertAlmostEqual(r["result"]["V"], 20.0, 9)
+        with self.assertRaises(ValueError) as e:  # the rule uses km/h
+            self.run_off("", "cv_horizontal_curve_superelevation", {
+                "V": "100km/h", "e": 0.08, "f_s": 0.12})
+        self.assertIn("names its own units", str(e.exception))
 
 
 class TestFinding(unittest.TestCase):

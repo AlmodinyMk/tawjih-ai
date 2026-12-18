@@ -38,7 +38,7 @@ from .core import die
 from .styles import is_arabic
 from .sci import keys, load_registry, load_rules, locate, rule_index, \
     rules_of
-from .study import FUNCS, UNI, evaluate, to_python
+from .study import FUNCS, UNI, evaluate, lib, to_python
 
 TOP = 3
 # the order of work in data science (the spec's stage_order): collect,
@@ -262,9 +262,10 @@ EXECUTORS = {
 def value(text):
     """A command-line value: a number, or numbers joined by commas."""
     text = text.strip()
-    if temperature(text) is not None and not re.fullmatch(
-            r"[-+]?\d+(?:\.\d+)?", text):
-        return text                     # 25C: read by run for kelvin
+    if re.fullmatch(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?\s*[^\d\s,.].*",
+                    text) and not re.fullmatch(
+                        r"[-+]?\d+(?:\.\d+)?e[-+]?\d+", text):
+        return text                     # a value with its unit: run reads it
     try:
         if "," in text:
             return [float(x) for x in text.split(",") if x.strip()]
@@ -282,15 +283,19 @@ def run(rid, inputs, want=None):
         if rid not in idx:
             raise ValueError("%s: no such rule (tawjih sci rules)" % rid)
         rule = idx[rid][1]
+        notes = []
         if kelvin(rule):
-            inputs = {k: (temperature(v) if isinstance(v, str) else v)
-                      for k, v in inputs.items()}
-        bad = [k for k, v in inputs.items() if isinstance(v, str)]
-        if bad:
-            raise ValueError("%s: a unit is read only for a temperature in a "
-                             "rule that asks for kelvin (%s)" % (
-                                 rid, ", ".join(bad)))
+            for k, v in list(inputs.items()):
+                if isinstance(v, str) and temperature(v) is not None:
+                    notes.append("%s = %s K" % (v, round(temperature(v),
+                                                         4)))
+                    inputs[k] = temperature(v)
+        for k, v in list(inputs.items()):
+            if isinstance(v, str):
+                inputs[k], note = si(v, rule)
+                notes.append(note)
         out = solve(rule, inputs, want)
+        out["units"] = notes
         out["result"] = out.pop("values")
         return out
     fn, names, optional = EXECUTORS[rid]
@@ -485,6 +490,50 @@ def _roots(fn):
     return uniq
 
 
+def _sympy_roots(q, known, x):
+    """With SymPy (when installed and not turned off): the equation
+    solved for x by symbols, its forms and real values given the known
+    ones; None without SymPy or when it cannot."""
+    sp = lib("sympy")
+    if sp is None:
+        return None
+    text = q["left"] + " " + q["right"]
+    if re.search(r"\*\*\s*\(?\s*-?\d*\.\d", text) or \
+            len(re.findall(r"[-+*/]", text)) > 24:
+        return None             # SymPy can hang on these: numbers then
+    try:
+        names = set(_names(q["left"], not q["euler"])) | \
+            set(_names(q["right"], not q["euler"]))
+        local = {n: sp.Symbol(n) for n in names}
+        local.update({"sqrt": sp.sqrt, "sin": sp.sin, "cos": sp.cos,
+                      "tan": sp.tan, "log": sp.log, "ln": sp.log,
+                      "exp": sp.exp, "abs": sp.Abs, "pi": sp.pi,
+                      "log10": lambda v: sp.log(v, 10),
+                      "log2": lambda v: sp.log(v, 2), "min": sp.Min,
+                      "max": sp.Max, "floor": sp.floor,
+                      "ceil": sp.ceiling})
+        if q["euler"]:
+            local["e"] = sp.E
+        parse = __import__("sympy.parsing.sympy_parser",
+                           fromlist=["parse_expr"]).parse_expr
+        expr = parse(q["left"], local_dict=local) - \
+            parse(q["right"], local_dict=local)
+        sym = local[x]
+        forms = sp.solve(expr, sym)
+        subs = {local[k]: v for k, v in known.items() if k in local}
+        vals = []
+        for f in forms:
+            v = complex(f.subs(subs).evalf())
+            if abs(v.imag) <= 1e-12 * (1 + abs(v.real)):
+                vals.append(v.real)
+        if not vals:
+            return None
+        return {"values": vals, "forms": ["%s = %s" % (x, f)
+                                          for f in forms]}
+    except Exception:                   # SymPy could not: numbers then
+        return None
+
+
 def temperature(text):
     """25C, 77F or 298.15K as kelvin, or None when it carries no unit."""
     m = re.fullmatch(r"\s*([-+]?\d+(?:\.\d+)?)\s*°?\s*([CFK])\s*", text)
@@ -493,6 +542,33 @@ def temperature(text):
     v, u = float(m.group(1)), m.group(2)
     return v + 273.15 if u == "C" else (v - 32) * 5 / 9 + 273.15 \
         if u == "F" else v
+
+
+# a rule that names its own units: a value's unit is not turned into SI
+OWN_UNITS = re.compile(r"km/h|mm/h|m/min|\bmil\b|mil²|\bRPM\b|\bkWh\b|"
+                       r"\bmAh\b|\bppm\b|km²|\bdBm?\b|\bmph\b|\bft\b|"
+                       r"°C|\bin (?:hours|minutes|days|liters)\b", re.I)
+
+
+def si(text, rule):
+    """A value with its unit (100 km/h, 2.5 kg, 3 mA) in SI with Pint
+    (when installed and not turned off): (number, "100 km/h = 27.78
+    m/s"). ValueError when there is no Pint, the unit is not known, or the
+    rule names units of its own."""
+    if OWN_UNITS.search(" ".join(rule.get("conditions", [])) + " " +
+                        rule.get("formula", "")):
+        raise ValueError("%s names its own units: give %r as a number in "
+                         "them" % (rule["id"], text))
+    pint = lib("pint")
+    if pint is None:
+        raise ValueError("%r: a unit is read with Pint (pip install pint), "
+                         "or give the number in SI" % text)
+    try:
+        q = pint.UnitRegistry().Quantity(text).to_base_units()
+    except Exception as e:
+        raise ValueError("%r: not a quantity Pint reads (%s)" % (text, e))
+    return float(q.magnitude), "%s = %s %s" % (text, round(q.magnitude, 10),
+                                               format(q.units, "~"))
 
 
 def kelvin(rule):
@@ -575,13 +651,19 @@ def solve(rule, given, want=None):
                 how = "read"
                 vals = [val]
             else:
-                try:
-                    vals = _roots(lambda v: _f(q, known, v, x))
-                except KeyError:
-                    continue
-                how = "solved"
+                sym = _sympy_roots(q, known, x)
+                if sym:
+                    vals, how = sym["values"], "solved by SymPy: %s" % \
+                        " or ".join(sym["forms"])
+                else:
+                    try:
+                        vals = _roots(lambda v: _f(q, known, v, x))
+                    except KeyError:
+                        continue
+                    how = "solved"
                 if not vals:
                     continue
+            vals = sorted(vals)
             pos = [v for v in vals if v > 0]
             val = (pos or vals)[0]
             known[x] = val
@@ -875,6 +957,8 @@ def cmd_calc(a):
                 print("  condition %s: %s" % (
                     {True: "holds", False: "FAILS", None: "not checked"}[ok],
                     c))
+            for u in r.get("units", []):
+                print("  unit: %s" % u)
             if r.get("missing"):
                 print("  not computed (not given): %s" % ", ".join(
                     r["missing"]))
