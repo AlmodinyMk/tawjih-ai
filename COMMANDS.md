@@ -247,7 +247,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
 | `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list, draft, drafts, accept, reject | — | `/card` |
 | `weights` | `أوزان` | the envelope's weighted input and output system: a model trained from labeled examples that suggests a request's stage and parts, an element's kind and need, and the answer's style, measured against the rules | train, eval, locate, element, show, export | — | `/weights` |
-| `calc` | `احسب` | the rules at work: find a request's rules, order them, and compute those Tawjih has the code for | list, show, run, match, plan | — | `/calc` |
+| `calc` | `احسب` | the rules at work: find a request's rules, order them, and compute those Tawjih has the code for | list, show, run, match, plan | list, show, run, match, plan | `/calc` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2614,6 +2614,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `delegate` | `--profile` | — |
 | `study` | `--side`, `--book`, `--to`, `--parent`, `--verify`, `--ai`, `--light`, `--for`, `--given` | analyze, laws, order, convert, examples, solve, expr, libs, say |
 | `saved` | `--to`, `--side`, `--parent`, `--format` | list, show, bring, link |
+| `calc` | `--then`, `--top`, `--json` | list, show, run, match, plan |
 | `about` | `--top`, `--max` | — |
 | `rules` | `--scope`, `--why` | list, pending, propose |
 
@@ -2640,9 +2641,9 @@ Profiles (`tawjih assist --profile NAME`; your own in `tawjih.assist.json`):
 | Profile | Allows | Denies |
 |---|---|---|
 | `full` | * | — |
-| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
-| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose, saved.bring, saved.link | — |
-| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
+| `reader` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, calc, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about | — |
+| `editor` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, calc, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, new, rename, move, copy, import, deposit, ingest, filter, edit, propose, task, memory, do, delegate, study, rules.propose, saved.bring, saved.link | — |
+| `researcher` | tree, show, read, search, glossary, status, log, check, library, stage, report, ps, review, refs, trace, query, memory.find, memory.list, task.list, task.show, task.report, release.list, release.diff, health, schedule, runtime, provider.list, mcpc.list, research.list, research.show, research.items, saved.list, saved.show, calc, study.analyze, study.laws, study.order, study.examples, study.solve, study.expr, study.libs, study.say, rules.list, rules.pending, about, research, mcpc.tools, mcpc.call, memory, task, propose, delegate, study, rules.propose | — |
 
 ## 5. Agent Zero Lite's commands
 

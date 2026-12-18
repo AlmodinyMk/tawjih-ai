@@ -52,7 +52,8 @@
 - `test_calc.py` covers the rules at work: each calculation checked by
   hand, its inputs refused when wrong, a step's values passed on, a
   request finding its rules and their order, the rules reaching the
-  assistant as data, and `calc` refused to the assistant.
+  assistant as data, the assistant computing by `calc` (and its wrong
+  actions and options refused).
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

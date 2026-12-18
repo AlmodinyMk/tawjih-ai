@@ -503,9 +503,9 @@ confidence and lift, min-max and z-score, Pearson's r, and Welch's t with
 its degrees of freedom (no p-value: the t distribution is not computed).
 They are written anew in the standard library from the author's data
 science spec. A result is arithmetic, not evidence that the rule fits
-your data. The assistant is told to give no number of such a rule unless
-Tawjih computed it; running `calc` itself is not yet among the commands
-it may call.
+your data. The assistant computes such a rule itself, by calling `tawjih
+calc run` (every profile may: it reads and computes, writes nothing), and
+is told to give no number of it that Tawjih did not compute.
 
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 

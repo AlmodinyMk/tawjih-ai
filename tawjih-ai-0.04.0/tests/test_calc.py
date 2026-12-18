@@ -144,10 +144,34 @@ class TestInTheAssistant(Plus):
         self.assertIn("ds_iqr_outlier_detection", prompts[0])
         self.assertIn("evidence: unverified", prompts[0])
 
-    def test_the_assistant_is_not_given_calc(self):
-        # running a calculation widens what the assistant may do: a
-        # person's decision (AGENTS.md), so calc is not in ALLOW yet
+    def test_the_assistant_computes_by_calc(self):
+        # the person allowed it (2026-12-18): every profile reads and
+        # computes; nothing is written
         code, out = self.tool("calc", "run", "ds_sample_size_cochran",
-                              "z=1.96", "p=0.5", "e=0.05")
-        self.assertEqual(code, 2)
-        self.assertNotIn("calc", A.ALLOW)
+                              "z=1.96", "p=0.5", "e=0.05", "n_pop=1000")
+        self.assertEqual(code, 0, out)
+        self.assertIn("recommended_int: 278", out)
+        code, out = self.tool("calc", "run", "ds_iqr_outlier_detection",
+                              "values=10,12,13,14,15,16,18,95", "--then",
+                              "ds_scaling_minmax_zscore", profile="reader")
+        self.assertEqual(code, 0, out)
+        self.assertIn("minmax", out)
+        self.assertEqual(self.tool("calc", "erase")[0], 2)
+        self.assertEqual(self.tool("calc", "run", "x", "--out", "f")[0], 2)
+
+    def test_the_prompt_says_the_assistant_runs_it(self):
+        prompts = []
+        replies = [json.dumps({"tawjih": ["calc", "run",
+                                          "ds_iqr_outlier_detection",
+                                          "values=10,12,13,14,15,16,18,95"]}),
+                   json.dumps({"answer": {"idea": "95"}})]
+
+        def ask(p):
+            prompts.append(p)
+            return replies.pop(0)
+        bot = A.Assistant(self.root, self.runner, backend="fake", ask=ask)
+        bot.ask("عندي القيم 10,12,13,14,15,16,18,95 فيها ارقام غريبة في "
+                "تنظيف البيانات")
+        self.assertIn("Tawjih computes it: tawjih calc run "
+                      "ds_iqr_outlier_detection", prompts[0])
+        self.assertIn("outliers: [95.0]", prompts[1])
