@@ -96,17 +96,23 @@ resistance). The gate is chosen on the tune half only (`--tune`).
 | | tune: top1 | wrong on no-rule | held out: top1 | wrong on no-rule |
 |---|---|---|---|---|
 | by place and phrases (before) | 25/30 | 9/30 | 18/28 | 5/28 |
-| hybrid with the gate | 28/30 | 2/30 | 27/28 | 3/28 |
+| hybrid with the gate | 28/30 | 0/30 | 27/28 | 0/28 |
 
 The held-out half was measured clean once at 24/28 (3 wrong); its
 mistakes were then looked at, and a third path in the gate was added for
 an older case (Nernst), its threshold chosen on the tune half: 27/28
-since, a held-out half no longer untouched. 58 requests each way are
-few: a difference of two is not significant.
+since, a held-out half no longer untouched. A review then found that a
+rule's single words (جودة, quality) counted outside the request's
+discipline, against a rule set earlier: put back, the wrong ones went to
+0/30 and 0/28 and the gate, chosen again on the tune half, stayed the
+same. 58 requests each way are few: a difference of two is not
+significant.
 
 على 116 طلباً كتبتها باليد بالعربية والإنجليزية، نصفها له قاعدة ونصفها لا قاعدة له مع
 أنه يستعمل كلمة من السجل. البوابة تُختار على نصف الضبط وحده. على النصف المحجوز صارت
-الإصابة الأولى 27 من 28 بعد 18، والخطأ على ما لا قاعدة له 3 من 28 بعد 5. وكان أول قياس
+الإصابة الأولى 27 من 28 بعد 18، والخطأ على ما لا قاعدة له 0 من 28 بعد 5 (كان 3 قبل أن
+تكشف المراجعة أن الكلمة المفردة للقاعدة، مثل «جودة»، كانت تُحسب خارج تخصص الطلب خلافاً
+لقاعدة وُضعت من قبل؛ وبعد إعادتها لم تتغير البوابة عند إعادة ضبطها على نصف الضبط). وكان أول قياس
 نظيف له 24 من 28، ثم نُظر في أخطائه وأضيف طريق ثالث للبوابة لحالة قديمة (نيرنست) اختيرت
 عتبته على نصف الضبط: فلم يعد النصف المحجوز بكراً تماماً. والطلبات قليلة: فرق طلبين ليس دالاً.
 

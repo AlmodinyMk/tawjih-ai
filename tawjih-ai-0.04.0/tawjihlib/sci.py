@@ -137,12 +137,20 @@ def level_of(pid):
 RULES = Path(__file__).with_name("sci_rules.json")
 
 
+_RULES = {}
+
+
 def load_rules(path=None):
-    """The rules a person gave for parts (sci_rules.json), or none."""
+    """The rules a person gave for parts (sci_rules.json), or none; read
+    again only when the file changes (callers read it, never change it)."""
     p = Path(path or RULES)
     if not p.is_file():
         return {"rules": {}}
-    return json.loads(p.read_text(encoding="utf-8"))
+    stamp = (str(p), p.stat().st_mtime_ns, p.stat().st_size)
+    if _RULES.get("stamp") != stamp:
+        _RULES.update(stamp=stamp, rules=json.loads(
+            p.read_text(encoding="utf-8")))
+    return _RULES["rules"]
 
 
 def rules_of(pid, rules=None):
