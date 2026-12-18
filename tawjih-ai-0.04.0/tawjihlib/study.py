@@ -483,6 +483,9 @@ def to_python(expr):
     t = t.replace("{", "(").replace("}", ")")
     t = re.sub(r"(\d)\s*([A-Za-z(])", r"\1*\2", t)   # 2m -> 2*m
     t = re.sub(r"\)\s*([A-Za-z0-9(])", r")*\1", t)   # (a)(b) -> (a)*(b)
+    # a function whose name ends in a digit stays a call: log2(x)
+    t = re.sub(r"\b(%s)\*\(" % "|".join(
+        re.escape(f) for f in FUNCS if f[-1].isdigit()), r"\1(", t)
     t = re.sub(r"\s+", " ", t).strip()
     # implicit products of single-letter symbols: "m a" -> "m*a"
     t = re.sub(r"(?<=[A-Za-z0-9_])\s+(?=[A-Za-z(])", "*", t)

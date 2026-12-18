@@ -942,6 +942,266 @@ def block(text, loc=None, arabic=None, top=TOP, can_run=False):
                      for pid, r, _ in plan(found))
 
 
+# ---- the request's own numbers, computed (calc.solved) ----
+
+# a number as a request writes it: 12, 0.5, 1.96, 8e-6, 1,000,000 is not
+# one (a list of three); Arabic-Indic digits are read as well
+_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫", "0123456789.")
+NUMBER = re.compile(r"(?<![A-Za-z0-9_.])[-−]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+PAIR = re.compile(r"(?<![A-Za-z0-9_.])([A-Za-zΑ-Ωα-ω][A-Za-z0-9_]*)\s*=\s*("
+                  r"[-−]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
+                  r"(?:\s*,\s*[-−]?\d+(?:\.\d+)?)*)"
+                  r"(?:\s*(%|[A-Za-zΩµμ°][\w/²³^·*°-]*))?")
+_SEP = r"(?:\s*[,،]\s*(?:and\s+|و\s*)?|\s+and\s+|\s+و\s*)"
+LIST = re.compile(r"[-−]?\d+(?:\.\d+)?(?:%s[-−]?\d+(?:\.\d+)?){2,}" % _SEP)
+# what a value Tawjih did not read itself may be: a number in the request,
+# as a percent, with an SI prefix, or a Celsius temperature in kelvin
+SCALES = (1, 0.01, 100, 1e3, 1e6, 1e9, 1e12, 1e-3, 1e-6, 1e-9, 8, 0.125,
+          1024, 1024 ** 2, 1024 ** 3)
+
+
+def _float(s):
+    return float(s.translate(_DIGITS).replace("−", "-"))
+
+
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+         "seven": 7, "eight": 8, "nine": 9, "ten": 10, "single": 1,
+         "double": 2, "واحد": 1, "واحدة": 1, "اثنان": 2, "اثنين": 2,
+         "ثلاثة": 3, "أربعة": 4, "خمسة": 5, "عشرة": 10}
+
+
+def numbers_in(text):
+    """Every number the request writes, in digits or as a small word."""
+    t = text.translate(_DIGITS)
+    return [_float(m.group()) for m in NUMBER.finditer(t)] + [
+        WORDS[w] for w in re.findall(r"\w+", t.lower()) if w in WORDS]
+
+
+def stated(v, nums):
+    """Whether a value is one the request states (as written, as a
+    percent, with an SI prefix, in bytes or bits, or in kelvin)."""
+    if isinstance(v, (list, tuple)):
+        return bool(v) and all(stated(x, nums) for x in v)
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return False
+    for n in nums:
+        for s in SCALES:
+            if math.isclose(v, n * s, rel_tol=1e-6, abs_tol=1e-12):
+                return True
+        if math.isclose(v, n + 273.15, rel_tol=1e-9):
+            return True
+    return False
+
+
+def needs(r):
+    """The names a rule is computed from: its code's inputs, or its
+    formula's names (all but the one wanted)."""
+    if r["id"] in EXECUTORS:
+        return list(EXECUTORS[r["id"]][1])
+    return variables(r)
+
+
+def read_pairs(text, r):
+    """What Tawjih reads itself: NAME = number (or numbers) for the rule's
+    own names, and a single list of numbers for a rule that takes
+    values."""
+    names = needs(r)
+    lower = {}
+    for n in names:
+        lower.setdefault(n.lower(), []).append(n)
+    out = {}
+    t = text.translate(_DIGITS)
+    for m in PAIR.finditer(t):
+        key, num, unit = m.group(1), m.group(2), m.group(3)
+        name = key if key in names else (
+            lower[key.lower()][0] if len(lower.get(key.lower(), [])) == 1
+            else None)
+        if not name or name in out:
+            continue
+        if "," in num:
+            out[name] = [_float(x) for x in num.split(",")]
+        elif unit == "%":
+            out[name] = _float(num) / 100
+        elif unit and r["id"] not in EXECUTORS:
+            out[name] = "%s %s" % (_float(num), unit)  # run reads the unit
+        else:
+            out[name] = _float(num)
+    if "values" in names and "values" not in out:
+        lists = LIST.findall(t)
+        if len(lists) == 1:
+            out["values"] = [_float(x) for x in NUMBER.findall(lists[0])]
+    return out
+
+
+def ask_inputs(text, r, have, ask):
+    """The values a model reads from the request for the names Tawjih
+    could not, each kept only if the request states it."""
+    names = [n for n in needs(r) if n not in have]
+    if not names or ask is None:
+        return {}
+    desc = (r.get("inputs") or {})
+    lines = ["- %s%s" % (n, (": " + desc[n].get("desc", ""))
+                         if isinstance(desc.get(n), dict) else "")
+             for n in names]
+    prompt = (
+        "Read the request and give the value of each name below that the "
+        "request states. Copy the numbers; do not compute or convert. "
+        "When the request gives a unit, write the value as text with it "
+        "(\"27 °C\", \"200 GPa\", \"5%%\"); else a number. A list of "
+        "numbers is a JSON list. Use null for a name the request does not "
+        "state. "
+        "Reply with one JSON object and nothing else.\n\n"
+        "Rule: %s\nFormula: %s\nNames:\n%s\n\nRequest: %s\n" % (
+            r.get("en") or r.get("ar"), r.get("formula", ""),
+            "\n".join(lines), text))
+    schema = {"type": "object", "properties": {n: {} for n in names}}
+    try:
+        raw = ask(prompt, schema)
+    except Exception:               # a model that fails reads nothing
+        return {}
+    try:
+        got = json.loads(raw) if isinstance(raw, str) else raw
+    except ValueError:
+        m = re.search(r"\{.*\}", raw or "", re.S)
+        try:
+            got = json.loads(m.group()) if m else {}
+        except ValueError:
+            got = {}
+    if not isinstance(got, dict):
+        return {}
+    nums, out = numbers_in(text), {}
+    for n, v in got.items():
+        if n not in names or v is None:
+            continue
+        if isinstance(v, str):
+            v = _quantity(v, r)
+            if v is None:
+                continue
+            if isinstance(v, str):      # a number with its unit: run reads it
+                if stated(_float(NUMBER.match(v).group()), nums):
+                    out[n] = v
+                continue
+        if isinstance(v, list):
+            if all(isinstance(x, (int, float)) and not isinstance(x, bool)
+                   for x in v) and stated(v, nums):
+                out[n] = [float(x) for x in v]
+        elif stated(v, nums):
+            out[n] = float(v)
+    return out
+
+
+def _quantity(v, r):
+    """A value a model wrote as text: a number, a percent (a fraction), or
+    a number with its unit for a rule computed from its formula; None
+    when it is none of these."""
+    v = v.strip().translate(_DIGITS).replace("−", "-")
+    m = re.fullmatch(r"([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*(.*)", v)
+    if not m:
+        return None
+    num, unit = _float(m.group(1)), m.group(2).strip()
+    if not unit:
+        return num
+    if unit == "%":
+        return num / 100
+    if r["id"] in EXECUTORS:
+        return None                     # the code takes plain numbers
+    return "%s %s" % (m.group(1), unit)
+
+
+# a request that asks for a number: two numbers or more, and a question
+# or a word that asks to compute or find one
+ASKS = re.compile(r"[?؟]|(?:^|[\s(«\"])(?:احسب|أحسب|اوجد|أوجد|حل)\s|"
+                  r"\b(?:calculate|compute|find|solve|work\s+out)\b", re.I)
+
+
+def asks_number(text):
+    """Whether a request gives numbers and asks for one computed."""
+    return len(numbers_in(text or "")) >= 2 and bool(ASKS.search(text or ""))
+
+
+def solved(text, loc=None, ask=None, top=TOP):
+    """The request's first rule that Tawjih computes from the request's own
+    numbers: [{"part", "rule", "inputs", "read", "result"}] or []. Tawjih
+    reads NAME = number and lists itself; ask(prompt, schema) -> JSON
+    text, when given, reads the rest, and a value the request does not
+    state is dropped. A rule that cannot be computed from them is left
+    out: nothing is guessed."""
+    out, asked = [], 0
+    for pid, r, _ in match(text, loc, top=top):
+        if not computes(r) or out:
+            continue
+        inputs = read_pairs(text, r)
+        read = sorted(inputs)
+        short = set(needs(r)) - set(inputs) if r["id"] in EXECUTORS \
+            else len(set(needs(r)) - set(inputs)) != 1
+        if short and ask is not None and asked < 2:   # two reads at most
+            asked += 1
+            inputs.update(ask_inputs(text, r, inputs, ask))
+        if not inputs:
+            continue
+        try:
+            res = run(r["id"], dict(inputs))
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            continue
+        if not res.get("result"):
+            continue
+        out.append({"part": pid, "rule": r, "inputs": inputs, "read": read,
+                    "result": res})
+    return out
+
+
+def _short(v):
+    if isinstance(v, float):
+        return "%.6g" % v
+    if isinstance(v, list):
+        return "[%s]" % ", ".join(_short(x) for x in v[:20]) + (
+            " ..." if len(v) > 20 else "")
+    if isinstance(v, dict):
+        return "{%s}" % ", ".join("%s: %s" % (k, _short(x))
+                                  for k, x in v.items())
+    return str(v)
+
+
+def computed_line(found, arabic=True):
+    """The line under an answer: what Tawjih computed, from which
+    numbers. Written by Tawjih, never by the model."""
+    return "\n".join("%s %s (%s): %s → %s · %s" % (
+        "محسوب بتوجيه:" if arabic else "Computed by Tawjih:",
+        s["rule"]["id"], s["part"],
+        ", ".join("%s = %s" % (k, _short(v)) for k, v in s["inputs"].items()),
+        ", ".join("%s = %s" % (k, _short(v))
+                  for k, v in s["result"]["result"].items()),
+        "حساب توجيه، والقاعدة غير مُتحقَّق منها" if arabic else
+        "Tawjih's arithmetic; the rule is unverified") for s in found)
+
+
+def solved_block(found, arabic=True):
+    """The computed rules for the assistant's prompt."""
+    out = []
+    for s in found:
+        r, res = s["rule"], s["result"]
+        name = r.get("ar") if arabic else (r.get("en") or r.get("ar"))
+        out.append("[%s · %s] %s" % (r["id"], s["part"], name))
+        out.append("  formula: %s" % r.get("formula", ""))
+        out.append("  given (from the request): %s" % ", ".join(
+            "%s = %s" % (k, _short(v)) for k, v in s["inputs"].items()))
+        for st in res.get("steps", []):
+            out.append("  step: %s from %s -> %s" % (
+                st["name"], st["equation"], _short(st["value"])))
+        out.append("  result: %s" % ", ".join(
+            "%s = %s" % (k, _short(v)) for k, v in res["result"].items()))
+        for u in res.get("units", []):
+            if u:
+                out.append("  unit: %s" % u)
+        for c, ok in res.get("conditions", []):
+            out.append("  condition %s: %s" % (
+                "met" if ok else "failed" if ok is False else "not checked",
+                c))
+        out.append("  by: %s (arithmetic; the rule itself is unverified)"
+                   % res.get("by", "tawjih"))
+    return "\n".join(out)
+
+
 # ---- the command ----
 
 def _inputs(pairs):
@@ -1116,5 +1376,6 @@ def add_calc_parser(sub):
     s.set_defaults(fn=cmd_calc)
 
 
-__all__ = ["add_calc_parser", "cmd_calc", "calc_block"]
+__all__ = ["add_calc_parser", "cmd_calc", "calc_block", "solved",
+           "solved_block", "asks_number", "computed_line"]
 calc_block = block

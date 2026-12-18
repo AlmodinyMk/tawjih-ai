@@ -389,6 +389,116 @@ class TestFinding(unittest.TestCase):
                       "ds_iqr_outlier_detection values=...", b)
 
 
+class TestFromTheRequest(unittest.TestCase):
+    """The request's own numbers computed by Tawjih (calc.solved): read by
+    Tawjih where it can, by a model for the rest, and every value a model
+    gives kept only if the request states it."""
+
+    def reader(self, values, calls=None):
+        def ask(prompt, schema):
+            if calls is not None:
+                calls.append(prompt)
+            return json.dumps({k: values.get(k) for k in schema["properties"]})
+        return ask
+
+    def test_the_numbers_a_request_states(self):
+        self.assertEqual(C.numbers_in("بين 27 و227 درجة، و٣٫٥"),
+                         [27.0, 227.0, 3.5])
+        self.assertIn(1, C.numbers_in("One mole of gas at 2 Pa"))
+        nums = C.numbers_in("5% margin, 200 GPa, at 27 °C, x2 = 9")
+        self.assertNotIn(2.0, nums)             # x2 is a name
+        for ok in (0.05, 2e11, 300.15, 5, 9):
+            self.assertTrue(C.stated(ok, nums), ok)
+        for bad in (7, 0.5, True, "5", [5, 7], []):
+            self.assertFalse(C.stated(bad, nums), bad)
+
+    def test_tawjih_reads_lists_and_names_itself(self):
+        iqr = sci.rule_index()["ds_iqr_outlier_detection"][1]
+        self.assertEqual(C.read_pairs("القيم 10,12,13،14 و95", iqr),
+                         {"values": [10.0, 12.0, 13.0, 14.0, 95.0]})
+        self.assertEqual(C.read_pairs("10, 12, and 95; also 1, 2, 3", iqr),
+                         {})                    # two lists: not guessed
+        self.assertEqual(C.read_pairs("values 10, 12, 13, 14", iqr),
+                         {"values": [10.0, 12.0, 13.0, 14.0]})
+        pear = sci.rule_index()["ds_pearson_correlation"][1]
+        self.assertEqual(C.read_pairs("x = 1,2,3 وy = 2,4,5", pear),
+                         {"x": [1.0, 2.0, 3.0], "y": [2.0, 4.0, 5.0]})
+        coch = sci.rule_index()["ds_sample_size_cochran"][1]
+        self.assertEqual(C.read_pairs("(Z = 1.96) and e = 5%", coch),
+                         {"z": 1.96, "e": 0.05})
+
+    def test_without_a_model_only_what_tawjih_reads(self):
+        found = C.solved("I have the values 10, 12, 13, 14, 15, 16, 18, 95. "
+                         "Which are outliers by the IQR method?")
+        self.assertEqual(found[0]["rule"]["id"], "ds_iqr_outlier_detection")
+        self.assertEqual(found[0]["result"]["result"]["outliers"], [95.0])
+        self.assertEqual(found[0]["read"], ["values"])
+        self.assertEqual(C.solved("خط إنتاج توافريته 0.78 وأداؤه 0.92 "
+                                  "وجودته 0.96. ما الفعالية الكلية OEE؟"), [])
+
+    def test_a_model_reads_the_rest(self):
+        calls = []
+        found = C.solved(
+            "خط إنتاج توافريته 0.78 وأداؤه 0.92 وجودته 0.96. ما الفعالية "
+            "الكلية للمعدات OEE وما أضعف عامل؟", ask=self.reader(
+                {"availability": 0.78, "performance": 0.92,
+                 "quality": 0.96}, calls))
+        self.assertEqual(found[0]["result"]["result"]["oee_pct"], 68.89)
+        self.assertEqual(found[0]["result"]["result"]["weakest"],
+                         "availability")
+        self.assertEqual(len(calls), 1)
+        self.assertIn("do not compute", calls[0])
+
+    def test_a_value_the_request_does_not_state_is_dropped(self):
+        t = ("خط إنتاج توافريته 0.78 وأداؤه 0.92 وجودته 0.96. ما الفعالية "
+             "الكلية للمعدات OEE؟")
+        self.assertEqual(C.solved(t, ask=self.reader(
+            {"availability": 0.78, "performance": 0.92, "quality": 0.9})),
+            [])
+        for bad in ("not json", "[1, 2]", RuntimeError("down")):
+            def ask(p, s, bad=bad):
+                if isinstance(bad, Exception):
+                    raise bad
+                return bad
+            self.assertEqual(C.solved(t, ask=ask), [])
+
+    def test_units_are_read_by_tawjih(self):
+        for t, given in (
+                ("What is the maximum efficiency of a Carnot engine working "
+                 "between 27 and 227 degrees Celsius?",
+                 {"T_C": "27 °C", "T_H": "227 °C"}),
+                ("ما أقصى كفاءة لمحرك كارنو يعمل بين 27 و227 درجة مئوية؟",
+                 {"T_C": "27 C", "T_H": "227 C"})):
+            found = C.solved(t, ask=self.reader(given))
+            self.assertAlmostEqual(
+                found[0]["result"]["result"]["eta_max"], 0.39988, 5)
+        # a percent the model writes is a fraction; code takes no units
+        coch = sci.rule_index()["ds_sample_size_cochran"][1]
+        oee = sci.rule_index()["ctrl_industrial_oee"][1]
+        self.assertEqual(C._quantity("5%", coch), 0.05)
+        self.assertIsNone(C._quantity("0.78 parts", oee))
+        self.assertIsNone(C._quantity("high", oee))
+
+    def test_two_reads_at_most(self):
+        calls = []
+        C.solved("Group A: mean 10, sd 2, 10 people; a scaling of 3 values "
+                 "and an IQR and a Welch t-test and OEE 0.5 0.5 0.5?",
+                 ask=self.reader({}, calls), top=5)
+        self.assertLessEqual(len(calls), 2)
+
+    def test_a_request_that_asks_for_a_number(self):
+        self.assertTrue(C.asks_number("A current of 2 A in a 5 ohm "
+                                      "resistor. What is the voltage?"))
+        self.assertTrue(C.asks_number("احسب الجهد لتيار 2 أمبير و5 أوم"))
+        self.assertFalse(C.asks_number("What is the bias-variance "
+                                       "tradeoff?"))
+        self.assertFalse(C.asks_number("Explain Ohm's law for 2 cases."))
+
+    def test_a_function_named_with_a_digit_is_called(self):
+        r = C.run("elx_shannon_hartley", {"B": 1e6, "S": 15, "N": 1})
+        self.assertEqual(r["result"]["C"], 4e6)
+
+
 class TestCommand(Plus):
     def test_run_and_plan(self):
         code, out, err = self.cli("calc", "run", "ds_iqr_outlier_detection",
@@ -482,3 +592,43 @@ class TestInTheAssistant(Plus):
         self.assertIn("Tawjih computes it: tawjih calc run "
                       "ds_iqr_outlier_detection", prompts[0])
         self.assertIn("outliers: [95.0]", prompts[1])
+
+    def test_tawjih_computes_and_the_answer_shows_it(self):
+        prompts, reads = [], []
+        bot = A.Assistant(
+            self.root, self.runner, backend="fake",
+            ask=lambda p: prompts.append(p) or json.dumps({"answer": {
+                "given": ["0.78, 0.92, 0.96"], "law": "OEE = A*P*Q",
+                "steps": ["0.78*0.92*0.96"], "result": "68.89%",
+                "meaning": "availability is weakest"}}),
+            extract=lambda p, s: reads.append(p) or json.dumps(
+                {"availability": 0.78, "performance": 0.92,
+                 "quality": 0.96}))
+        out = bot.ask("A production line has availability 0.78, performance "
+                      "0.92 and quality 0.96. What is its overall equipment "
+                      "effectiveness (OEE)?")
+        self.assertEqual(len(reads), 1)
+        self.assertIn("Tawjih has computed this", prompts[0])
+        self.assertIn("oee_pct = 68.89", prompts[0])
+        self.assertIn("The person wrote in English: write every part in "
+                      "English", prompts[0])
+        self.assertIn("style: Worked problem (for a problem to compute)",
+                      out)
+        self.assertIn("Computed by Tawjih: ctrl_industrial_oee", out)
+        entry = bot.record["messages"][-1]
+        self.assertEqual(entry["style"], "solve")
+        self.assertEqual(entry["computed"][0]["result"]["oee"], 0.6889)
+
+    def test_no_computing_without_a_reader_and_arabic_stays_arabic(self):
+        prompts = []
+        bot = A.Assistant(self.root, self.runner, backend="fake",
+                          ask=lambda p: prompts.append(p) or json.dumps(
+                              {"answer": {"result": "x"}}))
+        self.assertIsNone(bot.extract)
+        out = bot.ask("خط إنتاج توافريته 0.78 وأداؤه 0.92 وجودته 0.96. ما "
+                      "الفعالية الكلية للمعدات OEE؟")
+        self.assertNotIn("Tawjih has computed this", prompts[0])
+        self.assertNotIn("محسوب بتوجيه", out)
+        self.assertIn("القالب: حل مسألة", out)
+        self.assertIn("The person wrote in Arabic: write every part in "
+                      "Arabic", prompts[0])
