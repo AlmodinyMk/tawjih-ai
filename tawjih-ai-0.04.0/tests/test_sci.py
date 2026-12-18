@@ -519,7 +519,13 @@ class TestMathRefs(Plus):
         self.assertEqual(idx["em_lorentz_force"][0], "02.03")
         self.assertEqual(idx["vec_cross_product"][0], "01.01.02")
         users = {r["id"] for _, r in sci.used_by("vec_cross_product")}
-        self.assertEqual(users, {"dyn_torque_rotational", "em_lorentz_force"})
+        self.assertLessEqual({"dyn_torque_rotational", "em_lorentz_force"},
+                             users)
+        # several disciplines name one rule: Ohm's from 02.03
+        self.assertLessEqual({"echem_nernst", "ee_thevenin_norton",
+                              "elx_ipc2221_trace_width"},
+                             {r["id"] for _, r in
+                              sci.used_by("em_ohm_kirchhoff")})
 
     def test_the_rules_cli_shows_both_ways(self):
         out = self.cli("sci", "rules", "02.03")[1]

@@ -14,7 +14,7 @@
   subdomains and rules, read with `ast`, never run) as sub-branches
   `NN.NN.NN` of a branch of `sci_registry.json`, with their rules in
   `sci_rules.json`. A file of several domains (`--into NN`) sends each to
-  the branch of its name, its rules on the branch itself, with `math_refs`
+  the branch of its name (or of `--map KEY=NN.NN`), its rules on the branch itself, with `math_refs`
   (rule ids it uses) kept. Words that name more than one thing (`AMBIGUOUS`) or
   already point elsewhere are listed, not added. Running it twice changes
   nothing.

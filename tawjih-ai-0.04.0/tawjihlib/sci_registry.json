@@ -1871,7 +1871,27 @@
     "earthquake",
     "earthquakes",
     "بركان",
-    "volcano"
+    "volcano",
+    "انجراف قاري",
+    "براكين",
+    "تأريخ إشعاعي",
+    "ترسبات",
+    "تكتونية الصفائح",
+    "طبقات الأرض",
+    "فوالق",
+    "مبدأ التوازن الإيزوستاتيكي",
+    "مبدأ التوازن الإيزوستاتيكي (آيري وبرات)",
+    "معادلة التأريخ الإشعاعي للصخور",
+    "Isostasy",
+    "Isostasy (Airy Model)",
+    "Radiometric Dating Equation",
+    "fossils",
+    "plate tectonics",
+    "radiometric dating",
+    "sedimentation",
+    "steno's laws",
+    "stratigraphy",
+    "volcanoes"
    ]
   },
   "04.02": {
@@ -1882,7 +1902,24 @@
     "geophysics",
     "جيوفيزياء",
     "سيزمي",
-    "seismic"
+    "seismic",
+    "المغناطيسية الأرضية",
+    "انكسار زلزالي",
+    "جاذبية الأرض",
+    "سرعة الموجات الزلزالية الأولية والثانوية",
+    "شذوذ الجاذبية",
+    "مسح زلزالي",
+    "مقياس ريختر",
+    "مقياس ريختر لقوة الزلازل",
+    "موجات زلزالية",
+    "Richter Magnitude Scale",
+    "Seismic P-Wave and S-Wave Velocities",
+    "bouguer anomaly",
+    "geomagnetism",
+    "gravity anomaly",
+    "richter scale",
+    "seismic refraction",
+    "seismic waves"
    ]
   },
   "04.03": {
@@ -1894,7 +1931,23 @@
     "معادن",
     "minerals",
     "بلورات",
-    "crystals"
+    "crystals",
+    "الانكسار والانكسار المزدوج في المعادن",
+    "بصريات المعادن",
+    "حيود الأشعة السينية",
+    "قانون براغ",
+    "قانون براغ لتحديد البنية البلورية للمعادن",
+    "قرينة الانكسار",
+    "معادن خام",
+    "موس للصلادة",
+    "Bragg's Law (Mineral XRD)",
+    "Mineral Refraction & Birefringence",
+    "birefringence",
+    "crystal lattice",
+    "mohs hardness",
+    "ore minerals",
+    "silicates",
+    "xrd"
    ]
   },
   "04.04": {
@@ -1907,7 +1960,27 @@
     "محيطات",
     "ocean",
     "oceans",
-    "بحار"
+    "بحار",
+    "أمواج بحرية",
+    "الضغط الهيدروستاتيكي في أعماق المحيط",
+    "تأثير كوريوليس",
+    "تحمض المحيطات",
+    "تحمض المحيطات وتوازن الكربونات",
+    "تيارات بحرية",
+    "سرعة أمواج المياه العميقة والضحلة",
+    "سرعة أمواج المياه العميقة والضحلة (التسونامي)",
+    "كثافة ماء البحر",
+    "مد وجزر",
+    "ملوحة",
+    "Hydrostatic Pressure Equation",
+    "Ocean Acidification",
+    "Ocean Acidification (Carbonate Equilibrium)",
+    "Shallow & Deep Water Wave Speed",
+    "coriolis effect",
+    "deep water wave",
+    "ocean currents",
+    "salinity",
+    "tides"
    ]
   },
   "04.05": {
@@ -1920,7 +1993,25 @@
     "غلاف جوي",
     "طقس",
     "weather",
-    "أرصاد"
+    "أرصاد",
+    "أرصاد جوية",
+    "أوزون",
+    "تكاثف",
+    "رطوبة",
+    "ضغط جوي",
+    "قوة كوريوليس",
+    "قوة كوريوليس والرياح الجيوستروفية",
+    "معادلة البارومتر",
+    "معادلة الضغط الجوي مع الارتفاع",
+    "معادلة الضغط الجوي مع الارتفاع (البارومترية)",
+    "Barometric Formula",
+    "Coriolis Force & Geostrophic Balance",
+    "coriolis force",
+    "geostrophic wind",
+    "humidity",
+    "lapse rate",
+    "meteorology",
+    "ozone"
    ]
   },
   "04.06": {
@@ -1935,7 +2026,24 @@
     "الاحتباس الحراري",
     "global warming",
     "تغير المناخ",
-    "climate change"
+    "climate change",
+    "ألبيدو",
+    "إجبار إشعاعي",
+    "الإجبار الإشعاعي لثاني أكسيد الكربون",
+    "التوازن الإشعاعي",
+    "انبعاثات كربون",
+    "ستيفان بولتزمان",
+    "غازات دفيئة",
+    "معادلة التوازن الإشعاعي للأرض",
+    "معادلة التوازن الإشعاعي للأرض (ستيفان-بولتزمان)",
+    "CO2 Radiative Forcing Formula",
+    "Planetary Radiative Equilibrium",
+    "albedo",
+    "carbon budget",
+    "climatology",
+    "greenhouse effect",
+    "radiative forcing",
+    "stefan-boltzmann"
    ]
   },
   "04.07": {
@@ -1947,7 +2055,27 @@
     "هيدرولوجيا",
     "مياه جوفية",
     "groundwater",
-    "أمطار"
+    "أمطار",
+    "أحواض مائية",
+    "تبخر",
+    "جريان سطحي",
+    "سيول",
+    "قانون دارسي",
+    "قانون دارسي لتدفق المياه الجوفية",
+    "مانينغ",
+    "مسامية",
+    "معادلة الموازنة المائية",
+    "موازنة مائية",
+    "نفاذية",
+    "Darcy's Law",
+    "Hydrologic Water Balance Equation",
+    "aquifer",
+    "evapotranspiration",
+    "manning's equation",
+    "permeability",
+    "porosity",
+    "runoff",
+    "water balance"
    ]
   },
   "04.08": {
@@ -1959,7 +2087,24 @@
     "تلوث",
     "pollution",
     "استدامة",
-    "sustainability"
+    "sustainability",
+    "المعادلة اللوجستية",
+    "النمو اللوجستي والقدرة الاستيعابية",
+    "انتشار الملوثات",
+    "بصمة كربونية",
+    "تحلل حيوي",
+    "معالجة المياه",
+    "نمو سكاني",
+    "نموذج غاوس",
+    "نموذج غاوس لانتشار الملوثات الهوائية",
+    "Gaussian Plume Dispersion Model",
+    "Logistic Population Growth Model",
+    "biodegradation",
+    "biodiversity",
+    "carbon footprint",
+    "gaussian plume",
+    "logistic growth",
+    "wastewater"
    ]
   },
   "04.09": {
@@ -1981,7 +2126,25 @@
     "wind",
     "نفط",
     "oil",
-    "موارد طبيعية"
+    "موارد طبيعية",
+    "حد بيتز",
+    "خلايا شمسية",
+    "طاقة الرياح",
+    "طاقة الرياح وحد بيتز الأقصى",
+    "طاقة حرارية أرضية",
+    "قدرة وكفاءة الألواح الشمسية",
+    "قدرة وكفاءة الألواح الشمسية (PV)",
+    "كفاءة الطاقة",
+    "نفط وغاز",
+    "Solar Photovoltaic Power & Efficiency",
+    "Wind Power Equation & Betz Limit",
+    "betz limit",
+    "energy efficiency",
+    "geothermal",
+    "natural resources",
+    "petroleum",
+    "pv cell",
+    "wind power"
    ]
   },
   "05": {
@@ -2007,7 +2170,29 @@
     "إجهاد",
     "stress",
     "انفعال",
-    "strain"
+    "strain",
+    "إجهاد القص",
+    "الإجهادات الرئيسية",
+    "الإجهادات الرئيسية (دائرة مور)",
+    "التواء",
+    "دائرة مور",
+    "عزم الانحناء",
+    "معادلة إجهاد الانحناء",
+    "معادلة إجهاد الانحناء (Flexure Formula)",
+    "معادلة الالتواء للأعمدة الدائرية",
+    "معامل المرونة",
+    "مقاومة المواد",
+    "نسبة بواسون",
+    "Bending Stress Formula",
+    "Principal Stresses",
+    "Principal Stresses (Mohr's Circle)",
+    "Torsion Formula for Circular Shafts",
+    "bending moment",
+    "mohr's circle",
+    "poisson's ratio",
+    "shear stress",
+    "strength of materials",
+    "torsion"
    ]
   },
   "05.02": {
@@ -2019,7 +2204,22 @@
     "استاتيكا",
     "اتزان",
     "حمل",
-    "loads"
+    "loads",
+    "الدفع والزخم",
+    "العمل والطاقة",
+    "جملونات",
+    "قانون الاحتكاك الجاف",
+    "قانون الاحتكاك الجاف (كولوم)",
+    "قوة قص",
+    "مخطط الجسم الحر",
+    "معادلات الاتزان الاستاتيكي",
+    "Dry Friction Law",
+    "Equations of Static Equilibrium",
+    "free body diagram",
+    "friction",
+    "method of joints",
+    "rigid body",
+    "trusses"
    ]
   },
   "05.03": {
@@ -2033,7 +2233,27 @@
     "عمود دوران",
     "shaft",
     "محامل",
-    "bearings"
+    "bearings",
+    "القدرة الميكانيكية المنقولة بالأعمدة والتروس",
+    "رولمان بلي",
+    "فون ميزس",
+    "كلل المعادن",
+    "مسامير",
+    "معادلة غودمان المعدلة لكلل المعادن",
+    "معادلة غودمان المعدلة لكلل المعادن (Fatigue)",
+    "معامل الأمان",
+    "معيار فون ميزس للفشل",
+    "معيار فون ميزس للفشل (المواد المطيلية)",
+    "نظرية الفشل",
+    "نوابض",
+    "يايات",
+    "Mechanical Power Transmission",
+    "Modified Goodman Fatigue Criterion",
+    "Von Mises Yield Criterion",
+    "factor of safety",
+    "failure theories",
+    "sn curve",
+    "von mises"
    ]
   },
   "05.04": {
@@ -2046,7 +2266,24 @@
     "سبائك",
     "alloys",
     "صلابة",
-    "hardness"
+    "hardness",
+    "الانتشار في المعادن",
+    "الانتشار في المعالجة الحرارية والكربنة",
+    "صلادة",
+    "قاعدة الذراع",
+    "قاعدة الذراع لمخططات الطور",
+    "قاعدة الذراع لمخططات الطور (Lever Rule)",
+    "مخطط الطور",
+    "معالجة حرارية",
+    "منحنى الإجهاد والانفعال",
+    "Diffusion in Carburizing",
+    "Diffusion in Carburizing (Fick's 2nd Law)",
+    "Lever Rule",
+    "Lever Rule (Phase Diagrams)",
+    "heat treatment",
+    "phase diagram",
+    "stress-strain curve",
+    "toughness"
    ]
   },
   "05.05": {
@@ -2063,7 +2300,22 @@
     "convection",
     "إشعاع حراري",
     "مبادل حراري",
-    "heat exchanger"
+    "heat exchanger",
+    "تبريد نيوتن",
+    "رقم برانتل",
+    "رقم نوسلت",
+    "قانون ستيفان-بولتزمان للإشعاع الحراري",
+    "قانون فورييه للتوصيل الحراري",
+    "قانون نيوتن للتبريد",
+    "قانون نيوتن للتبريد (الحمل الحراري)",
+    "Fourier's Law of Heat Conduction",
+    "Newton's Law of Cooling",
+    "Newton's Law of Cooling (Convection)",
+    "Stefan-Boltzmann Radiation Law",
+    "fourier's law",
+    "lmtd",
+    "nusselt number",
+    "prandtl"
    ]
   },
   "05.06": {
@@ -2077,7 +2329,25 @@
     "pump",
     "pumps",
     "أنابيب",
-    "pipes"
+    "pipes",
+    "توربينات",
+    "دارسي فايسباخ",
+    "سريان مضطرب",
+    "طبقة حدية",
+    "فقد الضغط",
+    "قوة الرفع",
+    "قوة السحب",
+    "معادلة الاستمرارية",
+    "معادلة الاستمرارية (حفظ الكتلة)",
+    "معادلة دارسي-فايسباخ لفقد الضغط في الأنابيب",
+    "Continuity Equation",
+    "Darcy-Weisbach Head Loss Equation",
+    "boundary layer",
+    "cfd",
+    "darcy-weisbach",
+    "drag force",
+    "head loss",
+    "lift force"
    ]
   },
   "05.07": {
@@ -2088,7 +2358,24 @@
     "motion systems",
     "نقل الحركة",
     "mechanisms",
-    "آليات"
+    "آليات",
+    "استقرار النظام",
+    "المتحكم التناسبي التكاملي التفاضلي",
+    "المتحكم التناسبي التكاملي التفاضلي (PID)",
+    "دالة التحويل",
+    "سيرفو",
+    "كينماتيكا الروبوت",
+    "لابلاس",
+    "مؤازر",
+    "مصفوفة ياكوبي لحركة الروبوتات",
+    "ميكاترونكس",
+    "PID Controller Law",
+    "Robot Manipulator Jacobian",
+    "control systems",
+    "inverse kinematics",
+    "mechatronics",
+    "pid controller",
+    "servo"
    ]
   },
   "05.08": {
@@ -2101,7 +2388,29 @@
     "محرك احتراق",
     "internal combustion",
     "توربين",
-    "turbine"
+    "turbine",
+    "احتراق داخلي",
+    "الكفاءة الحرارية لدورات التوليد",
+    "الكفاءة الحرارية لدورات التوليد (رانكين وبرايتون)",
+    "توربين بخاري",
+    "توربين غازي",
+    "دورة أوتو",
+    "دورة برايتون",
+    "دورة ديزل",
+    "دورة رانكين",
+    "كفاءة حرارية",
+    "كفاءة دورة أوتو",
+    "كفاءة دورة أوتو (محركات البنزين)",
+    "نسبة الانضغاط",
+    "Ideal Otto Cycle Thermal Efficiency",
+    "Rankine & Brayton Cycle Efficiency",
+    "brayton cycle",
+    "compression ratio",
+    "diesel cycle",
+    "gas turbine",
+    "otto cycle",
+    "rankine cycle",
+    "thermal efficiency"
    ]
   },
   "05.09": {
@@ -2110,7 +2419,24 @@
    "parent": "05",
    "keywords": [
     "mechanical vibration",
-    "اهتزازات ميكانيكية"
+    "اهتزازات ميكانيكية",
+    "المعادلة الأساسية لتحليل العناصر المحدودة",
+    "المعادلة الأساسية لتحليل العناصر المحدودة (FEA)",
+    "تحليل الأنماط",
+    "تحليل العناصر المحدودة",
+    "تردد طبيعي",
+    "مخمدات",
+    "مضخمات الاهتزاز",
+    "معادلة الاهتزاز الحر المخمد",
+    "معادلة الاهتزاز الحر المخمد (Mass-Spring-Damper)",
+    "نسبة التخميد",
+    "Damped Single-DOF Vibration Equation",
+    "FEA",
+    "Finite Element Analysis",
+    "Finite Element Analysis (Static & Modal)",
+    "damping ratio",
+    "modal analysis",
+    "natural frequency"
    ]
   },
   "05.10": {
@@ -2125,7 +2451,23 @@
     "لحام",
     "welding",
     "طباعة ثلاثية الأبعاد",
-    "3d printing"
+    "3d printing",
+    "تايلور",
+    "تشغيل المعادن",
+    "تفاوتات",
+    "تفريز",
+    "صب المعادن",
+    "عمر أداة القطع",
+    "معادلة تايلور لعمر أداة القطع",
+    "معدل إزالة المادة",
+    "معدل إزالة المادة (MRR)",
+    "Material Removal Rate",
+    "Material Removal Rate (MRR)",
+    "Taylor's Tool Life Equation",
+    "machining",
+    "mrr",
+    "taylor tool life",
+    "tolerances"
    ]
   },
   "06": {
@@ -2163,7 +2505,26 @@
     "كيرشوف",
     "kirchhoff",
     "قانون أوم",
-    "ohm's law"
+    "ohm's law",
+    "الاستجابة العابرة لدوائر RC / RL / RLC",
+    "التحليل الحلقي",
+    "التحليل العقدي",
+    "توصيل على التوالي",
+    "ثيفينين",
+    "قوانين أوم وكيرشوف",
+    "قوانين أوم وكيرشوف (التحليل العقدي والحلقي)",
+    "مبرهنتا ثيفينين ونورتون",
+    "نورتون",
+    "Ohm's & Kirchhoff's Laws",
+    "Ohm's & Kirchhoff's Laws (Nodal/Mesh)",
+    "Thévenin's & Norton's Theorems",
+    "Transient Response of RC/RL/RLC Circuits",
+    "capacitor",
+    "inductor",
+    "mesh analysis",
+    "nodal analysis",
+    "norton",
+    "thevenin"
    ]
   },
   "06.02": {
@@ -2178,7 +2539,25 @@
     "ac",
     "dc",
     "alternating current",
-    "direct current"
+    "direct current",
+    "القيمة الفعالة",
+    "القيمة الفعالة للتيار والجهد",
+    "القيمة الفعالة للتيار والجهد (RMS)",
+    "المتجهات الدوارة",
+    "الممانعة المركبة والتمثيل بالفيزور",
+    "الممانعة المركبة والتمثيل بالفيزور (Phasor)",
+    "رنين كهربائي",
+    "فيزور",
+    "مفاعلة حثية",
+    "مفاعلة سعوية",
+    "Complex Impedance & Phasor Ohm's Law",
+    "Root Mean Square (RMS) Value",
+    "Root Mean Square Value",
+    "capacitive reactance",
+    "impedance",
+    "inductive reactance",
+    "phasor",
+    "steady state"
    ]
   },
   "06.03": {
@@ -2193,7 +2572,25 @@
     "واط",
     "watt",
     "kw",
-    "kwh"
+    "kwh",
+    "تحسين معامل القدرة",
+    "ثلاثي الطور",
+    "حساب الطاقة الكهربائية المستهلكة",
+    "طاقة كهربائية",
+    "قدرة ظاهرية",
+    "قدرة غير فعالة",
+    "قدرة فعالة",
+    "مثلث القدرة",
+    "مثلث القدرة ومعامل القدرة",
+    "مثلث القدرة ومعامل القدرة (أحادي وثلاثي الطور)",
+    "AC Power Triangle & Power Factor",
+    "Electrical Energy Consumption",
+    "active power",
+    "apparent power",
+    "power factor correction",
+    "power triangle",
+    "reactive power",
+    "three-phase"
    ]
   },
   "06.04": {
@@ -2206,7 +2603,26 @@
     "محرك كهربائي",
     "محركات كهربائية",
     "motor",
-    "motors"
+    "motors",
+    "سرعة التزامن",
+    "سرعة التزامن والانزلاق في المحرك الحثي",
+    "عزم المحرك",
+    "عزم المحرك والجهد العكسي",
+    "عزم المحرك والجهد العكسي (DC Motor)",
+    "قوة دافعة عكسية",
+    "كفاءة المحرك",
+    "محرك تيار مستمر",
+    "محرك حثي",
+    "محرك متزامن",
+    "DC Motor Torque & Back-EMF",
+    "Synchronous Speed & Slip",
+    "Synchronous Speed & Slip (Induction Motor)",
+    "back emf",
+    "bldc",
+    "dc motor",
+    "induction motor",
+    "synchronous motor",
+    "synchronous speed"
    ]
   },
   "06.05": {
@@ -2217,7 +2633,21 @@
     "generator",
     "generators",
     "مولد",
-    "مولد كهربائي"
+    "مولد كهربائي",
+    "ألترنيتور",
+    "تنظيم الجهد",
+    "جهد التغذية",
+    "دينامو",
+    "قانون فاراداي",
+    "قانون فاراداي للقوة الدافعة المستحثة في المولدات",
+    "قوة دافعة مستحثة",
+    "مولد متزامن",
+    "Faraday's Law of Electromagnetic Induction",
+    "alternator",
+    "electric generator",
+    "induced emf",
+    "synchronous generator",
+    "voltage regulation"
    ]
   },
   "06.06": {
@@ -2229,7 +2659,24 @@
     "transformers",
     "محول",
     "محولات",
-    "محول كهربائي"
+    "محول كهربائي",
+    "دائرة مكافئة",
+    "كفاءة المحول",
+    "كفاءة المحول الكهربائي",
+    "لفات ابتدائية",
+    "لفات ثانوية",
+    "معادلة نسبة التحويل للمحول المثالي",
+    "مفاقيد الحديد",
+    "مفاقيد النحاس",
+    "نسبة التحويل",
+    "Ideal Transformer Turns Ratio",
+    "Transformer Efficiency",
+    "copper loss",
+    "core loss",
+    "equivalent circuit",
+    "step-down",
+    "step-up",
+    "turns ratio"
    ]
   },
   "06.07": {
@@ -2248,7 +2695,25 @@
     "سيارة كهربائية",
     "electric car",
     "electric vehicle",
-    "ev"
+    "ev",
+    "استقرار الشبكة",
+    "التوزيع الاقتصادي للأحمال",
+    "التوزيع الاقتصادي للأحمال (Economic Dispatch)",
+    "تدفق القدرة",
+    "توزيع كهربائي",
+    "خطوط النقل",
+    "معادلات تدفق القدرة",
+    "معادلات تدفق القدرة (Load Flow)",
+    "نظام وحدة الأساس",
+    "AC Power Flow Equations",
+    "Economic Load Dispatch",
+    "economic dispatch",
+    "grid stability",
+    "load flow",
+    "per-unit system",
+    "power flow",
+    "swing equation",
+    "transmission lines"
    ]
   },
   "06.08": {
@@ -2257,7 +2722,20 @@
    "parent": "06",
    "keywords": [
     "electronics",
-    "إلكترونيات"
+    "إلكترونيات",
+    "شوكلي",
+    "مضخم عمليات",
+    "معادلة شوكلي للدايود",
+    "معادلة شوكلي للدايود (الثنائي)",
+    "معادلة كسب مضخم العمليات المثالي",
+    "معادلة كسب مضخم العمليات المثالي (Op-Amp)",
+    "مقوّم",
+    "موسفيت",
+    "Ideal Op-Amp Inverting & Non-Inverting Gain",
+    "Shockley Diode Equation",
+    "bjt",
+    "rectifier",
+    "shockley equation"
    ]
   },
   "06.09": {
@@ -2271,7 +2749,21 @@
     "فيوز",
     "fuse",
     "تأريض",
-    "grounding"
+    "grounding",
+    "تنسيق الحماية",
+    "تيار القصر",
+    "حساب تيار القصر ثلاثي الطور",
+    "حساب تيار القصر ثلاثي الطور (Short-Circuit Current)",
+    "حماية كهربائية",
+    "زمن الفصل",
+    "قصر الدائرة",
+    "معادلة المرحّل ذي الزمن العكسي",
+    "معادلة المرحّل ذي الزمن العكسي (IDMT Relay - IEC)",
+    "IEC Inverse-Time Overcurrent Relay Curve",
+    "Three-Phase Symmetrical Fault Current",
+    "fault current",
+    "overcurrent relay",
+    "short circuit"
    ]
   },
   "06.10": {
@@ -2281,7 +2773,23 @@
    "keywords": [
     "electrical measurement",
     "ملتيميتر",
-    "multimeter"
+    "multimeter",
+    "أجهزة قياس",
+    "تحكم كهربائي",
+    "تحويل إشارة",
+    "قنطرة ويتستون",
+    "قياس كهربائي",
+    "مبرهنة نايكويست-شانون لأخذ العينات",
+    "معادلة اتزان قنطرة ويتستون",
+    "معيار الدقة",
+    "نايكويست",
+    "Nyquist-Shannon Sampling Theorem",
+    "Wheatstone Bridge Balance Equation",
+    "adc",
+    "error propagation",
+    "instrumentation",
+    "nyquist sampling",
+    "wheatstone bridge"
    ]
   },
   "07": {
@@ -2319,7 +2827,27 @@
     "conductors",
     "موصل",
     "موصلات",
-    "موصلية"
+    "موصلية",
+    "الانتشار والانجراف",
+    "تطعيم وانتشار الشوائب في السيليكون",
+    "تطعيم وانتشار الشوائب في السيليكون (Doping & Diffusion)",
+    "جهد الحاجز",
+    "جهد الحاجز الداخلي لوصلة PN",
+    "حاملات الشحنة",
+    "فجوة الطاقة",
+    "قانون فعل الكتلة",
+    "قانون فعل الكتلة لأشباه الموصلات",
+    "وصلة PN",
+    "Built-in Potential of a PN Junction",
+    "Mass-Action Law in Semiconductors",
+    "Semiconductor Doping & Thermal Diffusion",
+    "bandgap",
+    "built-in potential",
+    "diffusion current",
+    "doping",
+    "drift current",
+    "mass action law",
+    "pn junction"
    ]
   },
   "07.02": {
@@ -2331,7 +2859,23 @@
     "تناظرية",
     "مضخم",
     "amplifier",
-    "op amp"
+    "op amp",
+    "تردد القطع",
+    "تردد القطع للمرشحات السلبية",
+    "تردد القطع للمرشحات السلبية (RC Low/High-Pass)",
+    "تغذية راجعة سلبية",
+    "ديسيبل",
+    "عرض النطاق",
+    "معادلة الكسب مع التغذية الراجعة السلبية",
+    "نسبة رفض الوضع المشترك",
+    "Closed-Loop Gain with Negative Feedback",
+    "RC Filter Cutoff Frequency",
+    "RC Filter Cutoff Frequency (-3 dB)",
+    "cmrr",
+    "cutoff frequency",
+    "decibel",
+    "gain-bandwidth product",
+    "negative feedback"
    ]
   },
   "07.03": {
@@ -2344,7 +2888,21 @@
     "بوابات منطقية",
     "logic gates",
     "flip flop",
-    "fpga"
+    "fpga",
+    "استهلاك الطاقة الديناميكي",
+    "القدرة الديناميكية في دوائر CMOS",
+    "خرائط كارنو",
+    "دوائر تتابعية",
+    "فليب فلوب",
+    "قوانين دي مورغان وجبر بول للدوائر الرقمية",
+    "نطاطات",
+    "CMOS",
+    "CMOS Dynamic Switching Power",
+    "De Morgan's Laws & Boolean Simplification",
+    "dynamic power",
+    "karnaugh map",
+    "propagation delay",
+    "sequential logic"
    ]
   },
   "07.04": {
@@ -2356,7 +2914,24 @@
     "transistors",
     "ترانزستور",
     "ترانزستورات",
-    "mosfet"
+    "mosfet",
+    "تيار القاعدة",
+    "تيار المجمع",
+    "عتبة الجهد",
+    "علاقات التيار في الترانزستور ثنائي القطب",
+    "علاقات التيار في الترانزستور ثنائي القطب (BJT)",
+    "كسب التيار",
+    "معادلة تيار المصب في ترانزستور MOSFET",
+    "معادلة تيار المصب في ترانزستور MOSFET (منطقة التشبع)",
+    "منطقة فعالة",
+    "BJT Current Gain Relations",
+    "BJT Current Gain Relations (Active Region)",
+    "MOSFET Drain Current",
+    "MOSFET Drain Current (Saturation Region)",
+    "active region",
+    "current gain",
+    "threshold voltage",
+    "transconductance"
    ]
   },
   "07.05": {
@@ -2368,7 +2943,19 @@
     "microcontroller",
     "متحكم دقيق",
     "أردوينو",
-    "arduino"
+    "arduino",
+    "تردد الساعة",
+    "خط الأنابيب",
+    "زمن التنفيذ",
+    "قانون أمدال",
+    "قانون أمدال لتسريع المعالجة المتوازية",
+    "معادلة أداء المعالج وزمن تنفيذ البرنامج",
+    "Amdahl's Law",
+    "CPI",
+    "Iron Law of CPU Performance",
+    "clock frequency",
+    "cpu performance",
+    "pipelining"
    ]
   },
   "07.06": {
@@ -2382,7 +2969,32 @@
     "مستشعرات",
     "حساس",
     "حساسات",
-    "حساسية"
+    "حساسية",
+    "المستشعرات الكهروكيميائية",
+    "المستشعرات الكهروكيميائية (pH ومستشعرات الغاز)",
+    "تحويل تناظري إلى رقمي",
+    "ثرمستور",
+    "دقة المحول التناظري إلى الرقمي",
+    "دقة المحول التناظري إلى الرقمي (ADC Resolution)",
+    "شتاينهارت هارت",
+    "ضوضاء",
+    "كهروكيميائي",
+    "محول طاقة",
+    "مستشعر pH",
+    "معادلة الثرمستور",
+    "معادلة الثرمستور (NTC Beta Equation)",
+    "مقاومة حرارية",
+    "ADC Step Size & SQNR",
+    "Electrochemical & pH Sensors",
+    "Electrochemical & pH Sensors (Nernstian Response)",
+    "NTC Thermistor Beta Parameter Equation",
+    "adc resolution",
+    "electrochemical sensor",
+    "quantization error",
+    "snr",
+    "steinhart-hart",
+    "thermistor",
+    "transducer"
    ]
   },
   "07.07": {
@@ -2392,7 +3004,21 @@
    "keywords": [
     "signals",
     "إشارات",
-    "إشارة"
+    "إشارة",
+    "إشارات ونظم",
+    "استجابة التردد",
+    "الالتفاف",
+    "التفاف الإشارات للأنظمة الخطية",
+    "التفاف الإشارات للأنظمة الخطية (LTI Convolution)",
+    "سعة شانون",
+    "مبرهنة شانون-هارتلي لسعة القناة",
+    "نسبة الإشارة إلى الضوضاء",
+    "Continuous & Discrete Convolution",
+    "Shannon-Hartley Channel Capacity Theorem",
+    "convolution",
+    "frequency response",
+    "shannon-hartley",
+    "z-transform"
    ]
   },
   "07.08": {
@@ -2402,7 +3028,31 @@
    "keywords": [
     "pcb",
     "لوحة دوائر مطبوعة",
-    "printed circuit"
+    "printed circuit",
+    "ارتفاع الحرارة",
+    "التداخل الكهرومغناطيسي",
+    "التنميش الكيميائي والطلاء الكهربائي لمسارات النحاس",
+    "التنميش الكيميائي والطلاء الكهربائي لمسارات النحاس (PCB Etching & Plating)",
+    "تنميش",
+    "دائرة مطبوعة",
+    "عرض المسار",
+    "معادلة عرض المسار النحاسي",
+    "معادلة عرض المسار النحاسي (IPC-2221)",
+    "معامل الانعكاس ومواءمة الممانعة",
+    "مواءمة الممانعة",
+    "EMI",
+    "IPC-2221 Trace Current & Width Formula",
+    "PCB Copper Etching & Electroplating",
+    "Reflection Coefficient",
+    "Reflection Coefficient (Transmission Lines)",
+    "emc",
+    "etching",
+    "ground plane",
+    "impedance matching",
+    "ipc-2221",
+    "microstrip",
+    "pcb design",
+    "trace width"
    ]
   },
   "07.09": {
@@ -2416,7 +3066,26 @@
     "dc-dc",
     "inverter",
     "عاكس",
-    "منظم جهد"
+    "منظم جهد",
+    "إدارة البطارية",
+    "إنفرتر",
+    "تضمين عرض النبضة",
+    "دورة العمل",
+    "محول خافض",
+    "محول رافع",
+    "معادلات محولات التيار المستمر",
+    "معادلات محولات التيار المستمر (Buck & Boost)",
+    "نمذجة جهد بطاريات الليثيوم وأنظمة إدارة البطارية",
+    "نمذجة جهد بطاريات الليثيوم وأنظمة إدارة البطارية (BMS)",
+    "BMS",
+    "Battery Cell Potential & BMS Modeling",
+    "Ideal Buck & Boost DC-DC Converter Equations",
+    "PWM",
+    "boost converter",
+    "buck converter",
+    "dc-dc converter",
+    "duty cycle",
+    "switching loss"
    ]
   },
   "08": {
@@ -2437,7 +3106,23 @@
    "keywords": [
     "computer architecture",
     "معمارية الحاسوب",
-    "معمارية المعالج"
+    "معمارية المعالج",
+    "تسريع خط الأنابيب",
+    "تسريع خط الأنابيب (Pipelining Speedup)",
+    "زمن التأخير",
+    "عنونة الذاكرة",
+    "فون نيومان",
+    "قانون ليتل للإنتاجية وزمن التأخير",
+    "قانون ليتل للإنتاجية وزمن التأخير (Little's Law)",
+    "مسار البيانات",
+    "هارفارد",
+    "Instruction Pipeline Speedup",
+    "Little's Law for System Throughput",
+    "control unit",
+    "datapath",
+    "harvard",
+    "little's law",
+    "von neumann"
    ]
   },
   "08.02": {
@@ -2449,7 +3134,24 @@
     "processor",
     "processors",
     "معالج",
-    "معالجات"
+    "معالجات",
+    "التنبؤ بالتفرع",
+    "التنفيذ خارج الترتيب",
+    "القانون الحديدي لأداء المعالج المركزي",
+    "تعليمات في الثانية",
+    "تكلفة خطأ التنبؤ بالتفرع",
+    "تكلفة خطأ التنبؤ بالتفرع (Branch Misprediction)",
+    "معالج مركزي",
+    "وحدة الحساب والمنطق",
+    "ALU",
+    "Effective CPI with Branch Misprediction",
+    "Iron Law of CPU Performance & MIPS",
+    "branch prediction",
+    "clock rate",
+    "flops",
+    "iron law",
+    "mips",
+    "out-of-order execution"
    ]
   },
   "08.03": {
@@ -2460,7 +3162,23 @@
     "gpu",
     "gpus",
     "cuda",
-    "بطاقة رسومية"
+    "بطاقة رسومية",
+    "استدلال الذكاء الاصطناعي",
+    "القدرة الحسابية القصوى لوحدة GPU",
+    "توازي البيانات",
+    "كودا",
+    "معالج رسومات",
+    "نموذج السقف",
+    "نموذج السقف الحسابي",
+    "نموذج السقف الحسابي (Roofline Model)",
+    "نوى تينسور",
+    "GPU Peak FLOPs Calculation",
+    "Roofline Performance Model",
+    "SIMD",
+    "SIMT",
+    "arithmetic intensity",
+    "roofline model",
+    "tensor cores"
    ]
   },
   "08.04": {
@@ -2472,7 +3190,29 @@
     "vram",
     "ذاكرة عشوائية",
     "cache",
-    "ذاكرة مخبئية"
+    "ذاكرة مخبئية",
+    "تعدد القنوات",
+    "زمن الوصول",
+    "عرض النطاق الترددي النظري للذاكرة",
+    "عرض النطاق الترددي النظري للذاكرة (RAM / VRAM)",
+    "عرض نطاق الذاكرة",
+    "كاش",
+    "متوسط زمن الوصول للذاكرة",
+    "متوسط زمن الوصول للذاكرة (AMAT)",
+    "معدل الإصابة",
+    "معدل الفشل",
+    "Average Memory Access Time",
+    "Average Memory Access Time (AMAT)",
+    "DDR",
+    "HBM",
+    "KV cache",
+    "Peak Memory Bandwidth",
+    "amat",
+    "dram",
+    "hit rate",
+    "memory bandwidth",
+    "miss rate",
+    "sram"
    ]
   },
   "08.05": {
@@ -2482,7 +3222,26 @@
    "keywords": [
     "input output",
     "i/o",
-    "usb"
+    "usb",
+    "إدخال وإخراج",
+    "التوافرية ومتوسط الوقت بين الأعطال",
+    "التوافرية ومتوسط الوقت بين الأعطال (MTBF)",
+    "عرض نطاق ناقل I/O مع تشفير الخط",
+    "عرض نطاق ناقل I/O مع تشفير الخط (مثل PCIe)",
+    "متوسط الوقت بين الأعطال",
+    "معدل نقل البيانات",
+    "ناقل بيانات",
+    "وصول مباشر للذاكرة",
+    "DMA",
+    "Effective I/O Bus Bandwidth",
+    "NVMe",
+    "PCIe",
+    "System Availability & Reliability",
+    "System Availability & Reliability (MTBF/MTTR)",
+    "interrupts",
+    "io systems",
+    "iops",
+    "raid"
    ]
   },
   "08.06": {
@@ -2490,7 +3249,24 @@
    "en": "Operating Systems",
    "parent": "08",
    "keywords": [
-    "operating system"
+    "operating system",
+    "الذاكرة الافتراضية",
+    "جدولة المعالج",
+    "خيوط التنفيذ",
+    "زمن الوصول الفعال للذاكرة الافتراضية",
+    "زمن الوصول الفعال للذاكرة الافتراضية (EAT)",
+    "مقاييس جدولة المعالج",
+    "مقاييس جدولة المعالج (Turnaround & Waiting Time)",
+    "CPU Scheduling Performance Metrics",
+    "Deadlock",
+    "Effective Access Time",
+    "Effective Access Time (Virtual Memory / Paging)",
+    "cpu scheduling",
+    "mutex",
+    "page fault",
+    "paging",
+    "semaphore",
+    "virtual memory"
    ]
   },
   "08.07": {
@@ -2503,7 +3279,21 @@
     "risc-v",
     "arm",
     "x86",
-    "مجموعة التعليمات"
+    "مجموعة التعليمات",
+    "أطوار العنونة",
+    "تشفير التعليمات",
+    "تعليمات متجهة",
+    "سعة تشفير التعليمات والسجلات",
+    "سعة تشفير التعليمات والسجلات (Bit Encoding)",
+    "لغة التجميع",
+    "AVX",
+    "CISC",
+    "Opcode & Register Address Space",
+    "SVE",
+    "addressing modes",
+    "instruction encoding",
+    "opcode",
+    "vector instructions"
    ]
   },
   "08.08": {
@@ -2515,7 +3305,20 @@
     "multi-core",
     "متعدد الأنوية",
     "أنوية",
-    "cores"
+    "cores",
+    "أمدال",
+    "اتساق الذاكرة المخبئية",
+    "تسريع متوازي",
+    "حاجز التزامن",
+    "غوستافسون",
+    "قانونا أمدال وغوستافسون للتوازي",
+    "كفاءة التوازي",
+    "Amdahl's Law & Gustafson's Law",
+    "Amdahl's Law (Strong Scaling) & Gustafson's Law (Weak Scaling)",
+    "MESI",
+    "cache coherence",
+    "gustafson's law",
+    "thread pool"
    ]
   },
   "08.09": {
@@ -2526,7 +3329,19 @@
     "embedded",
     "مدمجة",
     "أنظمة مدمجة",
-    "firmware"
+    "firmware",
+    "جدولة RMS",
+    "زمن حقيقي",
+    "شرط قابلية الجدولة للأنظمة الحقيقية",
+    "شرط قابلية الجدولة للأنظمة الحقيقية (RMS - Liu & Layland)",
+    "RTOS",
+    "Rate Monotonic Scheduling (RMS) Bound",
+    "Rate Monotonic Scheduling Bound",
+    "SPI",
+    "UART",
+    "edf",
+    "rate monotonic",
+    "watchdog"
    ]
   },
   "08.10": {
@@ -2535,7 +3350,26 @@
    "parent": "08",
    "keywords": [
     "performance engineering",
-    "استهلاك الطاقة"
+    "استهلاك الطاقة",
+    "القدرة الحرارية",
+    "القدرة الكلية للمعالج وتغيير الجهد والتردد",
+    "القدرة الكلية للمعالج وتغيير الجهد والتردد (DVFS)",
+    "تبريد المعالج",
+    "طاقة التسرب",
+    "طاقة ديناميكية",
+    "معادلة الطاقة",
+    "معادلة درجة حرارة الوصلة والمقاومة الحرارية",
+    "معادلة درجة حرارة الوصلة والمقاومة الحرارية (Junction Temp)",
+    "هندسة الأداء",
+    "DVFS",
+    "Junction Temperature & Thermal Resistance",
+    "TDP",
+    "Total Chip Power & DVFS Scaling",
+    "edp",
+    "energy-delay product",
+    "power efficiency",
+    "static leakage",
+    "thermal resistance"
    ]
   },
   "09": {
@@ -2558,7 +3392,23 @@
     "control theory",
     "نظرية التحكم",
     "دالة نقل",
-    "transfer function"
+    "transfer function",
+    "الأقطاب والأصفار",
+    "دالة التحويل في نطاق لابلاس",
+    "دالة التحويل في نطاق لابلاس (Transfer Function)",
+    "فضاء الحالة",
+    "متحكم خطي تربيعي",
+    "مصفوفة النظام",
+    "نموذج فضاء الحالة",
+    "نموذج فضاء الحالة (State-Space Representation)",
+    "LQR",
+    "Laplace-Domain Transfer Function",
+    "Linear Time-Invariant State-Space Model",
+    "controllability",
+    "lti",
+    "observability",
+    "poles and zeros",
+    "state space"
    ]
   },
   "09.02": {
@@ -2569,7 +3419,23 @@
     "closed loop",
     "open loop",
     "حلقة مغلقة",
-    "حلقة مفتوحة"
+    "حلقة مفتوحة",
+    "التحكم الأمامي",
+    "تتبع المرجع",
+    "خطأ الحالة المستقرة",
+    "خطأ الحالة المستقرة (Final Value Theorem)",
+    "دالة التحويل للحلقة المغلقة",
+    "دالة التحويل للحلقة المغلقة (التغذية الراجعة السلبية)",
+    "مخططات الكتل",
+    "مسار أمامي",
+    "Closed-Loop Transfer Function",
+    "Closed-Loop Transfer Function (Negative Feedback)",
+    "Steady-State Error via Final Value Theorem",
+    "block diagram",
+    "disturbance rejection",
+    "feedforward",
+    "reference tracking",
+    "steady-state error"
    ]
   },
   "09.03": {
@@ -2580,7 +3446,20 @@
     "feedback",
     "تغذية راجعة",
     "التغذية الراجعة",
-    "pid"
+    "pid",
+    "المتحكم التناسبي التكاملي التفاضلي (PID) في الزمن ولابلاس",
+    "المتحكم التناسبي التكاملي التفاضلي في الزمن ولابلاس",
+    "تجاوز الحد",
+    "خطأ التتبع",
+    "زمن الاستقرار",
+    "زمن الصعود",
+    "ضبط زيجلر نيكولز",
+    "متحكم PID",
+    "PID Controller (Time & s-Domain)",
+    "overshoot",
+    "rise time",
+    "settling time",
+    "ziegler-nichols"
    ]
   },
   "09.04": {
@@ -2589,7 +3468,27 @@
    "parent": "09",
    "keywords": [
     "stability",
-    "استقرار"
+    "استقرار",
+    "استقرار BIBO",
+    "راوث هورويتز",
+    "شرط استقرار الأنظمة الخطية المستمرة",
+    "شرط استقرار الأنظمة الخطية المستمرة (BIBO & Poles)",
+    "طريقة ليابونوف الثانية لاستقرار الأنظمة غير الخطية",
+    "ليابونوف",
+    "مخطط بود",
+    "موضع الجذور",
+    "هامش الطور",
+    "هامش الكسب",
+    "BIBO Stability & Left-Half Plane Poles",
+    "Lyapunov's Direct Method",
+    "bibo",
+    "bode plot",
+    "gain margin",
+    "lyapunov",
+    "nyquist criterion",
+    "phase margin",
+    "root locus",
+    "routh-hurwitz"
    ]
   },
   "09.05": {
@@ -2598,7 +3497,22 @@
    "parent": "09",
    "keywords": [
     "adaptive control",
-    "تحكم تكيفي"
+    "تحكم تكيفي",
+    "التحكم القوي",
+    "المربعات الصغرى المتكررة",
+    "تقدير المعاملات",
+    "ضبط ذاتي",
+    "قاعدة MIT",
+    "قاعدة MIT للتحديث في التحكم التكيفي بالمرجع",
+    "قاعدة MIT للتحديث في التحكم التكيفي بالمرجع (MRAC)",
+    "MIT Rule for Model Reference Adaptive Control",
+    "MRAC",
+    "RLS",
+    "gain scheduling",
+    "mit rule",
+    "parameter estimation",
+    "robust control",
+    "self-tuning regulator"
    ]
   },
   "09.06": {
@@ -2607,7 +3521,23 @@
    "parent": "09",
    "keywords": [
     "digital control",
-    "plc"
+    "plc",
+    "أخذ العينات",
+    "استقرار دائرة الوحدة",
+    "الاحتفاظ الصفري",
+    "تحويل Z",
+    "زمن العينة",
+    "شرط الاستقرار في النطاق الرقمي",
+    "شرط الاستقرار في النطاق الرقمي (تحويل Z)",
+    "معادلات الفروق",
+    "Discrete-Time Z-Domain Stability",
+    "ZOH",
+    "aliasing",
+    "difference equation",
+    "discretization",
+    "sampling period",
+    "unit circle stability",
+    "zero-order hold"
    ]
   },
   "09.07": {
@@ -2620,7 +3550,21 @@
     "robotics",
     "روبوت",
     "روبوتات",
-    "ذراع آلية"
+    "ذراع آلية",
+    "تخطيط المسار",
+    "ديناميكا الروبوت",
+    "ذراع روبوتية",
+    "كينماتيكا أمامية",
+    "كينماتيكا عكسية",
+    "مصفوفة ياكوبي",
+    "معادلة ديناميكا الذراع الروبوتية",
+    "معادلة ديناميكا الذراع الروبوتية (Euler-Lagrange)",
+    "Robot Manipulator Equation of Motion",
+    "SLAM",
+    "denavit-hartenberg",
+    "forward kinematics",
+    "manipulator",
+    "path planning"
    ]
   },
   "09.08": {
@@ -2630,7 +3574,23 @@
    "keywords": [
     "industrial automation",
     "scada",
-    "خط إنتاج آلي"
+    "خط إنتاج آلي",
+    "أنظمة موزعة",
+    "بروتوكولات صناعية",
+    "سكادا",
+    "مقياس الفعالية الكلية للمعدات",
+    "مقياس الفعالية الكلية للمعدات (OEE)",
+    "منطق السلم",
+    "DCS",
+    "Ladder Logic",
+    "Modbus",
+    "OEE",
+    "Overall Equipment Effectiveness",
+    "Overall Equipment Effectiveness (OEE)",
+    "PROFIBUS",
+    "iiot",
+    "opc-ua",
+    "sequence control"
    ]
   },
   "09.09": {
@@ -2639,7 +3599,23 @@
    "parent": "09",
    "keywords": [
     "sensing systems",
-    "شبكة حساسات"
+    "شبكة حساسات",
+    "تحديد الموقع",
+    "تقدير الحالة",
+    "دمج الحساسات",
+    "ضوضاء القياس",
+    "مراقب لوينبرغر",
+    "مرشح كالمان",
+    "معادلات التحديث لمرشح كالمان",
+    "معادلات التحديث لمرشح كالمان (Kalman Filter)",
+    "Discrete Kalman Filter Gain & State Update",
+    "IMU",
+    "LiDAR",
+    "kalman filter",
+    "luenberger observer",
+    "noise filtering",
+    "sensor fusion",
+    "state estimation"
    ]
   },
   "09.10": {
@@ -2652,7 +3628,22 @@
     "ذكية",
     "smart",
     "ري ذكي",
-    "smart irrigation"
+    "smart irrigation",
+    "أتمتة ذكية",
+    "أنظمة ذكية",
+    "التحكم التنبؤي بالنموذج",
+    "التحكم التنبؤي بالنموذج (Model Predictive Control - MPC)",
+    "تحسين ديناميكي",
+    "تحكم تنبؤي",
+    "منطق ضبابي",
+    "MPC",
+    "Model Predictive Control",
+    "Model Predictive Control (Receding Horizon)",
+    "autonomous systems",
+    "bellman equation",
+    "edge ai",
+    "fuzzy logic",
+    "intelligent control"
    ]
   },
   "10": {
@@ -2677,7 +3668,23 @@
     "concrete",
     "جسر",
     "جسور",
-    "bridge"
+    "bridge",
+    "أحمال الزلازل",
+    "انبعاج أويلر",
+    "تحليل إنشائي",
+    "خرسانة مسلحة",
+    "عزم الانحناء التصميمي للكمرات الخرسانية المسلحة",
+    "فولاذ إنشائي",
+    "كمرات",
+    "معادلة أويلر للحمل الحرج للانبعاج في الأعمدة",
+    "Euler's Critical Buckling Load",
+    "Reinforced Concrete Beam Flexural Capacity",
+    "Reinforced Concrete Beam Flexural Capacity (ACI)",
+    "euler buckling",
+    "reinforced concrete",
+    "seismic load",
+    "shear force",
+    "truss"
    ]
   },
   "10.02": {
@@ -2688,7 +3695,23 @@
     "soil mechanics",
     "تربة",
     "soil",
-    "أساسات"
+    "أساسات",
+    "إجهاد فعال",
+    "ترزاغي",
+    "زاوية الاحتكاك",
+    "قانون دارسي لتسرب المياه في التربة",
+    "قدرة تحمل التربة",
+    "مبدأ الإجهاد الفعال لترزاغي ومعيار مور-كولوم",
+    "مور كولوم",
+    "هبوط التربة",
+    "Darcy's Law for Groundwater Seepage",
+    "Terzaghi's Effective Stress & Mohr-Coulomb Failure",
+    "bearing capacity",
+    "effective stress",
+    "geotechnical",
+    "mohr-coulomb",
+    "shear strength",
+    "terzaghi"
    ]
   },
   "10.03": {
@@ -2699,7 +3722,27 @@
     "roads",
     "طرق سريعة",
     "رصف",
-    "asphalt"
+    "asphalt",
+    "إسفلت",
+    "رفع الجانب",
+    "زمن الاستجابة",
+    "كثافة مرورية",
+    "مسافة الرؤية",
+    "مسافة الرؤية للتوقف",
+    "مسافة الرؤية للتوقف (Stopping Sight Distance - AASHTO)",
+    "معادلة نصف قطر المنحنى الأفقي ورفع الجانب",
+    "معادلة نصف قطر المنحنى الأفقي ورفع الجانب (Superelevation)",
+    "منحنى أفقي",
+    "AASHTO Stopping Sight Distance",
+    "AASHTO Stopping Sight Distance (SSD)",
+    "Horizontal Curve Radius & Superelevation",
+    "highway engineering",
+    "horizontal curve",
+    "pavement",
+    "ssd",
+    "stopping sight distance",
+    "superelevation",
+    "traffic flow"
    ]
   },
   "10.04": {
@@ -2712,7 +3755,22 @@
     "تحلية مياه",
     "desalination",
     "صرف صحي",
-    "محطة مياه"
+    "محطة مياه",
+    "الطريقة المنطقية لحساب ذروة السيول",
+    "الطريقة المنطقية لحساب ذروة السيول (Rational Method)",
+    "شبكات المياه",
+    "فيضانات",
+    "قنوات مفتوحة",
+    "معادلة مانينغ للجريان في القنوات المفتوحة",
+    "مياه الأمطار",
+    "هيدروليكا",
+    "Manning's Open-Channel Flow Equation",
+    "Manning's Open-Channel Flow Equation (SI)",
+    "Rational Method for Peak Storm Runoff",
+    "hydraulics",
+    "open channel",
+    "rational method",
+    "water distribution"
    ]
   },
   "10.05": {
@@ -2723,7 +3781,23 @@
     "buildings",
     "مبنى",
     "مباني",
-    "building"
+    "building",
+    "أحمال التكييف",
+    "زمن التردد",
+    "صوتيات المباني",
+    "عزل حراري",
+    "قيمة U",
+    "معادلة سابين لزمن تردد الصوت في القاعات",
+    "معادلة سابين لزمن تردد الصوت في القاعات (RT60)",
+    "معامل الانتقال الحراري للجدران والأسقف",
+    "معامل الانتقال الحراري للجدران والأسقف (U-Value)",
+    "Building Envelope U-Value & Heat Loss",
+    "MEP",
+    "Sabine Reverberation Time Equation",
+    "hvac load",
+    "reverberation time",
+    "sabine equation",
+    "thermal transmittance"
    ]
   },
   "10.06": {
@@ -2734,7 +3808,22 @@
     "construction materials",
     "إسمنت",
     "cement",
-    "حديد تسليح"
+    "حديد تسليح",
+    "إسمنت بورتلاندي",
+    "تآكل حديد التسليح",
+    "ركام",
+    "قانون أبرامز",
+    "قانون أبرامز لمقاومة الخرسانة",
+    "قانون أبرامز لمقاومة الخرسانة (نسبة الماء إلى الإسمنت)",
+    "معالجة الخرسانة",
+    "مواد إنشائية",
+    "نسبة الماء للإسمنت",
+    "Abrams' Water-Cement Ratio Law",
+    "abrams law",
+    "admixtures",
+    "compressive strength",
+    "rebar corrosion",
+    "water-cement ratio"
    ]
   },
   "10.07": {
@@ -2745,7 +3834,20 @@
     "architecture design",
     "معماري",
     "معمارية المبنى",
-    "architect"
+    "architect",
+    "إضاءة طبيعية",
+    "تهوية طبيعية",
+    "توجيه المبنى",
+    "عامل الإضاءة النهارية",
+    "عامل الإضاءة النهارية (Daylight Factor - DF)",
+    "فراغ معماري",
+    "نسبة ذهبية",
+    "Daylight Factor & Window-to-Wall Ratio",
+    "daylight factor",
+    "golden ratio",
+    "natural ventilation",
+    "solar orientation",
+    "spatial layout"
    ]
   },
   "10.08": {
@@ -2753,7 +3855,20 @@
    "en": "Building Information Modeling",
    "parent": "10",
    "keywords": [
-    "bim"
+    "bim",
+    "إدارة دورة حياة المبنى",
+    "تحويلات الإحداثيات وكشف التعارضات في BIM",
+    "تقدير الكميات",
+    "توأم رقمي",
+    "ريفيت",
+    "كشف التعارضات",
+    "3D Homogeneous Coordinate Transform & Clash Detection",
+    "IFC",
+    "Revit",
+    "clash detection",
+    "digital twin",
+    "interop",
+    "quantity takeoff"
    ]
   },
   "11": {

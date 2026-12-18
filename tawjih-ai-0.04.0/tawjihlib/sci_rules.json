@@ -3956,6 +3956,3884 @@
     ],
     "evidence": "unverified"
    }
+  ],
+  "04.01": [
+   {
+    "id": "geo_radiometric_dating",
+    "ar": "معادلة التأريخ الإشعاعي للصخور",
+    "en": "Radiometric Dating Equation",
+    "formula": "t = (1 / λ) * ln(1 + (D / P)) ; t_(1/2) = ln(2) / λ",
+    "conditions": [
+     "Closed system (no gain/loss of parent P or daughter D isotopes)",
+     "λ > 0"
+    ],
+    "uses": [
+     "تحديد أعمار الصخور والحفريات والأرض (الكربون-14، اليورانيوم-رصاص)"
+    ],
+    "chem_refs": [
+     "pchem_integrated_rate_laws"
+    ],
+    "chem_used": [
+     "الكيمياء الفيزيائية (حركية الرتبة الأولى)"
+    ],
+    "math_refs": [
+     "log_definition",
+     "ode_separable"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "المعادلات التفاضلية العادية"
+    ],
+    "physics_refs": [
+     "nuc_radioactive_decay"
+    ],
+    "physics_used": [
+     "الفيزياء النووية (قانون الاضمحلال الإشعاعي)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "geo_isostasy",
+    "ar": "مبدأ التوازن الإيزوستاتيكي (آيري وبرات)",
+    "en": "Isostasy (Airy Model)",
+    "formula": "r = h * [ ρ_c / (ρ_m - ρ_c) ]",
+    "conditions": [
+     "ρ_m > ρ_c (mantle density > crustal density)",
+     "Hydrostatic equilibrium"
+    ],
+    "uses": [
+     "تفسير ارتفاع الجبال وعمق جذورها في الوشاح الأرضي"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب والتناسب)"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (الطفو وأرخميدس)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.02": [
+   {
+    "id": "geoph_seismic_velocities",
+    "ar": "سرعة الموجات الزلزالية الأولية والثانوية (P & S)",
+    "en": "Seismic P-Wave and S-Wave Velocities",
+    "formula": "V_p = sqrt((K + (4/3)*G) / ρ) ; V_s = sqrt(G / ρ)",
+    "conditions": [
+     "Isotropic elastic solid",
+     "In fluids G = 0 => S-waves cannot propagate"
+    ],
+    "uses": [
+     "رسم خريطة باطن الأرض (اللب السائل)",
+     "التنقيب عن النفط والغاز"
+    ],
+    "math_refs": [
+     "radical_product_quotient",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الجذور)",
+     "الجبر الخطي (موترات الإجهاد)"
+    ],
+    "physics_refs": [
+     "wave_equation_speed",
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات",
+     "فيزياء المواد (معامل المرونة والقص)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "geoph_richter_magnitude",
+    "ar": "مقياس ريختر لقوة الزلازل",
+    "en": "Richter Magnitude Scale",
+    "formula": "M_L = log10(A / A0)",
+    "conditions": [
+     "A: maximum seismic wave amplitude",
+     "A0: reference amplitude"
+    ],
+    "uses": [
+     "تصنيف شدة الزلازل وتقدير الطاقة المتحررة منها"
+    ],
+    "math_refs": [
+     "log_definition",
+     "log_quotient"
+    ],
+    "math_used": [
+     "اللوغاريتمات"
+    ],
+    "physics_refs": [
+     "wave_equation_speed"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.03": [
+   {
+    "id": "min_bragg_xrd",
+    "ar": "قانون براغ لتحديد البنية البلورية للمعادن",
+    "en": "Bragg's Law (Mineral XRD)",
+    "formula": "n * λ = 2 * d * sin(θ)",
+    "conditions": [
+     "n ∈ Z+",
+     "Constructive interference from crystal planes spaced by d"
+    ],
+    "uses": [
+     "التعرف الدقيق على المعادن والخامات في المختبرات الجيولوجية"
+    ],
+    "chem_refs": [
+     "inorg_symmetry_groups"
+    ],
+    "chem_used": [
+     "الكيمياء غير العضوية (الشبكة البلورية والتماثل)"
+    ],
+    "math_refs": [
+     "law_of_sines"
+    ],
+    "math_used": [
+     "الهندسة الرياضية (حساب المثلثات)"
+    ],
+    "physics_refs": [
+     "opt_bragg_diffraction"
+    ],
+    "physics_used": [
+     "البصريات (قانون براغ للحيود)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "min_snell_birefringence",
+    "ar": "الانكسار والانكسار المزدوج في المعادن",
+    "en": "Mineral Refraction & Birefringence",
+    "formula": "n1 * sin(θ1) = n2 * sin(θ2) ; Δn = |n_e - n_o|",
+    "conditions": [
+     "Anisotropic crystal for birefringence (non-cubic)"
+    ],
+    "uses": [
+     "فحص الشرائح الرقيقة للصخور تحت المجهر المستقطب"
+    ],
+    "math_refs": [
+     "law_of_sines"
+    ],
+    "math_used": [
+     "الهندسة الرياضية (حساب المثلثات)"
+    ],
+    "physics_refs": [
+     "opt_snells_law"
+    ],
+    "physics_used": [
+     "البصريات (قانون سنيل)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.04": [
+   {
+    "id": "ocean_hydrostatic_pressure",
+    "ar": "الضغط الهيدروستاتيكي في أعماق المحيط",
+    "en": "Hydrostatic Pressure Equation",
+    "formula": "P = P0 + ρ * g * h",
+    "conditions": [
+     "ρ: seawater density (~1025 kg/m³)",
+     "h: depth below surface"
+    ],
+    "uses": [
+     "تصميم الغواصات ومنصات النفط البحرية"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (معادلة برنولي عند السكون)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ocean_wave_speed",
+    "ar": "سرعة أمواج المياه العميقة والضحلة (التسونامي)",
+    "en": "Shallow & Deep Water Wave Speed",
+    "formula": "Shallow: c = sqrt(g * h) ; Deep: c = sqrt((g * λ) / (2 * π))",
+    "conditions": [
+     "Shallow: h << λ (e.g., Tsunami)",
+     "Deep: h > λ / 2"
+    ],
+    "uses": [
+     "أنظمة الإنذار المبكر لموجات التسونامي والملاحة البحرية"
+    ],
+    "math_refs": [
+     "radical_product_quotient",
+     "pde_wave_equation"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الجذور)",
+     "المعادلات التفاضلية الجزئية"
+    ],
+    "physics_refs": [
+     "wave_equation_speed"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات",
+     "ميكانيكا الموائع"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ocean_acidification_ph",
+    "ar": "تحمض المحيطات وتوازن الكربونات",
+    "en": "Ocean Acidification (Carbonate Equilibrium)",
+    "formula": "pH = -log10([H+]) ; CO2 + H2O <=> H2CO3 <=> H+ + HCO3-",
+    "conditions": [
+     "Dissolved atmospheric CO2 in seawater"
+    ],
+    "uses": [
+     "دراسة تأثير الاحتباس الحراري على الشعاب المرجانية والكائنات البحرية"
+    ],
+    "chem_refs": [
+     "chem_ph_poh",
+     "chem_henderson_hasselbalch"
+    ],
+    "chem_used": [
+     "الكيمياء العامة (الرقم الهيدروجيني والمحاليل المنظمة)"
+    ],
+    "math_refs": [
+     "log_definition"
+    ],
+    "math_used": [
+     "اللوغاريتمات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.05": [
+   {
+    "id": "atm_barometric_formula",
+    "ar": "معادلة الضغط الجوي مع الارتفاع (البارومترية)",
+    "en": "Barometric Formula",
+    "formula": "P(h) = P0 * e^(-M * g * h / (R * T))",
+    "conditions": [
+     "Isothermal atmosphere approximation",
+     "T in Kelvin"
+    ],
+    "uses": [
+     "حساب ارتفاع الطائرات (Altimeters)",
+     "نماذج التنبؤ بالطقس"
+    ],
+    "chem_refs": [
+     "chem_ideal_gas"
+    ],
+    "chem_used": [
+     "الكيمياء العامة (قانون الغاز المثالي)"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "ode_separable"
+    ],
+    "math_used": [
+     "الدوال الأسية واللوغاريتمية",
+     "المعادلات التفاضلية العادية (فصل المتغيرات)"
+    ],
+    "physics_refs": [
+     "thermo_ideal_gas"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (الغاز المثالي)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "atm_coriolis_geostrophic",
+    "ar": "قوة كوريوليس والرياح الجيوستروفية",
+    "en": "Coriolis Force & Geostrophic Balance",
+    "formula": "F_c = -2 * m * (Ω × v) ; f * v_g = (1/ρ) * ∇P",
+    "conditions": [
+     "Rotating reference frame (Earth)",
+     "Large-scale flow away from equator"
+    ],
+    "uses": [
+     "تفسير دوران الأعاصير والتيارات النفاثة"
+    ],
+    "math_refs": [
+     "vec_cross_product",
+     "gradient_vector"
+    ],
+    "math_used": [
+     "الجبر الخطي (الضرب الاتجاهي)",
+     "التفاضل المتجهي (التدرج)"
+    ],
+    "physics_refs": [
+     "dyn_torque_rotational",
+     "fluid_navier_stokes"
+    ],
+    "physics_used": [
+     "الديناميكا (الحركة الدورانية)",
+     "ميكانيكا الموائع (نافييه-ستوكس)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.06": [
+   {
+    "id": "clim_radiative_equilibrium",
+    "ar": "معادلة التوازن الإشعاعي للأرض (ستيفان-بولتزمان)",
+    "en": "Planetary Radiative Equilibrium",
+    "formula": "T_eq = [ (S0 * (1 - α)) / (4 * σ) ]^(1/4)",
+    "conditions": [
+     "S0 ≈ 1361 W/m² (solar constant)",
+     "α: Albedo (0..1)",
+     "σ: Stefan-Boltzmann constant"
+    ],
+    "uses": [
+     "حساب درجة حرارة الأرض والكواكب وتقييم أثر الاحتباس الحراري"
+    ],
+    "math_refs": [
+     "radical_exp_conversion"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الجذور والأسس الكسرية)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (الإشعاع الحراري)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "clim_co2_radiative_forcing",
+    "ar": "الإجبار الإشعاعي لثاني أكسيد الكربون",
+    "en": "CO2 Radiative Forcing Formula",
+    "formula": "ΔF = 5.35 * ln(C / C0)",
+    "conditions": [
+     "C: current CO2 concentration (ppm)",
+     "C0: baseline reference CO2"
+    ],
+    "uses": [
+     "توقعات نماذج المناخ العالمية (IPCC) لارتفاع درجة حرارة الكوكب"
+    ],
+    "chem_refs": [
+     "anal_beer_lambert"
+    ],
+    "chem_used": [
+     "الكيمياء التحليلية (قانون بير-لامبرت للامتصاص)"
+    ],
+    "math_refs": [
+     "log_definition",
+     "log_quotient"
+    ],
+    "math_used": [
+     "اللوغاريتمات"
+    ],
+    "physics_refs": [
+     "qm_planck_de_broglie"
+    ],
+    "physics_used": [
+     "البصريات (امتصاص الأشعة تحت الحمراء)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.07": [
+   {
+    "id": "hydro_darcy_law",
+    "ar": "قانون دارسي لتدفق المياه الجوفية",
+    "en": "Darcy's Law",
+    "formula": "Q = -K * A * (dh / dL)",
+    "conditions": [
+     "Laminar flow through porous media (low Reynolds number)",
+     "K: hydraulic conductivity"
+    ],
+    "uses": [
+     "إدارة الآبار والخزانات الجوفية",
+     "تتبع انتشار الملوثات في التربة"
+    ],
+    "math_refs": [
+     "ode_separable",
+     "gradient_vector"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية",
+     "التفاضل المتجهي (التدرج)"
+    ],
+    "physics_refs": [
+     "fluid_reynolds_number",
+     "fluid_navier_stokes"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (رقم رينولدز ولزوجة المائع)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "hydro_water_balance",
+    "ar": "معادلة الموازنة المائية",
+    "en": "Hydrologic Water Balance Equation",
+    "formula": "P = Q + ET + ΔS",
+    "conditions": [
+     "P: Precipitation, Q: Runoff, ET: Evapotranspiration, ΔS: Storage change"
+    ],
+    "uses": [
+     "تصميم السدود وشبكات تصريف السيول",
+     "تخطيط الموارد المائية والزراعة"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل (لحساب الحجوم خلال الزمن)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (التبخر)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.08": [
+   {
+    "id": "env_logistic_growth",
+    "ar": "النمو اللوجستي والقدرة الاستيعابية",
+    "en": "Logistic Population Growth Model",
+    "formula": "dN/dt = r * N * (1 - N / K)",
+    "conditions": [
+     "r > 0 (growth rate)",
+     "K > 0 (carrying capacity)"
+    ],
+    "uses": [
+     "دراسة استدامة الكائنات الحية والموارد الطبيعية والمحميات"
+    ],
+    "math_refs": [
+     "ode_separable",
+     "equilibrium_stability"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (فصل المتغيرات)",
+     "تحليل الاستقرار"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "env_gaussian_plume",
+    "ar": "نموذج غاوس لانتشار الملوثات الهوائية",
+    "en": "Gaussian Plume Dispersion Model",
+    "formula": "C(x,y,z) = [ Q / (2π * u * σ_y * σ_z) ] * exp(-y²/(2σ_y²)) * [ exp(-(z-H)²/(2σ_z²)) + exp(-(z+H)²/(2σ_z²)) ]",
+    "conditions": [
+     "Steady-state wind speed u > 0",
+     "Constant emission rate Q"
+    ],
+    "uses": [
+     "تقييم الأثر البيئي لمداخن المصانع ومحطات الطاقة"
+    ],
+    "chem_refs": [
+     "matchem_ficks_laws"
+    ],
+    "chem_used": [
+     "كيمياء المواد (قوانين فيك للانتشار)"
+    ],
+    "math_refs": [
+     "prob_normal_dist",
+     "pde_heat_equation"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوزيع الطبيعي)",
+     "المعادلات التفاضلية الجزئية"
+    ],
+    "physics_refs": [
+     "fluid_navier_stokes"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (الرياح والاضطراب)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "04.09": [
+   {
+    "id": "en_wind_betz_limit",
+    "ar": "طاقة الرياح وحد بيتز الأقصى",
+    "en": "Wind Power Equation & Betz Limit",
+    "formula": "P = (1/2) * ρ * A * v^3 * C_p  ;  C_p_max = 16/27 ≈ 59.3%",
+    "conditions": [
+     "ρ: air density",
+     "A: rotor swept area",
+     "Ideal open-flow turbine"
+    ],
+    "uses": [
+     "تصميم توربينات الرياح واختيار مواقع مزارع الرياح"
+    ],
+    "math_refs": [
+     "derivative_definition",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "التفاضل (النهايات العظمى)",
+     "التحسين الرياضي"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli",
+     "mech_conservation_energy"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (برنولي)",
+     "الميكانيكا الكلاسيكية (الطاقة الحركية)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "en_solar_pv_efficiency",
+    "ar": "قدرة وكفاءة الألواح الشمسية (PV)",
+    "en": "Solar Photovoltaic Power & Efficiency",
+    "formula": "P_out = η * A * G ; η = (V_oc * I_sc * FF) / P_in",
+    "conditions": [
+     "G: solar irradiance (W/m²)",
+     "FF: Fill Factor (0..1)"
+    ],
+    "uses": [
+     "تصميم محطات الطاقة الشمسية وتحسين كفاءة الألواح"
+    ],
+    "chem_refs": [
+     "echem_nernst"
+    ],
+    "chem_used": [
+     "الكيمياء الكهربائية (التحويل الطاقي)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "opt_gradient_descent"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التحسين الرياضي (تتبع نقطة القدرة القصوى MPPT)"
+    ],
+    "physics_refs": [
+     "qm_planck_de_broglie",
+     "mat_fermi_dirac"
+    ],
+    "physics_used": [
+     "فيزياء الكم (التأثير الكهروضوئي)",
+     "فيزياء المواد (أشباه الموصلات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.01": [
+   {
+    "id": "me_bending_stress",
+    "ar": "معادلة إجهاد الانحناء (Flexure Formula)",
+    "en": "Bending Stress Formula",
+    "formula": "σ = -(M * y) / I",
+    "conditions": [
+     "Linear elastic, homogeneous, isotropic beam",
+     "Small deflections",
+     "I: area moment of inertia"
+    ],
+    "uses": [
+     "تصميم الكمرات والهياكل المعدنية والجسور والأذرع الروبوتية"
+    ],
+    "math_refs": [
+     "ftc_part_1_2",
+     "eq_linear"
+    ],
+    "math_used": [
+     "التكامل المحدود (حساب عزم القصور الذاتي I)",
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (المرونة وقانون هوك)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_torsion_shaft",
+    "ar": "معادلة الالتواء للأعمدة الدائرية",
+    "en": "Torsion Formula for Circular Shafts",
+    "formula": "τ = (T * r) / J  ;  θ = (T * L) / (G * J)",
+    "conditions": [
+     "Solid or hollow circular cross-section",
+     "Linear elastic range",
+     "J = polar moment of inertia"
+    ],
+    "uses": [
+     "تصميم أعمدة نقل الحركة (Drive Shafts) في السيارات والتوربينات"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل (حساب J)"
+    ],
+    "physics_refs": [
+     "dyn_torque_rotational",
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "الديناميكا (عزم الدوران)",
+     "فيزياء المواد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_mohrs_circle_principal",
+    "ar": "الإجهادات الرئيسية (دائرة مور)",
+    "en": "Principal Stresses (Mohr's Circle)",
+    "formula": "σ_1,2 = (σ_x + σ_y)/2 ± sqrt( ((σ_x - σ_y)/2)^2 + τ_xy^2 )",
+    "conditions": [
+     "Plane stress (2D) state",
+     "Gives eigenvalues of 2D stress tensor"
+    ],
+    "uses": [
+     "تحديد اتجاه وقيمة أقصى إجهاد قبل حدوث الكسر في الأجزاء الميكانيكية"
+    ],
+    "math_refs": [
+     "eigen_equation",
+     "conic_circle"
+    ],
+    "math_used": [
+     "الجبر الخطي (القيم الذاتية لموتر الإجهاد)",
+     "الهندسة التحليلية (معادلة الدائرة)"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (الإجهاد)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.02": [
+   {
+    "id": "me_static_equilibrium",
+    "ar": "معادلات الاتزان الاستاتيكي (2D & 3D)",
+    "en": "Equations of Static Equilibrium",
+    "formula": "∑F = 0  ;  ∑M = ∑(r × F) = 0",
+    "conditions": [
+     "Body at rest or moving with constant velocity (a = 0, α = 0)"
+    ],
+    "uses": [
+     "تحليل القوى في الجملونات (Trusses) والرافعات والمباني والآلات"
+    ],
+    "math_refs": [
+     "vec_cross_product",
+     "mat_inverse"
+    ],
+    "math_used": [
+     "الجبر الخطي (أنظمة المعادلات والضرب الاتجاهي)"
+    ],
+    "physics_refs": [
+     "mech_newton_2",
+     "dyn_torque_rotational"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (نيوتن)",
+     "الديناميكا (العزم)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_coulomb_friction",
+    "ar": "قانون الاحتكاك الجاف (كولوم)",
+    "en": "Dry Friction Law",
+    "formula": "f_s <= μ_s * N  ;  f_k = μ_k * N",
+    "conditions": [
+     "μ_s > μ_k in general",
+     "N >= 0 (normal reaction force)"
+    ],
+    "uses": [
+     "تصميم الفرامل (Brakes) والقوابض (Clutches) والأحزمة الناقلة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتباينات الخطية)"
+    ],
+    "physics_refs": [
+     "mech_newton_2"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.03": [
+   {
+    "id": "me_von_mises_criterion",
+    "ar": "معيار فون ميزس للفشل (المواد المطيلية)",
+    "en": "Von Mises Yield Criterion",
+    "formula": "σ_v = sqrt(0.5 * [(σ1-σ2)^2 + (σ2-σ3)^2 + (σ3-σ1)^2]) ; FoS = S_y / σ_v",
+    "conditions": [
+     "Ductile isotropic materials",
+     "Failure (yielding) occurs when σ_v >= S_y (Yield Strength)"
+    ],
+    "uses": [
+     "اختيار أبعاد الأجزاء المعدنية وضمان عدم تشوهها تحت الأحمال المركبة"
+    ],
+    "math_refs": [
+     "eigen_equation",
+     "radical_product_quotient"
+    ],
+    "math_used": [
+     "الجبر الخطي (القيم الذاتية)",
+     "الجبر الابتدائي (الجذور)"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (المرونة واللدونة)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_fatigue_goodman",
+    "ar": "معادلة غودمان المعدلة لكلل المعادن (Fatigue)",
+    "en": "Modified Goodman Fatigue Criterion",
+    "formula": "(σ_a / S_e) + (σ_m / S_ut) = 1 / n",
+    "conditions": [
+     "Cyclic/fluctuating loading",
+     "σ_a: alternating stress, σ_m: mean stress, n: safety factor"
+    ],
+    "uses": [
+     "تقدير العمر الافتراضي لأجزاء الطائرات والمحركات المعرضة لأحمال متكررة"
+    ],
+    "math_refs": [
+     "line_equation_slope"
+    ],
+    "math_used": [
+     "الهندسة التحليلية (معادلة الخط المستقيم)",
+     "الإحصاء"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_power_transmission",
+    "ar": "القدرة الميكانيكية المنقولة بالأعمدة والتروس",
+    "en": "Mechanical Power Transmission",
+    "formula": "P = T * ω = (2 * π * N * T) / 60",
+    "conditions": [
+     "N in RPM, T in N·m, P in Watts"
+    ],
+    "uses": [
+     "تصميم علب السرعة (Gearboxes) ونقل القدرة من المحركات إلى العجلات"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "dyn_torque_rotational"
+    ],
+    "physics_used": [
+     "الديناميكا (الحركة الدورانية والعزم)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.04": [
+   {
+    "id": "me_lever_rule_phase",
+    "ar": "قاعدة الذراع لمخططات الطور (Lever Rule)",
+    "en": "Lever Rule (Phase Diagrams)",
+    "formula": "W_α = (C_β - C_0) / (C_β - C_α)  ;  W_β = (C_0 - C_α) / (C_β - C_α)",
+    "conditions": [
+     "Binary two-phase region in thermodynamic equilibrium"
+    ],
+    "uses": [
+     "تحديد نسب الأطوار الصلبة والسائلة في سبائك الحديد والصلب (Fe-C)"
+    ],
+    "chem_refs": [
+     "pchem_gibbs_free_energy"
+    ],
+    "chem_used": [
+     "كيمياء المواد",
+     "الكيمياء الفيزيائية (الاتزان)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب والمتوسطات الموزونة)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_fick_diffusion_heat_treat",
+    "ar": "الانتشار في المعالجة الحرارية والكربنة",
+    "en": "Diffusion in Carburizing (Fick's 2nd Law)",
+    "formula": "(C_x - C_0) / (C_s - C_0) = 1 - erf( x / (2 * sqrt(D * t)) )",
+    "conditions": [
+     "Semi-infinite solid, constant surface concentration C_s, constant D"
+    ],
+    "uses": [
+     "تصليد أسطح التروس والأعمدة الفولاذية بالكربنة (Case Hardening)"
+    ],
+    "chem_refs": [
+     "matchem_ficks_laws"
+    ],
+    "chem_used": [
+     "كيمياء المواد (قوانين فيك للانتشار)"
+    ],
+    "math_refs": [
+     "pde_heat_equation",
+     "num_simpsons_rule"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية الجزئية (معادلة الحرارة)",
+     "التحليل العددي (دالة الخطأ erf)"
+    ],
+    "physics_used": [
+     "فيزياء المواد"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.05": [
+   {
+    "id": "me_fourier_conduction",
+    "ar": "قانون فورييه للتوصيل الحراري",
+    "en": "Fourier's Law of Heat Conduction",
+    "formula": "q'' = -k * (dT / dx)  ;  Q = -k * A * ∇T",
+    "conditions": [
+     "k > 0 (thermal conductivity)",
+     "Negative sign: heat flows from hot to cold"
+    ],
+    "uses": [
+     "العزل الحراري للمباني",
+     "تصميم مشتتات الحرارة للمعالجات (Heat Sinks)"
+    ],
+    "math_refs": [
+     "gradient_vector",
+     "pde_heat_equation"
+    ],
+    "math_used": [
+     "التفاضل المتجهي (التدرج)",
+     "المعادلات التفاضلية الجزئية (معادلة الحرارة)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (القانون الأول)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_newton_convection",
+    "ar": "قانون نيوتن للتبريد (الحمل الحراري)",
+    "en": "Newton's Law of Cooling (Convection)",
+    "formula": "Q = h * A * (T_s - T_∞)",
+    "conditions": [
+     "h: convective heat transfer coefficient",
+     "T_s: surface temp, T_∞: fluid temp"
+    ],
+    "uses": [
+     "تصميم المبادلات الحرارية، أنظمة التكييف (HVAC)، ورديتير السيارات"
+    ],
+    "math_refs": [
+     "ode_separable"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (في الحالة غير المستقرة)"
+    ],
+    "physics_refs": [
+     "fluid_reynolds_number",
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع",
+     "الديناميكا الحرارية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_stefan_boltzmann_radiation",
+    "ar": "قانون ستيفان-بولتزمان للإشعاع الحراري",
+    "en": "Stefan-Boltzmann Radiation Law",
+    "formula": "Q_net = ε * σ * A * (T_s^4 - T_surr^4)",
+    "conditions": [
+     "Temperatures MUST be in Kelvin (K)",
+     "0 <= ε <= 1 (emissivity)",
+     "σ = 5.67e-8 W/(m²·K⁴)"
+    ],
+    "uses": [
+     "حساب الفقد الحراري في الأفران الصناعية والأقمار الصناعية في الفضاء"
+    ],
+    "math_refs": [
+     "exp_product"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية",
+     "علم المناخ (التوازن الإشعاعي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.06": [
+   {
+    "id": "me_continuity_equation",
+    "ar": "معادلة الاستمرارية (حفظ الكتلة)",
+    "en": "Continuity Equation",
+    "formula": "ρ1 * A1 * v1 = ρ2 * A2 * v2  (Incompressible: A1 * v1 = A2 * v2)",
+    "conditions": [
+     "Steady 1D flow through a control volume"
+    ],
+    "uses": [
+     "تصميم الفوهات (Nozzles)، الأنابيب، وأنظمة الري والمضخات"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "divergence_curl"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التفاضل المتجهي (التباعد)"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli",
+     "fluid_navier_stokes"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (برنولي ونافييه-ستوكس)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_darcy_weisbach",
+    "ar": "معادلة دارسي-فايسباخ لفقد الضغط في الأنابيب",
+    "en": "Darcy-Weisbach Head Loss Equation",
+    "formula": "h_f = f * (L / D) * (v^2 / (2 * g))",
+    "conditions": [
+     "f: Darcy friction factor (depends on Reynolds number Re and roughness)",
+     "Full pipe flow"
+    ],
+    "uses": [
+     "حساب قدرة المضخات المطلوبة في شبكات المياه وخطوط نقل النفط والغاز"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "num_newton_raphson"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التحليل العددي (حل معادلة كولبروك غير الخطية)"
+    ],
+    "physics_refs": [
+     "fluid_reynolds_number",
+     "fluid_bernoulli"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (رقم رينولدز وبرنولي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.07": [
+   {
+    "id": "me_pid_controller",
+    "ar": "المتحكم التناسبي التكاملي التفاضلي (PID)",
+    "en": "PID Controller Law",
+    "formula": "u(t) = K_p * e(t) + K_i * ∫ e(τ) dτ + K_d * (de(t) / dt)",
+    "conditions": [
+     "e(t) = r(t) - y(t) is tracking error",
+     "Closed-loop feedback system"
+    ],
+    "uses": [
+     "مثبت السرعة في السيارات، الطائرات المسيرة (Drones)، وخطوط الإنتاج الذكية"
+    ],
+    "math_refs": [
+     "derivative_definition",
+     "ftc_part_1_2",
+     "laplace_transform_ode"
+    ],
+    "math_used": [
+     "التفاضل والتكامل",
+     "تحويل لابلاس (في المعادلات التفاضلية)",
+     "التحسين الرياضي (ضبط المعاملات)"
+    ],
+    "physics_refs": [
+     "dyn_kinematics_constant_acc"
+    ],
+    "physics_used": [
+     "الديناميكا (الاستجابة الزمنية)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_robot_jacobian",
+    "ar": "مصفوفة ياكوبي لحركة الروبوتات",
+    "en": "Robot Manipulator Jacobian",
+    "formula": "v_end = J(q) * q̇  ;  τ = J(q)^T * F",
+    "conditions": [
+     "q: joint angles/positions",
+     "det(J) == 0 indicates kinematic singularity"
+    ],
+    "uses": [
+     "التحكم في سرعة وقوة الأذرع الروبوتية الصناعية والجراحية"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "mat_det_2x2"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات والمحددات)",
+     "المشتقات الجزئية"
+    ],
+    "physics_refs": [
+     "mech_euler_lagrange",
+     "dyn_torque_rotational"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (لاغرانج)",
+     "الديناميكا (العزم)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.08": [
+   {
+    "id": "me_otto_cycle_efficiency",
+    "ar": "كفاءة دورة أوتو (محركات البنزين)",
+    "en": "Ideal Otto Cycle Thermal Efficiency",
+    "formula": "η_otto = 1 - (1 / r^(γ - 1))",
+    "conditions": [
+     "r = V_max / V_min > 1 (compression ratio)",
+     "γ = C_p / C_v (~1.4 for air)"
+    ],
+    "uses": [
+     "تحليل وتحسين كفاءة محركات السيارات"
+    ],
+    "chem_refs": [
+     "pchem_gibbs_free_energy"
+    ],
+    "chem_used": [
+     "الكيمياء الفيزيائية (حرارة الاحتراق)"
+    ],
+    "math_refs": [
+     "exp_negative"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس)"
+    ],
+    "physics_refs": [
+     "thermo_carnot_efficiency",
+     "thermo_ideal_gas"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (الغاز المثالي وكفاءة كارنو)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_rankine_brayton_work",
+    "ar": "الكفاءة الحرارية لدورات التوليد (رانكين وبرايتون)",
+    "en": "Rankine & Brayton Cycle Efficiency",
+    "formula": "η_th = W_net / Q_in = (W_turbine - W_pump/comp) / Q_in",
+    "conditions": [
+     "Steady-flow open system analysis",
+     "Neglecting kinetic/potential energy changes"
+    ],
+    "uses": [
+     "محطات توليد الكهرباء البخارية والغازية والنووية"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل (مساحة دورة T-s أو P-v)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (القانون الأول)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.09": [
+   {
+    "id": "me_damped_vibration",
+    "ar": "معادلة الاهتزاز الحر المخمد (Mass-Spring-Damper)",
+    "en": "Damped Single-DOF Vibration Equation",
+    "formula": "m*x'' + c*x' + k*x = 0 ; ω_n = sqrt(k/m) ; ζ = c / (2 * sqrt(m * k))",
+    "conditions": [
+     "ζ < 1 => Underdamped (اهتزاز متناقص)",
+     "ζ == 1 => Critically damped (أسرع عودة بلا اهتزاز)",
+     "ζ > 1 => Overdamped"
+    ],
+    "uses": [
+     "تصميم أنظمة تعليق السيارات، قواعد المحركات، ومقاومة المباني للزلازل"
+    ],
+    "math_refs": [
+     "ode_second_order_constant_coeff",
+     "eq_quadratic"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (الرتبة الثانية)",
+     "الجذور"
+    ],
+    "physics_refs": [
+     "wave_shm"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات (الحركة التوافقية البسيطة)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_fea_stiffness_matrix",
+    "ar": "المعادلة الأساسية لتحليل العناصر المحدودة (FEA)",
+    "en": "Finite Element Analysis (Static & Modal)",
+    "formula": "[K] * {u} = {F}  ;  ([K] - ω^2 * [M]) * {φ} = 0",
+    "conditions": [
+     "[K]: global stiffness matrix, [M]: mass matrix, {u}: nodal displacements"
+    ],
+    "uses": [
+     "محاكاة الإجهادات والاهتزازات في برامج مثل ANSYS و SolidWorks"
+    ],
+    "math_refs": [
+     "mat_inverse",
+     "eigen_equation",
+     "num_lu_decomposition"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات والقيم الذاتية)",
+     "التحليل العددي (تحليل LU)"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (قانون هوك)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "05.10": [
+   {
+    "id": "me_taylor_tool_life",
+    "ar": "معادلة تايلور لعمر أداة القطع",
+    "en": "Taylor's Tool Life Equation",
+    "formula": "V * T^n = C",
+    "conditions": [
+     "V: cutting speed (m/min)",
+     "T: tool life (min)",
+     "n & C: empirical constants for tool/workpiece pair"
+    ],
+    "uses": [
+     "تحسين سرعات القطع وتقليل تكاليف استبدال العُدد في ماكينات CNC"
+    ],
+    "math_refs": [
+     "log_power",
+     "stat_ols_regression"
+    ],
+    "math_used": [
+     "الأسس واللوغاريتمات (تحويلها لخط مستقيم لإيجاد n و C)",
+     "الانحدار الخطي"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (حرارة القطع)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "me_mrr_machining",
+    "ar": "معدل إزالة المادة (MRR)",
+    "en": "Material Removal Rate (MRR)",
+    "formula": "MRR = V * f * d  (Turning)  ;  P_cut = u * MRR",
+    "conditions": [
+     "V: cutting speed, f: feed rate, d: depth of cut, u: specific cutting energy"
+    ],
+    "uses": [
+     "حساب زمن التشغيل والقدرة الكهربائية المطلوبة لماكينات الخراطة والتفريز"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "opt_lp_standard_form"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التحسين الرياضي (تعظيم الإنتاجية)"
+    ],
+    "physics_refs": [
+     "mech_conservation_energy"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (الشغل والقدرة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.01": [
+   {
+    "id": "ee_ohm_kirchhoff_analysis",
+    "ar": "قوانين أوم وكيرشوف (التحليل العقدي والحلقي)",
+    "en": "Ohm's & Kirchhoff's Laws (Nodal/Mesh)",
+    "formula": "V = I * R ; ∑I_node = 0 (KCL) ; ∑V_loop = 0 (KVL)",
+    "conditions": [
+     "Lumped-element model (circuit size << wavelength)",
+     "Linear resistive elements"
+    ],
+    "uses": [
+     "حساب التيارات والجهود في جميع الدوائر والشبكات الكهربائية"
+    ],
+    "math_refs": [
+     "mat_inverse",
+     "cramers_rule",
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات وحل الأنظمة الخطية)",
+     "نظرية المخططات"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (قانون أوم وكيرشوف)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_thevenin_norton",
+    "ar": "مبرهنتا ثيفينين ونورتون",
+    "en": "Thévenin's & Norton's Theorems",
+    "formula": "I_L = V_th / (R_th + R_L) ; I_N = V_th / R_th ; R_N = R_th",
+    "conditions": [
+     "Linear bilateral two-terminal network"
+    ],
+    "uses": [
+     "تبسيط الدوائر المعقدة لدراسة تأثير تغير الحمل (Maximum Power Transfer)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_rlc_transient",
+    "ar": "الاستجابة العابرة لدوائر RC / RL / RLC",
+    "en": "Transient Response of RC/RL/RLC Circuits",
+    "formula": "RC: V_c(t) = V_s*(1 - e^(-t/τ)), τ = R*C ; RLC: d²i/dt² + (R/L)*di/dt + i/(LC) = 0",
+    "conditions": [
+     "DC step excitation",
+     "Linear time-invariant (LTI) components"
+    ],
+    "uses": [
+     "دوائر التوقيت، المرشحات، وحماية المفاتيح الكهربائية من الشرارات"
+    ],
+    "math_refs": [
+     "ode_first_order_linear",
+     "ode_second_order_constant_coeff",
+     "exp_negative"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (الرتبة الأولى والثانية)",
+     "الدوال الأسية"
+    ],
+    "physics_refs": [
+     "wave_shm"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات (مناظرة للحركة التوافقية المخمدة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.02": [
+   {
+    "id": "ee_ac_impedance_phasors",
+    "ar": "الممانعة المركبة والتمثيل بالفيزور (Phasor)",
+    "en": "Complex Impedance & Phasor Ohm's Law",
+    "formula": "Z = R + j*(X_L - X_C) ; X_L = ω*L ; X_C = 1/(ω*C) ; V = I * Z",
+    "conditions": [
+     "Sinusoidal steady-state at angular frequency ω = 2π*f"
+    ],
+    "uses": [
+     "تحليل شبكات التيار المتردد وتصميم دوائر الاتصالات والمرشحات"
+    ],
+    "math_refs": [
+     "cauchy_riemann_equations",
+     "vec_norm"
+    ],
+    "math_used": [
+     "التحليل المركب (الأعداد المركبة)",
+     "الجبر الخطي"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (معادلات ماكسويل)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_rms_value",
+    "ar": "القيمة الفعالة للتيار والجهد (RMS)",
+    "en": "Root Mean Square (RMS) Value",
+    "formula": "V_rms = sqrt( (1/T) * ∫[0 to T] v(t)^2 dt ) ; Sine: V_rms = V_peak / sqrt(2)",
+    "conditions": [
+     "Periodic waveform with period T > 0"
+    ],
+    "uses": [
+     "تحديد الجهد القياسي للمنازل (220V/110V RMS) وحساب التسخين الفعلي"
+    ],
+    "math_refs": [
+     "ftc_part_1_2",
+     "radical_product_quotient"
+    ],
+    "math_used": [
+     "التكامل المحدود",
+     "الجبر الابتدائي (الجذور)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.03": [
+   {
+    "id": "ee_ac_power_triangle",
+    "ar": "مثلث القدرة ومعامل القدرة (أحادي وثلاثي الطور)",
+    "en": "AC Power Triangle & Power Factor",
+    "formula": "S = P + j*Q ; |S| = sqrt(P^2 + Q^2) ; PF = cos(φ) = P / |S| ; 3-Phase: P = sqrt(3)*V_L*I_L*cos(φ)",
+    "conditions": [
+     "Balanced three-phase system for sqrt(3) formula",
+     "0 <= PF <= 1"
+    ],
+    "uses": [
+     "تحسين كفاءة المصانع وتقليل فواتير الكهرباء بإضافة مكثفات تصحيح معامل القدرة"
+    ],
+    "math_refs": [
+     "pythagorean_theorem",
+     "cauchy_riemann_equations"
+    ],
+    "math_used": [
+     "الهندسة الإقليدية (فيثاغورس)",
+     "الأعداد المركبة",
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_electric_energy_kwh",
+    "ar": "حساب الطاقة الكهربائية المستهلكة",
+    "en": "Electrical Energy Consumption",
+    "formula": "E = ∫ P(t) dt  (Constant P: E = P * t)",
+    "conditions": [
+     "E in Joules (W·s) or kilowatt-hours (kWh)"
+    ],
+    "uses": [
+     "عدادات الكهرباء، جدولة الأحمال، وحساب سعة البطاريات وأنظمة الطاقة الشمسية"
+    ],
+    "math_refs": [
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "التكامل المحدود"
+    ],
+    "physics_refs": [
+     "mech_conservation_energy"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (حفظ الطاقة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.04": [
+   {
+    "id": "ee_induction_motor_slip",
+    "ar": "سرعة التزامن والانزلاق في المحرك الحثي",
+    "en": "Synchronous Speed & Slip (Induction Motor)",
+    "formula": "N_s = (120 * f) / P ; s = (N_s - N_r) / N_s ; f_r = s * f",
+    "conditions": [
+     "f: supply frequency (Hz)",
+     "P: even number of poles",
+     "0 < s <= 1 in motoring mode"
+    ],
+    "uses": [
+     "تشغيل المصاعد، المضخات الصناعية، والمركبات الكهربائية"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "physics_refs": [
+     "dyn_torque_rotational",
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الديناميكا (السرعة الزاوية)",
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_dc_motor_torque_emf",
+    "ar": "عزم المحرك والجهد العكسي (DC Motor)",
+    "en": "DC Motor Torque & Back-EMF",
+    "formula": "E_b = K * Φ * ω ; T = K * Φ * I_a ; V_t = E_b + I_a * R_a",
+    "conditions": [
+     "Linear magnetic circuit (ignoring saturation)"
+    ],
+    "uses": [
+     "الروبوتات، المحركات المؤازرة (Servo)، وأدوات التحكم الدقيق"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ode_first_order_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "المعادلات التفاضلية العادية (للاستجابة الديناميكية)"
+    ],
+    "physics_refs": [
+     "em_lorentz_force",
+     "dyn_torque_rotational"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (قوة لورنتز)",
+     "الديناميكا (العزم)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.05": [
+   {
+    "id": "ee_faraday_induced_emf",
+    "ar": "قانون فاراداي للقوة الدافعة المستحثة في المولدات",
+    "en": "Faraday's Law of Electromagnetic Induction",
+    "formula": "e(t) = -N * (dΦ_B / dt) ; E_rms = 4.44 * f * N * Φ_max * k_w",
+    "conditions": [
+     "Sinusoidal magnetic flux Φ_B(t)",
+     "k_w: winding factor (0..1)"
+    ],
+    "uses": [
+     "توليد الكهرباء في المحطات البخارية والغازية وتوربينات الرياح والماء"
+    ],
+    "math_refs": [
+     "derivative_definition"
+    ],
+    "math_used": [
+     "التفاضل (المشتقات)",
+     "الدوال المثلثية"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (معادلات ماكسويل)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.06": [
+   {
+    "id": "ee_transformer_ideal_ratio",
+    "ar": "معادلة نسبة التحويل للمحول المثالي",
+    "en": "Ideal Transformer Turns Ratio",
+    "formula": "V1 / V2 = N1 / N2 = I2 / I1 = a ; Z1 = a^2 * Z2",
+    "conditions": [
+     "Ideal transformer (no losses, 100% magnetic coupling, infinite permeability)"
+    ],
+    "uses": [
+     "رفع الجهد لنقل الطاقة لمسافات طويلة وخفضه للتوزيع المنزلي ومواءمة الممانعات"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (التناسب العكسي والطردي)"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (معادلات ماكسويل)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_transformer_efficiency",
+    "ar": "كفاءة المحول الكهربائي",
+    "en": "Transformer Efficiency",
+    "formula": "η = P_out / (P_out + P_core + P_cu) ; Max η when P_core == P_cu",
+    "conditions": [
+     "P_core (hysteresis + eddy current) constant at rated voltage",
+     "P_cu = I^2 * R_eq"
+    ],
+    "uses": [
+     "تصميم محولات التوزيع لتقليل الفواقد الحرارية في الشبكات الوطنية"
+    ],
+    "math_refs": [
+     "derivative_definition",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "التفاضل (النهايات العظمى)",
+     "التحسين الرياضي"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.07": [
+   {
+    "id": "ee_power_flow_equations",
+    "ar": "معادلات تدفق القدرة (Load Flow)",
+    "en": "AC Power Flow Equations",
+    "formula": "P_i = ∑|V_i||V_k||Y_ik| * cos(θ_ik - δ_i + δ_k) ; Q_i = -∑|V_i||V_k||Y_ik| * sin(θ_ik - δ_i + δ_k)",
+    "conditions": [
+     "Solved numerically (e.g., Newton-Raphson or Gauss-Seidel) due to nonlinearity"
+    ],
+    "uses": [
+     "تشغيل وتخطيط الشبكات الكهربائية الوطنية ومنع الانقطاع الشامل (Blackouts)"
+    ],
+    "math_refs": [
+     "num_newton_raphson",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "التحليل العددي (نيوتن-رافسون)",
+     "الجبر الخطي (مصفوفة المسامحة Y_bus)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_economic_dispatch",
+    "ar": "التوزيع الاقتصادي للأحمال (Economic Dispatch)",
+    "en": "Economic Load Dispatch",
+    "formula": "min ∑ C_i(P_i)  subject to:  ∑ P_i = P_D + P_loss,  P_min <= P_i <= P_max",
+    "conditions": [
+     "Equal incremental cost criterion: dC_1/dP_1 = dC_2/dP_2 = ... = λ"
+    ],
+    "uses": [
+     "توزيع التوليد بين المحطات لتحقيق أقل تكلفة وقود ممكنة"
+    ],
+    "math_refs": [
+     "opt_lagrange_multipliers",
+     "opt_kkt_conditions"
+    ],
+    "math_used": [
+     "التحسين الرياضي (مضروبات لاغرانج وشروط KKT)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.08": [
+   {
+    "id": "ee_shockley_diode",
+    "ar": "معادلة شوكلي للدايود (الثنائي)",
+    "en": "Shockley Diode Equation",
+    "formula": "I = I_s * (e^(V_D / (n * V_T)) - 1) ; V_T = k_B * T / q",
+    "conditions": [
+     "n: ideality factor (1..2)",
+     "V_T ≈ 25.85 mV at 300 K"
+    ],
+    "uses": [
+     "دوائر التقويم (AC إلى DC)، الحماية من الجهد العكسي، والاتصالات"
+    ],
+    "math_refs": [
+     "exp_product"
+    ],
+    "math_used": [
+     "الدوال الأسية"
+    ],
+    "physics_refs": [
+     "mat_fermi_dirac"
+    ],
+    "physics_used": [
+     "فيزياء المواد (توزيع فيرمي-ديراك وأشباه الموصلات)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_op_amp_gain",
+    "ar": "معادلة كسب مضخم العمليات المثالي (Op-Amp)",
+    "en": "Ideal Op-Amp Inverting & Non-Inverting Gain",
+    "formula": "Inverting: A_v = -R_f / R_in ; Non-Inverting: A_v = 1 + (R_f / R_in)",
+    "conditions": [
+     "Negative feedback",
+     "Virtual short assumption (V+ == V-, I+ == I- == 0)"
+    ],
+    "uses": [
+     "تضخيم الإشارات الضعيفة من المستشعرات، أجهزة الصوت، والمرشحات النشطة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.09": [
+   {
+    "id": "ee_short_circuit_fault",
+    "ar": "حساب تيار القصر ثلاثي الطور (Short-Circuit Current)",
+    "en": "Three-Phase Symmetrical Fault Current",
+    "formula": "I_f = V_pre_fault / Z_thevenin  (or in per-unit: I_f(pu) = 1.0 / Z_th(pu))",
+    "conditions": [
+     "Bolted three-phase symmetrical fault (worst-case for most breakers)"
+    ],
+    "uses": [
+     "اختيار سعة القطع (Breaking Capacity) للقواطع والفيوزات لحماية المعدات والأفراد"
+    ],
+    "math_refs": [
+     "cauchy_riemann_equations",
+     "mat_inverse"
+    ],
+    "math_used": [
+     "الأعداد المركبة",
+     "الجبر الخطي (مصفوفة الممانعة Z_bus)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_inverse_time_relay",
+    "ar": "معادلة المرحّل ذي الزمن العكسي (IDMT Relay - IEC)",
+    "en": "IEC Inverse-Time Overcurrent Relay Curve",
+    "formula": "t = TMS * [ k / ( (I / I_s)^α - 1 ) ]",
+    "conditions": [
+     "I > I_s (fault current > pickup setting)",
+     "TMS: Time Multiplier Setting",
+     "k, α depend on curve type"
+    ],
+    "uses": [
+     "التنسيق الانتقائي لفصل الجزء المعطوب فقط دون قطع الكهرباء عن باقي الشبكة"
+    ],
+    "math_refs": [
+     "exp_product"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "06.10": [
+   {
+    "id": "ee_wheatstone_bridge",
+    "ar": "معادلة اتزان قنطرة ويتستون",
+    "en": "Wheatstone Bridge Balance Equation",
+    "formula": "R1 / R2 = R3 / R_x  =>  R_x = (R2 * R3) / R1",
+    "conditions": [
+     "Balanced bridge: galvanometer current I_g == 0"
+    ],
+    "uses": [
+     "قياس المقاومات بدقة عالية ومقاييس الانفعال (Strain Gauges) لقياس الوزن والقوة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (كيرشوف)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ee_nyquist_sampling",
+    "ar": "مبرهنة نايكويست-شانون لأخذ العينات",
+    "en": "Nyquist-Shannon Sampling Theorem",
+    "formula": "f_s >= 2 * f_max",
+    "conditions": [
+     "Band-limited signal with maximum frequency f_max",
+     "Prevents aliasing"
+    ],
+    "uses": [
+     "تحويل الإشارات التناظرية إلى رقمية (ADC) في أجهزة القياس والصوتيات والتحكم الرقمي"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "تحليل الإشارات والمتسلسلات"
+    ],
+    "physics_refs": [
+     "wave_equation_speed"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات (التردد)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.01": [
+   {
+    "id": "elx_mass_action_law",
+    "ar": "قانون فعل الكتلة لأشباه الموصلات",
+    "en": "Mass-Action Law in Semiconductors",
+    "formula": "n * p = n_i^2 ; n_i = B * T^(3/2) * e^(-E_g / (2 * k_B * T))",
+    "conditions": [
+     "Thermal equilibrium",
+     "Non-degenerate semiconductor",
+     "T in Kelvin"
+    ],
+    "uses": [
+     "حساب تركيز الإلكترونات والفجوات في رقائق السيليكون وتصميم الوصلات"
+    ],
+    "elec_refs": [
+     "ee_shockley_diode"
+    ],
+    "elec_used": [
+     "الإلكترونيات (معادلة شوكلي للدايود)"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "exp_product"
+    ],
+    "math_used": [
+     "الدوال الأسية",
+     "الجبر الابتدائي (الأسس)"
+    ],
+    "physics_refs": [
+     "mat_fermi_dirac"
+    ],
+    "physics_used": [
+     "فيزياء المواد (توزيع فيرمي-ديراك)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_pn_built_in_potential",
+    "ar": "جهد الحاجز الداخلي لوصلة PN",
+    "en": "Built-in Potential of a PN Junction",
+    "formula": "V_bi = (k_B * T / q) * ln( (N_A * N_D) / n_i^2 )",
+    "conditions": [
+     "Abrupt junction in thermal equilibrium",
+     "N_A, N_D: acceptor & donor doping densities"
+    ],
+    "uses": [
+     "تحديد عتبة التشغيل (Turn-on voltage) للثنائيات والخلايا الشمسية"
+    ],
+    "math_refs": [
+     "log_definition",
+     "log_quotient"
+    ],
+    "math_used": [
+     "اللوغاريتمات (لوغاريتم القسمة)"
+    ],
+    "physics_refs": [
+     "mat_fermi_dirac",
+     "em_coulomb_law"
+    ],
+    "physics_used": [
+     "فيزياء المواد",
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_silicon_doping_diffusion",
+    "ar": "تطعيم وانتشار الشوائب في السيليكون (Doping & Diffusion)",
+    "en": "Semiconductor Doping & Thermal Diffusion",
+    "formula": "C(x, t) = C_s * erfc( x / (2 * sqrt(D * t)) ) ; D = D0 * e^(-E_a / (k_B * T))",
+    "conditions": [
+     "Constant surface concentration C_s (Predeposition step)",
+     "T in Kelvin"
+    ],
+    "uses": [
+     "تصنيع الترانزستورات والرقائق الإلكترونية (Wafers) وتكوين وصلات PN"
+    ],
+    "chem_refs": [
+     "matchem_ficks_laws",
+     "pchem_arrhenius"
+    ],
+    "chem_used": [
+     "كيمياء المواد (قوانين فيك للانتشار)",
+     "الكيمياء الفيزيائية (معادلة أرهينيوس)"
+    ],
+    "math_refs": [
+     "pde_heat_equation",
+     "exp_negative"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية الجزئية (معادلة الانتشار)",
+     "الدوال الأسية"
+    ],
+    "physics_refs": [
+     "mat_fermi_dirac"
+    ],
+    "physics_used": [
+     "فيزياء المواد (حاملات الشحنة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.02": [
+   {
+    "id": "elx_rc_filter_cutoff",
+    "ar": "تردد القطع للمرشحات السلبية (RC Low/High-Pass)",
+    "en": "RC Filter Cutoff Frequency (-3 dB)",
+    "formula": "f_c = 1 / (2 * π * R * C) ; |H(jω)| = 1 / sqrt(1 + (f / f_c)^2)",
+    "conditions": [
+     "First-order passive RC filter",
+     "At f = f_c, output power drops by half (-3 dB)"
+    ],
+    "uses": [
+     "تنقية الإشارات الصوتية وإزالة الضوضاء في أجهزة الاستقبال والقياس"
+    ],
+    "elec_refs": [
+     "ee_ac_impedance_phasors"
+    ],
+    "elec_used": [
+     "التيار المتردد (الممانعة المركبة)"
+    ],
+    "math_refs": [
+     "cauchy_riemann_equations",
+     "log_definition"
+    ],
+    "math_used": [
+     "الأعداد المركبة",
+     "اللوغاريتمات (لحساب الديسيبل dB)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_feedback_amplifier",
+    "ar": "معادلة الكسب مع التغذية الراجعة السلبية",
+    "en": "Closed-Loop Gain with Negative Feedback",
+    "formula": "A_f = A / (1 + A * β)",
+    "conditions": [
+     "A: open-loop gain",
+     "β: feedback factor",
+     "If A*β >> 1 => A_f ≈ 1/β"
+    ],
+    "uses": [
+     "تثبيت كسب المضخمات وتقليل التشوه وزيادة عرض النطاق الترددي"
+    ],
+    "elec_refs": [
+     "ee_op_amp_gain"
+    ],
+    "elec_used": [
+     "الإلكترونيات (مضخم العمليات)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الكسور)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.03": [
+   {
+    "id": "elx_boolean_de_morgan",
+    "ar": "قوانين دي مورغان وجبر بول للدوائر الرقمية",
+    "en": "De Morgan's Laws & Boolean Simplification",
+    "formula": "NOT(A AND B) = (NOT A) OR (NOT B) ; NOT(A OR B) = (NOT A) AND (NOT B)",
+    "conditions": [
+     "Two-valued Boolean logic {0, 1}"
+    ],
+    "uses": [
+     "تقليل عدد البوابات المنطقية وتصميم وحدات الحساب والمنطق (ALU)"
+    ],
+    "math_refs": [
+     "logic_de_morgan",
+     "logic_distributive_absorption",
+     "set_de_morgan_laws"
+    ],
+    "math_used": [
+     "المنطق الرياضي (جبر بول ودي مورغان)",
+     "نظرية المجموعات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_cmos_dynamic_power",
+    "ar": "القدرة الديناميكية في دوائر CMOS",
+    "en": "CMOS Dynamic Switching Power",
+    "formula": "P_dyn = α * C_L * V_DD^2 * f",
+    "conditions": [
+     "α: switching activity factor (0..1)",
+     "C_L: load capacitance",
+     "f: clock frequency"
+    ],
+    "uses": [
+     "تحسين استهلاك البطارية وتقليل حرارة المعالجات والهواتف الذكية"
+    ],
+    "elec_refs": [
+     "ee_electric_energy_kwh"
+    ],
+    "elec_used": [
+     "تحليل القدرة والطاقة"
+    ],
+    "math_refs": [
+     "exp_product"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.04": [
+   {
+    "id": "elx_bjt_current_relations",
+    "ar": "علاقات التيار في الترانزستور ثنائي القطب (BJT)",
+    "en": "BJT Current Gain Relations (Active Region)",
+    "formula": "I_C = β * I_B ; I_E = I_C + I_B = (β + 1) * I_B ; α = β / (β + 1)",
+    "conditions": [
+     "Forward-active region (V_BE ≈ 0.7V for Si, V_CE > V_CE(sat))"
+    ],
+    "uses": [
+     "تضخيم التيار والتبديل الإلكتروني (Switching) في الدوائر التناظرية والرقمية"
+    ],
+    "elec_refs": [
+     "ee_shockley_diode"
+    ],
+    "elec_used": [
+     "الإلكترونيات"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المعادلات الخطية)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (قانون كيرشوف للتيار)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_mosfet_saturation",
+    "ar": "معادلة تيار المصب في ترانزستور MOSFET (منطقة التشبع)",
+    "en": "MOSFET Drain Current (Saturation Region)",
+    "formula": "I_D = (1/2) * μ_n * C_ox * (W / L) * (V_GS - V_th)^2 * (1 + λ * V_DS)",
+    "conditions": [
+     "Enhancement-mode NMOS",
+     "V_GS > V_th",
+     "V_DS >= V_GS - V_th"
+    ],
+    "uses": [
+     "حجر الأساس في بناء مليارات البوابات داخل المعالجات والذواكر الحديثة"
+    ],
+    "math_refs": [
+     "eq_quadratic"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الدوال التربيعية)"
+    ],
+    "physics_refs": [
+     "mat_fermi_dirac"
+    ],
+    "physics_used": [
+     "فيزياء المواد (حركة حاملات الشحنة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.05": [
+   {
+    "id": "elx_cpu_performance",
+    "ar": "معادلة أداء المعالج وزمن تنفيذ البرنامج",
+    "en": "Iron Law of CPU Performance",
+    "formula": "CPU_Time = IC * CPI / f_clk = IC * CPI * T_clk",
+    "conditions": [
+     "IC: Instruction Count",
+     "CPI: Cycles Per Instruction",
+     "f_clk: Clock Frequency (Hz)"
+    ],
+    "uses": [
+     "مقارنة كفاءة المعالجات وتحسين أداء البرمجيات والأنظمة المدمجة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب والمتوسطات الموزونة)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_amdahls_law",
+    "ar": "قانون أمدال لتسريع المعالجة المتوازية",
+    "en": "Amdahl's Law",
+    "formula": "S_overall = 1 / [ (1 - P) + (P / S_p) ]",
+    "conditions": [
+     "0 <= P <= 1 (fraction of task parallelizable)",
+     "S_p: speedup of parallel part"
+    ],
+    "uses": [
+     "تحديد أقصى تسريع ممكن عند إضافة أنوية متعددة (Multi-core) أو مسرعات عتادية"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "limit_definition"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النهايات والكسور)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.06": [
+   {
+    "id": "elx_adc_resolution",
+    "ar": "دقة المحول التناظري إلى الرقمي (ADC Resolution)",
+    "en": "ADC Step Size & SQNR",
+    "formula": "LSB = V_ref / (2^N - 1) ; SQNR_dB ≈ 6.02 * N + 1.76",
+    "conditions": [
+     "N: number of bits",
+     "V_ref: full-scale reference voltage"
+    ],
+    "uses": [
+     "ربط المستشعرات التناظرية بالمتحكمات الدقيقة (مثل Arduino و STM32)"
+    ],
+    "elec_refs": [
+     "ee_nyquist_sampling"
+    ],
+    "elec_used": [
+     "القياس والتحكم (مبرهنة نايكويست)"
+    ],
+    "math_refs": [
+     "exp_product",
+     "log_definition"
+    ],
+    "math_used": [
+     "الأسس واللوغاريتمات (قوى العدد 2)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_ntc_beta_equation",
+    "ar": "معادلة الثرمستور (NTC Beta Equation)",
+    "en": "NTC Thermistor Beta Parameter Equation",
+    "formula": "1 / T = 1 / T0 + (1 / β) * ln(R / R0)",
+    "conditions": [
+     "T, T0 in Kelvin",
+     "R0: resistance at T0 (typically 25°C = 298.15 K)"
+    ],
+    "uses": [
+     "قياس درجة الحرارة بدقة في البطاريات والأجهزة الطبية والمصانع"
+    ],
+    "elec_refs": [
+     "ee_wheatstone_bridge"
+    ],
+    "elec_used": [
+     "القياس الكهربائي (قنطرة ويتستون)"
+    ],
+    "math_refs": [
+     "log_definition",
+     "log_quotient"
+    ],
+    "math_used": [
+     "اللوغاريتمات"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_electrochemical_ph_gas_sensor",
+    "ar": "المستشعرات الكهروكيميائية (pH ومستشعرات الغاز)",
+    "en": "Electrochemical & pH Sensors (Nernstian Response)",
+    "formula": "E = E° - 0.05916 * pH  (at 25°C) ; pH = -log10([H+])",
+    "conditions": [
+     "T = 298.15 K",
+     "Ideal Nernstian slope (-59.16 mV/pH)"
+    ],
+    "uses": [
+     "أجهزة قياس الحموضة الرقمية، مستشعرات أول أكسيد الكربون، وأجهزة مراقبة جودة المياه"
+    ],
+    "chem_refs": [
+     "echem_nernst",
+     "chem_ph_poh"
+    ],
+    "chem_used": [
+     "الكيمياء الكهربائية (معادلة نيرنست)",
+     "الكيمياء العامة (الرقم الهيدروجيني pH)"
+    ],
+    "math_refs": [
+     "log_definition"
+    ],
+    "math_used": [
+     "اللوغاريتمات"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.07": [
+   {
+    "id": "elx_shannon_hartley",
+    "ar": "مبرهنة شانون-هارتلي لسعة القناة",
+    "en": "Shannon-Hartley Channel Capacity Theorem",
+    "formula": "C = B * log2(1 + S / N)",
+    "conditions": [
+     "B: bandwidth (Hz)",
+     "S/N: linear signal-to-noise ratio",
+     "C: max error-free bit rate (bps)"
+    ],
+    "uses": [
+     "تحديد السرعة القصوى لشبكات Wi-Fi و 5G والأقمار الصناعية"
+    ],
+    "elec_refs": [
+     "ee_nyquist_sampling"
+    ],
+    "elec_used": [
+     "القياس والتحكم (مبرهنة نايكويست)"
+    ],
+    "math_refs": [
+     "log_change_base",
+     "prob_normal_dist"
+    ],
+    "math_used": [
+     "اللوغاريتمات (تغيير الأساس)",
+     "الاحتمالات والإحصاء"
+    ],
+    "physics_refs": [
+     "wave_equation_speed"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_lti_convolution",
+    "ar": "التفاف الإشارات للأنظمة الخطية (LTI Convolution)",
+    "en": "Continuous & Discrete Convolution",
+    "formula": "y(t) = ∫ x(τ) * h(t - τ) dτ  ;  y[n] = ∑ x[k] * h[n - k]",
+    "conditions": [
+     "Linear Time-Invariant (LTI) system with impulse response h"
+    ],
+    "uses": [
+     "تصفية الإشارات، معالجة الصوت والصورة، والشبكات العصبية الالتفافية (CNN)"
+    ],
+    "math_refs": [
+     "ftc_part_1_2",
+     "seq_arithmetic"
+    ],
+    "math_used": [
+     "التكامل المحدود",
+     "المتسلسلات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.08": [
+   {
+    "id": "elx_ipc2221_trace_width",
+    "ar": "معادلة عرض المسار النحاسي (IPC-2221)",
+    "en": "IPC-2221 Trace Current & Width Formula",
+    "formula": "I = k * (ΔT)^0.44 * A^0.725  ;  Width = A / (Thickness * 1.378)",
+    "conditions": [
+     "k = 0.048 (external layers), 0.024 (internal layers)",
+     "ΔT: max temp rise (°C)",
+     "A in mil²"
+    ],
+    "uses": [
+     "منع احتراق مسارات النحاس عند مرور تيارات عالية في لوحات PCB"
+    ],
+    "math_refs": [
+     "radical_exp_conversion"
+    ],
+    "math_used": [
+     "الأسس الكسرية"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (قانون أوم والتسخين)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_reflection_coefficient",
+    "ar": "معامل الانعكاس ومواءمة الممانعة",
+    "en": "Reflection Coefficient (Transmission Lines)",
+    "formula": "Γ = (Z_L - Z_0) / (Z_L + Z_0) ; VSWR = (1 + |Γ|) / (1 - |Γ|)",
+    "conditions": [
+     "High-frequency signals where trace length > λ / 10",
+     "Ideal match: Z_L == Z_0 => Γ = 0"
+    ],
+    "uses": [
+     "تصميم لوحات الترددات العالية (RF)، خطوط USB و DDR و Ethernet"
+    ],
+    "elec_refs": [
+     "ee_ac_impedance_phasors"
+    ],
+    "elec_used": [
+     "التيار المتردد (الممانعة المركبة)"
+    ],
+    "math_refs": [
+     "cauchy_riemann_equations",
+     "eq_linear"
+    ],
+    "math_used": [
+     "الأعداد المركبة",
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (معادلات ماكسويل)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_pcb_copper_etching",
+    "ar": "التنميش الكيميائي والطلاء الكهربائي لمسارات النحاس (PCB Etching & Plating)",
+    "en": "PCB Copper Etching & Electroplating",
+    "formula": "m_Cu = (I * t * MM_Cu) / (n * F) ; Cu + 2FeCl3 -> CuCl2 + 2FeCl2",
+    "conditions": [
+     "n = 2 for Cu²⁺",
+     "Controlled temperature and etchant concentration"
+    ],
+    "uses": [
+     "حفر مسارات النحاس الدقيقة وتبطين الثقوب الموصلة (PTH Vias) في لوحات PCB"
+    ],
+    "chem_refs": [
+     "echem_faraday_electrolysis",
+     "chem_molarity_dilution"
+    ],
+    "chem_used": [
+     "الكيمياء الكهربائية (قانون فاراداي للتحليل الكهربائي)",
+     "الكيمياء العامة (المولارية والتكافؤ)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل (لتيار متغير)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (قانون أوم والتيار)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "07.09": [
+   {
+    "id": "elx_buck_boost_converters",
+    "ar": "معادلات محولات التيار المستمر (Buck & Boost)",
+    "en": "Ideal Buck & Boost DC-DC Converter Equations",
+    "formula": "Buck: V_out = D * V_in ; Boost: V_out = V_in / (1 - D)",
+    "conditions": [
+     "0 <= D < 1 (PWM duty cycle)",
+     "Continuous Conduction Mode (CCM)",
+     "Ideal lossless switches"
+    ],
+    "uses": [
+     "شواحن الهواتف، مزودات الطاقة (SMPS)، منظمات شحن الطاقة الشمسية (MPPT)، والسيارات الكهربائية"
+    ],
+    "elec_refs": [
+     "ee_rlc_transient"
+    ],
+    "elec_used": [
+     "الدوائر الكهربائية (استجابة RL/RC)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (قانون فاراداي للتحريض)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "elx_battery_management_bms",
+    "ar": "نمذجة جهد بطاريات الليثيوم وأنظمة إدارة البطارية (BMS)",
+    "en": "Battery Cell Potential & BMS Modeling",
+    "formula": "V_term = E_ocv(SoC) - I * R_int ; E_ocv = E° - (R*T/(n*F)) * ln(Q)",
+    "conditions": [
+     "SoC: State of Charge (0..1)",
+     "R_int varies with temperature (Arrhenius)"
+    ],
+    "uses": [
+     "تصميم شواحن البطاريات وأنظمة الحماية والشحن السريع في الهواتف والسيارات الكهربائية"
+    ],
+    "chem_refs": [
+     "echem_nernst",
+     "pchem_arrhenius"
+    ],
+    "chem_used": [
+     "الكيمياء الكهربائية (معادلة نيرنست)",
+     "الكيمياء الفيزيائية (أرهينيوس)"
+    ],
+    "math_refs": [
+     "log_definition",
+     "exp_negative"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "الدوال الأسية"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.01": [
+   {
+    "id": "ce_littles_law_architecture",
+    "ar": "قانون ليتل للإنتاجية وزمن التأخير (Little's Law)",
+    "en": "Little's Law for System Throughput",
+    "formula": "L = λ * W  ;  Bandwidth = Concurrency / Latency",
+    "conditions": [
+     "Steady-state system",
+     "L: average items in system, λ: arrival/throughput rate, W: latency"
+    ],
+    "uses": [
+     "تحديد عمق طوابير الأوامر (Queues) وعدد طلبات الذاكرة المتزامنة لإخفاء زمن التأخير"
+    ],
+    "elx_refs": [
+     "elx_amdahls_law"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة (قانون أمدال)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "prob_poisson_dist"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "الاحتمالات (نظرية صفوف الانتظار)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_pipeline_speedup",
+    "ar": "تسريع خط الأنابيب (Pipelining Speedup)",
+    "en": "Instruction Pipeline Speedup",
+    "formula": "S = k / (1 + Stall_Cycles_per_Instruction)",
+    "conditions": [
+     "k: number of pipeline stages",
+     "Ideal speedup S = k when stalls = 0 and n_inst >> k"
+    ],
+    "uses": [
+     "تصميم المعالجات الحديثة لرفع عدد التعليمات المنفذة في كل نبضة ساعة (IPC)"
+    ],
+    "elx_refs": [
+     "elx_cpu_performance"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة (معادلة أداء المعالج)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب والكسور)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.02": [
+   {
+    "id": "ce_cpu_iron_law",
+    "ar": "القانون الحديدي لأداء المعالج المركزي",
+    "en": "Iron Law of CPU Performance & MIPS",
+    "formula": "T_exec = (IC * CPI) / f_clk  ;  IPC = 1 / CPI  ;  MIPS = f_clk / (CPI * 10^6)",
+    "conditions": [
+     "IC: Instruction Count",
+     "CPI: average Cycles Per Instruction",
+     "f_clk in Hz"
+    ],
+    "uses": [
+     "مقارنة معماريات المعالجات وتحسين المترجمات (Compilers) لتقليل IC و CPI"
+    ],
+    "elx_refs": [
+     "elx_cpu_performance",
+     "elx_cmos_dynamic_power"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة (أداء المعالج)",
+     "الدوائر الرقمية (CMOS)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتوسط الموزون)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_branch_misprediction_penalty",
+    "ar": "تكلفة خطأ التنبؤ بالتفرع (Branch Misprediction)",
+    "en": "Effective CPI with Branch Misprediction",
+    "formula": "CPI_eff = CPI_base + (Branch_Freq * Mispredict_Rate * Penalty_Cycles)",
+    "conditions": [
+     "0 <= Branch_Freq <= 1",
+     "0 <= Mispredict_Rate <= 1"
+    ],
+    "uses": [
+     "تصميم متنبئات التفرع (Branch Predictors) لمنع تفريغ خط الأنابيب"
+    ],
+    "elx_refs": [
+     "elx_cpu_performance"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوقع الرياضي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.03": [
+   {
+    "id": "ce_gpu_roofline_model",
+    "ar": "نموذج السقف الحسابي (Roofline Model)",
+    "en": "Roofline Performance Model",
+    "formula": "P_attainable = min( P_peak , AI * BW_mem )  ;  AI = FLOPs / Bytes_transferred",
+    "conditions": [
+     "AI: Arithmetic Intensity (FLOPs/Byte)",
+     "AI < P_peak/BW => Memory-Bound (محصور بالذاكرة)",
+     "AI >= P_peak/BW => Compute-Bound (محصور بالمعالجة)"
+    ],
+    "uses": [
+     "تحسين نوى GPU (Kernels) وتدريب واستدلال النماذج اللغوية الكبيرة (LLMs)"
+    ],
+    "elx_refs": [
+     "elx_amdahls_law"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة (قانون أمدال)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "opt_lp_standard_form"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتباينات)",
+     "التحسين الرياضي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_gpu_peak_flops",
+    "ar": "القدرة الحسابية القصوى لوحدة GPU",
+    "en": "GPU Peak FLOPs Calculation",
+    "formula": "Peak_FLOPs = N_cores * f_clk * (Ops_per_cycle_per_core)",
+    "conditions": [
+     "e.g., FMA (Fused Multiply-Add) = 2 FLOPs/cycle per FP32 core"
+    ],
+    "uses": [
+     "تقدير زمن تدريب الشبكات العصبية العميقة واختيار العتاد المناسب"
+    ],
+    "elx_refs": [
+     "elx_cmos_dynamic_power"
+    ],
+    "elx_used": [
+     "الدوائر الرقمية (القدرة الديناميكية)"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الخطي (ضرب المصفوفات)",
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.04": [
+   {
+    "id": "ce_memory_amat",
+    "ar": "متوسط زمن الوصول للذاكرة (AMAT)",
+    "en": "Average Memory Access Time (AMAT)",
+    "formula": "AMAT = Hit_Time + (Miss_Rate * Miss_Penalty)",
+    "conditions": [
+     "0 <= Miss_Rate <= 1",
+     "Recursive formula for multi-level cache (L1, L2, L3, RAM)"
+    ],
+    "uses": [
+     "تصميم التسلسل الهرمي للذاكرة (Cache Hierarchy) وتقليل عنق الزجاجة"
+    ],
+    "elx_refs": [
+     "elx_mosfet_saturation"
+    ],
+    "elx_used": [
+     "الدوائر الرقمية (الترانزستورات SRAM/DRAM)"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوقع الرياضي)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_memory_bandwidth",
+    "ar": "عرض النطاق الترددي النظري للذاكرة (RAM / VRAM)",
+    "en": "Peak Memory Bandwidth",
+    "formula": "BW (Bytes/s) = (Data_Rate_MTs * Bus_Width_bits * Channels) / 8",
+    "conditions": [
+     "For DDR/GDDR/HBM, effective transfer rate accounts for double data rate"
+    ],
+    "uses": [
+     "حساب سرعة تغذية المعالج والـ GPU بالبيانات وأوزان النماذج والـ KV Cache"
+    ],
+    "elx_refs": [
+     "elx_reflection_coefficient"
+    ],
+    "elx_used": [
+     "تصميم الدوائر المطبوعة (مواءمة الممانعة)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (سلامة الإشارة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.05": [
+   {
+    "id": "ce_system_availability_mtbf",
+    "ar": "التوافرية ومتوسط الوقت بين الأعطال (MTBF)",
+    "en": "System Availability & Reliability (MTBF/MTTR)",
+    "formula": "Availability = MTBF / (MTBF + MTTR) ; R(t) = e^(-λ * t) where λ = 1 / MTBF",
+    "conditions": [
+     "Constant failure rate λ (exponential reliability model)"
+    ],
+    "uses": [
+     "تصميم مصفوفات التخزين (RAID) ومراكز البيانات عالية التوافرية (99.999%)"
+    ],
+    "math_refs": [
+     "prob_poisson_dist",
+     "exp_negative"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء",
+     "الدوال الأسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_io_pcie_throughput",
+    "ar": "عرض نطاق ناقل I/O مع تشفير الخط (مثل PCIe)",
+    "en": "Effective I/O Bus Bandwidth",
+    "formula": "BW_eff = Lanes * Bit_Rate * (Encoding_Efficiency)",
+    "conditions": [
+     "e.g., 8b/10b = 0.8, 128b/130b ≈ 0.9846 for PCIe Gen3/4/5"
+    ],
+    "uses": [
+     "تحديد سرعة نقل البيانات بين الـ CPU والـ GPU وأقراص NVMe"
+    ],
+    "elx_refs": [
+     "elx_shannon_hartley",
+     "elx_reflection_coefficient"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (سعة شانون)",
+     "تصميم الدوائر المطبوعة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.06": [
+   {
+    "id": "ce_os_effective_access_time",
+    "ar": "زمن الوصول الفعال للذاكرة الافتراضية (EAT)",
+    "en": "Effective Access Time (Virtual Memory / Paging)",
+    "formula": "EAT = (1 - p) * T_mem + p * T_page_fault",
+    "conditions": [
+     "p: page fault rate (0 <= p <= 1)",
+     "T_page_fault >> T_mem (disk latency)"
+    ],
+    "uses": [
+     "تحسين أداء إدارة الذاكرة ومنع ظاهرة التبادل المفرط (Thrashing)"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوقع الرياضي)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_os_scheduling_metrics",
+    "ar": "مقاييس جدولة المعالج (Turnaround & Waiting Time)",
+    "en": "CPU Scheduling Performance Metrics",
+    "formula": "Turnaround_Time = Completion_Time - Arrival_Time ; Waiting_Time = Turnaround_Time - Burst_Time",
+    "conditions": [
+     "Non-negative execution times",
+     "Applied in FCFS, SJF, Round-Robin"
+    ],
+    "uses": [
+     "توزيع وقت المعالج بعدالة وكفاءة بين العمليات والخدمات"
+    ],
+    "elx_refs": [
+     "elx_cpu_performance"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة"
+    ],
+    "math_refs": [
+     "opt_integer_programming"
+    ],
+    "math_used": [
+     "الرياضيات المتقطعة (الترتيب)",
+     "التحسين الرياضي (الجدولة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.07": [
+   {
+    "id": "ce_isa_encoding_capacity",
+    "ar": "سعة تشفير التعليمات والسجلات (Bit Encoding)",
+    "en": "Opcode & Register Address Space",
+    "formula": "Max_Instructions = 2^(k_opcode) ; Max_Registers = 2^(k_reg)",
+    "conditions": [
+     "Fixed-length ISA (e.g., 32-bit instructions in RISC-V/ARM)"
+    ],
+    "uses": [
+     "تصميم مجموعات التعليمات المتوازنة بين كثافة الشيفرة وسرعة فك التشفير"
+    ],
+    "elx_refs": [
+     "elx_boolean_de_morgan"
+    ],
+    "elx_used": [
+     "الدوائر الرقمية (جبر بول)"
+    ],
+    "math_refs": [
+     "set_power_set",
+     "exp_product"
+    ],
+    "math_used": [
+     "الرياضيات المتقطعة (مبدأ العد ومجموعة القوى)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.08": [
+   {
+    "id": "ce_amdahl_gustafson",
+    "ar": "قانونا أمدال وغوستافسون للتوازي",
+    "en": "Amdahl's Law (Strong Scaling) & Gustafson's Law (Weak Scaling)",
+    "formula": "Amdahl: S(N) = 1 / ((1 - P) + P/N) ; Gustafson: S(N) = N - s * (N - 1)",
+    "conditions": [
+     "N: number of cores",
+     "P: parallel fraction (0..1)",
+     "s = 1 - P: serial fraction"
+    ],
+    "uses": [
+     "تحديد العدد الأمثل للأنوية وتقييم قابلية توسع الخوارزميات والأنظمة الموزعة"
+    ],
+    "elx_refs": [
+     "elx_amdahls_law"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة (قانون أمدال)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "limit_definition"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النهايات والكسور)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.09": [
+   {
+    "id": "ce_rms_schedulability",
+    "ar": "شرط قابلية الجدولة للأنظمة الحقيقية (RMS - Liu & Layland)",
+    "en": "Rate Monotonic Scheduling (RMS) Bound",
+    "formula": "U = ∑(C_i / T_i) <= n * (2^(1/n) - 1)  (lim as n->∞: ln(2) ≈ 0.693)",
+    "conditions": [
+     "Periodic independent tasks",
+     "Deadline == Period",
+     "C_i: execution time, T_i: period"
+    ],
+    "uses": [
+     "ضمان استجابة أنظمة الفرامل (ABS)، الطيران، والأجهزة الطبية في الوقت المحدد"
+    ],
+    "elx_refs": [
+     "elx_cpu_performance",
+     "elx_adc_resolution"
+    ],
+    "elx_used": [
+     "المعالجات الدقيقة",
+     "المستشعرات (ADC)"
+    ],
+    "math_refs": [
+     "radical_exp_conversion",
+     "limit_definition"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس الكسرية)",
+     "النهايات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "08.10": [
+   {
+    "id": "ce_total_power_dvfs",
+    "ar": "القدرة الكلية للمعالج وتغيير الجهد والتردد (DVFS)",
+    "en": "Total Chip Power & DVFS Scaling",
+    "formula": "P_total = (α * C * V^2 * f) + (I_leak * V) ; EDP = Energy * Delay",
+    "conditions": [
+     "Voltage V scales roughly with frequency f => P_dyn ∝ f^3"
+    ],
+    "uses": [
+     "إدارة الحرارة وعمر البطارية في الخوادم، الحواسيب المحمولة، والهواتف الذكية"
+    ],
+    "elec_refs": [
+     "ee_electric_energy_kwh"
+    ],
+    "elec_used": [
+     "تحليل القدرة والطاقة"
+    ],
+    "elx_refs": [
+     "elx_cmos_dynamic_power"
+    ],
+    "elx_used": [
+     "الدوائر الرقمية (CMOS Dynamic Power)"
+    ],
+    "math_refs": [
+     "exp_product",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس)",
+     "التحسين الرياضي"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ce_thermal_resistance_tdp",
+    "ar": "معادلة درجة حرارة الوصلة والمقاومة الحرارية (Junction Temp)",
+    "en": "Junction Temperature & Thermal Resistance",
+    "formula": "T_j = T_amb + (P_tdp * R_θJA)",
+    "conditions": [
+     "T_j <= T_j(max) to prevent thermal throttling or damage",
+     "R_θJA in °C/W"
+    ],
+    "uses": [
+     "تصميم مشتتات الحرارة (Heatsinks) وأنظمة التبريد الهوائي والمائي للمعالجات"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المعادلات الخطية)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (انتقال الحرارة بالتوصيل)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.01": [
+   {
+    "id": "ctrl_state_space_model",
+    "ar": "نموذج فضاء الحالة (State-Space Representation)",
+    "en": "Linear Time-Invariant State-Space Model",
+    "formula": "ẋ(t) = A*x(t) + B*u(t) ; y(t) = C*x(t) + D*u(t)",
+    "conditions": [
+     "Linear Time-Invariant (LTI) MIMO system",
+     "Controllable if rank([B, AB, ..., A^(n-1)B]) == n"
+    ],
+    "uses": [
+     "نمذجة والتحكم في الأنظمة متعددة المداخل والمخارج كالطائرات والصواريخ والروبوتات"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "eigen_equation",
+     "ode_first_order_linear"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات والرتبة)",
+     "المعادلات التفاضلية العادية"
+    ],
+    "mech_refs": [
+     "me_pid_controller"
+    ],
+    "mech_used": [
+     "أنظمة الحركة (PID)"
+    ],
+    "physics_refs": [
+     "mech_euler_lagrange"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (لاغرانج)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ctrl_transfer_function_laplace",
+    "ar": "دالة التحويل في نطاق لابلاس (Transfer Function)",
+    "en": "Laplace-Domain Transfer Function",
+    "formula": "G(s) = Y(s) / U(s) = C * (s*I - A)^(-1) * B + D",
+    "conditions": [
+     "Zero initial conditions",
+     "LTI continuous-time system"
+    ],
+    "uses": [
+     "تحليل استجابة الأنظمة الكهربائية والميكانيكية للترددات المختلفة"
+    ],
+    "elec_refs": [
+     "ee_rlc_transient"
+    ],
+    "elec_used": [
+     "الدوائر الكهربائية (استجابة RLC)"
+    ],
+    "elx_refs": [
+     "elx_lti_convolution"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (الالتفاف)"
+    ],
+    "math_refs": [
+     "laplace_transform_ode",
+     "mat_inverse"
+    ],
+    "math_used": [
+     "تحويل لابلاس",
+     "الجبر الخطي (معكوس المصفوفة)"
+    ],
+    "mech_refs": [
+     "me_damped_vibration"
+    ],
+    "mech_used": [
+     "الاهتزازات (النظام المخمد)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.02": [
+   {
+    "id": "ctrl_closed_loop_tf",
+    "ar": "دالة التحويل للحلقة المغلقة (التغذية الراجعة السلبية)",
+    "en": "Closed-Loop Transfer Function (Negative Feedback)",
+    "formula": "T(s) = Y(s) / R(s) = G(s) / (1 + G(s) * H(s))",
+    "conditions": [
+     "Negative feedback loop",
+     "G(s): forward path, H(s): feedback sensor path"
+    ],
+    "uses": [
+     "تقليل حساسية النظام لتغير المعاملات الداخلية ومقاومة الاضطرابات الخارجية"
+    ],
+    "elx_refs": [
+     "elx_feedback_amplifier"
+    ],
+    "elx_used": [
+     "الدوائر التناظرية (التغذية الراجعة السلبية)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الكسور)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ctrl_steady_state_error",
+    "ar": "خطأ الحالة المستقرة (Final Value Theorem)",
+    "en": "Steady-State Error via Final Value Theorem",
+    "formula": "e_ss = lim(s->0) [ s * R(s) / (1 + G(s)*H(s)) ]",
+    "conditions": [
+     "Closed-loop system MUST be strictly stable (all poles in open LHP)"
+    ],
+    "uses": [
+     "تحديد عدد المكمّلات (Integrators) المطلوبة لتصفير الخطأ في أنظمة التتبع"
+    ],
+    "math_refs": [
+     "limit_definition",
+     "laplace_transform_ode"
+    ],
+    "math_used": [
+     "النهايات",
+     "تحويل لابلاس"
+    ],
+    "mech_refs": [
+     "me_pid_controller"
+    ],
+    "mech_used": [
+     "أنظمة الحركة (PID)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.03": [
+   {
+    "id": "ctrl_pid_laplace",
+    "ar": "المتحكم التناسبي التكاملي التفاضلي (PID) في الزمن ولابلاس",
+    "en": "PID Controller (Time & s-Domain)",
+    "formula": "C(s) = K_p + K_i / s + K_d * s ; u(t) = K_p*e(t) + K_i*∫e(τ)dτ + K_d*de/dt",
+    "conditions": [
+     "e(t) = r(t) - y(t)",
+     "Derivative term often paired with low-pass filter in practice"
+    ],
+    "uses": [
+     "أكثر متحكم استخداماً في العالم للتحكم في الحرارة، السرعة، الضغط، والطائرات المسيرة"
+    ],
+    "ce_refs": [
+     "ce_rms_schedulability"
+    ],
+    "ce_used": [
+     "الأنظمة المدمجة (RTOS)"
+    ],
+    "elec_refs": [
+     "ee_op_amp_gain"
+    ],
+    "elec_used": [
+     "الإلكترونيات (مضخم العمليات)"
+    ],
+    "elx_refs": [
+     "elx_feedback_amplifier"
+    ],
+    "elx_used": [
+     "الدوائر التناظرية"
+    ],
+    "math_refs": [
+     "derivative_definition",
+     "ftc_part_1_2",
+     "laplace_transform_ode"
+    ],
+    "math_used": [
+     "التفاضل والتكامل",
+     "تحويل لابلاس"
+    ],
+    "mech_refs": [
+     "me_pid_controller"
+    ],
+    "mech_used": [
+     "أنظمة الحركة (PID)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.04": [
+   {
+    "id": "ctrl_bibo_poles_stability",
+    "ar": "شرط استقرار الأنظمة الخطية المستمرة (BIBO & Poles)",
+    "en": "BIBO Stability & Left-Half Plane Poles",
+    "formula": "Stable iff ∀ pole p_i of T(s): Re(p_i) < 0  (Eigenvalues of A in LHP)",
+    "conditions": [
+     "Continuous-time LTI system",
+     "No pole-zero cancellation in RHP"
+    ],
+    "uses": [
+     "ضمان عدم انفجار استجابة الطائرات أو المصانع أو شبكات الكهرباء عند حدوث اضطراب"
+    ],
+    "elec_refs": [
+     "ee_power_flow_equations"
+    ],
+    "elec_used": [
+     "أنظمة الطاقة (استقرار الشبكة)"
+    ],
+    "math_refs": [
+     "eigen_equation",
+     "cauchy_riemann_equations"
+    ],
+    "math_used": [
+     "الجبر الخطي (القيم الذاتية)",
+     "التحليل المركب"
+    ],
+    "mech_refs": [
+     "me_damped_vibration"
+    ],
+    "mech_used": [
+     "الاهتزازات (التخميد)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ctrl_lyapunov_direct",
+    "ar": "طريقة ليابونوف الثانية لاستقرار الأنظمة غير الخطية",
+    "en": "Lyapunov's Direct Method",
+    "formula": "V(x) > 0 (∀x≠0), V(0)=0, and dV/dt = ∇V(x) · f(x) < 0 => Asymptotically Stable",
+    "conditions": [
+     "V(x): scalar energy-like positive definite Lyapunov candidate function"
+    ],
+    "uses": [
+     "إثبات استقرار الروبوتات والمركبات ذاتية القيادة والأنظمة غير الخطية"
+    ],
+    "math_refs": [
+     "gradient_vector",
+     "ode_separable"
+    ],
+    "math_used": [
+     "التفاضل المتجهي (التدرج)",
+     "المعادلات التفاضلية العادية"
+    ],
+    "physics_refs": [
+     "mech_conservation_energy"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (الطاقة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.05": [
+   {
+    "id": "ctrl_mit_rule_mrac",
+    "ar": "قاعدة MIT للتحديث في التحكم التكيفي بالمرجع (MRAC)",
+    "en": "MIT Rule for Model Reference Adaptive Control",
+    "formula": "dθ / dt = -γ * e * (∂e / ∂θ)  ;  e = y_plant - y_model",
+    "conditions": [
+     "γ > 0: adaptation gain",
+     "Gradient descent on J(θ) = (1/2) * e^2"
+    ],
+    "uses": [
+     "تعديل معاملات التحكم تلقائياً عند تغير وزن الطائرة أو احتكاك الآلات بمرور الوقت"
+    ],
+    "math_refs": [
+     "gradient_vector",
+     "opt_gradient_descent"
+    ],
+    "math_used": [
+     "التفاضل المتجهي (التدرج)",
+     "التحسين الرياضي (الانحدار المتدرج)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.06": [
+   {
+    "id": "ctrl_z_domain_stability",
+    "ar": "شرط الاستقرار في النطاق الرقمي (تحويل Z)",
+    "en": "Discrete-Time Z-Domain Stability",
+    "formula": "z = e^(s * T_s)  ;  Stable iff ∀ pole z_i of T(z): |z_i| < 1",
+    "conditions": [
+     "T_s: sampling period obeying Nyquist criterion (f_s >= 2*f_max)"
+    ],
+    "uses": [
+     "تنفيذ خوارزميات التحكم على المتحكمات الدقيقة والمعالجات الرقمية (DSP/MCU)"
+    ],
+    "ce_refs": [
+     "ce_rms_schedulability"
+    ],
+    "ce_used": [
+     "الأنظمة المدمجة (جدولة الزمن الحقيقي)"
+    ],
+    "elec_refs": [
+     "ee_nyquist_sampling"
+    ],
+    "elec_used": [
+     "القياس والتحكم (نايكويست)"
+    ],
+    "elx_refs": [
+     "elx_adc_resolution",
+     "elx_lti_convolution"
+    ],
+    "elx_used": [
+     "المستشعرات (ADC)",
+     "أنظمة الإشارات"
+    ],
+    "math_refs": [
+     "cauchy_riemann_equations",
+     "exp_product"
+    ],
+    "math_used": [
+     "التحليل المركب",
+     "الدوال الأسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.07": [
+   {
+    "id": "ctrl_robot_manipulator_dynamics",
+    "ar": "معادلة ديناميكا الذراع الروبوتية (Euler-Lagrange)",
+    "en": "Robot Manipulator Equation of Motion",
+    "formula": "M(q) * q̈ + C(q, q̇) * q̇ + g(q) = τ",
+    "conditions": [
+     "M(q): symmetric positive-definite inertia matrix",
+     "C: Coriolis/centrifugal",
+     "g: gravity vector"
+    ],
+    "uses": [
+     "حساب العزوم المطلوبة لكل مفصل في الروبوتات الصناعية والجراحية والمركبات المسيرة"
+    ],
+    "ce_refs": [
+     "ce_gpu_roofline_model"
+    ],
+    "ce_used": [
+     "وحدات GPU (للمحاكاة والرؤية الحاسوبية)"
+    ],
+    "elec_refs": [
+     "ee_dc_motor_torque_emf"
+    ],
+    "elec_used": [
+     "المحركات الكهربائية (عزم المحرك DC)"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "ode_second_order_constant_coeff"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات)",
+     "المعادلات التفاضلية العادية"
+    ],
+    "mech_refs": [
+     "me_robot_jacobian"
+    ],
+    "mech_used": [
+     "أنظمة الحركة (مصفوفة ياكوبي)"
+    ],
+    "physics_refs": [
+     "mech_euler_lagrange"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (معادلة أويلر-لاغرانج)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.08": [
+   {
+    "id": "ctrl_industrial_oee",
+    "ar": "مقياس الفعالية الكلية للمعدات (OEE)",
+    "en": "Overall Equipment Effectiveness (OEE)",
+    "formula": "OEE = Availability * Performance * Quality",
+    "conditions": [
+     "Each factor in [0, 1]",
+     "World-class manufacturing benchmark >= 85%"
+    ],
+    "uses": [
+     "قياس وتحسين كفاءة خطوط الإنتاج والمصانع المؤتمتة"
+    ],
+    "ce_refs": [
+     "ce_system_availability_mtbf"
+    ],
+    "ce_used": [
+     "أنظمة الإدخال والإخراج (التوافرية MTBF)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "mech_refs": [
+     "me_mrr_machining"
+    ],
+    "mech_used": [
+     "التصنيع والإنتاج (MRR)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.09": [
+   {
+    "id": "ctrl_kalman_filter_update",
+    "ar": "معادلات التحديث لمرشح كالمان (Kalman Filter)",
+    "en": "Discrete Kalman Filter Gain & State Update",
+    "formula": "K_k = P_k^- * H^T * (H * P_k^- * H^T + R)^(-1) ; x̂_k = x̂_k^- + K_k * (z_k - H * x̂_k^-)",
+    "conditions": [
+     "Linear system with zero-mean Gaussian process/measurement noise"
+    ],
+    "uses": [
+     "الملاحة بالقصور الذاتي، دمج قراءات GPS/IMU، والطائرات المسيرة والسيارات الذاتية"
+    ],
+    "ce_refs": [
+     "ce_cpu_iron_law"
+    ],
+    "ce_used": [
+     "المعالجات المركزية"
+    ],
+    "elec_refs": [
+     "ee_nyquist_sampling"
+    ],
+    "elec_used": [
+     "القياس والتحكم"
+    ],
+    "elx_refs": [
+     "elx_adc_resolution"
+    ],
+    "elx_used": [
+     "المستشعرات (ADC)"
+    ],
+    "math_refs": [
+     "mat_inverse",
+     "prob_normal_dist",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الجبر الخطي (معكوس المصفوفة)",
+     "الاحتمالات والإحصاء (التباين والتوزيع الطبيعي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "09.10": [
+   {
+    "id": "ctrl_mpc_optimization",
+    "ar": "التحكم التنبؤي بالنموذج (Model Predictive Control - MPC)",
+    "en": "Model Predictive Control (Receding Horizon)",
+    "formula": "min_{u} ∑[k=0..N-1] ( ||x_k - x_ref||_Q^2 + ||u_k||_R^2 )  s.t. x_{k+1} = f(x_k, u_k), u_min <= u_k <= u_max",
+    "conditions": [
+     "Solved online at each time step",
+     "Only first control input u_0 is applied"
+    ],
+    "uses": [
+     "قيادة المركبات ذاتية القيادة، التحكم في المصانع الكيميائية، وإدارة مراكز البيانات والطاقة"
+    ],
+    "ce_refs": [
+     "ce_total_power_dvfs",
+     "ce_gpu_roofline_model"
+    ],
+    "ce_used": [
+     "هندسة الأداء والطاقة (DVFS)",
+     "وحدات GPU"
+    ],
+    "elec_refs": [
+     "ee_economic_dispatch"
+    ],
+    "elec_used": [
+     "أنظمة الطاقة (التوزيع الاقتصادي)"
+    ],
+    "math_refs": [
+     "opt_kkt_conditions",
+     "opt_lp_standard_form",
+     "vec_norm"
+    ],
+    "math_used": [
+     "التحسين الرياضي (شروط KKT)",
+     "الجبر الخطي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.01": [
+   {
+    "id": "cv_euler_buckling",
+    "ar": "معادلة أويلر للحمل الحرج للانبعاج في الأعمدة",
+    "en": "Euler's Critical Buckling Load",
+    "formula": "P_cr = (π^2 * E * I) / (K * L)^2 ; σ_cr = (π^2 * E) / (K * L / r)^2",
+    "conditions": [
+     "Long slender elastic columns",
+     "K: effective length factor (1.0 pinned-pinned, 0.5 fixed-fixed)"
+    ],
+    "uses": [
+     "تصميم الأعمدة الفولاذية والخرسانية في المباني والجسور لمنع الانهيار بالانبعاج"
+    ],
+    "math_refs": [
+     "ode_second_order_constant_coeff",
+     "eq_linear"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (الرتبة الثانية)",
+     "الجبر الابتدائي"
+    ],
+    "mech_refs": [
+     "me_bending_stress",
+     "me_von_mises_criterion"
+    ],
+    "mech_used": [
+     "الميكانيكا الهندسية (معادلة الانحناء)",
+     "تصميم الآلات (معامل الأمان)"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (معامل المرونة E)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cv_rc_beam_flexure",
+    "ar": "عزم الانحناء التصميمي للكمرات الخرسانية المسلحة",
+    "en": "Reinforced Concrete Beam Flexural Capacity (ACI)",
+    "formula": "φ * M_n = φ * A_s * f_y * (d - a / 2) ; a = (A_s * f_y) / (0.85 * f'_c * b)",
+    "conditions": [
+     "Tension-controlled rectangular section",
+     "φ = 0.90 (ACI 318)",
+     "f'_c: concrete compressive strength"
+    ],
+    "uses": [
+     "تحديد كمية حديد التسليح (A_s) المطلوبة لتحمل أحمال الأسقف والجسور"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المعادلات الخطية)"
+    ],
+    "mech_refs": [
+     "me_static_equilibrium"
+    ],
+    "mech_used": [
+     "الديناميكا والاستاتيكا (الاتزان الاستاتيكي)"
+    ],
+    "physics_refs": [
+     "mech_newton_2"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (الاتزان)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.02": [
+   {
+    "id": "cv_terzaghi_effective_stress",
+    "ar": "مبدأ الإجهاد الفعال لترزاغي ومعيار مور-كولوم",
+    "en": "Terzaghi's Effective Stress & Mohr-Coulomb Failure",
+    "formula": "σ' = σ - u ; τ_f = c' + σ' * tan(φ')",
+    "conditions": [
+     "Saturated soil",
+     "u: pore water pressure",
+     "c': cohesion, φ': internal friction angle"
+    ],
+    "uses": [
+     "حساب قدرة تحمل التربة للأساسات ومنع انهيار المنحدرات والجدران الاستنادية"
+    ],
+    "math_refs": [
+     "line_equation_slope"
+    ],
+    "math_used": [
+     "الهندسة التحليلية (معادلة الخط المستقيم)",
+     "الدوال المثلثية"
+    ],
+    "mech_refs": [
+     "me_mohrs_circle_principal",
+     "me_coulomb_friction"
+    ],
+    "mech_used": [
+     "الميكانيكا الهندسية (دائرة مور)",
+     "الاستاتيكا (الاحتكاك الجاف)"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (الإجهاد)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cv_darcy_seepage",
+    "ar": "قانون دارسي لتسرب المياه في التربة",
+    "en": "Darcy's Law for Groundwater Seepage",
+    "formula": "q = k * i * A  ;  i = Δh / L",
+    "conditions": [
+     "Laminar flow through saturated porous media",
+     "k: hydraulic conductivity (m/s)"
+    ],
+    "uses": [
+     "تصميم السدود الترابية، أنظمة تجفيف الحفريات، وحماية الأساسات من المياه الجوفية"
+    ],
+    "math_refs": [
+     "gradient_vector",
+     "eq_linear"
+    ],
+    "math_used": [
+     "التفاضل المتجهي (التدرج)",
+     "الجبر الابتدائي"
+    ],
+    "mech_refs": [
+     "me_continuity_equation"
+    ],
+    "mech_used": [
+     "ميكانيكا الموائع التطبيقية"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (برنولي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.03": [
+   {
+    "id": "cv_stopping_sight_distance",
+    "ar": "مسافة الرؤية للتوقف (Stopping Sight Distance - AASHTO)",
+    "en": "AASHTO Stopping Sight Distance (SSD)",
+    "formula": "SSD = 0.278 * V * t_r + V^2 / (254 * (f ± G))",
+    "conditions": [
+     "V: design speed (km/h)",
+     "t_r: perception-reaction time (~2.5 s)",
+     "G: road grade (decimal)"
+    ],
+    "uses": [
+     "تحديد التصميم الهندسي الآمن للمنحنيات الرأسية والأفقية في الطرق السريعة"
+    ],
+    "math_refs": [
+     "eq_quadratic"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المعادلات التربيعية)"
+    ],
+    "mech_refs": [
+     "me_coulomb_friction"
+    ],
+    "mech_used": [
+     "الاستاتيكا (الاحتكاك الجاف)"
+    ],
+    "physics_refs": [
+     "dyn_kinematics_constant_acc"
+    ],
+    "physics_used": [
+     "الديناميكا (الحركة بتسارع ثابت)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cv_horizontal_curve_superelevation",
+    "ar": "معادلة نصف قطر المنحنى الأفقي ورفع الجانب (Superelevation)",
+    "en": "Horizontal Curve Radius & Superelevation",
+    "formula": "R_min = V^2 / (127 * (e + f_s))",
+    "conditions": [
+     "V in km/h",
+     "e: superelevation rate (m/m)",
+     "f_s: side friction factor"
+    ],
+    "uses": [
+     "منع انزلاق أو انقلاب المركبات عند المنعطفات السريعة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "الدوال المثلثية"
+    ],
+    "mech_refs": [
+     "me_coulomb_friction"
+    ],
+    "mech_used": [
+     "الاستاتيكا (الاحتكاك)"
+    ],
+    "physics_refs": [
+     "mech_newton_2"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (القوة المركزية)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.04": [
+   {
+    "id": "cv_manning_open_channel",
+    "ar": "معادلة مانينغ للجريان في القنوات المفتوحة",
+    "en": "Manning's Open-Channel Flow Equation (SI)",
+    "formula": "V = (1 / n) * R_h^(2/3) * S^(1/2) ; Q = V * A",
+    "conditions": [
+     "SI units (m, s)",
+     "Uniform steady turbulent flow",
+     "R_h = A / P_w (hydraulic radius)"
+    ],
+    "uses": [
+     "تصميم قنوات تصريف السيول والأمطار، الأنهار الصناعية، وشبكات الصرف الصحي"
+    ],
+    "math_refs": [
+     "radical_exp_conversion"
+    ],
+    "math_used": [
+     "الأسس الكسرية"
+    ],
+    "mech_refs": [
+     "me_continuity_equation",
+     "me_darcy_weisbach"
+    ],
+    "mech_used": [
+     "ميكانيكا الموائع (معادلة الاستمرارية ودارسي-فايسباخ)"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (برنولي)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cv_rational_runoff",
+    "ar": "الطريقة المنطقية لحساب ذروة السيول (Rational Method)",
+    "en": "Rational Method for Peak Storm Runoff",
+    "formula": "Q = 0.278 * C * i * A",
+    "conditions": [
+     "Q in m³/s",
+     "i: rainfall intensity (mm/h)",
+     "A: catchment area (km²)",
+     "0 <= C <= 1"
+    ],
+    "uses": [
+     "تحديد أقطار عبارات الطرق وشبكات تصريف مياه الأمطار داخل المدن"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "prob_normal_dist"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "الاحتمالات والإحصاء (تحليل منحنيات IDF)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.05": [
+   {
+    "id": "cv_building_u_value",
+    "ar": "معامل الانتقال الحراري للجدران والأسقف (U-Value)",
+    "en": "Building Envelope U-Value & Heat Loss",
+    "formula": "R_total = ∑(L_i / k_i) + R_si + R_se ; U = 1 / R_total ; Q = U * A * ΔT",
+    "conditions": [
+     "1D steady-state heat conduction across multi-layer wall"
+    ],
+    "uses": [
+     "تصميم المباني الخضراء وتقليل أحمال التبريد والتدفئة وفق كود البناء السعودي"
+    ],
+    "ctrl_refs": [
+     "ctrl_pid_laplace"
+    ],
+    "ctrl_used": [
+     "التغذية الراجعة (التحكم في التكييف PID)"
+    ],
+    "elec_refs": [
+     "ee_electric_energy_kwh"
+    ],
+    "elec_used": [
+     "تحليل القدرة والطاقة (استهلاك التكييف)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الكسور)"
+    ],
+    "mech_refs": [
+     "me_fourier_conduction"
+    ],
+    "mech_used": [
+     "انتقال الحرارة (قانون فورييه للتوصيل)"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (القانون الأول)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cv_sabine_acoustics",
+    "ar": "معادلة سابين لزمن تردد الصوت في القاعات (RT60)",
+    "en": "Sabine Reverberation Time Equation",
+    "formula": "RT60 = 0.161 * (V / A_total) ; A_total = ∑(α_i * S_i)",
+    "conditions": [
+     "V: room volume (m³)",
+     "α_i: sound absorption coefficient (0..1)",
+     "Diffuse sound field"
+    ],
+    "uses": [
+     "التصميم الصوتي للمسارح، المساجد، القاعات الدراسية، والاستوديوهات"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "wave_equation_speed"
+    ],
+    "physics_used": [
+     "الموجات والاهتزازات (سرعة الصوت)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.06": [
+   {
+    "id": "cv_abrams_water_cement_law",
+    "ar": "قانون أبرامز لمقاومة الخرسانة (نسبة الماء إلى الإسمنت)",
+    "en": "Abrams' Water-Cement Ratio Law",
+    "formula": "f'_c = A / (B^(w/c))",
+    "conditions": [
+     "Fully compacted concrete",
+     "w/c: water-to-cement ratio by weight",
+     "A, B: empirical constants"
+    ],
+    "uses": [
+     "تصميم الخلطات الخرسانية للوصول إلى المقاومة المطلوبة بأقل تكلفة"
+    ],
+    "chem_refs": [
+     "chem_molarity_dilution",
+     "pchem_gibbs_free_energy"
+    ],
+    "chem_used": [
+     "الكيمياء العامة (التفاعلات والترطيب)",
+     "الكيمياء الفيزيائية"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "log_definition"
+    ],
+    "math_used": [
+     "الدوال الأسية واللوغاريتمات"
+    ],
+    "mech_refs": [
+     "me_lever_rule_phase"
+    ],
+    "mech_used": [
+     "علم المواد الهندسية"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (الإجهاد والانفعال)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.07": [
+   {
+    "id": "cv_daylight_factor",
+    "ar": "عامل الإضاءة النهارية (Daylight Factor - DF)",
+    "en": "Daylight Factor & Window-to-Wall Ratio",
+    "formula": "DF (%) = (E_in / E_out) * 100  ;  WWR = A_window / A_wall",
+    "conditions": [
+     "Standard CIE overcast sky",
+     "E_in: indoor illuminance, E_out: unobstructed outdoor illuminance"
+    ],
+    "uses": [
+     "تصميم النوافذ والواجهات لموازنة الإضاءة الطبيعية مع تقليل الكسب الحراري"
+    ],
+    "elec_refs": [
+     "ee_electric_energy_kwh"
+    ],
+    "elec_used": [
+     "تحليل القدرة (توفير طاقة الإنارة)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)",
+     "الهندسة الإقليدية (المساحات)"
+    ],
+    "mech_refs": [
+     "me_stefan_boltzmann_radiation"
+    ],
+    "mech_used": [
+     "انتقال الحرارة (الإشعاع الحراري)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "10.08": [
+   {
+    "id": "cv_bim_3d_transform_clash",
+    "ar": "تحويلات الإحداثيات وكشف التعارضات في BIM",
+    "en": "3D Homogeneous Coordinate Transform & Clash Detection",
+    "formula": "P_world = [T] * [R] * [S] * P_local ; Clash(A, B) <=> Vol(A ∩ B) > tolerance",
+    "conditions": [
+     "4x4 homogeneous transformation matrix",
+     "Federated multi-discipline IFC model"
+    ],
+    "uses": [
+     "اكتشاف تعارض مسارات التكييف والكهرباء والسباكة مع الأعمدة قبل التنفيذ في الموقع"
+    ],
+    "ce_refs": [
+     "ce_gpu_roofline_model"
+    ],
+    "ce_used": [
+     "وحدات GPU (العرض ثلاثي الأبعاد والنمذجة)"
+    ],
+    "ctrl_refs": [
+     "ctrl_industrial_oee"
+    ],
+    "ctrl_used": [
+     "الأتمتة الصناعية (التكامل الرقمي)"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "set_de_morgan_laws"
+    ],
+    "math_used": [
+     "الجبر الخطي (ضرب المصفوفات)",
+     "نظرية المجموعات (التقاطع)"
+    ],
+    "evidence": "unverified"
+   }
   ]
  }
 }

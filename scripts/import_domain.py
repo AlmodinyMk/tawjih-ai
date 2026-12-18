@@ -57,7 +57,14 @@ AMBIGUOUS = {
     "جاكوبي", "الاستيفاء", "الأمثلة", "الازدواجية", "تخصيص الموارد",
     "تشفير", "RSA", "غاوس", "توصيل", "تدفق", "تردد", "مرونة", "تداخل",
     "اندماج", "شغل", "تصادمات", "تكافؤ", "مول", "تركيز", "امتصاص",
-    "انتشار", "تثبيط", "نانو", "تحفيز", "بنزين",
+    "انتشار", "تثبيط", "نانو", "تحفيز", "بنزين", "طيات", "ثبات", "كسر",
+    "متانة", "تشكل", "قطع", "تشبع", "بيتا", "ملف", "مكثف", "ممانعة",
+    "انزلاق", "ثنائي", "عزل", "قواطع", "مرحلات", "صمامات", "تطعيم",
+    "شوائب", "تخطيط", "نحاس", "التسريع", "سجلات", "تظليل", "ذاكرة",
+    "تخزين", "مقاطعات", "التزامن", "الجمود", "ترحيل", "صفحات", "مؤقتات",
+    "المراقبة", "اضطرابات", "تناسبي", "لايقين", "مناور", "أعمدة", "توقف",
+    "تصريف", "إضاءة", "إضافات", "انضغاط", "تناسب", "مقياس", "محركات",
+    "احتكاك", "عزوم", "حفريات", "مواصلات", "تماسك", "تعدين",
     # English
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
@@ -70,7 +77,18 @@ AMBIGUOUS = {
     "independence", "correlation", "mean", "median", "mode", "jacobi",
     "duality", "resource allocation", "cryptography", "rsa", "stability",
     "frequency", "nucleus", "reflection", "collisions", "symmetry",
-    "inhibition", "mole", "diffusion",
+    "inhibition", "mole", "diffusion", "slip", "scaling", "bus", "via",
+    "isolation", "moments", "forming", "casting", "cutoff", "saturation",
+    "sensitivity", "latency", "throughput", "speedup", "bandwidth",
+    "memory", "threads", "registers", "warp", "occupancy", "real-time",
+    "proportional", "steel", "aggregate", "proportion", "deflection",
+    "curing", "consolidation", "coordination", "relays", "folds", "faults",
+    "mining", "fatigue", "springs", "bolts", "creep", "synchronization",
+    "parallelism", "assembly", "transportation", "foundations", "drainage",
+    "rms", "control", "feedback", "measurement", "efficiency", "torque",
+    "resonance", "radiation", "convection", "conduction", "dynamics",
+    "statics", "equilibrium", "transformer", "transistor", "cache",
+    "pipeline", "kernel", "sensor", "concrete", "dsp",
 }
 
 
@@ -153,19 +171,32 @@ def _bare(name):
     return tuple(keys(re.sub(r"\([^)]*\)", " ", name or "")))
 
 
-def match_branches(specs, disc, reg):
-    """{domain key: branch} by the branch's Arabic or English name."""
+def match_branches(specs, disc, reg, given=None):
+    """{domain key: branch}: given by the person (--map), else the branch
+    of the same name, else the one branch whose whole name is inside the
+    domain's (علم المعادن in علم المعادن والبلورات)."""
     out, missing = {}, []
     branches = {pid: p for pid, p in reg["parts"].items()
                 if pid.startswith(disc + ".") and pid.count(".") == 1}
     for key, d in specs.items():
+        if given and key in given:
+            out[key] = given[key]
+            continue
         hit = [pid for pid, p in branches.items()
                if _bare(p["ar"]) == _bare(d.get("ar"))
                or _bare(p["en"]) == _bare(d.get("en"))]
+        if not hit:
+            hit = [pid for pid, p in branches.items()
+                   if (_bare(p["ar"]) and set(_bare(p["ar"])) <=
+                       set(_bare(d.get("ar"))))
+                   or (_bare(p["en"]) and set(_bare(p["en"])) <=
+                       set(_bare(d.get("en"))))]
         if len(hit) == 1:
             out[key] = hit[0]
         else:
-            missing.append("%s (%s / %s)" % (key, d.get("ar"), d.get("en")))
+            missing.append("%s (%s / %s)%s" % (
+                key, d.get("ar"), d.get("en"),
+                " could be " + " or ".join(hit) if hit else ""))
     return out, missing
 
 
@@ -240,6 +271,10 @@ def main():
                     help="the branch the domain goes under, or the "
                          "discipline (NN) for a file of several domains, "
                          "each matched to its branch by name")
+    ap.add_argument("--map", action="append", default=[],
+                    metavar="KEY=NN.NN",
+                    help="send domain KEY of a file of several to branch "
+                         "NN.NN, when its name does not say which")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--registry", type=Path, default=REGISTRY,
                     help="another registry file (for tests)")
@@ -261,7 +296,16 @@ def main():
         if not re.fullmatch(r"\d{2}", a.into) or a.into not in reg["parts"]:
             sys.exit("--into: a file of several domains goes into a "
                      "discipline, such as 02")
-        where, missing = match_branches(spec, a.into, reg)
+        given = {}
+        for m in a.map:
+            k, _, v = m.partition("=")
+            if k not in spec or not re.fullmatch(
+                    re.escape(a.into) + r"\.\d{2}", v) or \
+                    v not in reg["parts"]:
+                sys.exit("--map %s: a domain of the file = a branch of %s"
+                         % (m, a.into))
+            given[k] = v
+        where, missing = match_branches(spec, a.into, reg, given)
         if missing:
             sys.exit("no single branch of %s has the name of: %s"
                      % (a.into, "; ".join(missing)))
