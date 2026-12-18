@@ -12,11 +12,34 @@
   "version": "0.04.0",
   "author": "Mohammed Khalid Almodiny",
   "license": "CC-BY-NC-SA-4.0",
-  "languages": ["ar", "en"],
+  "languages": [
+    "ar",
+    "en"
+  ],
   "source": "https://github.com/AlmodinyMk/tawjih-ai",
   "requires": {
     "python": ">=3.11",
-    "libraries": "none (optional when installed: sympy, pint, networkx, pydantic, nltk)"
+    "libraries": "none: the standard library only",
+    "optional": {
+      "sympy": "formulas solved by symbols (study, calc)",
+      "pint": "a value with its unit in SI (calc)",
+      "networkx": "concept network and dependency graph (study)",
+      "pydantic": "laws, examples and model answers checked (study)",
+      "nltk": "sentences and stop words (study)",
+      "spacy": "sentences, entities, relations (study)",
+      "stanza": "sentences, lemmas and syntax (study)",
+      "camel_tools": "Arabic diacritics, letters, morphology (study)",
+      "sentence_transformers": "meaning similarity (study)",
+      "docling": "PDF, DOCX, HTML to text with formulas (study)",
+      "transformers": "a local model and an NLI check (study, arch)",
+      "torch": "with transformers: GPUs found, a model built (runtimes, arch)",
+      "xgrammar": "a local model's output held to a JSON schema (study)",
+      "python-bidi": "Arabic laid out for a terminal (bidi.algorithm)",
+      "arabic-reshaper": "Arabic letters joined for a terminal",
+      "PyGObject": "a GTK window for the optimizer's report (gi, optimize)",
+      "a0lite": "Agent Zero Lite, the bundled assistant (Linux and macOS, Python 3.12+)"
+    },
+    "optional_note": "each is used only when installed (importlib), with a fallback without it; none is bundled"
   },
   "start": {
     "assistant": "python tawjih-ai.py",
