@@ -148,7 +148,8 @@ ALLOW = {
               "actions": ("list", "show", "bring", "link")},
     # the rules at work: find a request's rules, order them, compute those
     # Tawjih has the code for (arithmetic in code, never the model's)
-    "calc": {"opts": {"--then": 1, "--with": 1, "--top": 1, "--json": 0},
+    "calc": {"opts": {"--then": 1, "--with": 1, "--for": 1, "--top": 1,
+                      "--all": 0, "--json": 0},
              "actions": ("list", "show", "run", "match", "plan")},
     # Tawjih's own documentation (Agent Zero: built-in self-knowledge)
     "about": {"opts": {"--top": 1, "--max": 1}},
@@ -217,7 +218,11 @@ you: «عندي القيم 10,12,13,95 فيها أرقام غريبة» is ["cal
 "ds_iqr_outlier_detection", "values=10,12,13,95"]; to clean then scale,
 add "--then", "ds_scaling_minmax_zscore"; «كم عينة أحتاج بثقة 95%% وهامش
 5%%» is ["calc", "run", "ds_sample_size_cochran", "z=1.96", "p=0.5",
-"e=0.05"]. Several at once, with the plan: ["calc", "plan", "the message",
+"e=0.05"]. Most rules with a plain formula are computed from it: give
+every name but the one wanted, such as ["calc", "run", "em_ohm_kirchhoff",
+"I=2", "R=5"], or say which with "--for"; a temperature may carry its unit
+(T_H=227C) in a rule that asks for kelvin. A condition it fails is
+refused: tell the person which. Several at once, with the plan: ["calc", "plan", "the message",
 "--with", "ctrl_industrial_oee", "availability=0.78", "performance=0.92",
 "quality=0.96", "--with", "ind_eoq_model", "avg_daily_demand=120",
 "lead_time_days=4", "safety_stock=100"]. Give its numbers as Tawjih gave

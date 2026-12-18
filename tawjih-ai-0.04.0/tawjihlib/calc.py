@@ -28,12 +28,17 @@ Part of Tawjih. Copyright (c) 2026 Mohammed Khalid Almodiny
 SPDX-License-Identifier: CC-BY-NC-SA-4.0
 """
 
+import ast
 import json
 import math
+import operator
+import re
 
 from .core import die
 from .styles import is_arabic
-from .sci import keys, load_registry, load_rules, locate, rules_of
+from .sci import keys, load_registry, load_rules, locate, rule_index, \
+    rules_of
+from .study import FUNCS, UNI, evaluate, to_python
 
 TOP = 3
 # the order of work in data science (the spec's stage_order): collect,
@@ -257,6 +262,9 @@ EXECUTORS = {
 def value(text):
     """A command-line value: a number, or numbers joined by commas."""
     text = text.strip()
+    if temperature(text) is not None and not re.fullmatch(
+            r"[-+]?\d+(?:\.\d+)?", text):
+        return text                     # 25C: read by run for kelvin
     try:
         if "," in text:
             return [float(x) for x in text.split(",") if x.strip()]
@@ -265,12 +273,26 @@ def value(text):
         raise ValueError("%r: a number, or numbers joined by commas" % text)
 
 
-def run(rid, inputs):
-    """{"rule", "inputs", "result", "by"}; ValueError when it cannot."""
+def run(rid, inputs, want=None):
+    """{"rule", "inputs", "result", "by"}; ValueError when it cannot. A
+    rule without code of its own is computed from its formula (solve)."""
     rid = ALIASES.get(rid, rid)
     if rid not in EXECUTORS:
-        raise ValueError("%s: Tawjih has no code for this rule (tawjih calc "
-                         "list)" % rid)
+        idx = rule_index()
+        if rid not in idx:
+            raise ValueError("%s: no such rule (tawjih sci rules)" % rid)
+        rule = idx[rid][1]
+        if kelvin(rule):
+            inputs = {k: (temperature(v) if isinstance(v, str) else v)
+                      for k, v in inputs.items()}
+        bad = [k for k, v in inputs.items() if isinstance(v, str)]
+        if bad:
+            raise ValueError("%s: a unit is read only for a temperature in a "
+                             "rule that asks for kelvin (%s)" % (
+                                 rid, ", ".join(bad)))
+        out = solve(rule, inputs, want)
+        out["result"] = out.pop("values")
+        return out
     fn, names, optional = EXECUTORS[rid]
     extra = sorted(set(inputs) - set(names))
     lack = [n for n in names if n not in inputs and n not in optional]
@@ -297,6 +319,304 @@ def chain(steps):
         out.append(r)
         carried = r["result"].get("values")
     return out
+
+
+# ---- any rule's formula, read and solved (formula = Tawjih's reading) ----
+
+# what makes an equation not plain algebra: derivatives, integrals, sums,
+# vectors, sets, logic, or a plus-minus that is two formulas in one
+NOT_ALGEBRA = re.compile(
+    r"[∂∇∫∑∏∀∃∈∉⊆∪∩≡±∓→⇒⇔⟨⟩|\[\]{}'′″]|=>|<=>|->|\bd\w*\s*/\s*d\w|"
+    r"\b(?:lim|max_|min_|argmin|argmax|mod|gcd|lcm|E\[|P\(|C\(|Var|Cov)\b|"
+    r"\b(?:if|iff|for|where|with|and|or|has|is|choose|Every|No|Any)\b",
+    re.I)
+COMPARE = re.compile(r"(<=|>=|!=|==|≤|≥|≠|<|>)")
+OPS = {"<=": "le", ">=": "ge", "!=": "ne", "==": "eq", "≤": "le", "≥": "ge",
+       "≠": "ne", "<": "lt", ">": "gt"}
+# physical constants: named in a hint when a rule needs one, never used
+# unless the person gives it (F is a force or Faraday's constant, ...)
+CONSTANTS = {"g": "9.80665 m/s² (gravity at the surface of the Earth)",
+             "R": "8.314462618 J/(mol·K) (the gas constant)",
+             "c": "299792458 m/s (light in a vacuum)",
+             "h": "6.62607015e-34 J·s (Planck)",
+             "k_B": "1.380649e-23 J/K (Boltzmann)",
+             "G": "6.6743e-11 N·m²/kg² (gravitation)",
+             "F": "96485.33212 C/mol (Faraday), if F is not a force here",
+             "sigma": "5.670374419e-8 W/(m²·K⁴) (Stefan-Boltzmann)"}
+
+
+MATRIX = re.compile(r"\^\s*T\b|\^\s*\(\s*-\s*1\s*\)|\u0307|ẋ|q̇|q̈")
+
+
+def _py(side):
+    """A side of an equation as Python, or None: not when it is not plain
+    algebra, when a name came apart in the reading (n_t2g read as n_t2 *
+    g), or when a name is not a plain one (Σ, a matrix)."""
+    side = side.strip()
+    if not side or NOT_ALGEBRA.search(side) or MATRIX.search(side):
+        return None
+    # a unit in brackets after a name is a note: BW (Bytes/s)
+    side = re.sub(r"(?<=\w)\s+\((?=[^()]*[/ ])[^()*+\-]*\)", "", side)
+    side = re.sub(r"[ΔΔ∆](?=[A-Za-z])", "Delta_", side)
+    try:
+        out = to_python(side)
+    except ValueError:
+        return None
+    plain = to_python_names(side)
+    for n in _names(out, True):
+        if not n.isascii() or (n not in plain and n not in (
+                "e", "lam", "Delta", "pi")):
+            return None
+    return out
+
+
+def to_python_names(side):
+    """The names written in a side, as study's reader spells them."""
+    t = side
+    for a_, b_ in UNI.items():
+        if a_.isalpha():
+            t = t.replace(a_, b_)
+    t = t.replace("lambda_", "lam")
+    return set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", t))
+
+
+def _names(pyexpr, with_e=False):
+    """The names a Python expression needs: names_in, and e too unless
+    the formula raises e to a power (then e is Euler's number)."""
+    tree = ast.parse(pyexpr, mode="eval")
+    out = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and
+           n.id not in FUNCS and n.id != "pi"}
+    if not with_e:
+        out.discard("e")
+    return sorted(out)
+
+
+def equations(rule):
+    """The rule's formula as plain equations: [(left, right, text)] in
+    Python, each side checked by study's reader. A chain a = b = c gives
+    every pair; what is not algebra is left out (reported by read_rule)."""
+    formula = rule.get("formula", "")
+    euler = bool(re.search(r"\be\s*\^", formula))
+    out, seen = [], set()
+    for piece in re.split(r";|\s{2,}\(", formula):
+        piece = re.sub(r"\((?:1D|SI|Turning|Laplace|Poisson|Incompressible)"
+                       r"[^)]*\)", " ", piece)
+        piece = re.sub(r"^\s*[A-Za-z][\w ]{0,20}:\s*", "", piece)
+        sides = [x for x in re.split(r"(?<![<>!=])=(?!=)", piece)]
+        if len(sides) < 2 or COMPARE.search(piece.replace("=", "")):
+            continue
+        approx = "≈" in piece
+        sides = [x.replace("≈", "=") for x in sides]
+        pys = [_py(x) for x in sides]
+        for i in range(len(sides)):
+            for j in range(i + 1, len(sides)):
+                if pys[i] and pys[j] and len(set(_names(pys[i], True)) |
+                                             set(_names(pys[j], True))) > 1 \
+                        and (pys[i], pys[j]) not in seen:
+                    seen.add((pys[i], pys[j]))
+                    out.append({"left": pys[i], "right": pys[j],
+                                "text": "%s = %s" % (sides[i].strip(),
+                                                     sides[j].strip()),
+                                "approx": approx, "euler": euler})
+    return out
+
+
+def variables(rule):
+    """Every name the rule's equations use."""
+    names = set()
+    for q in equations(rule):
+        names |= set(_names(q["left"], not q["euler"])) | \
+            set(_names(q["right"], not q["euler"]))
+    return sorted(names)
+
+
+def _f(q, known, x=None, name=None):
+    env = dict(known)
+    if name is not None:
+        env[name] = x
+    if not q["euler"] and "e" not in env and "e" in _names(
+            q["left"], True) + _names(q["right"], True):
+        raise KeyError("e")
+    return evaluate(q["left"], env) - evaluate(q["right"], env)
+
+
+def _roots(fn):
+    """The real roots of fn, by its sign changes over 0 and ±10^-12 ..
+    ±10^12 (eight points a decade), each closed by bisection."""
+    xs = sorted({0.0} | {s * 10 ** (k / 8) for k in range(-96, 97)
+                         for s in (1, -1)})
+    vals = []
+    for x in xs:
+        try:
+            v = fn(x)
+            vals.append((x, v if isinstance(v, (int, float)) and
+                         math.isfinite(v) else None))
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            vals.append((x, None))
+    out = []
+    for (a, fa), (b, fb) in zip(vals, vals[1:]):
+        if fa is None or fb is None:
+            continue
+        if fa == 0:
+            out.append(a)
+            continue
+        if fa * fb > 0:
+            continue
+        for _ in range(200):
+            m = (a + b) / 2
+            try:
+                fm = fn(m)
+            except (ValueError, ZeroDivisionError, OverflowError):
+                break
+            if fa * fm <= 0:
+                b, fb = m, fm
+            else:
+                a, fa = m, fm
+        x = (a + b) / 2
+        try:                            # a jump (1/x at 0) is no root
+            if abs(fn(x)) <= 1e-6 * (1 + max(abs(fa), abs(fb))):
+                out.append(x)
+        except (ValueError, ZeroDivisionError, OverflowError):
+            pass
+    uniq = []
+    for x in out:
+        if not any(abs(x - y) <= 1e-9 * (1 + abs(y)) for y in uniq):
+            uniq.append(x)
+    return uniq
+
+
+def temperature(text):
+    """25C, 77F or 298.15K as kelvin, or None when it carries no unit."""
+    m = re.fullmatch(r"\s*([-+]?\d+(?:\.\d+)?)\s*°?\s*([CFK])\s*", text)
+    if not m:
+        return None
+    v, u = float(m.group(1)), m.group(2)
+    return v + 273.15 if u == "C" else (v - 32) * 5 / 9 + 273.15 \
+        if u == "F" else v
+
+
+def kelvin(rule):
+    """Whether the rule asks for temperatures in kelvin."""
+    return bool(re.search(r"kelvin|\bin K\b", " ".join(
+        rule.get("conditions", [])) + " " + rule.get("formula", ""), re.I))
+
+
+def check_conditions(rule, known):
+    """Each condition clause that is only a comparison of the rule's
+    names, checked: [(clause, True/False/None)]; None when it names what
+    is not known or is not only a comparison (it stays the person's to
+    read). Temperatures must be above 0 K when the rule asks for
+    kelvin."""
+    out = []
+    for c in rule.get("conditions", []):
+        bits = [b_.strip() for b_ in re.split(r",|;|\band\b", c)]
+        if not all(COMPARE.search(b_) for b_ in bits if b_):
+            bits = [c.strip()]          # a sentence: kept whole
+        for clause in bits:
+            clause = clause.strip()
+            parts = COMPARE.split(clause)
+            if len(parts) < 3 or re.search(r"[A-Za-z]{4,}", COMPARE.sub(
+                    " ", clause).replace("sqrt", "").replace("sin", "")):
+                if clause:
+                    out.append((clause, None))
+                continue
+            sides = parts[::2]
+            ops = parts[1::2]
+            try:
+                pys = [to_python(x) for x in sides]
+                if any(set(_names(p_)) - set(known) for p_ in pys):
+                    raise KeyError
+                vals = [evaluate(p_, known) for p_ in pys]
+            except (ValueError, KeyError, ZeroDivisionError, SyntaxError):
+                out.append((clause, None))
+                continue
+            ok = all(getattr(operator, OPS[o])(a, b) for o, a, b in
+                     zip(ops, vals, vals[1:]))
+            out.append((clause, ok))
+    if kelvin(rule):
+        for k, v in known.items():
+            if re.match(r"T(_|$)", k) and v <= 0:
+                out.append(("%s > 0 K (the rule asks for kelvin)" % k, False))
+    return out
+
+
+def solve(rule, given, want=None):
+    """Every value the rule's equations give from the given values, one
+    unknown at a time (a formula read as written, else solved for its one
+    missing name numerically). {"values", "steps", "conditions",
+    "missing"}; ValueError when a condition fails or nothing can be
+    computed."""
+    known = dict(given)
+    eqs = equations(rule)
+    if not eqs:
+        raise ValueError("%s: no plain formula to compute (only %r)" % (
+            rule["id"], rule.get("formula", "")))
+    before = check_conditions(rule, known)
+    failed = [c for c, ok in before if ok is False]
+    if failed:
+        raise ValueError("outside the rule's conditions: %s" %
+                         "; ".join(failed))
+    steps = []
+    for _ in range(len(eqs) + 1):
+        moved = False
+        for q in eqs:
+            need = set(_names(q["left"], not q["euler"])) | \
+                set(_names(q["right"], not q["euler"]))
+            missing = sorted(need - set(known))
+            if len(missing) != 1:
+                continue
+            x = missing[0]
+            if q["left"] == x:          # as written: the left from the right
+                try:
+                    val = evaluate(q["right"], known)
+                except (ValueError, ZeroDivisionError, OverflowError,
+                        KeyError):
+                    continue
+                how = "read"
+                vals = [val]
+            else:
+                try:
+                    vals = _roots(lambda v: _f(q, known, v, x))
+                except KeyError:
+                    continue
+                how = "solved"
+                if not vals:
+                    continue
+            pos = [v for v in vals if v > 0]
+            val = (pos or vals)[0]
+            known[x] = val
+            steps.append({"name": x, "value": round(val, 10),
+                          "equation": q["text"], "how": how,
+                          "approx": q["approx"],
+                          "others": [round(v, 10) for v in vals
+                                     if v != val and v > 0][:3]})
+            moved = True
+            if want and x == want:
+                break
+        if not moved or (want and want in known):
+            break
+    if want and want not in known:
+        lack = sorted(set(variables(rule)) - set(known))
+        raise ValueError("%s: cannot reach %s; give %s" % (
+            rule["id"], want, ", ".join(lack) or "other values"))
+    if not steps:
+        lack = sorted(set(variables(rule)) - set(known))
+        raise ValueError("%s: give all of its names but one (%s)%s" % (
+            rule["id"], ", ".join(variables(rule)), "; constants: " + "; ".join(
+                "%s = %s" % (k, CONSTANTS[k]) for k in lack
+                if k in CONSTANTS) if any(k in CONSTANTS for k in lack)
+            else ""))
+    after = check_conditions(rule, known)
+    return {"rule": rule["id"], "inputs": dict(given),
+            "values": {s["name"]: s["value"] for s in steps},
+            "steps": steps, "conditions": after,
+            "missing": sorted(set(variables(rule)) - set(known)),
+            "by": "tawjih (formula)"}
+
+
+def computes(r):
+    """Whether Tawjih computes a rule: its own code, or a plain formula."""
+    return r["id"] in EXECUTORS or bool(equations(r))
 
 
 # ---- finding rules for a request ----
@@ -394,9 +714,12 @@ def brief(pid, r, arabic=True, can_run=True):
         lines.append("  pitfalls: %s" % r["pitfalls"])
     if r.get("alternatives"):
         lines.append("  alternatives: %s" % "; ".join(r["alternatives"]))
-    if r["id"] in EXECUTORS:
+    names = EXECUTORS[r["id"]][1] if r["id"] in EXECUTORS else variables(r)
+    if names:
         cmd = "tawjih calc run %s %s" % (
-            r["id"], " ".join("%s=..." % n for n in EXECUTORS[r["id"]][1]))
+            r["id"], " ".join("%s=..." % n for n in names))
+        if r["id"] not in EXECUTORS:
+            cmd += " (all but the one wanted; --for NAME)"
         lines.append("  Tawjih computes it: %s" % cmd if can_run else
                      "  Tawjih computes it; the person runs: %s" % cmd)
     lines.append("  evidence: unverified (given by a person)")
@@ -460,18 +783,30 @@ def cmd_calc(a):
             pid, r = idx.get(rid, ("-", {}))
             print("%-30s %-9s %s  (%s)" % (rid, pid, r.get("ar", ""),
                                            ", ".join(names)))
-        print("(%d rules Tawjih computes in code)" % len(EXECUTORS))
+        by_formula = [(pid, r) for pid, rs in load_rules()["rules"].items()
+                      for r in rs if r["id"] not in EXECUTORS and
+                      equations(r)]
+        if a.all:
+            for pid, r in sorted(by_formula):
+                print("%-30s %-9s %s  (%s)" % (r["id"], pid, r.get("ar", ""),
+                                               ", ".join(variables(r))))
+        print("(%d rules in Tawjih's code; %d from their formulas%s)" % (
+            len(EXECUTORS), len(by_formula), "" if a.all else
+            ": --all lists them"))
         return 0
     if a.action == "show":
         if not a.words or a.words[0] not in idx:
             die("calc show RULE (an id from tawjih sci rules)")
         pid, r = idx[a.words[0]]
         if a.json:
-            print(json.dumps(dict(r, part=pid,
-                                  computes=r["id"] in EXECUTORS),
+            print(json.dumps(dict(r, part=pid, computes=computes(r),
+                                  equations=[q["text"] for q in
+                                             equations(r)]),
                              ensure_ascii=False, indent=1))
             return 0
         print(brief(pid, r, True))
+        for q in equations(r):
+            print("  equation read: %s" % q["text"])
         for k, v in (r.get("inputs") or {}).items():
             print("  input %s (%s): %s" % (k, v.get("type", ""),
                                            v.get("desc", "")))
@@ -490,7 +825,7 @@ def cmd_calc(a):
             die(str(e))
         steps = [{"order": i + 1, "part": pid, "rule": r["id"],
                   "name": r.get("ar"), "score": round(s, 2),
-                  "computes": r["id"] in EXECUTORS,
+                  "computes": computes(r),
                   "guide": r.get("guide"), "pitfalls": r.get("pitfalls")}
                  for i, (pid, r, s) in enumerate(found)]
         if a.json:
@@ -517,7 +852,10 @@ def cmd_calc(a):
         if not a.words:
             die("calc run RULE NAME=VALUE ... [--then RULE NAME=VALUE ...]")
         try:
-            out = chain(_steps(a.words, a.then))
+            if a.for_ and not a.then:
+                out = [run(a.words[0], _inputs(a.words[1:]), a.for_)]
+            else:
+                out = chain(_steps(a.words, a.then))
         except ValueError as e:
             die(str(e))
         if a.json:
@@ -528,7 +866,19 @@ def cmd_calc(a):
             print("%s  (%s)" % (r["rule"], r["by"]))
             for k, v in r["result"].items():
                 print("  %s: %s" % (k, v))
-        print("(arithmetic by Tawjih's code; the rule itself is unverified)")
+            for st in r.get("steps", []):
+                print("    %s from %s (%s%s)%s" % (
+                    st["name"], st["equation"], st["how"],
+                    ", approximate" if st["approx"] else "",
+                    "; also %s" % st["others"] if st["others"] else ""))
+            for c, ok in r.get("conditions", []):
+                print("  condition %s: %s" % (
+                    {True: "holds", False: "FAILS", None: "not checked"}[ok],
+                    c))
+            if r.get("missing"):
+                print("  not computed (not given): %s" % ", ".join(
+                    r["missing"]))
+        print("(arithmetic by Tawjih; the rule itself is unverified)")
         return 0
     die("calc: list, show, run, match, plan")
 
@@ -548,8 +898,12 @@ def add_calc_parser(sub):
                    metavar="RULE|NAME=VALUE",
                    help="plan: also compute this rule with these inputs "
                    "(again for another)")
+    s.add_argument("--for", dest="for_", metavar="NAME",
+                   help="run: the value wanted (else every one it can)")
     s.add_argument("--top", type=int, default=TOP,
                    help="match, plan: how many rules (default 3)")
+    s.add_argument("--all", action="store_true",
+                   help="list: also the rules computed from their formulas")
     s.add_argument("--json", action="store_true", help="as JSON")
     s.set_defaults(fn=cmd_calc)
 

@@ -430,10 +430,13 @@ UNI = {"×": "*", "·": "*", "⋅": "*", "÷": "/", "−": "-", "–": "-", "²"
        "³": "**3", "√": "sqrt", "π": "pi", "^": "**", "α": "alpha",
        "β": "beta", "γ": "gamma", "Δ": "Delta", "δ": "delta", "θ": "theta",
        "λ": "lambda_", "μ": "mu", "ρ": "rho", "σ": "sigma", "ω": "omega",
-       "Ω": "Omega", "ε": "epsilon", "τ": "tau", "φ": "phi"}
+       "Ω": "Omega", "ε": "epsilon", "τ": "tau", "φ": "phi", "η": "eta",
+       "ν": "nu", "κ": "kappa", "ζ": "zeta", "ξ": "xi", "χ": "chi",
+       "ψ": "psi", "Φ": "Phi", "Γ": "Gamma", "Ψ": "Psi", "Θ": "Theta"}
 FUNCS = {"sqrt": math.sqrt, "sin": math.sin, "cos": math.cos,
          "tan": math.tan, "log": math.log, "ln": math.log, "exp": math.exp,
-         "abs": abs}
+         "abs": abs, "log10": math.log10, "log2": math.log2,
+         "min": min, "max": max, "floor": math.floor, "ceil": math.ceil}
 CONSTS = {"pi": math.pi, "e": math.e}
 
 

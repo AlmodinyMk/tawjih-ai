@@ -136,6 +136,105 @@ class TestTheProductionNumbers(unittest.TestCase):
         self.assertEqual(out["ind_eoq_model"]["status"], "ok")
 
 
+class TestFormulas(unittest.TestCase):
+    """Any rule's plain formula, read by study's reader and solved; each
+    answer here checked by hand."""
+
+    def rule(self, rid):
+        return sci.rule_index()[rid][1]
+
+    def test_read_as_written(self):
+        r = C.run("em_ohm_kirchhoff", {"I": 2, "R": 5})
+        self.assertEqual((r["result"], r["by"]), ({"V": 10.0},
+                                                 "tawjih (formula)"))
+        r = C.run("mech_newton_2", {"m": 2, "a": 3})
+        self.assertEqual(r["result"]["F"], 6.0)
+        # 3000 ln 2
+        r = C.run("aero_tsiolkovsky_rocket", {"v_e": 3000, "m_0": 100,
+                                              "m_f": 50})
+        self.assertAlmostEqual(r["result"]["Delta_v"], 2079.4415, 3)
+
+    def test_solved_for_the_missing_name(self):
+        # P V = n R T for T: 101325 * 0.0224 / 8.314
+        r = C.run("thermo_ideal_gas", {"P": 101325, "V": 0.0224, "n": 1,
+                                       "R": 8.314})
+        self.assertAlmostEqual(r["result"]["T"], 272.99495, 4)
+        self.assertEqual(r["steps"][0]["how"], "solved")
+        # Snell: sin(theta2) = sin(0.5236) / 1.5
+        r = C.run("opt_snells_law", {"n1": 1, "n2": 1.5, "theta1": 0.5236},
+                  "theta2")
+        self.assertAlmostEqual(r["result"]["theta2"], 0.33984, 4)
+        # sine repeats: pi - theta2 solves it too, said, never chosen; the
+        # negative roots are not shown
+        self.assertAlmostEqual(r["steps"][0]["others"][0], 3.14159 - 0.33984,
+                               4)
+        self.assertTrue(all(x > 0 for x in r["steps"][0]["others"]))
+
+    def test_kelvin_and_units(self):
+        # 27 and 227 C are 300.15 and 500.15 K
+        r = C.run("thermo_carnot_efficiency", {"T_C": "27C", "T_H": "227C"})
+        self.assertAlmostEqual(r["result"]["eta_max"], 1 - 300.15 / 500.15)
+        with self.assertRaises(ValueError) as e:
+            C.run("thermo_carnot_efficiency", {"T_C": -300, "T_H": 500})
+        self.assertIn("T_C > 0 K", str(e.exception))
+        with self.assertRaises(ValueError):    # a unit where none is read
+            C.run("em_ohm_kirchhoff", {"I": "2C", "R": 5})
+
+    def test_e_is_a_name_unless_raised(self):
+        # R_min = V^2 / (127 (e + f_s)): e is superelevation, not Euler's
+        with self.assertRaises(ValueError):
+            C.run("cv_horizontal_curve_superelevation", {"V": 100,
+                                                         "f_s": 0.12})
+        r = C.run("cv_horizontal_curve_superelevation", {
+            "V": 100, "e": 0.08, "f_s": 0.12})
+        self.assertAlmostEqual(r["result"]["R_min"], 10000 / (127 * 0.2), 6)
+
+    def test_a_condition_that_fails_is_refused(self):
+        rule = {"id": "t", "formula": "y = a / b", "conditions": ["b > 0"]}
+        self.assertEqual(C.solve(rule, {"a": 4, "b": 2})["values"],
+                         {"y": 2.0})
+        with self.assertRaises(ValueError) as e:
+            C.solve(rule, {"a": 4, "b": -2})
+        self.assertIn("b > 0", str(e.exception))
+        rule["conditions"] = ["0 < p < 1, n >= 1"]
+        rule["formula"] = "y = p * n"
+        out = C.solve(rule, {"p": 0.5, "n": 2})["conditions"]
+        self.assertEqual(out, [("0 < p < 1", True), ("n >= 1", True)])
+
+    def test_what_is_not_plain_algebra_is_not_read(self):
+        def eqs(f):
+            return [q["text"] for q in C.equations({"id": "t",
+                                                    "formula": f})]
+        self.assertEqual(eqs("CFSE = (-0.4 * n_t2g + 0.6 * n_eg) * D"), [])
+        self.assertEqual(eqs("Σ = X_c^T * X_c ; Σ * v = λ * v"), [])
+        self.assertEqual(eqs("J = ∫ F dt = Δp"), ["J = Δp"])  # ∫ left out
+        self.assertEqual(eqs("dy/dx = g(x) * h(y)"), [])
+        self.assertEqual(eqs("a^0 = 1"), [])
+        self.assertEqual(eqs("BW (Bytes/s) = R * W / 8"),
+                         ["BW (Bytes/s) = R * W / 8"])
+        self.assertEqual(C.variables({"id": "t",
+                                      "formula": "BW (Bytes/s) = R * W / 8"}),
+                         ["BW", "R", "W"])
+
+    def test_every_formula_runs_without_a_crash(self):
+        import random
+        rnd = random.Random(1)
+        n = 0
+        for pid, rs in sci.load_rules()["rules"].items():
+            for r in rs:
+                vs = C.variables(r)
+                if not vs:
+                    continue
+                drop = rnd.choice(vs)
+                try:
+                    C.solve(r, {v: rnd.uniform(0.1, 5) for v in vs
+                                if v != drop})
+                    n += 1
+                except ValueError:
+                    pass
+        self.assertGreater(n, 120)
+
+
 class TestFinding(unittest.TestCase):
     def test_clean_then_scale_in_order(self):
         found = C.plan(C.match("البيانات عندي فيها ارقام غريبة اريد "
@@ -209,6 +308,16 @@ class TestCommand(Plus):
             "oee"], 0.6889)
         self.assertEqual(got["computed"]["ind_eoq_model"]["status"],
                          "error")            # no lead time: said, not fatal
+        code, out, err = self.cli("calc", "run", "thermo_carnot_efficiency",
+                                  "T_C=27C", "T_H=227C")
+        self.assertEqual(code, 0, err)
+        self.assertIn("eta_max: 0.3998", out)
+        code, out, err = self.cli("calc", "run", "opt_snells_law", "n1=1",
+                                  "n2=1.5", "theta1=0.5236", "--for",
+                                  "theta2", "--json")
+        self.assertEqual(code, 0, err)
+        self.assertAlmostEqual(json.loads(out)["result"]["theta2"], 0.33984,
+                               4)
         code, _, err = self.cli("calc", "run", "ds_sample_size_cochran",
                                 "z=1.96")
         self.assertNotEqual(code, 0)

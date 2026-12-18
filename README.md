@@ -515,6 +515,22 @@ your data. The assistant computes such a rule itself, by calling `tawjih
 calc run` (every profile may: it reads and computes, writes nothing), and
 is told to give no number of it that Tawjih did not compute.
 
+Beyond those ten, a rule with a plain formula is computed from the
+formula itself (185 of the 425): Tawjih reads it with study's reader,
+leaves out what is not algebra (derivatives, integrals, sums, vectors and
+matrices, plus-minus, a name that comes apart in the reading), takes each
+equation as written or solves it numerically for its one missing name,
+and checks the rule's conditions that are plain comparisons before it
+computes (a failed one is refused; a sentence stays for you to read). A
+temperature may carry its unit (`T_H=227C`) in a rule that asks for
+kelvin, and 0 K or below is refused there. In other rules `e` is a name
+you give, not Euler's number, unless the formula raises it to a power.
+
+    tawjih calc run em_ohm_kirchhoff I=2 R=5                      V: 10
+    tawjih calc run thermo_carnot_efficiency T_C=27C T_H=227C     eta_max: 0.3999
+    tawjih calc run opt_snells_law n1=1 n2=1.5 theta1=0.5236 --for theta2
+    tawjih calc list --all
+
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 
 A model can grade answers fast, but it has known faults: it favors the
