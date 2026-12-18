@@ -1,0 +1,40 @@
+{
+  "name": "tawjih-ai",
+  "title": {
+    "en": "Tawjih AI",
+    "ar": "توجيه الذكي"
+  },
+  "kind": "program",
+  "about": {
+    "en": "Not model weights: a Python program (standard library only) that places each request in an envelope (stage, discipline and branch, elements, answer style) before a language model sees it, and computes the rules it can itself.",
+    "ar": "ليس أوزان نموذج: برنامج بلغة Python (بالمكتبة القياسية وحدها) يضع كل طلب في مغلّف (المرحلة، والتخصص والفرع، والعناصر، وقالب الجواب) قبل أن يراه نموذج اللغة، ويحسب بنفسه القواعد التي يستطيع حسابها."
+  },
+  "version": "0.04.0",
+  "author": "Mohammed Khalid Almodiny",
+  "license": "CC-BY-NC-SA-4.0",
+  "languages": ["ar", "en"],
+  "source": "https://github.com/AlmodinyMk/tawjih-ai",
+  "requires": {
+    "python": ">=3.11",
+    "libraries": "none (optional when installed: sympy, pint, networkx, pydantic, nltk)"
+  },
+  "start": {
+    "assistant": "python tawjih-ai.py",
+    "command": "python tawjih-ai.py COMMAND",
+    "tests": "cd tawjih-ai-0.04.0 && python -m unittest discover -s tests"
+  },
+  "registry": {
+    "version": "1.1",
+    "sections": 9,
+    "disciplines": 40,
+    "branches": 357,
+    "sub_branches": 35,
+    "rules": 425,
+    "computed_by_code": 10,
+    "computed_from_formula": 185
+  },
+  "models": {
+    "provider": "any: local (Ollama) or remote, chosen by the person",
+    "tested_with": "qwen3:4b-instruct (local, CPU)"
+  }
+}
