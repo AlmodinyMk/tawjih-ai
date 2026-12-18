@@ -86,6 +86,56 @@ class TestTheNumbers(unittest.TestCase):
             self.assertIn(rid, idx)
 
 
+class TestTheProductionNumbers(unittest.TestCase):
+    """From the author's hybrid engine: OEE, Cpk, EOQ and ROP, KV cache."""
+
+    def test_oee(self):
+        r = C.oee(0.78, 0.92, 0.96)          # 0.688896
+        self.assertEqual((r["oee"], r["weakest"]), (0.6889, "availability"))
+        self.assertEqual(r["gap_to_85_pct"], 16.11)
+        with self.assertRaises(ValueError):
+            C.oee(1.2, 0.9, 0.9)
+
+    def test_cpk(self):
+        r = C.cpk(10, 5, 7, 0.5)             # min(3/1.5, 2/1.5)
+        self.assertEqual((r["cp"], r["cpk"], r["status"]),
+                         (1.667, 1.333, "capable"))
+        self.assertEqual(C.cpk(10, 5, 7.5, 0.4)["status"], "six sigma")
+        self.assertEqual(C.cpk(10, 5, 9.5, 0.5)["status"], "not capable")
+        with self.assertRaises(ValueError):
+            C.cpk(5, 10, 7, 0.5)
+
+    def test_eoq_and_rop(self):
+        self.assertEqual(C.eoq_rop(avg_daily_demand=120, lead_time_days=4,
+                                   safety_stock=100),
+                         {"rop": 580.0, "rop_int": 580})
+        r = C.eoq_rop(annual_demand=1000, order_cost=50, holding_cost=2)
+        self.assertEqual(r["eoq"], 223.61)   # sqrt(2*1000*50/2)
+        with self.assertRaises(ValueError):
+            C.eoq_rop()
+
+    def test_kv_cache(self):
+        # 32 layers, 8 KV heads of 128, 8192 tokens, FP16: 1 GiB
+        r = C.kv_cache(32, 8, 128, 8192)
+        self.assertEqual((r["bytes"], r["gib"]), (1073741824, 1.0))
+
+    def test_their_ids_are_aliases(self):
+        r = C.run("ind_oee", {"availability": 1, "performance": 1,
+                              "quality": 0.5})
+        self.assertEqual(r["rule"], "ctrl_industrial_oee")
+        self.assertEqual(C.run("ind_reorder_point", {
+            "avg_daily_demand": 10, "lead_time_days": 2})["result"]["rop"],
+            20.0)
+
+    def test_one_failing_does_not_stop_the_others(self):
+        out = C.compute_all([("ind_oee", {"availability": 2,
+                                          "performance": 1, "quality": 1}),
+                             ("ind_reorder_point",
+                              {"avg_daily_demand": 1, "lead_time_days": 1})])
+        self.assertEqual(out["ctrl_industrial_oee"]["status"], "error")
+        self.assertEqual(out["ind_eoq_model"]["status"], "ok")
+
+
 class TestFinding(unittest.TestCase):
     def test_clean_then_scale_in_order(self):
         found = C.plan(C.match("البيانات عندي فيها ارقام غريبة اريد "
@@ -101,6 +151,25 @@ class TestFinding(unittest.TestCase):
                       [r["id"] for _, r, _ in found])
         self.assertEqual(C.match("اشرح معادلة نيرنست")[0][1]["id"],
                          "echem_nernst")
+
+    def test_a_rule_of_another_discipline_by_its_words(self):
+        found = C.match("كم ذاكرة KV cache يحتاج نموذج محلي على ollama")
+        self.assertEqual(found[0][1]["id"], "ai_llm_kv_cache_perplexity")
+
+    def test_the_order_a_person_gave(self):
+        found = C.plan(C.match("في خط الانتاج هناك توقفات وخوف من نفاد "
+                               "المخزون", top=5))
+        ids = [r["id"] for _, r, _ in found]
+        self.assertLess(ids.index("ctrl_industrial_oee"),
+                        ids.index("ind_eoq_model"))
+
+    def test_a_common_word_is_not_a_place(self):
+        reg = sci.load_registry()[0]
+        for w in ("طلب", "قراءة", "شاذ"):
+            self.assertFalse([p for p, v in reg["parts"].items()
+                              if w in v.get("keywords", [])], w)
+        self.assertEqual(sci.locate(None, "أريد أن أقدم طلب إجازة",
+                                    reg)["parts"], [])
 
     def test_nothing_outside_the_registry(self):
         self.assertEqual(C.match("مرحبا يا صديقي كيف حالك"), [])
@@ -124,6 +193,22 @@ class TestCommand(Plus):
         self.assertEqual(steps[0]["result"]["outliers"], [95.0])
         code, out, _ = self.cli("calc", "plan", "ارقام غريبة ثم تطبيعها")
         self.assertIn("ds_iqr_outlier_detection", out)
+        code, out, err = self.cli(
+            "calc", "plan", "توقفات في خط الانتاج", "--with", "ind_oee",
+            "availability=0.78", "performance=0.92", "quality=0.96",
+            "--with", "ind_reorder_point", "avg_daily_demand=x", "--json")
+        self.assertNotEqual(code, 0)       # x is not a number
+        self.assertIn("a number", err)
+        code, out, err = self.cli(
+            "calc", "plan", "توقفات في خط الانتاج", "--with", "ind_oee",
+            "availability=0.78", "performance=0.92", "quality=0.96",
+            "--with", "ind_reorder_point", "avg_daily_demand=120", "--json")
+        self.assertEqual(code, 0, err)
+        got = json.loads(out)
+        self.assertEqual(got["computed"]["ctrl_industrial_oee"]["result"][
+            "oee"], 0.6889)
+        self.assertEqual(got["computed"]["ind_eoq_model"]["status"],
+                         "error")            # no lead time: said, not fatal
         code, _, err = self.cli("calc", "run", "ds_sample_size_cochran",
                                 "z=1.96")
         self.assertNotEqual(code, 0)
@@ -156,6 +241,11 @@ class TestInTheAssistant(Plus):
                               "ds_scaling_minmax_zscore", profile="reader")
         self.assertEqual(code, 0, out)
         self.assertIn("minmax", out)
+        code, out = self.tool("calc", "plan", "توقفات", "--with", "ind_oee",
+                              "availability=0.5", "performance=1",
+                              "quality=1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("oee 0.5", out)
         self.assertEqual(self.tool("calc", "erase")[0], 2)
         self.assertEqual(self.tool("calc", "run", "x", "--out", "f")[0], 2)
 

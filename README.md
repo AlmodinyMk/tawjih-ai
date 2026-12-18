@@ -290,7 +290,7 @@ line above the answer:
   Algebra), with the rules a person gave for them: formula, conditions,
   uses (`sci_rules.json`; `tawjih sci rules 01.01.02`; shown, never
   trusted). A rule may name the rules it uses (`math_refs`, `physics_refs`, as the
-  rules of 02 to 14 do), and `sci rules` shows it both ways:
+  rules of 02 to 17 do), and `sci rules` shows it both ways:
   `uses vec_cross_product` under Lorentz's force, and `used in
   em_lorentz_force` under the cross product. It is matched by whole words, with Arabic forms evened, never
   by letters. Up to three disciplines are given, a branch when one stands
@@ -455,7 +455,7 @@ exporting are yours; the assistant cannot call them.
 
 Measured on 40 requests and 16 elements not used in training (registry
 1.1, with all 11 mathematics branches split into 35 sub-branches and the
-rules of 14 sciences and engineering disciplines, 2026-12-18):
+rules of 17 sciences and engineering disciplines, 2026-12-18):
 
 | | top1 | top3 | stage |
 |---|---|---|---|
@@ -466,7 +466,7 @@ rules of 14 sciences and engineering disciplines, 2026-12-18):
 On these 40 the rules gained three requests over registry 1.0 (from the
 new words) and "both" gains one more, as with registry 1.0: still one
 request of 40, not a significant gain. In five-fold cross-validation over
-all 140 labeled requests the weights alone reach 86% top1 (120 of 140),
+all 140 labeled requests the weights alone reach 85% top1 (119 of 140),
 the rules 95% (but they were tuned on 100 of them), and both 96%. Since
 mathematics has many more words than the other disciplines, the
 discipline and branch heads count every class as equally likely before
@@ -491,18 +491,26 @@ and the assistant reads them as data: formula, conditions, the person's
 guide, pitfalls and alternatives, each unverified. Where Tawjih has the
 code for a rule, the numbers come from that code, never from a model:
 
-    tawjih calc list                       the rules Tawjih computes (6)
+    tawjih calc list                       the rules Tawjih computes (10)
     tawjih calc show ds_iqr_outlier_detection
     tawjih calc plan "عندي ارقام غريبة اريد تنظيفها ثم تطبيعها"
     tawjih calc run ds_iqr_outlier_detection values=10,12,13,14,15,16,18,95 --then ds_scaling_minmax_zscore
     tawjih calc run ds_sample_size_cochran z=1.96 p=0.5 e=0.05 n_pop=1000
+    tawjih calc plan "توقفات في خط الانتاج وخوف من نفاد المخزون" --with ind_oee availability=0.78 performance=0.92 quality=0.96 --with ind_reorder_point avg_daily_demand=120 lead_time_days=4 safety_stock=100
 
 `--then` passes the values a step leaves (here, without the outlier 95)
-to the next. The six: Cochran's sample size, Tukey's fences (IQR), support,
-confidence and lift, min-max and z-score, Pearson's r, and Welch's t with
-its degrees of freedom (no p-value: the t distribution is not computed).
-They are written anew in the standard library from the author's data
-science spec. A result is arithmetic, not evidence that the rule fits
+to the next. `plan --with` gives the plan and computes each rule given
+its inputs in the same call; one that fails says why and the others go
+on. The ten: Cochran's sample size, Tukey's fences (IQR), support,
+confidence and lift, min-max and z-score, Pearson's r, Welch's t with its
+degrees of freedom (no p-value: the t distribution is not computed), OEE
+and its weakest factor, Cp and Cpk and where Cpk stands, the economic
+order quantity and the reorder point, and the memory of a transformer's
+KV cache. They are written anew in the standard library from the
+author's data science spec and hybrid engine; that engine's `ind_oee` and
+`ind_reorder_point` are the registry's `ctrl_industrial_oee` and
+`ind_eoq_model`, and the order it gives its rules ("stage") leads the
+plan. A result is arithmetic, not evidence that the rule fits
 your data. The assistant computes such a rule itself, by calling `tawjih
 calc run` (every profile may: it reads and computes, writes nothing), and
 is told to give no number of it that Tawjih did not compute.

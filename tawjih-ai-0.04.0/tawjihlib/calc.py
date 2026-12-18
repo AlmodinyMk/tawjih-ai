@@ -7,7 +7,9 @@ computed by Tawjih and not by a model.
     tawjih calc show RULE                  a rule, its inputs, guide, pitfalls
     tawjih calc run RULE k=v ... [--then RULE ...] [--json]
     tawjih calc match "TEXT"               the rules a request names
-    tawjih calc plan "TEXT"                those rules in working order
+    tawjih calc plan "TEXT" [--with RULE k=v ... ...]
+                                           those rules in working order,
+                                           and each --with computed
 
 A value is a number, or numbers joined by commas (values=10,12,13). The
 code of each calculation is here, in Python's standard library, written
@@ -144,6 +146,86 @@ def welch(mean1, mean2, s1, s2, n1, n2):
             "df": round(df, 2)}
 
 
+def oee(availability, performance, quality):
+    """Overall equipment effectiveness and its weakest factor."""
+    f = {"availability": _num(availability, "availability"),
+         "performance": _num(performance, "performance"),
+         "quality": _num(quality, "quality")}
+    if any(not 0 <= v <= 1 for v in f.values()):
+        raise ValueError("availability, performance, quality: from 0 to 1")
+    v = f["availability"] * f["performance"] * f["quality"]
+    low = min(f, key=f.get)
+    return {"oee": round(v, 4), "oee_pct": round(v * 100, 2),
+            "gap_to_85_pct": round((0.85 - v) * 100, 2),
+            "weakest": low, "weakest_pct": round(f[low] * 100, 2)}
+
+
+def cpk(usl, lsl, mean, std):
+    """Cp and Cpk, and where Cpk stands (2 six sigma, 1.33 capable, 1
+    to watch, below 1 not capable)."""
+    usl, lsl = _num(usl, "usl"), _num(lsl, "lsl")
+    mean, std = _num(mean, "mean"), _num(std, "std")
+    if std <= 0 or usl <= lsl:
+        raise ValueError("std > 0 and usl > lsl")
+    cp_ = (usl - lsl) / (6 * std)
+    k = min((usl - mean) / (3 * std), (mean - lsl) / (3 * std))
+    status = ("six sigma" if k >= 2 else "capable" if k >= 1.33 else
+              "to watch" if k >= 1 else "not capable")
+    return {"cp": round(cp_, 3), "cpk": round(k, 3), "status": status,
+            "off_centre": round(abs(mean - (usl + lsl) / 2), 6)}
+
+
+def eoq_rop(annual_demand=None, order_cost=None, holding_cost=None,
+            avg_daily_demand=None, lead_time_days=None, safety_stock=0):
+    """The economic order quantity, the reorder point, or both, from
+    whichever inputs are given."""
+    out = {}
+    eoq_in = (annual_demand, order_cost, holding_cost)
+    rop_in = (avg_daily_demand, lead_time_days)
+    if all(x is not None for x in eoq_in):
+        d, s, h = (_num(x, n) for x, n in zip(eoq_in, (
+            "annual_demand", "order_cost", "holding_cost")))
+        if d < 0 or s < 0 or h <= 0:
+            raise ValueError("annual_demand, order_cost >= 0; holding_cost "
+                             "> 0")
+        q = math.sqrt(2 * d * s / h)
+        out.update(eoq=round(q, 2), eoq_int=math.ceil(q))
+    if all(x is not None for x in rop_in):
+        d, lt = _num(avg_daily_demand, "avg_daily_demand"), \
+            _num(lead_time_days, "lead_time_days")
+        ss = _num(safety_stock, "safety_stock")
+        if min(d, lt, ss) < 0:
+            raise ValueError("avg_daily_demand, lead_time_days, "
+                             "safety_stock >= 0")
+        r = d * lt + ss
+        out.update(rop=round(r, 2), rop_int=math.ceil(r))
+    if not out:
+        raise ValueError("annual_demand, order_cost, holding_cost (EOQ), or "
+                         "avg_daily_demand, lead_time_days (ROP), or both")
+    return out
+
+
+def kv_cache(n_layers, n_kv_heads, d_head, seq_len, batch_size=1,
+             bytes_per_elem=2):
+    """The memory a transformer's KV cache takes: keys and values, every
+    layer and head, every token of every sequence (bytes 2 for FP16,
+    1 for FP8/INT8)."""
+    v = [_num(x, n) for x, n in ((n_layers, "n_layers"),
+                                (n_kv_heads, "n_kv_heads"),
+                                (d_head, "d_head"), (seq_len, "seq_len"),
+                                (batch_size, "batch_size"),
+                                (bytes_per_elem, "bytes_per_elem"))]
+    if min(v) <= 0:
+        raise ValueError("every input > 0")
+    b = 2 * math.prod(v)
+    return {"bytes": int(b), "mib": round(b / 1024 ** 2, 2),
+            "gib": round(b / 1024 ** 3, 4)}
+
+
+# another spec's id for a rule that is here under its own id
+ALIASES = {"ind_oee": "ctrl_industrial_oee",
+           "ind_reorder_point": "ind_eoq_model"}
+
 # rule id -> (function, its inputs in order, those it may go without)
 EXECUTORS = {
     "ds_sample_size_cochran": (cochran, ("z", "p", "e", "n_pop"),
@@ -155,6 +237,20 @@ EXECUTORS = {
     "ds_pearson_correlation": (pearson, ("x", "y"), ()),
     "ds_ttest_confidence_interval": (welch, ("mean1", "mean2", "s1", "s2",
                                              "n1", "n2"), ()),
+    "ctrl_industrial_oee": (oee, ("availability", "performance",
+                                  "quality"), ()),
+    "ind_process_capability_cpk": (cpk, ("usl", "lsl", "mean", "std"), ()),
+    "ind_eoq_model": (eoq_rop, ("annual_demand", "order_cost",
+                                "holding_cost", "avg_daily_demand",
+                                "lead_time_days", "safety_stock"),
+                      ("annual_demand", "order_cost", "holding_cost",
+                       "avg_daily_demand", "lead_time_days",
+                       "safety_stock")),
+    "ai_llm_kv_cache_perplexity": (kv_cache, ("n_layers", "n_kv_heads",
+                                              "d_head", "seq_len",
+                                              "batch_size",
+                                              "bytes_per_elem"),
+                                   ("batch_size", "bytes_per_elem")),
 }
 
 
@@ -171,6 +267,7 @@ def value(text):
 
 def run(rid, inputs):
     """{"rule", "inputs", "result", "by"}; ValueError when it cannot."""
+    rid = ALIASES.get(rid, rid)
     if rid not in EXECUTORS:
         raise ValueError("%s: Tawjih has no code for this rule (tawjih calc "
                          "list)" % rid)
@@ -220,13 +317,17 @@ def _has(phrase, words):
                            for i in range(len(words) - len(k) + 1))
 
 
-def _said(r, words):
-    """How much the request says of a rule: its name 3, each word 2."""
+def _said(r, words, phrases=False):
+    """How much the request says of a rule: its name 3, each word 2.
+    phrases: only its words of two words or more (a single word such as
+    طلب, also "request", says little outside the rule's discipline)."""
     score = 0.0
     for n in (r.get("ar"), r.get("en")):
         if n and (_has(n, words) or _has(n.split("(")[0], words)):
             score += 3
-    return score + sum(2 for w in r.get("keywords", []) if _has(w, words))
+    return score + sum(2 for w in r.get("keywords", [])
+                       if (not phrases or len(keys(w)) > 1) and
+                       _has(w, words))
 
 
 def match(text, loc=None, reg=None, rules=None, top=TOP):
@@ -254,17 +355,27 @@ def match(text, loc=None, reg=None, rules=None, top=TOP):
             if r["id"] not in seen and _said(r, words) >= 2:
                 seen.add(r["id"])
                 out.append((pid, r, _said(r, words)))
+    # and a rule of any discipline that the request names by two of its
+    # own words, or by its name and one word (KV cache with ollama)
+    for pid in sorted(rules.get("rules", {})):
+        for r in rules["rules"][pid]:
+            if r["id"] not in seen and _said(r, words, True) >= 4:
+                seen.add(r["id"])
+                out.append((pid, r, _said(r, words, True)))
     out.sort(key=lambda x: -x[2])
     return out[:top]
 
 
 def plan(found):
-    """The rules found, in working order: data science's pipeline, then
-    the registry's numbers."""
+    """The rules found, in working order: the order a person gave a rule
+    ("order"), then data science's pipeline, then the registry's
+    numbers."""
     def order(x):
-        pid = x[0]
+        pid, r = x[0], x[1]
         branch = ".".join(pid.split(".")[:2])
-        return (PIPELINE.index(branch) if branch in PIPELINE else
+        given = r.get("order")
+        return (given if isinstance(given, (int, float)) else math.inf,
+                PIPELINE.index(branch) if branch in PIPELINE else
                 len(PIPELINE), [int(n) for n in pid.split(".")])
     return sorted(found, key=order)
 
@@ -323,9 +434,27 @@ def _steps(words, then):
     return steps
 
 
+def compute_all(given):
+    """[(rule, inputs)] -> {rule: {"status": "ok", "result"} or {"status":
+    "error", "message"}}: each on its own, one failing does not stop the
+    others (the spec's run_production_agent)."""
+    out = {}
+    for rid, inputs in given:
+        try:
+            out[ALIASES.get(rid, rid)] = dict(status="ok",
+                                              **run(rid, inputs))
+        except ValueError as e:
+            out[ALIASES.get(rid, rid)] = {"status": "error",
+                                          "message": str(e)}
+    return out
+
+
 def cmd_calc(a):
     idx = {r["id"]: (pid, r) for pid, rs in load_rules()["rules"].items()
            for r in rs}
+    for k, v in ALIASES.items():
+        if v in idx:
+            idx[k] = idx[v]
     if a.action == "list":
         for rid, (fn, names, opt) in EXECUTORS.items():
             pid, r = idx.get(rid, ("-", {}))
@@ -354,20 +483,35 @@ def cmd_calc(a):
         found = match(text, top=a.top)
         if a.action == "plan":
             found = plan(found)
+        try:
+            done = compute_all([(w[0], _inputs(w[1:]))
+                                for w in (a.with_ or [])])
+        except ValueError as e:
+            die(str(e))
+        steps = [{"order": i + 1, "part": pid, "rule": r["id"],
+                  "name": r.get("ar"), "score": round(s, 2),
+                  "computes": r["id"] in EXECUTORS,
+                  "guide": r.get("guide"), "pitfalls": r.get("pitfalls")}
+                 for i, (pid, r, s) in enumerate(found)]
         if a.json:
-            print(json.dumps([{"order": i + 1, "part": pid, "rule": r["id"],
-                               "name": r.get("ar"), "score": round(s, 2),
-                               "computes": r["id"] in EXECUTORS}
-                              for i, (pid, r, s) in enumerate(found)],
+            print(json.dumps({"plan": steps, "computed": done}
+                             if a.with_ else steps,
                              ensure_ascii=False, indent=1))
             return 0
         if not found:
             print("no rule here for this request")
-            return 0
-        for i, (pid, r, s) in enumerate(found):
-            print("%d. %s  %s  %s%s" % (i + 1, pid, r["id"], r.get("ar"),
-                                        "  (Tawjih computes it)" if r["id"]
-                                        in EXECUTORS else ""))
+        for s in steps:
+            print("%d. %s  %s  %s%s" % (s["order"], s["part"], s["rule"],
+                                        s["name"], "  (Tawjih computes it)"
+                                        if s["computes"] else ""))
+        for rid, d in done.items():
+            if d["status"] == "ok":
+                print("= %s: %s" % (rid, ", ".join(
+                    "%s %s" % kv for kv in d["result"].items())))
+            else:
+                print("= %s: not computed (%s)" % (rid, d["message"]))
+        if done:
+            print("(arithmetic by Tawjih's code; the rules are unverified)")
         return 0
     if a.action == "run":
         if not a.words:
@@ -400,6 +544,10 @@ def add_calc_parser(sub):
     s.add_argument("--then", nargs="+", action="append",
                    metavar="RULE|NAME=VALUE",
                    help="run: then this rule, given the last values")
+    s.add_argument("--with", dest="with_", nargs="+", action="append",
+                   metavar="RULE|NAME=VALUE",
+                   help="plan: also compute this rule with these inputs "
+                   "(again for another)")
     s.add_argument("--top", type=int, default=TOP,
                    help="match, plan: how many rules (default 3)")
     s.add_argument("--json", action="store_true", help="as JSON")

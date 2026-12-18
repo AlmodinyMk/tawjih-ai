@@ -7292,7 +7292,20 @@
     "mech_used": [
      "التصنيع والإنتاج (MRR)"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "guide": "حدد العامل الأقل من الثلاثة (توقفات، بطء، هدر) ووجّه الصيانة إليه أولاً.",
+    "pitfalls": "رفع سرعة الخط على حساب الجودة يخفض OEE الإجمالي ويزيد الهدر.",
+    "order": 2,
+    "keywords": [
+     "downtime",
+     "oee",
+     "production",
+     "اعطال",
+     "توقف",
+     "خط الانتاج",
+     "كفاءة",
+     "هدر"
+    ]
    }
   ],
   "09.09": [
@@ -8153,7 +8166,20 @@
      "التفاضل (النهايات الصغرى)",
      "الجبر الابتدائي"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "guide": "أطلق أمر الشراء فور وصول المخزون إلى ROP لتفادي توقف الخط بسبب نفاد المواد.",
+    "pitfalls": "الاعتماد على المتوسط فقط دون مخزون أمان يعرض الخط للتوقف عند تأخر المورد.",
+    "order": 4,
+    "keywords": [
+     "reorder",
+     "rop",
+     "safety stock",
+     "توريد",
+     "طلب",
+     "مخزون",
+     "مواد خام",
+     "نفاد"
+    ]
    }
   ],
   "12.04": [
@@ -8204,7 +8230,20 @@
     "mech_used": [
      "التصنيع والإنتاج الهندسي (التفاوتات)"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "guide": "إذا كان Cpk < 1.33 فراجع مركز العملية (Mean) والتشتت (Std) قبل زيادة الإنتاج.",
+    "pitfalls": "Cp المرتفع مع Cpk المنخفض يعني أن العملية دقيقة لكنها منحرفة عن المنتصف.",
+    "order": 3,
+    "keywords": [
+     "cp",
+     "cpk",
+     "quality",
+     "sigma",
+     "تشتت",
+     "جودة",
+     "مرفوضات",
+     "مواصفات"
+    ]
    }
   ],
   "12.06": [
@@ -9001,8 +9040,8 @@
      "جودة البرمجيات (كثافة العيوب)"
     ],
     "evidence": "unverified",
-    "guide": "افحص القيم الخارجة عن الحدود أولاً: هل هي خطأ إدخال/حساس أم حدث حقيقي نادر (مثل احتيال مالي)؟ لا تحذفها آلياً.",
-    "pitfalls": "حذف القيم الشاذة بشكل أعمى في بيانات الأمن أو المال قد يحذف الإشارة الأهم في المشروع.",
+    "guide": "افحص القراءات الشاذة في الحساسات قبل حساب مؤشرات الإنتاج أو تدريب النماذج.",
+    "pitfalls": "لا تحذف القيم الشاذة آلياً إذا كانت تمثل إنذار عطل حقيقي في الآلة.",
     "alternatives": [
      "Z-score (للتوزيع الطبيعي فقط)",
      "Isolation Forest للبيانات متعددة الأبعاد."
@@ -9021,12 +9060,17 @@
      "outliers",
      "tukey",
      "ارقام غريبة",
+     "تنظيف",
      "تنظيف البيانات",
+     "حساس",
+     "شاذ",
      "شذوذ",
+     "قراءة",
      "قيم شاذة",
      "قيم متطرفة",
      "مدى ربيعي"
-    ]
+    ],
+    "order": 1
    }
   ],
   "15.04": [
@@ -9474,6 +9518,797 @@
      "سبارك",
      "هادوب"
     ]
+   }
+  ],
+  "16.01": [
+   {
+    "id": "ai_astar_search",
+    "ar": "خوارزمية البحث الموجّه (A* Search)",
+    "en": "A* Heuristic Search Cost Function",
+    "formula": "f(n) = g(n) + h(n) ; Optimal if 0 <= h(n) <= h*(n) (admissible)",
+    "conditions": [
+     "g(n): exact cost from start to n",
+     "h(n): admissible heuristic estimate to goal"
+    ],
+    "uses": [
+     "تخطيط المسارات في الروبوتات، الألعاب، والملاحة والوكلاء الذكيين"
+    ],
+    "cs_refs": [
+     "cs_master_theorem"
+    ],
+    "cs_used": [
+     "الخوارزميات (ديكسترا والتعقيد)"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma",
+     "opt_lp_standard_form"
+    ],
+    "math_used": [
+     "نظرية المخططات",
+     "التحسين الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.02": [
+   {
+    "id": "ai_bias_variance_tradeoff",
+    "ar": "مفاضلة الانحياز والتباين (Bias-Variance Tradeoff)",
+    "en": "Bias-Variance Decomposition of Expected Error",
+    "formula": "E[(y - f̂(x))^2] = Bias(f̂(x))^2 + Var(f̂(x)) + σ_ε^2",
+    "conditions": [
+     "σ_ε^2: irreducible noise",
+     "High bias => underfitting, High variance => overfitting"
+    ],
+    "uses": [
+     "ضبط تعقيد النماذج وتجنب فرط التخصيص (Overfitting) أو قصور التمثيل"
+    ],
+    "ds_refs": [
+     "ds_scaling_minmax_zscore",
+     "ds_pearson_correlation"
+    ],
+    "ds_used": [
+     "معالجة البيانات (التطبيع)",
+     "تحليل البيانات"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "stat_ols_regression"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوقع والتباين)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.03": [
+   {
+    "id": "ai_backprop_gradient_descent",
+    "ar": "الانتشار العكسي وتحديث الأوزان (Backpropagation & SGD)",
+    "en": "Backpropagation Chain Rule & Gradient Descent",
+    "formula": "θ_{t+1} = θ_t - η * ∇_θ L(θ_t) ; ∂L/∂W_l = (∂L/∂z_l) * a_{l-1}^T",
+    "conditions": [
+     "η > 0: learning rate",
+     "Differentiable activation and loss functions"
+    ],
+    "uses": [
+     "تدريب الشبكات العصبية العميقة والنماذج اللغوية والرؤية الحاسوبية"
+    ],
+    "ce_refs": [
+     "ce_gpu_roofline_model"
+    ],
+    "ce_used": [
+     "وحدات GPU (نموذج السقف الحسابي)"
+    ],
+    "math_refs": [
+     "gradient_vector",
+     "opt_gradient_descent",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "التفاضل المتجهي (التدرج وقاعدة السلسلة)",
+     "التحسين الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.04": [
+   {
+    "id": "ai_mlp_softmax_attention",
+    "ar": "معادلة الطبقة العصبية وSoftmax والانتباه (Scaled Dot-Product Attention)",
+    "en": "Scaled Dot-Product Self-Attention",
+    "formula": "Attention(Q, K, V) = softmax( (Q * K^T) / sqrt(d_k) ) * V",
+    "conditions": [
+     "d_k: key/query dimension to prevent vanishing softmax gradients"
+    ],
+    "uses": [
+     "المكوّن الأساسي لمعمارية Transformers في النماذج اللغوية الحديثة"
+    ],
+    "ce_refs": [
+     "ce_gpu_peak_flops",
+     "ce_memory_bandwidth"
+    ],
+    "ce_used": [
+     "وحدات GPU (القدرة الحسابية القصوى)",
+     "الذاكرة VRAM"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "exp_product"
+    ],
+    "math_used": [
+     "الجبر الخطي (ضرب المصفوفات)",
+     "الدوال الأسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.05": [
+   {
+    "id": "ai_cosine_similarity_tfidf",
+    "ar": "تشابه جيب التمام لتضمينات النصوص (Cosine Similarity)",
+    "en": "Vector Embedding Cosine Similarity",
+    "formula": "cos(θ) = (A · B) / (||A|| * ||B||) ; TF-IDF = tf(t, d) * log(N / df(t))",
+    "conditions": [
+     "||A|| > 0 and ||B|| > 0",
+     "Range [-1, 1] for dense embeddings"
+    ],
+    "uses": [
+     "البحث الدلالي، تصنيف النصوص، استرجاع المعرفة (RAG)، وكشف التشابه"
+    ],
+    "ds_refs": [
+     "ds_pearson_correlation"
+    ],
+    "ds_used": [
+     "تحليل البيانات (بيرسون)"
+    ],
+    "math_refs": [
+     "vec_norm",
+     "log_definition"
+    ],
+    "math_used": [
+     "الجبر الخطي (معيار المتجهات والضرب النقطي)",
+     "اللوغاريتمات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.06": [
+   {
+    "id": "ai_cv_iou_conv_output",
+    "ar": "تقاطع على اتحاد (IoU) وحجم مخرج الالتفاف",
+    "en": "Intersection over Union (IoU) & Conv2D Output Size",
+    "formula": "IoU = Area(B_pred ∩ B_gt) / Area(B_pred ∪ B_gt) ; O = floor((I - K + 2*P)/S) + 1",
+    "conditions": [
+     "I: input size, K: kernel, P: padding, S: stride",
+     "IoU ∈ [0, 1]"
+    ],
+    "uses": [
+     "تقييم دقة كشف الأجسام والمركبات ذاتية القيادة وتحليل الصور الطبية"
+    ],
+    "elx_refs": [
+     "elx_lti_convolution"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (الالتفاف LTI)"
+    ],
+    "math_refs": [
+     "set_de_morgan_laws",
+     "eq_linear"
+    ],
+    "math_used": [
+     "نظرية المجموعات (التقاطع والاتحاد)",
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.07": [
+   {
+    "id": "ai_bellman_optimality",
+    "ar": "معادلة بيلمان المثلى (Bellman Optimality Equation)",
+    "en": "Bellman Optimality Equation for Q*(s, a)",
+    "formula": "Q*(s, a) = R(s, a) + γ * ∑ P(s'|s, a) * max_{a'} Q*(s', a')",
+    "conditions": [
+     "0 <= γ < 1 (discount factor)",
+     "Markov Decision Process (MDP)"
+    ],
+    "uses": [
+     "تدريب الروبوتات، الألعاب، وتحسين نماذج اللغة بالتغذية الراجعة البشرية (RLHF)"
+    ],
+    "ctrl_refs": [
+     "ctrl_mpc_optimization"
+    ],
+    "ctrl_used": [
+     "أنظمة التحكم الذكية (MPC)"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "الاحتمالات (التوقع الرياضي)",
+     "التحسين الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.08": [
+   {
+    "id": "ai_llm_kv_cache_perplexity",
+    "ar": "حساب ذاكرة KV Cache وحيرة النموذج (Perplexity)",
+    "en": "Transformer KV Cache Memory & Perplexity",
+    "formula": "KV_Bytes = 2 * n_layers * n_kv_heads * d_head * seq_len * batch * bytes ; PPL = exp(CE_Loss)",
+    "conditions": [
+     "bytes = 2 for FP16/BF16, 1 for FP8/INT8",
+     "Lower PPL indicates better token prediction"
+    ],
+    "uses": [
+     "تخطيط سعة VRAM في خوادم الاستدلال (vLLM, SGLang, Ollama) وتقييم جودة النماذج اللغوية"
+    ],
+    "ce_refs": [
+     "ce_memory_bandwidth",
+     "ce_gpu_roofline_model"
+    ],
+    "ce_used": [
+     "الذاكرة VRAM",
+     "وحدات GPU (نموذج السقف الحسابي)"
+    ],
+    "math_refs": [
+     "exp_product",
+     "log_definition"
+    ],
+    "math_used": [
+     "الدوال الأسية واللوغاريتمات",
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified",
+    "guide": "احسب VRAM المطلوبة قبل تشغيل النموذج المحلي داخل بيئة العميل لتفادي OOM.",
+    "pitfalls": "رفع seq_len أو batch_size يضاعف استهلاك الذاكرة خطياً حتى مع النماذج المكمّمة.",
+    "order": 5,
+    "keywords": [
+     "edge",
+     "gpu",
+     "kv cache",
+     "ollama",
+     "oom",
+     "vram",
+     "ذاكرة",
+     "نموذج محلي"
+    ]
+   }
+  ],
+  "16.09": [
+   {
+    "id": "ai_agent_reliability_budget",
+    "ar": "موثوقية مسار الوكيل متعدد الخطوات (Multi-Step Reliability)",
+    "en": "Compound Reliability & Step Latency of AI Agents",
+    "formula": "P_success = ∏_{i=1..k} p_i ; T_total = ∑_{i=1..k} (T_llm_i + T_tool_i)",
+    "conditions": [
+     "k: number of sequential tool/reasoning steps",
+     "Small per-step error compounds rapidly"
+    ],
+    "uses": [
+     "تصميم أنظمة الوكلاء (Agent Harness) مع التحقق وإعادة المحاولة وتقليل الخطوات"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "exp_product"
+    ],
+    "math_used": [
+     "الاحتمالات",
+     "الجبر الابتدائي"
+    ],
+    "se_refs": [
+     "se_composite_availability",
+     "se_hoare_triple"
+    ],
+    "se_used": [
+     "معمارية الأنظمة (التوافرية المركبة)",
+     "التحقق والتصديق"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.10": [
+   {
+    "id": "ai_cot_majority_voting",
+    "ar": "الاستدلال بالتصويت المتسق ذاتياً (Self-Consistency / Majority Vote)",
+    "en": "Self-Consistency Scaling with k Reasoning Paths",
+    "formula": "P_maj = ∑_{m > k/2} C(k, m) * p^m * (1 - p)^(k - m)",
+    "conditions": [
+     "Independent reasoning traces",
+     "Improves accuracy sharply when single-trace p > 0.5"
+    ],
+    "uses": [
+     "رفع دقة حل المسائل الرياضية والهندسية المعقدة بتوليد عدة مسارات والتحقق منها"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "logic_de_morgan"
+    ],
+    "math_used": [
+     "الاحتمالات (توزيع ذي الحدين)",
+     "المنطق الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.11": [
+   {
+    "id": "ai_bm25_rrf_fusion",
+    "ar": "ترتيب BM25 ودمج الترتيب المتبادل (RRF Hybrid Retrieval)",
+    "en": "Reciprocal Rank Fusion (RRF) for Hybrid Search",
+    "formula": "RRF_Score(d) = ∑_{r ∈ R} 1 / (k + rank_r(d))",
+    "conditions": [
+     "k ≈ 60 (smoothing constant)",
+     "Combines lexical (BM25) + dense vector ranks"
+    ],
+    "uses": [
+     "دمج البحث الدلالي والبحث بالكلمات المفتاحية بدقة عالية في قواعد المعرفة"
+    ],
+    "cs_refs": [
+     "cs_hash_table_load_factor",
+     "cs_btree_disk_io"
+    ],
+    "cs_used": [
+     "هياكل البيانات (الجداول والفهارس)",
+     "قواعد البيانات (B+ Tree)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتسلسلات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.12": [
+   {
+    "id": "ai_rag_recall_grounding",
+    "ar": "دقة واسترجاع السياق في RAG (Recall@K & Chunk Coverage)",
+    "en": "RAG Retrieval Recall@K & MRR",
+    "formula": "Recall@K = |Relevant ∩ TopK| / |Relevant| ; MRR = (1/|Q|) * ∑(1 / rank_i)",
+    "conditions": [
+     "Higher Recall@K reduces missed facts before generation"
+    ],
+    "uses": [
+     "ربط النماذج اللغوية بقواعد بيانات الشركة وملفاتها الخاصة لتقليل الهلوسة"
+    ],
+    "ds_refs": [
+     "ds_pipeline_throughput_sla",
+     "ds_columnar_compression_scan"
+    ],
+    "ds_used": [
+     "هندسة البيانات (خطوط ETL)",
+     "قواعد البيانات التحليلية"
+    ],
+    "math_refs": [
+     "set_de_morgan_laws",
+     "eq_linear"
+    ],
+    "math_used": [
+     "نظرية المجموعات",
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.13": [
+   {
+    "id": "ai_quantization_memory_compression",
+    "ar": "معادلة التكميم الخطي وتوفير الذاكرة (Uniform Quantization)",
+    "en": "Uniform Affine Quantization & Memory Footprint",
+    "formula": "q = round(x / s) + z ; VRAM_weights ≈ Params * (bits / 8)",
+    "conditions": [
+     "s: scale factor, z: zero point",
+     "Typical overhead ~5–15% for scales/metadata"
+    ],
+    "uses": [
+     "تشغيل النماذج الكبيرة محلياً على بطاقات GPU ذات ذاكرة محدودة (مثل Q4/INT4/FP8)"
+    ],
+    "ce_refs": [
+     "ce_total_power_dvfs",
+     "ce_memory_bandwidth"
+    ],
+    "ce_used": [
+     "هندسة الأداء والطاقة",
+     "الذاكرة VRAM"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (التحويلات الخطية)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.14": [
+   {
+    "id": "ai_lora_compute_scaling",
+    "ar": "ضبط النماذج منخفض الرتبة (LoRA) وقانون شينشيلا للتحجيم",
+    "en": "LoRA Low-Rank Adaptation & Training FLOPs",
+    "formula": "W' = W_0 + (α / r) * B * A  (r << min(d, k)) ; C_train ≈ 6 * N_params * D_tokens",
+    "conditions": [
+     "A ∈ R^{r×k}, B ∈ R^{d×r}",
+     "Chinchilla optimal ratio: D_tokens ≈ 20 * N_params"
+    ],
+    "uses": [
+     "تخصيص النماذج اللغوية الكبيرة بتكلفة ذاكرة وحوسبة منخفضة جداً"
+    ],
+    "ce_refs": [
+     "ce_gpu_peak_flops"
+    ],
+    "ce_used": [
+     "وحدات GPU (القدرة الحسابية القصوى)"
+    ],
+    "ds_refs": [
+     "ds_distributed_mapreduce_scaling"
+    ],
+    "ds_used": [
+     "البيانات الضخمة (المعالجة الموزعة)"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "eigen_equation"
+    ],
+    "math_used": [
+     "الجبر الخطي (رتبة المصفوفة والضرب)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "16.15": [
+   {
+    "id": "ai_classification_f1_metrics",
+    "ar": "مقاييس الدقة والاسترجاع و F1-Score",
+    "en": "Precision, Recall & F1-Score",
+    "formula": "Precision = TP / (TP + FP) ; Recall = TP / (TP + FN) ; F1 = 2 * (P * R) / (P + R)",
+    "conditions": [
+     "Harmonic mean penalizes extreme imbalance between Precision and Recall"
+    ],
+    "uses": [
+     "مقارنة أداء النماذج في مهام التصنيف، الاسترجاع، واختبارات الجودة الآلية"
+    ],
+    "ds_refs": [
+     "ds_ttest_confidence_interval"
+    ],
+    "ds_used": [
+     "الإحصاء التطبيقي (ويلش/فترات الثقة)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الوسط التوافقي)",
+     "الاحتمالات"
+    ],
+    "se_refs": [
+     "se_cyclomatic_complexity",
+     "se_defect_density"
+    ],
+    "se_used": [
+     "الاختبارات البرمجية",
+     "جودة البرمجيات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.01": [
+   {
+    "id": "net_tcp_throughput_mathis",
+    "ar": "إنتاجية TCP ومعادلة ماتيس (Mathis TCP Throughput)",
+    "en": "Mathis Equation for TCP Throughput",
+    "formula": "Throughput <= (MSS / RTT) * (C / sqrt(p))",
+    "conditions": [
+     "MSS: max segment size",
+     "p: packet loss probability (p > 0)",
+     "C ≈ 1.22 (constant)"
+    ],
+    "uses": [
+     "تقدير أقصى سرعة نقل عملية عبر بروتوكول TCP عند وجود فقد للحزم أو تأخير مرتفع"
+    ],
+    "cs_refs": [
+     "cs_bdp_network"
+    ],
+    "cs_used": [
+     "الشبكات (حاصل BDP)"
+    ],
+    "math_refs": [
+     "radical_product_quotient",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الجذور)",
+     "الاحتمالات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.02": [
+   {
+    "id": "net_friis_transmission",
+    "ar": "معادلة فرييس للإرسال اللاسلكي وفقد المسار الحر (FSPL)",
+    "en": "Friis Transmission & Free-Space Path Loss",
+    "formula": "P_r = P_t * G_t * G_r * (λ / (4 * π * d))^2 ; FSPL_dB = 20*log10(d) + 20*log10(f) + 20*log10(4π/c)",
+    "conditions": [
+     "Free space line-of-sight (LOS)",
+     "Far-field region"
+    ],
+    "uses": [
+     "تخطيط تغطية شبكات Wi-Fi وأبراج الاتصالات والوصلات الميكروية والأقمار الصناعية"
+    ],
+    "math_refs": [
+     "log_definition",
+     "exp_product"
+    ],
+    "math_used": [
+     "اللوغاريتمات (الديسيبل dB)",
+     "الأسس"
+    ],
+    "physics_refs": [
+     "em_maxwell_equations"
+    ],
+    "physics_used": [
+     "الموجات الكهرومغناطيسية (معادلات ماكسويل)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.03": [
+   {
+    "id": "net_ospf_cost_metric",
+    "ar": "معيار تكلفة التوجيه وأقصر مسار (OSPF / Dijkstra Metric)",
+    "en": "OSPF Link Cost & Shortest Path Routing",
+    "formula": "Cost = Reference_Bandwidth / Interface_Bandwidth ; Path* = argmin ∑ Cost(e)",
+    "conditions": [
+     "Reference bandwidth typically 100 Mbps (tunable for 10G/100G links)"
+    ],
+    "uses": [
+     "اختيار أسرع وأكثر المسارات موثوقية لنقل البيانات عبر الشبكات المؤسسية والإنترنت"
+    ],
+    "cs_refs": [
+     "cs_master_theorem"
+    ],
+    "cs_used": [
+     "الخوارزميات"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "نظرية المخططات (أقصر مسار)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.04": [
+   {
+    "id": "net_thermal_noise_link_budget",
+    "ar": "الضوضاء الحرارية وميزانية الوصلة (Link Budget)",
+    "en": "Thermal Noise Floor & RF Link Budget",
+    "formula": "N = k_B * T * B ; C = B * log2(1 + S / N) ; P_rx_dBm = P_tx_dBm + Gains - Losses",
+    "conditions": [
+     "k_B = 1.38e-23 J/K",
+     "T in Kelvin (290K standard ≈ -174 dBm/Hz)"
+    ],
+    "uses": [
+     "تصميم وصلات الراديو والأقمار الصناعية والألياف البصرية"
+    ],
+    "elx_refs": [
+     "elx_shannon_hartley"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (سعة شانون)"
+    ],
+    "math_refs": [
+     "log_change_base",
+     "log_definition"
+    ],
+    "math_used": [
+     "اللوغاريتمات (تغيير الأساس)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.05": [
+   {
+    "id": "net_nyquist_ofdm",
+    "ar": "معدل نايكويست للرموز وتعامد OFDM",
+    "en": "Nyquist Signaling Rate & OFDM Subcarrier Spacing",
+    "formula": "R_s <= 2 * B * log2(M) ; Δf_OFDM = 1 / T_sym",
+    "conditions": [
+     "Noiseless ideal channel limit (Nyquist)",
+     "Orthogonal subcarriers avoid ICI"
+    ],
+    "uses": [
+     "تحقيق السرعات العالية في شبكات Wi-Fi 6/7 و 4G/5G و DSL"
+    ],
+    "elec_refs": [
+     "ee_nyquist_sampling"
+    ],
+    "elec_used": [
+     "القياس والتحكم (مبرهنة نايكويست)"
+    ],
+    "elx_refs": [
+     "elx_lti_convolution"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (الالتفاف)"
+    ],
+    "math_refs": [
+     "log_change_base"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "الموجات والاهتزازات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.06": [
+   {
+    "id": "net_bpsk_ber_awgn",
+    "ar": "معدل خطأ البت في قناة الضوضاء البيضاء (BER for BPSK/QPSK)",
+    "en": "BER in AWGN Channel (BPSK / QPSK)",
+    "formula": "BER = 0.5 * erfc( sqrt(E_b / N_0) ) ; Spectral_Eff = log2(M) * Code_Rate",
+    "conditions": [
+     "Coherent detection in AWGN channel",
+     "E_b/N_0 in linear ratio"
+    ],
+    "uses": [
+     "الموازنة بين سرعة نقل البيانات وموثوقية الاستقبال في القنوات المشوشة"
+    ],
+    "elx_refs": [
+     "elx_shannon_hartley"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (شانون)"
+    ],
+    "math_refs": [
+     "prob_normal_dist",
+     "log_change_base"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوزيع الطبيعي)",
+     "اللوغاريتمات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.07": [
+   {
+    "id": "net_mimo_capacity_reuse",
+    "ar": "سعة هوائيات MIMO ومعامل إعادة استخدام التردد",
+    "en": "Spatial Multiplexing MIMO Capacity & Cluster Size",
+    "formula": "C_MIMO ≈ min(N_t, N_r) * B * log2(1 + SNR) ; N_cluster = i^2 + i*j + j^2",
+    "conditions": [
+     "Rich multipath scattering environment for full MIMO gain"
+    ],
+    "uses": [
+     "مضاعفة سرعة التحميل وسعة أبراج 5G لخدمة ملايين الأجهزة في آن واحد"
+    ],
+    "elx_refs": [
+     "elx_shannon_hartley"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (سعة شانون)"
+    ],
+    "math_refs": [
+     "mat_multiplication",
+     "log_change_base"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات)",
+     "اللوغاريتمات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.08": [
+   {
+    "id": "net_iot_battery_lifetime",
+    "ar": "تقدير عمر بطارية أجهزة إنترنت الأشياء (Duty-Cycled IoT)",
+    "en": "IoT Node Average Current & Battery Life",
+    "formula": "I_avg = (I_tx*t_tx + I_rx*t_rx + I_sleep*t_sleep) / T_cycle ; Life_hrs = C_bat / I_avg",
+    "conditions": [
+     "C_bat in mAh (apply derating factor for temperature/aging)"
+    ],
+    "uses": [
+     "تصميم حساسات المدن الذكية والزراعة والمراقبة الصناعية للعمل لسنوات بدون شحن"
+    ],
+    "ce_refs": [
+     "ce_rms_schedulability"
+    ],
+    "ce_used": [
+     "الأنظمة المدمجة (RTOS)"
+    ],
+    "elx_refs": [
+     "elx_adc_resolution",
+     "elx_battery_management_bms"
+    ],
+    "elx_used": [
+     "المستشعرات",
+     "إلكترونيات القدرة (البطاريات)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتوسط الموزون)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.09": [
+   {
+    "id": "net_edge_offloading_latency",
+    "ar": "موازنة قرار المعالجة المحلية مقابل السحابة (Edge Offloading)",
+    "en": "Local Edge vs Cloud Offloading Latency",
+    "formula": "T_local = W_cycles / f_edge ; T_cloud = (D_bytes / BW_up) + RTT + (W_cycles / f_cloud)",
+    "conditions": [
+     "Offload to cloud only if T_cloud < T_local and connectivity/privacy permit"
+    ],
+    "uses": [
+     "تشغيل نماذج الذكاء الاصطناعي والأنظمة المدمجة محلياً بأقل تأخير ودون اتصال دائم"
+    ],
+    "ai_refs": [
+     "ai_quantization_memory_compression"
+    ],
+    "ai_used": [
+     "هندسة النماذج (التكميم)"
+    ],
+    "ce_refs": [
+     "ce_cpu_iron_law",
+     "ce_total_power_dvfs"
+    ],
+    "ce_used": [
+     "المعالجات المركزية",
+     "هندسة الأداء والطاقة"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتباينات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "17.10": [
+   {
+    "id": "net_security_dos_detection",
+    "ar": "نموذج استنزاف الموارد وكشف هجمات DDoS (Rate Limiting)",
+    "en": "Network Capacity Saturation & Token Bucket",
+    "formula": "Saturated if λ_attack + λ_legit > μ_service ; Allowed_Rate <= r_bucket + B_burst / Δt",
+    "conditions": [
+     "r_bucket: steady refill rate, B_burst: allowed burst capacity"
+    ],
+    "uses": [
+     "حماية الخوادم والواجهات البرمجية من هجمات حجب الخدمة والتسلل الشبكي"
+    ],
+    "cs_refs": [
+     "cs_rsa_modular_exp"
+    ],
+    "cs_used": [
+     "الأمن السيبراني (RSA/TLS)"
+    ],
+    "ind_refs": [
+     "ind_mm1_queue"
+    ],
+    "ind_used": [
+     "المحاكاة الصناعية (M/M/1 Queue)"
+    ],
+    "math_refs": [
+     "prob_poisson_dist"
+    ],
+    "math_used": [
+     "الاحتمالات (صفوف الانتظار وبواسون)"
+    ],
+    "evidence": "unverified"
    }
   ]
  }

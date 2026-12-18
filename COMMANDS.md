@@ -2432,6 +2432,7 @@ tawjih calc [{list,show,run,match,plan}] [RULE|NAME=VALUE|TEXT ...] [options]
 | `[{list,show,run,match,plan}]` | — |
 | `[RULE\|NAME=VALUE\|TEXT ...]` | — |
 | `--then RULE\|NAME=VALUE` | run: then this rule, given the last values |
+| `--with RULE\|NAME=VALUE` | plan: also compute this rule with these inputs (again for another) |
 | `--top TOP` | match, plan: how many rules (default 3) |
 | `--json` | as JSON |
 
@@ -2614,7 +2615,7 @@ The assistant (built in, or A0 Lite with Tawjih's plugin) has one tool, `tawjih`
 | `delegate` | `--profile` | — |
 | `study` | `--side`, `--book`, `--to`, `--parent`, `--verify`, `--ai`, `--light`, `--for`, `--given` | analyze, laws, order, convert, examples, solve, expr, libs, say |
 | `saved` | `--to`, `--side`, `--parent`, `--format` | list, show, bring, link |
-| `calc` | `--then`, `--top`, `--json` | list, show, run, match, plan |
+| `calc` | `--then`, `--with`, `--top`, `--json` | list, show, run, match, plan |
 | `about` | `--top`, `--max` | — |
 | `rules` | `--scope`, `--why` | list, pending, propose |
 

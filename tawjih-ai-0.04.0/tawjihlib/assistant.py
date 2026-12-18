@@ -148,7 +148,7 @@ ALLOW = {
               "actions": ("list", "show", "bring", "link")},
     # the rules at work: find a request's rules, order them, compute those
     # Tawjih has the code for (arithmetic in code, never the model's)
-    "calc": {"opts": {"--then": 1, "--top": 1, "--json": 0},
+    "calc": {"opts": {"--then": 1, "--with": 1, "--top": 1, "--json": 0},
              "actions": ("list", "show", "run", "match", "plan")},
     # Tawjih's own documentation (Agent Zero: built-in self-knowledge)
     "about": {"opts": {"--top": 1, "--max": 1}},
@@ -217,8 +217,11 @@ you: «عندي القيم 10,12,13,95 فيها أرقام غريبة» is ["cal
 "ds_iqr_outlier_detection", "values=10,12,13,95"]; to clean then scale,
 add "--then", "ds_scaling_minmax_zscore"; «كم عينة أحتاج بثقة 95%% وهامش
 5%%» is ["calc", "run", "ds_sample_size_cochran", "z=1.96", "p=0.5",
-"e=0.05"]. Give its numbers as Tawjih gave them; when the person gave no
-numbers, say which inputs the rule needs.
+"e=0.05"]. Several at once, with the plan: ["calc", "plan", "the message",
+"--with", "ctrl_industrial_oee", "availability=0.78", "performance=0.92",
+"quality=0.96", "--with", "ind_eoq_model", "avg_daily_demand=120",
+"lead_time_days=4", "safety_stock=100"]. Give its numbers as Tawjih gave
+them; when the person gave no numbers, say which inputs the rule needs.
 
 To study a paper (a file's science side, or a book with --book), use
 study: «حلل هذا البحث» is ["study", "analyze", "1.2"]; «استخرج منه
