@@ -1,6 +1,6 @@
 # Benchmarks · القياسات
 
-Made by `python bench/run_bench.py` on 2026-12-17 (Linux x86_64, 2 CPUs, Python 3.13.18). Run it again on your own computer to check.
+Made by `python bench/run_bench.py` on 2026-12-18 (Linux x86_64, 2 CPUs, Python 3.13.18). Run it again on your own computer to check.
 
 **Read this first.** These numbers are measured with a stand-in model that plays the same five-call task for every assistant (`bench/stub_model.py`). They show the assistants' own overhead: the prompt they send, time and memory around the model. They do not show how well a real model does the work: for that, run `--real PROVIDER` (section 3). Tokens are estimated as characters / 4 for all, not counted by a tokenizer.
 
@@ -12,14 +12,14 @@ Task: tree → task add → propose → memory save → answer.
 
 | | Completed | First request: rules, tools, task (chars ≈ tokens) | Sent over the task (≈ tokens) | Time (median) | Peak memory, largest process |
 |---|---|---|---|---|---|
-| Agent Zero Lite + Tawjih's plugin | 5 / 5 | 9155 ≈ 2288 | 50226 ≈ 12556 | 0.91 s | 32.6 MiB |
-| Tawjih's built-in assistant | 5 / 5 | 7413 ≈ 1853 | 39266 ≈ 9816 | 0.34 s | 39.5 MiB |
+| Agent Zero Lite + Tawjih's plugin | 5 / 5 | 10592 ≈ 2648 | 57411 ≈ 14352 | 1.36 s | 32.9 MiB |
+| Tawjih's built-in assistant | 5 / 5 | 8873 ≈ 2218 | 46566 ≈ 11641 | 0.60 s | 46.9 MiB |
 
-For comparison, Agent Zero Lite alone (no Tawjih) with a one-word message: first request 2816 chars ≈ 704 tokens; one answer 0.14 s; peak 31.7 MiB.
+For comparison, Agent Zero Lite alone (no Tawjih) with a one-word message: first request 2816 chars ≈ 704 tokens; one answer 0.19 s; peak 31.8 MiB.
 
-Found and fixed by this benchmark: Tawjih's plugin sent its rules twice to Agent Zero Lite, as the system prompt and again as the tool's description. With the description shortened, what A0 Lite sends over the task fell from about 44,500 to about 27,900 characters (−37%). And on 2026-12-17: the knowledge engine placed this task, a command, as a request about model evaluation, because it names the word benchmark; the built-in assistant's first request grew by about 560 characters. Now only a request whose form shows a stage is placed, and the first request is 7,413 characters again.
+Found and fixed by this benchmark: Tawjih's plugin sent its rules twice to Agent Zero Lite, as the system prompt and again as the tool's description. With the description shortened, what A0 Lite sends over the task fell from about 44,500 to about 27,900 characters (−37%). And on 2026-12-17: the knowledge engine placed this task, a command, as a request about model evaluation, because it names the word benchmark; the built-in assistant's first request grew by about 560 characters. Now only a request whose form shows a stage is placed, and the first request is 7,413 characters again. Measured again on 2026-12-18, that same commit gives 8,754 characters and 46.7 MiB here: the 7,413 and 39.5 MiB written then do not come back, so read them as unconfirmed. The line that tells the model the request's language (added 2026-12-18) adds 119 characters to every request.
 
-وجده هذا القياس وأُصلح: كانت إضافة توجيه ترسل قواعدها مرتين إلى Agent Zero Lite، تعليماتٍ ثم وصفاً للأداة. بعد تقصير الوصف نزل ما يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%). وفي 2026-12-17: حدد محرك المعرفة محل هذه المهمة، وهي أمر، على أنها طلب عن تقييم النماذج لأنها تذكر كلمة benchmark، فزاد أول طلب للمساعد المدمج نحو 560 حرفاً. والآن لا يُحدَّد إلا محل طلب تظهر في صيغته مرحلة، فعاد أول طلب إلى 7,413 حرفاً.
+وجده هذا القياس وأُصلح: كانت إضافة توجيه ترسل قواعدها مرتين إلى Agent Zero Lite، تعليماتٍ ثم وصفاً للأداة. بعد تقصير الوصف نزل ما يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%). وفي 2026-12-17: حدد محرك المعرفة محل هذه المهمة، وهي أمر، على أنها طلب عن تقييم النماذج لأنها تذكر كلمة benchmark، فزاد أول طلب للمساعد المدمج نحو 560 حرفاً. والآن لا يُحدَّد إلا محل طلب تظهر في صيغته مرحلة، فعاد أول طلب إلى 7,413 حرفاً. ولما أُعيد القياس في 2026-12-18 أعطى ذلك الإصدار نفسه 8,754 حرفاً و46.7 MiB على هذا الجهاز، فلم يتكرر رقما 7,413 و39.5 MiB المكتوبان يومها، فهما غير مؤكدين. والسطر الذي يخبر النموذج بلغة الطلب (أضيف في 2026-12-18) يزيد كل طلب 119 حرفاً.
 
 Grown since the first run (2026-12-15): the first request was 4,685 characters (A0 Lite) and 3,892 (built-in). The assistant's instructions now carry the study skills, standing rules, the research list, saved answers and the answer styles. This run also cut the styles text Tawjih's plugin gives A0 Lite from about 3,500 to about 1,400 characters (the default style in full, the others by their sections only).
 
@@ -115,6 +115,74 @@ significant.
 لقاعدة وُضعت من قبل؛ وبعد إعادتها لم تتغير البوابة عند إعادة ضبطها على نصف الضبط). وكان أول قياس
 نظيف له 24 من 28، ثم نُظر في أخطائه وأضيف طريق ثالث للبوابة لحالة قديمة (نيرنست) اختيرت
 عتبته على نصف الضبط: فلم يعد النصف المحجوز بكراً تماماً. والطلبات قليلة: فرق طلبين ليس دالاً.
+
+## 7. Tawjih's assistant on the rule questions, with a real model · مساعد توجيه على أسئلة القواعد بنموذج حقيقي
+
+The first run with a real model, on 2026-12-18: `judge run --tawjih` on
+`bench/judge_questions_rules.json` (Arabic, r01-r30) and
+`bench/judge_questions_rules_en.json` (the same thirty in English,
+e01-e30). The assistant: qwen3:4b-instruct through Ollama, on a laptop's
+CPU (Intel Iris graphics, no GPU used). The judge: a Gemini model. Both
+runs were stopped early: Gemini was overloaded, then the key's daily
+quota ran out (HTTP 429). So this is a first look, not a measure.
+
+| | Answered | Judged by Gemini | Pass | Fail |
+|---|---|---|---|---|
+| Arabic (`rules`) | 2 | 2 | 0 | 2 |
+| English (`rules_en`) | 8 | 3 | 2 | 1 |
+
+Answers took 52 to 130 s each on the CPU; the judge 14 to 464 s. The
+answers left without a verdict are kept, for `--resume`.
+
+What the answers showed: Tawjih placed every one at the right branch and
+gave the right rule to the model, but the model gave the number only on
+short sums (e02, e04, e06, e08). Where the working was longer (the
+interquartile range, OEE, Cp and Cpk, Ohm's law) it wrote a lesson with
+no number, in the style chosen for the stage; e07 named the command that
+computes the rule instead of its result. Two English answers were written
+in Arabic under English headings, and the line above an answer joined
+its English parts with an Arabic comma.
+
+What changed after it (pull request #27): Tawjih computes the request's
+own numbers before the model writes (`calc.solved`), writes the computed
+line under the answer itself, gives a request with numbers and a question
+the style *Worked problem*, tells the model the request's language, and
+keeps each language apart. Tawjih's part of that, measured with a reader
+that copies each number right (`python bench/calc_solved.py`): 16 of the
+30 English questions are computed, each equal to its reference; 14
+without Pint, which reads `200 GPa` and `1 MHz`. Of the other 14: 5 ask
+for no number, 6 find no rule (e07, e11, e19, e21, e27, e30), one finds
+the wrong rule (e10), and two have formulas Tawjih does not read (F1 by
+other names, Amdahl). Whether the small model copies the numbers right is
+not measured yet: that is the next run, `rules2` and `rules_en2`.
+
+أول تشغيل بنموذج حقيقي في 2026-12-18: `judge run --tawjih` على الأسئلة الثلاثين بالعربية
+وبالإنجليزية. المساعد qwen3:4b-instruct عبر Ollama على معالج حاسوب محمول (كرت Intel
+Iris، بلا كرت شاشة مستعمل)، والمُقيِّم نموذج من Gemini. وأُوقف التشغيلان مبكراً: ازدحم
+Gemini ثم نفدت حصة المفتاح اليومية (HTTP 429). فهذه نظرة أولى لا قياس.
+
+| | أُجيب | حكم عليه Gemini | نجح | فشل |
+|---|---|---|---|---|
+| بالعربية (`rules`) | 2 | 2 | 0 | 2 |
+| بالإنجليزية (`rules_en`) | 8 | 3 | 2 | 1 |
+
+أخذت الإجابة 52 إلى 130 ثانية على المعالج، والمُقيِّم 14 إلى 464 ثانية، والإجابات التي
+بلا حكم محفوظة لـ`--resume`.
+
+وما أظهرته الإجابات: عيّن توجيه الفرع الصحيح في كل سؤال وأعطى النموذج القاعدة الصحيحة،
+لكن النموذج لم يعطِ الرقم إلا في الحسابات القصيرة (e02 وe04 وe06 وe08). وحيث طال الحساب
+(المدى الربيعي، وOEE، وCp وCpk، وقانون أوم) كتب شرحاً بلا رقم بالقالب الذي اختير للمرحلة،
+وفي e07 ذكر أمر الحساب بدل ناتجه. وكُتبت إجابتان إنجليزيتان بالعربية تحت عناوين
+إنجليزية، وجُمعت أجزاء سطر المحل الإنجليزي بفاصلة عربية.
+
+وما تغيّر بعده (طلب الدمج 27): يحسب توجيه أرقام الطلب قبل أن يكتب النموذج، ويكتب سطر
+الحساب تحت الجواب بنفسه، ويعطي الطلب الذي فيه أرقام وسؤال قالب «حل مسألة»، ويخبر النموذج
+بلغة الطلب، ويفصل كل لغة عن الأخرى. ونصيب توجيه من ذلك، بقارئ ينسخ كل رقم صحيحاً
+(`python bench/calc_solved.py`): 16 من الأسئلة الإنجليزية الثلاثين تُحسب، وكل ناتج يساوي
+مرجعه؛ و14 بلا Pint الذي يقرأ `200 GPa` و`1 MHz`. ومن الأربعة عشر الباقية: 5 لا تسأل عن
+رقم، و6 لا يجد لها قاعدة (e07 وe11 وe19 وe21 وe27 وe30)، وواحد يجد له قاعدة خاطئة (e10)،
+واثنان صيغتهما لا يقرؤها توجيه (F1 بأسماء أخرى، وأمدال). أما هل ينسخ النموذج الصغير الأرقام
+صحيحة فلم يُقس بعد: ذلك التشغيل التالي، `rules2` و`rules_en2`.
 
 ## How it was measured · طريقة القياس
 

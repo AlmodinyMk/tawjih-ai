@@ -595,14 +595,22 @@ def report(res):
           "it names the word benchmark; the built-in assistant's first "
           "request grew by about 560 characters. Now only a request whose "
           "form shows a stage is placed, and the first request is 7,413 "
-          "characters again.", "",
+          "characters again. Measured again on 2026-12-18, that same commit "
+          "gives 8,754 characters and 46.7 MiB here: the 7,413 and 39.5 "
+          "MiB written then do not come back, so read them as unconfirmed. "
+          "The line that tells the model the request's language (added "
+          "2026-12-18) adds 119 characters to every request.", "",
           "وجده هذا القياس وأُصلح: كانت إضافة توجيه ترسل قواعدها مرتين إلى "
           "Agent Zero Lite، تعليماتٍ ثم وصفاً للأداة. بعد تقصير الوصف نزل ما "
           "يرسله خلال المهمة من نحو 44,500 إلى نحو 27,900 حرف (−37%). وفي "
           "2026-12-17: حدد محرك المعرفة محل هذه المهمة، وهي أمر، على أنها طلب "
           "عن تقييم النماذج لأنها تذكر كلمة benchmark، فزاد أول طلب للمساعد "
           "المدمج نحو 560 حرفاً. والآن لا يُحدَّد إلا محل طلب تظهر في صيغته "
-          "مرحلة، فعاد أول طلب إلى 7,413 حرفاً.", "",
+          "مرحلة، فعاد أول طلب إلى 7,413 حرفاً. ولما أُعيد القياس في "
+          "2026-12-18 أعطى ذلك الإصدار نفسه 8,754 حرفاً و46.7 MiB على هذا "
+          "الجهاز، فلم يتكرر رقما 7,413 و39.5 MiB المكتوبان يومها، فهما غير "
+          "مؤكدين. والسطر الذي يخبر النموذج بلغة الطلب (أضيف في 2026-12-18) "
+          "يزيد كل طلب 119 حرفاً.", "",
           "Grown since the first run (2026-12-15): the first request was "
           "4,685 characters (A0 Lite) and 3,892 (built-in). The assistant's "
           "instructions now carry the study skills, standing rules, the "
@@ -727,6 +735,10 @@ def report(res):
               "بنفسه، والخطوات بالعربية في "
               "[bench/REAL_EVAL_ar.md](bench/REAL_EVAL_ar.md). ثم أرسل "
               "الملف الذي يكتبه."]
+    # sections measured by other scripts, written by hand, kept here
+    more = HERE / "sections.md"
+    if more.is_file():
+        L += ["", more.read_text(encoding="utf-8").rstrip()]
     L += ["", "## How it was measured · طريقة القياس", "",
           "See the top of `bench/run_bench.py`. Raw numbers: "
           "`bench/results.json`.", ""]
