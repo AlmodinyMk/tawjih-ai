@@ -71,7 +71,8 @@ AMBIGUOUS = {
     "تفرع", "دمج", "فرع", "حاويات", "ليتل", "عينات", "تقييس", "معيارية",
     "ارتباط", "الثقة", "الدعم", "العنقدة", "فهرسة", "أوركسترا", "داشبورد",
     "بايز", "شذوذ", "الانتباه", "التجزئة", "سياسة", "سياق", "الهلوسة",
-    "تقليم", "التعديل", "خلية",
+    "تقليم", "التعديل", "خلية", "طلب", "قراءة", "شاذ", "تشتت", "نفاد",
+    "توريد", "هدر",
     # English
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
@@ -103,7 +104,7 @@ AMBIGUOUS = {
     "streaming", "partitioning", "bayes", "eigen", "snowflake", "shuffle",
     "attention", "sigmoid", "adam", "ridge", "lasso", "recall", "precision",
     "cellular", "offline", "framing", "planner", "verifier", "heuristic",
-    "ids", "ips", "rl", "ner",
+    "ids", "ips", "rl", "ner", "sigma", "edge",
 }
 
 
@@ -290,8 +291,9 @@ def import_domain(spec, br, reg, rules):
         print("  not added: %s (%s)" % (w, why))
 
 
-V2 = {"ai_action_guide": "guide", "pitfalls": "pitfalls",
-      "alternatives": "alternatives", "inputs_schema": "inputs"}
+V2 = {"ai_action_guide": "guide", "action_guide": "guide",
+      "pitfalls": "pitfalls", "alternatives": "alternatives",
+      "inputs_schema": "inputs", "stage": "order"}
 
 
 def enrich(spec, reg, rules):
@@ -299,10 +301,14 @@ def enrich(spec, reg, rules):
     alternatives, inputs_schema, keywords): adds these to rules already
     in the rules file, and the words to the rule's part, sorted as
     always. A rule that is not there is listed, not added."""
+    from tawjihlib.calc import ALIASES
     idx = {r["id"]: (pid, r) for pid, rs in rules["rules"].items()
            for r in rs}
     for rid, r in spec.items():
         rid = r.get("rule_id", rid)
+        if rid in ALIASES:
+            print("  %s is %s here" % (rid, ALIASES[rid]))
+            rid = ALIASES[rid]
         if rid not in idx:
             print("  %s: no such rule here (import its domain first)" % rid)
             continue

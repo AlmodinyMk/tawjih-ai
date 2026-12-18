@@ -50,7 +50,9 @@
   and being graded, the person's labels (refused to the assistant), the
   report (text, Arabic, HTML), and that its verdicts feed nothing.
 - `test_calc.py` covers the rules at work: each calculation checked by
-  hand, its inputs refused when wrong, a step's values passed on, a
+  hand (the production ones too: OEE, Cpk, EOQ and ROP, KV cache), the
+  other spec's ids as aliases, `plan --with`, a common word kept from the
+  registry, its inputs refused when wrong, a step's values passed on, a
   request finding its rules and their order, the rules reaching the
   assistant as data, the assistant computing by `calc` (and its wrong
   actions and options refused).

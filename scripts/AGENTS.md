@@ -20,7 +20,9 @@
   nothing. A file of rules keyed by id (`rule_id`, `ai_action_guide`,
   `pitfalls`, `alternatives`, `inputs_schema`, `keywords`) adds these
   to rules already there (`guide`, `pitfalls`, `alternatives`,
-  `inputs`, `keywords`), for `calc`.
+  `inputs`, `keywords`; `action_guide` and `stage`, as `guide` and
+  `order`), for `calc`; an id in `calc.ALIASES` enriches the rule it
+  names.
 
 ## Local Contracts
 

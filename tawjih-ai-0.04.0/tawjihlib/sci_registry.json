@@ -3590,7 +3590,8 @@
     "PROFIBUS",
     "iiot",
     "opc-ua",
-    "sequence control"
+    "sequence control",
+    "downtime"
    ]
   },
   "09.09": {
@@ -4115,7 +4116,10 @@
     "Economic Order Quantity",
     "Economic Order Quantity (EOQ)",
     "MRP",
-    "reorder point"
+    "reorder point",
+    "مواد خام",
+    "reorder",
+    "rop"
    ]
   },
   "12.04": {
@@ -4150,7 +4154,8 @@
     "Process Capability Indices",
     "Process Capability Indices (Cp, Cpk)",
     "SPC",
-    "control charts"
+    "control charts",
+    "مرفوضات"
    ]
   },
   "12.06": {
@@ -5150,7 +5155,10 @@
     "Perplexity",
     "Top-p",
     "Transformer KV Cache Memory & Perplexity",
-    "context window"
+    "context window",
+    "نموذج محلي",
+    "ollama",
+    "oom"
    ]
   },
   "16.09": {

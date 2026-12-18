@@ -1283,18 +1283,26 @@ and the assistant reads them as data: formula, conditions, the person's
 guide, pitfalls and alternatives, each unverified. Where Tawjih has the
 code for a rule, the numbers come from that code, never from a model:
 
-    tawjih calc list                       the rules Tawjih computes (6)
+    tawjih calc list                       the rules Tawjih computes (10)
     tawjih calc show ds_iqr_outlier_detection
     tawjih calc plan "عندي ارقام غريبة اريد تنظيفها ثم تطبيعها"
     tawjih calc run ds_iqr_outlier_detection values=10,12,13,14,15,16,18,95 --then ds_scaling_minmax_zscore
     tawjih calc run ds_sample_size_cochran z=1.96 p=0.5 e=0.05 n_pop=1000
+    tawjih calc plan "توقفات في خط الانتاج وخوف من نفاد المخزون" --with ind_oee availability=0.78 performance=0.92 quality=0.96 --with ind_reorder_point avg_daily_demand=120 lead_time_days=4 safety_stock=100
 
 `--then` passes the values a step leaves (here, without the outlier 95)
-to the next. The six: Cochran's sample size, Tukey's fences (IQR), support,
-confidence and lift, min-max and z-score, Pearson's r, and Welch's t with
-its degrees of freedom (no p-value: the t distribution is not computed).
-They are written anew in the standard library from the author's data
-science spec. A result is arithmetic, not evidence that the rule fits
+to the next. `plan --with` gives the plan and computes each rule given
+its inputs in the same call; one that fails says why and the others go
+on. The ten: Cochran's sample size, Tukey's fences (IQR), support,
+confidence and lift, min-max and z-score, Pearson's r, Welch's t with its
+degrees of freedom (no p-value: the t distribution is not computed), OEE
+and its weakest factor, Cp and Cpk and where Cpk stands, the economic
+order quantity and the reorder point, and the memory of a transformer's
+KV cache. They are written anew in the standard library from the
+author's data science spec and hybrid engine; that engine's `ind_oee` and
+`ind_reorder_point` are the registry's `ctrl_industrial_oee` and
+`ind_eoq_model`, and the order it gives its rules ("stage") leads the
+plan. A result is arithmetic, not evidence that the rule fits
 your data. The assistant computes such a rule itself, by calling `tawjih
 calc run` (every profile may: it reads and computes, writes nothing), and
 is told to give no number of it that Tawjih did not compute.
