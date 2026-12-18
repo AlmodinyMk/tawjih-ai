@@ -5239,7 +5239,7 @@
    ]
   },
   "16.12": {
-   "ar": "RAG",
+   "ar": "التوليد المعزز بالاسترجاع (RAG)",
    "en": "RAG",
    "parent": "16",
    "keywords": [
@@ -7121,7 +7121,7 @@
    ]
   },
   "34.01": {
-   "ar": "Waterfall",
+   "ar": "منهجية الشلال",
    "en": "Waterfall",
    "parent": "34",
    "keywords": [
@@ -7130,7 +7130,7 @@
    ]
   },
   "34.02": {
-   "ar": "Agile",
+   "ar": "المنهجية الرشيقة",
    "en": "Agile",
    "parent": "34",
    "keywords": [
@@ -7140,7 +7140,7 @@
    ]
   },
   "34.03": {
-   "ar": "Scrum",
+   "ar": "منهجية سكرم",
    "en": "Scrum",
    "parent": "34",
    "keywords": [
@@ -7150,7 +7150,7 @@
    ]
   },
   "34.04": {
-   "ar": "Kanban",
+   "ar": "منهجية كانبان",
    "en": "Kanban",
    "parent": "34",
    "keywords": [
@@ -7159,7 +7159,7 @@
    ]
   },
   "34.05": {
-   "ar": "Iterative Development",
+   "ar": "التطوير التكراري",
    "en": "Iterative Development",
    "parent": "34",
    "keywords": [
@@ -7168,7 +7168,7 @@
    ]
   },
   "34.06": {
-   "ar": "Incremental Development",
+   "ar": "التطوير التزايدي",
    "en": "Incremental Development",
    "parent": "34",
    "keywords": [
@@ -7177,7 +7177,7 @@
    ]
   },
   "34.07": {
-   "ar": "Hybrid Project Management",
+   "ar": "إدارة المشاريع الهجينة",
    "en": "Hybrid Project Management",
    "parent": "34",
    "keywords": [
@@ -7186,7 +7186,7 @@
    ]
   },
   "34.08": {
-   "ar": "Stage-Gate",
+   "ar": "بوابات المراحل",
    "en": "Stage-Gate",
    "parent": "34",
    "keywords": [
@@ -7195,7 +7195,7 @@
    ]
   },
   "34.09": {
-   "ar": "Systems Engineering Lifecycle",
+   "ar": "دورة حياة هندسة النظم",
    "en": "Systems Engineering Lifecycle",
    "parent": "34",
    "keywords": [
@@ -7265,7 +7265,7 @@
    ]
   },
   "35.06": {
-   "ar": "Six Sigma",
+   "ar": "ستة سيغما",
    "en": "Six Sigma",
    "parent": "35",
    "keywords": [
@@ -7275,7 +7275,7 @@
    ]
   },
   "35.07": {
-   "ar": "Lean",
+   "ar": "الإنتاج الرشيق",
    "en": "Lean",
    "parent": "35",
    "keywords": [
@@ -7305,7 +7305,7 @@
    ]
   },
   "36.01": {
-   "ar": "Reliability",
+   "ar": "الموثوقية",
    "en": "Reliability",
    "parent": "36",
    "keywords": [
@@ -7314,7 +7314,7 @@
    ]
   },
   "36.02": {
-   "ar": "Availability",
+   "ar": "التوافرية",
    "en": "Availability",
    "parent": "36",
    "keywords": [
@@ -7325,7 +7325,7 @@
    ]
   },
   "36.03": {
-   "ar": "Maintainability",
+   "ar": "قابلية الصيانة",
    "en": "Maintainability",
    "parent": "36",
    "keywords": [
@@ -7334,7 +7334,7 @@
    ]
   },
   "36.04": {
-   "ar": "Failure Analysis",
+   "ar": "تحليل الأعطال",
    "en": "Failure Analysis",
    "parent": "36",
    "keywords": [
@@ -7345,7 +7345,7 @@
    ]
   },
   "36.05": {
-   "ar": "FMEA",
+   "ar": "تحليل أنماط الفشل وآثارها (FMEA)",
    "en": "FMEA",
    "parent": "36",
    "keywords": [
@@ -7356,7 +7356,7 @@
    ]
   },
   "36.06": {
-   "ar": "Fault Tree Analysis",
+   "ar": "تحليل شجرة الأعطال",
    "en": "Fault Tree Analysis",
    "parent": "36",
    "keywords": [

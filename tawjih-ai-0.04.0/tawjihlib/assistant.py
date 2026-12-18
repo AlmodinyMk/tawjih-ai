@@ -806,7 +806,7 @@ class Assistant:
             ar = is_arabic(message)
             entry["cards"] = [c["id"] for c in cards[:3]]
             entry["answer"] += "\n\n%s %s" % (
-                "البطاقات:" if ar else "Cards:", "؛ ".join(
+                "البطاقات:" if ar else "Cards:", ("؛ " if ar else "; ").join(
                     "%s %s (v%d, %s %s)" % (
                         c["id"], c["name"]["ar" if ar else "en"] or
                         c["name"]["ar"], c["version"],
@@ -826,13 +826,14 @@ class Assistant:
                          and not (entry.get("parts") or {}).get(x[0])]
                 entry["answer"] += "\n%s %s · %s %s%s" % (
                     "من البطاقة:" if ar else "from the card:",
-                    "، ".join(titles[k] for k in titles
+                    ("، " if ar else ", ").join(titles[k] for k in titles
                              if k in entry["from_card"]),
                     "من النموذج:" if ar else "from the model:",
-                    "، ".join(titles[k] for k in titles
+                    ("، " if ar else ", ").join(titles[k] for k in titles
                              if k in entry["from_model"]) or
                     "-", (" · %s %s" % ("لم يُكتب:" if ar else "not written:",
-                                        "، ".join(titles[k] for k in empty))
+                                        ("، " if ar else ", ").join(
+                                            titles[k] for k in empty))
                           if empty else ""))
         if inside(loc):                     # inside the registry: say where
             entry["answer"] = sci_line(loc, name, by, is_arabic(message),

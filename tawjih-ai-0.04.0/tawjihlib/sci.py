@@ -551,7 +551,7 @@ def line(loc, style=None, by=None, arabic=True, root=None):
     else:
         bits.append("المرحلة غير محددة" if arabic else "stage not clear")
     if loc.get("parts"):
-        bits.append("، ".join(
+        bits.append(("، " if arabic else ", ").join(
             "%s %s" % (p["id"], p["ar" if arabic else "en"])
             for p in loc["parts"]))
     else:

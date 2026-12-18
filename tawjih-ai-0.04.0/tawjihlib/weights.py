@@ -572,8 +572,8 @@ def cmd_weights(a):
                                       g["stage_p"])
               if g["stage"] else ("المرحلة غير محددة" if ar else
                                   "stage not clear"))
-        ps = "، ".join("%s %s (p=%.2f)" % (p["id"], p["ar" if ar else "en"],
-                                           p["p"]) for p in g["parts"]) \
+        ps = ("، " if ar else ", ").join("%s %s (p=%.2f)" % (
+            p["id"], p["ar" if ar else "en"], p["p"]) for p in g["parts"]) \
             or ("لا تعرف" if ar else "not known")
         sty = g.get("style")
         print("%s: %s · %s%s" % ("الأوزان" if ar else "weights", st, ps,

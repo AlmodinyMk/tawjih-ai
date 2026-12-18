@@ -7,7 +7,9 @@ request outside the registry): none of them may come back."""
 
 import json
 import os
+import re
 import time
+import unittest
 from pathlib import Path
 from unittest import mock
 
@@ -440,6 +442,34 @@ class TestElementsInTheAssistant(Plus):
         md = (self.root / "saved" / nid / "answer.md").read_text(
             encoding="utf-8")
         self.assertIn("| E1 | قدرة شحن 7 kW", md)
+
+
+class TestEachLanguageApart(unittest.TestCase):
+    """Arabic text is Arabic and English text English: every part's
+    Arabic name has Arabic letters (an acronym may stay beside them), no
+    English name has any, and the line above an answer joins with the
+    comma of its own language."""
+
+    def test_the_registry_names(self):
+        reg = sci.load_registry()[0]
+        ar = re.compile("[\u0600-\u06FF]")
+        for pid, p in reg["parts"].items():
+            self.assertTrue(ar.search(p["ar"]), (pid, p["ar"]))
+            self.assertFalse(ar.search(p["en"]), (pid, p["en"]))
+
+    def test_the_line_above_an_answer(self):
+        reg = sci.load_registry()[0]
+        for text, arabic in (
+                ("خط إنتاج توافريته 0.78 وأداؤه 0.92 وجودته 0.96. ما "
+                 "الفعالية الكلية للمعدات OEE؟", True),
+                ("How much KV cache memory does a model need with 32 "
+                 "layers and FP16?", False)):
+            loc = sci.locate(None, text, reg)
+            self.assertGreater(len(loc["parts"]), 1)
+            line = sci.line(loc, arabic=arabic)
+            self.assertEqual("،" in line, arabic, line)
+            if not arabic:
+                self.assertFalse(re.search("[\u0600-\u06FF]", line), line)
 
 
 class TestSubBranches(Plus):
