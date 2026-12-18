@@ -1,0 +1,35 @@
+# Tawjih AI · توجيه الذكي — what this repository is and where it comes from.
+# Not model weights: a Python program. The code is on GitHub.
+name: tawjih-ai
+title:
+  en: Tawjih AI
+  ar: توجيه الذكي
+kind: program
+version: 0.04.0
+author: Mohammed Khalid Almodiny
+license: CC-BY-NC-SA-4.0
+languages: [ar, en]
+source: https://github.com/AlmodinyMk/tawjih-ai
+huggingface: https://huggingface.co/mk-sky/tawjih-ai
+parts:
+  tawjih: tawjih-ai-0.04.0      # current, with the assistant
+  kept: tawjih-0.20.0           # the released reference, frozen
+  assistant: a0lite             # Agent Zero Lite, as its authors publish it
+requires:
+  python: ">=3.11"
+  libraries: none               # standard library only
+  optional: [sympy, pint, networkx, pydantic, nltk]
+start:
+  assistant: python tawjih-ai.py
+  command: python tawjih-ai.py COMMAND
+  tests: cd tawjih-ai-0.04.0 && python -m unittest discover -s tests
+registry:
+  version: "1.1"
+  sections: 9
+  disciplines: 40
+  branches: 357
+  sub_branches: 35
+  rules: 425
+benchmarks:
+  questions: [bench/judge_questions_rules.json, bench/judge_questions_rules_en.json]
+  first_model: qwen3:4b-instruct (local, CPU)
