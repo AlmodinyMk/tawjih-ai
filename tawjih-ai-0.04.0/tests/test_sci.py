@@ -33,7 +33,8 @@ class TestRegistry(Plus):
         reg, _ = sci.load_registry()
         self.assertEqual(len(reg["sections"]), 9)
         self.assertEqual(sum(1 for p in reg["parts"] if "." not in p), 40)
-        self.assertEqual(sum(1 for p in reg["parts"] if "." in p), 357)
+        self.assertEqual(sum(1 for p in reg["parts"] if p.count(".") == 1),
+                         357)
         self.assertEqual(reg["parts"]["07.09"]["ar"], "إلكترونيات القدرة")
         self.assertEqual(reg["parts"]["06.01"]["en"], "Electric Circuits")
         self.assertEqual(reg["parts"]["40.08"]["ar"], "الأدلة التجريبية")
@@ -65,6 +66,7 @@ class TestRegistry(Plus):
         code, out, _ = self.cli("sci", "registry", "--check")
         self.assertEqual(code, 0)
         self.assertIn("40 disciplines, 357 branches", out)
+        self.assertIn("sub-branches", out)
         out = self.cli("sci", "registry", "07.09")[1]
         self.assertIn("07.09 requires 06.01", out)
         out = self.cli("sci", "registry", "07")[1]
@@ -338,7 +340,7 @@ class TestLocateCli(Plus):
         self.assertIn("06.01 Electric Circuits", out)
         out = self.cli("sci", "locate", "--json", "اشرح التكامل بالتجزئة")[1]
         loc = json.loads(out)
-        self.assertEqual(loc["parts"][0]["id"], "01.03")
+        self.assertEqual(loc["parts"][0]["id"], "01.03.03")   # sub-branch
         self.assertEqual(loc["style_for_stage"], "lesson")
         self.assertEqual(sci.records(self.root), [])   # locate keeps nothing
 
@@ -438,3 +440,204 @@ class TestElementsInTheAssistant(Plus):
         md = (self.root / "saved" / nid / "answer.md").read_text(
             encoding="utf-8")
         self.assertIn("| E1 | قدرة شحن 7 kW", md)
+
+
+class TestSubBranches(Plus):
+    """A third level: sub-branches (NN.NN.NN) under a branch, and the rules
+    a person gave for them (sci_rules.json), shown, never trusted."""
+
+    def test_the_registry_holds_them(self):
+        reg, _ = sci.load_registry()
+        subs = [p for p in reg["parts"] if p.count(".") == 2]
+        self.assertGreaterEqual(len(subs), 10)
+        self.assertEqual(reg["parts"]["01.01.02"]["en"], "Linear Algebra")
+        self.assertEqual(reg["parts"]["01.01.02"]["parent"], "01.01")
+        self.assertEqual(sci.check_registry(reg), [])
+        self.assertEqual(sci.check_rules(reg), [])
+        bad = dict(reg, parts=dict(reg["parts"], **{"01.01.99": {
+            "ar": "س", "en": "x", "parent": "01"}}))
+        self.assertIn("01.01.99: its parent is 01.01",
+                      sci.check_registry(bad))
+
+    def test_a_request_finds_its_sub_branch(self):
+        for text, want in (("اشرح قاعدة السلسلة في الاشتقاق", "01.03.02"),
+                           ("كيف أطبق قاعدة كرامر لحل نظام معادلات",
+                            "01.01.02"),
+                           ("ما هي بديهيات الزمرة", "01.01.03"),
+                           ("ما نظرية فيثاغورس؟", "01.02.01"),
+                           ("What is L'Hôpital's rule", "01.03.01")):
+            self.assertEqual(where(text)["parts"][0]["id"], want, text)
+        # elsewhere, as before
+        self.assertEqual(where("ما قانون أوم؟")["parts"][0]["id"], "06.01")
+
+    def test_a_branch_gathers_its_sub_branches(self):
+        sci.record(self.root, {"id": "r-0000b1", "stage": [2], "primary": 2,
+                               "parts": [{"id": "01.03.02",
+                                          "discipline": "01"}]}, "x")
+        self.assertEqual([r["id"] for r in sci.of_part(self.root, "01.03")],
+                         ["r-0000b1"])
+        self.assertEqual(sci.of_part(self.root, "01.02"), [])
+        reg, _ = sci.load_registry()
+        self.assertEqual(sci.name_of("01.03.02", reg, False),
+                         "Differential Calculus (Calculus, Mathematics)")
+
+    def test_rules(self):
+        code, out, _ = self.cli("sci", "rules", "01.01.02")
+        self.assertEqual(code, 0)
+        self.assertIn("cramers_rule", out)
+        self.assertIn("det(A) != 0", out)
+        self.assertIn("unverified", out)
+        code, out, _ = self.cli("sci", "rules", "01.01", "--json")
+        got = json.loads(out)
+        self.assertEqual({r["part"] for r in got},
+                         {"01.01.01", "01.01.02", "01.01.03"})
+        self.assertEqual({r["evidence"] for r in got}, {"unverified"})
+        self.assertNotEqual(self.cli("sci", "rules", "99.99")[0], 0)
+        out = self.cli("sci", "registry", "01.01")[1]
+        self.assertIn("01.01.02  الجبر الخطي / Linear Algebra  (8 rules)",
+                      out)
+
+    def test_rules_stay_unverified_and_unique(self):
+        reg, _ = sci.load_registry()
+        rules = {"rules": {"01.01.01": [
+            {"id": "a", "ar": "س", "formula": "x", "evidence": "proven"},
+            {"id": "a", "ar": "ص", "formula": "y"}],
+            "99.01.01": [{"id": "b", "ar": "ع", "formula": ""}]}}
+        probs = sci.check_rules(reg, rules)
+        for want in ("stays unverified", "rule a is in", "not a part",
+                     "no formula"):
+            self.assertTrue(any(want in p for p in probs), want)
+
+
+class TestMathRefs(Plus):
+    """A rule names the mathematics it uses; the reverse is found."""
+
+    def test_physics_names_its_mathematics(self):
+        reg = sci.load_registry()[0]
+        self.assertEqual(sci.check_rules(reg), [])
+        idx = sci.rule_index()
+        self.assertEqual(idx["em_lorentz_force"][0], "02.03")
+        self.assertEqual(idx["vec_cross_product"][0], "01.01.02")
+        users = {r["id"] for _, r in sci.used_by("vec_cross_product")}
+        self.assertLessEqual({"dyn_torque_rotational", "em_lorentz_force"},
+                             users)
+        # several disciplines name one rule: Ohm's from 02.03
+        self.assertLessEqual({"echem_nernst", "ee_thevenin_norton",
+                              "elx_ipc2221_trace_width"},
+                             {r["id"] for _, r in
+                              sci.used_by("em_ohm_kirchhoff")})
+
+    def test_the_rules_cli_shows_both_ways(self):
+        out = self.cli("sci", "rules", "02.03")[1]
+        self.assertIn("uses vec_cross_product (01.01.02", out)
+        out = self.cli("sci", "rules", "01.01.02")[1]
+        self.assertIn("used in em_lorentz_force (02.03", out)
+
+
+class TestImportDomain(Plus):
+    """scripts/import_domain.py: a person's domain spec read as data."""
+
+    SPEC = '''X_SPEC = {
+    "ar": "الجبر", "en": "Algebra",
+    "keywords": {"قيم ذاتية", "حقول", "groups", "eigenvalues", "Product Rule"},
+    "subdomains": {
+        "one": {"ar": "فرع تجريبي", "en": "Trial Part", "rules": [
+            {"id": "t_rule", "name_ar": "قاعدة تجريبية خاصة",
+             "name_en": "Product Rule", "formula": "a*b",
+             "conditions": ["a > 0"], "uses": ["x"]}]}}}
+'''
+
+    def run_import(self, *extra):
+        into = [] if "--into" in extra else ["--into", "01.01"]
+        import shutil
+        import subprocess
+        import sys
+        reg = Path(self.dir) / "reg.json"
+        if not reg.exists():
+            shutil.copy(sci.REGISTRY, reg)
+        rules = Path(self.dir) / "rules.json"
+        spec = Path(self.dir) / "spec.py"
+        spec.write_text(self.SPEC, encoding="utf-8")
+        script = Path(__file__).resolve().parents[2] / "scripts" / \
+            "import_domain.py"
+        r = subprocess.run([sys.executable, "-I", str(script), str(spec)] +
+                           into + ["--registry", str(reg),
+                                   "--rules", str(rules)] + list(extra),
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r.stdout, reg, rules
+
+    def test_words_numbers_and_rules(self):
+        out, reg, rules = self.run_import()
+        r = json.loads(reg.read_text(encoding="utf-8"))
+        new = [p for p in r["parts"] if p.startswith("01.01.")
+               and r["parts"][p]["ar"] == "فرع تجريبي"]
+        self.assertEqual(len(new), 1)
+        pid = new[0]
+        self.assertIn("حقول (names more than one thing)", out)
+        self.assertIn("groups (names more than one thing)", out)
+        self.assertIn("قيم ذاتية", r["parts"]["01.01"]["keywords"])
+        # a rule's name points to its sub-branch, not to the branch
+        self.assertIn("قاعدة تجريبية خاصة", r["parts"][pid]["keywords"])
+        self.assertNotIn("Product Rule", r["parts"]["01.01"]["keywords"])
+        got = json.loads(rules.read_text(encoding="utf-8"))["rules"][pid]
+        self.assertEqual(got[0]["evidence"], "unverified")
+        self.assertEqual(sci.check_registry(r), [])
+        # again: the same number, nothing doubled
+        self.run_import()
+        r2 = json.loads(reg.read_text(encoding="utf-8"))
+        self.assertEqual([p for p in r2["parts"]
+                          if r2["parts"][p]["ar"] == "فرع تجريبي"], [pid])
+        self.assertEqual(r2["parts"]["01.01"]["keywords"].count("قيم ذاتية"),
+                         1)
+
+    def test_several_domains_go_to_their_branches(self):
+        """A file of domains with rules on each (as the physics spec):
+        each to the branch of its name, rules on the branch itself."""
+        self.SPEC = '''P = {
+    "a": {"ar": "البصريات", "en": "Optics", "keywords": {"مرايا"},
+          "rules": [{"id": "t_snell", "name_ar": "قانون تجريبي للانكسار",
+                     "name_en": "Trial Snell", "formula": "n1 = n2",
+                     "math_refs": ["vec_norm"], "math_used": ["متجهات"]}]},
+    "b": {"ar": "فيزياء المواد (الحالة الصلبة)", "en": "Materials",
+          "rules": [{"id": "t_hooke", "name_ar": "قاعدة هوك التجريبية",
+                     "formula": "s = E e"}]}}
+def f():
+    return 1
+'''
+        out, reg, rules = self.run_import("--into", "02")
+        r = json.loads(reg.read_text(encoding="utf-8"))
+        got = json.loads(rules.read_text(encoding="utf-8"))
+        self.assertEqual(got["rules"]["02.05"][0]["math_refs"], ["vec_norm"])
+        self.assertEqual(got["rules"]["02.08"][0]["id"], "t_hooke")
+        self.assertIn("مرايا", r["parts"]["02.05"]["keywords"])
+        self.assertFalse([p for p in r["parts"] if p.startswith("02.05.")])
+        # vec_norm is not in this rules file, so the reference is named
+        self.assertIn("02.05 t_snell: uses vec_norm, which is no rule here",
+                      sci.check_rules(r, got))
+        self.SPEC = 'P = {"a": {"ar": "لا شيء", "en": "Nothing", "rules": []}}'
+        import subprocess
+        import sys
+        script = Path(__file__).resolve().parents[2] / "scripts" / \
+            "import_domain.py"
+        (Path(self.dir) / "spec.py").write_text(self.SPEC, encoding="utf-8")
+        bad = subprocess.run([sys.executable, "-I", str(script),
+                              str(Path(self.dir) / "spec.py"), "--into", "02",
+                              "--registry", str(reg), "--rules", str(rules)],
+                             capture_output=True, text=True, encoding="utf-8")
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("no single branch of 02", bad.stderr)
+
+    def test_a_spec_is_read_not_run(self):
+        self.SPEC = "import os\nos.system('echo ran > ran.txt')\nX = 1\n"
+        import subprocess
+        import sys
+        spec = Path(self.dir) / "spec.py"
+        spec.write_text(self.SPEC, encoding="utf-8")
+        script = Path(__file__).resolve().parents[2] / "scripts" / \
+            "import_domain.py"
+        r = subprocess.run([sys.executable, "-I", str(script), str(spec),
+                            "--into", "01.01", "--dry-run"],
+                           capture_output=True, text=True, cwd=self.dir)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertFalse((Path(self.dir) / "ran.txt").exists())

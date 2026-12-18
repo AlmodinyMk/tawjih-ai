@@ -285,10 +285,21 @@ line above the answer:
   **3** managing the work ("a plan…", "tasks…", "a schedule…"). A request
   may have more than one stage. A project goes on to 2 and 3.
 - **The parts** of the registry (`sci_registry.json`): 9 sections, 40
-  disciplines and 357 branches, each with a fixed number such as `07.09`.
-  It is matched by whole words, with Arabic forms evened, never by
-  letters. Up to three disciplines are given, and a branch when one
-  stands out. Outside the registry, it says so and guesses nothing.
+  disciplines and 357 branches, each with a fixed number such as `07.09`,
+  and under some branches sub-branches (`01.01.02` Linear Algebra, under
+  Algebra), with the rules a person gave for them: formula, conditions,
+  uses (`sci_rules.json`; `tawjih sci rules 01.01.02`; shown, never
+  trusted). A rule may name the rules it uses (`math_refs`, `physics_refs`, as the
+  rules of 02 to 14 do), and `sci rules` shows it both ways:
+  `uses vec_cross_product` under Lorentz's force, and `used in
+  em_lorentz_force` under the cross product. It is matched by whole words, with Arabic forms evened, never
+  by letters. Up to three disciplines are given, a branch when one stands
+  out, and a sub-branch when one stands out in it. Outside the registry,
+  it says so and guesses nothing. A domain spec of yours (a Python dict of
+  subdomains and rules) comes in with `python scripts/import_domain.py
+  SPEC.py --into 01.01` (a file of several domains, each with its rules:
+  `--into 02`, each to the branch of its name), which lists the words it leaves out because they
+  name more than one thing.
 - **The links** between parts: `requires`, `applied_in`, and `shared` for
   a branch that appears under two disciplines.
 - **The style**: your choice comes first (in the message, the
@@ -442,18 +453,24 @@ exporting are yours; the assistant cannot call them.
 | A request, an element | `weights locate "TEXT"`, `weights element "TEXT"` |
 | For Hugging Face | `weights export DIR` (weights.json and README.md) |
 
-Measured on 40 requests and 16 elements not used in training (2026-12-17):
+Measured on 40 requests and 16 elements not used in training (registry
+1.1, with all 11 mathematics branches split into 35 sub-branches and the
+rules of 14 sciences and engineering disciplines, 2026-12-18):
 
 | | top1 | top3 | stage |
 |---|---|---|---|
-| rules | 75% | 78% | 100% |
-| weights | 75% | 78% | 98% |
-| both (the rules, else the weights) | **78%** | **80%** | 100% |
+| rules | 85% | 85% | 100% |
+| weights | 75% | 75% | 98% |
+| both (the rules, else the weights) | 88% | 88% | 100% |
 
-The gain of "both" is one request of 40 (the rules' 95% interval is 60%
-to 86%): not yet a significant gain. In five-fold cross-validation over
-all 140 labeled requests the weights alone reach 83% top1 (116 of 140),
-the rules 92% (but they were tuned on 100 of them), and both 92%.
+On these 40 the rules gained three requests over registry 1.0 (from the
+new words) and "both" gains one more, as with registry 1.0: still one
+request of 40, not a significant gain. In five-fold cross-validation over
+all 140 labeled requests the weights alone reach 86% top1 (120 of 140),
+the rules 95% (but they were tuned on 100 of them), and both 96%. Since
+mathematics has many more words than the other disciplines, the
+discipline and branch heads count every class as equally likely before
+the words, and the floor was chosen again on the tuned requests (0.06).
 Reproduce with `python bench/weights_cv.py`; the method and the
 references are in the paper, `tawjih-ai-0.04.0/docs/weights-paper.md`
 (Arabic: `weights-paper_ar.md`).
@@ -461,6 +478,34 @@ references are in the paper, `tawjih-ai-0.04.0/docs/weights-paper.md`
 Element kind: 62% (always the commonest kind: 31%). Element need: 75%,
 below always answering "mandatory" (81%): too few examples yet. The
 weights grow with your corrections and cards.
+
+### The rules at work: `tawjih calc`
+
+The rules of the registry (`tawjih sci rules`) are not only shown. For a
+request, Tawjih finds the rules of the parts it sits in, and of the same
+disciplines when the request names them by their words (a word such as
+«تطبيع», kept out of the registry for its other meanings, means scaling
+inside data science); it orders them as the work goes (in data science:
+collect, clean, prepare, analyze, test, mine, show, store, move, scale);
+and the assistant reads them as data: formula, conditions, the person's
+guide, pitfalls and alternatives, each unverified. Where Tawjih has the
+code for a rule, the numbers come from that code, never from a model:
+
+    tawjih calc list                       the rules Tawjih computes (6)
+    tawjih calc show ds_iqr_outlier_detection
+    tawjih calc plan "عندي ارقام غريبة اريد تنظيفها ثم تطبيعها"
+    tawjih calc run ds_iqr_outlier_detection values=10,12,13,14,15,16,18,95 --then ds_scaling_minmax_zscore
+    tawjih calc run ds_sample_size_cochran z=1.96 p=0.5 e=0.05 n_pop=1000
+
+`--then` passes the values a step leaves (here, without the outlier 95)
+to the next. The six: Cochran's sample size, Tukey's fences (IQR), support,
+confidence and lift, min-max and z-score, Pearson's r, and Welch's t with
+its degrees of freedom (no p-value: the t distribution is not computed).
+They are written anew in the standard library from the author's data
+science spec. A result is arithmetic, not evidence that the rule fits
+your data. The assistant computes such a rule itself, by calling `tawjih
+calc run` (every profile may: it reads and computes, writes nothing), and
+is told to give no number of it that Tawjih did not compute.
 
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 
@@ -557,7 +602,7 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (775: the study skills, answer styles, saved
+Tawjih AI's own tests (783: the study skills, answer styles, saved
 answers, the research list and web search across engines, standing rules,
 privacy of the index, the DOX, where a request sits and its elements, the
 control layer, concept cards, their drafts and the training pairs made

@@ -20,7 +20,7 @@
 - `test_sci.py` covers where a request sits: the registry, the stage, the
   parts (with the cases a letter-matching wrapper got wrong), the style
   for the stage, corrections, the request's elements (checked, never
-  trusted), and the assistant's use of it. It measures
+  trusted), the assistant's use of it, sub-branches and their rules (`TestSubBranches`), `math_refs` both ways (`TestMathRefs`), and `scripts/import_domain.py` (`TestImportDomain`: a spec is read, never run). It measures
   against `data/sci_requests.json` (used to tune the registry's words) and
   `data/sci_requests_unseen.json` (not used for tuning; keep it so). Its
   floors keep the measures from going back.
@@ -49,6 +49,11 @@
   labels, its own answers and length apart, Tawjih's assistant answering
   and being graded, the person's labels (refused to the assistant), the
   report (text, Arabic, HTML), and that its verdicts feed nothing.
+- `test_calc.py` covers the rules at work: each calculation checked by
+  hand, its inputs refused when wrong, a step's values passed on, a
+  request finding its rules and their order, the rules reaching the
+  assistant as data, the assistant computing by `calc` (and its wrong
+  actions and options refused).
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

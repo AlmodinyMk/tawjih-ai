@@ -6,7 +6,9 @@ request sits (محل الطلب). Before the model sees a request, Tawjih finds:
                  management: plans, tasks, tests), from the request's form;
   the parts      the disciplines and branches of the registry it touches
                  (sci_registry.json: 9 sections, 40 disciplines, 357
-                 branches, each with a fixed number such as 07.09);
+                 branches, each with a fixed number such as 07.09, and
+                 sub-branches such as 01.01.02 under some, with the rules
+                 a person gave in sci_rules.json, shown, never trusted);
   the links      between those parts (requires, applied in, shared);
   the style      of the answer: the person's choice first, else the one
                  that fits the stage, among the ten styles.
@@ -122,6 +124,89 @@ def discipline_of(pid):
     return pid.split(".")[0]
 
 
+def branch_of(pid):
+    """A sub-branch's branch (NN.NN.NN -> NN.NN); a branch is its own."""
+    return ".".join(pid.split(".")[:2])
+
+
+def level_of(pid):
+    """1 a discipline, 2 a branch, 3 a sub-branch."""
+    return pid.count(".") + 1
+
+
+RULES = Path(__file__).with_name("sci_rules.json")
+
+
+def load_rules(path=None):
+    """The rules a person gave for parts (sci_rules.json), or none."""
+    p = Path(path or RULES)
+    if not p.is_file():
+        return {"rules": {}}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def rules_of(pid, rules=None):
+    """The rules of a part and of the parts under it: [(part, rule)]."""
+    rules = rules if rules is not None else load_rules()
+    return [(k, r) for k in sorted(rules.get("rules", {}))
+            if k == pid or k.startswith(pid + ".")
+            for r in rules["rules"][k]]
+
+
+def rule_index(rules=None):
+    """rule id -> (part, rule)."""
+    rules = rules if rules is not None else load_rules()
+    return {r.get("id"): (k, r) for k, rs in rules.get("rules", {}).items()
+            for r in rs if r.get("id")}
+
+
+def refs_of(r):
+    """The rule ids a rule says it uses, from every field ending in _refs
+    (math_refs, physics_refs, ...): [(field, id)]."""
+    return [(f, x) for f in sorted(r) if f.endswith("_refs")
+            and isinstance(r[f], list) for x in r[f]]
+
+
+def used_by(rid, rules=None):
+    """The rules that name rule rid among what they use: [(part, rule)]."""
+    rules = rules if rules is not None else load_rules()
+    return [(k, r) for k in sorted(rules.get("rules", {}))
+            for r in rules["rules"][k]
+            if rid in [x for _, x in refs_of(r)]]
+
+
+def check_rules(reg, rules=None):
+    """What is wrong with the rules file (a list; empty when sound)."""
+    rules = rules if rules is not None else load_rules()
+    out, seen = [], {}
+    for pid, rs in rules.get("rules", {}).items():
+        if pid not in reg["parts"]:
+            out.append("rules for %s, which is not a part" % pid)
+        for r in rs:
+            rid = r.get("id")
+            if not rid or not (r.get("ar") or r.get("en")):
+                out.append("%s: a rule needs an id and a name" % pid)
+            elif rid in seen:
+                out.append("rule %s is in %s and %s" % (rid, seen[rid], pid))
+            seen[rid] = pid
+            if not r.get("formula"):
+                out.append("%s %s: no formula" % (pid, rid))
+            for f in r:
+                if f.endswith("_refs") and not isinstance(r[f], list):
+                    out.append("%s %s: %s is a list of rule ids"
+                               % (pid, rid, f))
+            if r.get("evidence", "unverified") != "unverified":
+                out.append("%s %s: a rule given here stays unverified"
+                           % (pid, rid))
+    for pid, rs in rules.get("rules", {}).items():
+        for r in rs:
+            for _, m in refs_of(r):
+                if m not in seen:
+                    out.append("%s %s: uses %s, which is no rule here"
+                               % (pid, r.get("id"), m))
+    return out
+
+
 def _index(reg):
     """phrase keys -> {part: strength}: 1 for a name or a keyword of the
     part, 0.5 for one telling word of a longer name; and the words known."""
@@ -163,15 +248,14 @@ def check_registry(reg):
                     d, seen[d], s.get("id")))
             seen[d] = s.get("id")
     for pid, p in parts.items():
-        if not re.fullmatch(r"\d{2}(?:\.\d{2})?", pid):
-            out.append("%s: a number is NN or NN.NN" % pid)
+        if not re.fullmatch(r"\d{2}(?:\.\d{2}){0,2}", pid):
+            out.append("%s: a number is NN, NN.NN or NN.NN.NN" % pid)
         if not p.get("ar") or not p.get("en"):
             out.append("%s needs an Arabic and an English name" % pid)
         if "." in pid:
-            if p.get("parent") != discipline_of(pid) or \
-                    p.get("parent") not in parts:
-                out.append("%s: its parent is %s" % (pid,
-                                                     discipline_of(pid)))
+            up = pid.rsplit(".", 1)[0]
+            if p.get("parent") != up or up not in parts:
+                out.append("%s: its parent is %s" % (pid, up))
         elif pid not in seen:
             out.append("%s is in no section" % pid)
     req = {}
@@ -303,7 +387,11 @@ def parts_of(text, reg=None, idx=None):
             why.setdefault(d, []).append(" ".join(m["keys"]))
         for p in m["parts"]:
             if "." in p:
-                branch[p] = branch.get(p, 0) + m["weights"][discipline_of(p)]
+                w = m["weights"][discipline_of(p)]
+                branch[p] = branch.get(p, 0) + w
+                if level_of(p) == 3:        # it speaks for its branch too
+                    b = branch_of(p)
+                    branch[b] = branch.get(b, 0) + w
     ranked = sorted(disc.items(), key=lambda x: (-x[1], x[0]))
     if not ranked or ranked[0][1] < MIN_SCORE:
         return []
@@ -312,20 +400,30 @@ def parts_of(text, reg=None, idx=None):
     for d, score in ranked:
         if score < MIN_SCORE or score < KEEP_RATIO * top or len(out) >= TOP:
             break
-        mine = sorted(((s, p) for p, s in branch.items()
-                       if discipline_of(p) == d), reverse=True)
-        pid = d
-        if mine and mine[0][0] >= MIN_SCORE and \
-                (len(mine) == 1 or mine[1][0] < mine[0][0]):
-            pid = mine[0][1]
+        pid = _stands_out(d, branch, 2) or d
+        if pid != d:                    # a sub-branch, when one stands out
+            pid = _stands_out(pid, branch, 3) or pid
         out.append({"id": pid, "discipline": d, "score": round(score, 2),
                     "words": sorted(set(why[d]))})
     return out
 
 
+def _stands_out(up, branch, level):
+    """The part under up, at this level, whose score stands out: at least
+    MIN_SCORE and above the next one; or None."""
+    mine = sorted(((s, p) for p, s in branch.items()
+                   if level_of(p) == level and p.startswith(up + ".")),
+                  reverse=True)
+    if mine and mine[0][0] >= MIN_SCORE and \
+            (len(mine) == 1 or mine[1][0] < mine[0][0]):
+        return mine[0][1]
+    return None
+
+
 def links_of(pids, reg):
     """The registry's links that touch these parts (or their disciplines)."""
-    near = set(pids) | {discipline_of(p) for p in pids}
+    near = set(pids) | {discipline_of(p) for p in pids} | \
+        {branch_of(p) for p in pids}
     return [dict(ln) for ln in reg.get("links", [])
             if ln["from"] in near or ln["to"] in near][:8]
 
@@ -336,8 +434,10 @@ def name_of(pid, reg, arabic=True):
         return pid
     nm = p["ar"] if arabic else p["en"]
     if "." in pid:
-        d = reg["parts"][discipline_of(pid)]
-        nm += " (%s)" % (d["ar"] if arabic else d["en"])
+        up = [reg["parts"][q] for q in (branch_of(pid), discipline_of(pid))
+              if q != pid and q in reg["parts"]]
+        nm += " (%s)" % ("، " if arabic else ", ").join(
+            u["ar"] if arabic else u["en"] for u in up)
     return nm
 
 
@@ -773,9 +873,7 @@ def of_part(root, pid, linked=False, reg=None):
     discipline's branches, and with --linked in the parts linked to it)."""
     if reg is None:
         reg, _ = load_registry()
-    want = {pid}
-    if "." not in pid:
-        want |= {p for p in reg["parts"] if discipline_of(p) == pid}
+    want = {pid} | {p for p in reg["parts"] if p.startswith(pid + ".")}
     if linked:                          # one step, from the part itself
         base = set(want)
         for ln in reg.get("links", []):
@@ -803,11 +901,13 @@ def of_part(root, pid, linked=False, reg=None):
 def _show_part(reg, pid, arabic):
     p = reg["parts"][pid]
     print("%s  %s / %s" % (pid, p["ar"], p["en"]))
-    if "." not in pid:
-        for b in sorted(x for x in reg["parts"] if discipline_of(x) == pid
-                        and "." in x):
-            print("  %s  %s / %s" % (b, reg["parts"][b]["ar"],
-                                     reg["parts"][b]["en"]))
+    for b in sorted(x for x in reg["parts"]
+                    if x.startswith(pid + ".")
+                    and level_of(x) == level_of(pid) + 1):
+        n = len(rules_of(b))
+        print("  %s  %s / %s%s" % (b, reg["parts"][b]["ar"],
+                                   reg["parts"][b]["en"],
+                                   "  (%d rules)" % n if n else ""))
     for ln in links_of([pid], reg):
         print("  link: %s %s %s" % (ln["from"], ln["type"], ln["to"]))
 
@@ -817,15 +917,17 @@ def cmd_sci(a):
     reg, _ = load_registry()
     if act == "registry":
         if a.check:
-            probs = check_registry(reg)
+            probs = check_registry(reg) + check_rules(reg)
             for p in probs:
                 print("problem: %s" % p)
             print("registry %s: %d sections, %d disciplines, %d branches, "
-                  "%d links; %s" % (
+                  "%d sub-branches, %d links, %d rules; %s" % (
                       reg.get("version"), len(reg["sections"]),
-                      sum(1 for p in reg["parts"] if "." not in p),
-                      sum(1 for p in reg["parts"] if "." in p),
+                      sum(1 for p in reg["parts"] if level_of(p) == 1),
+                      sum(1 for p in reg["parts"] if level_of(p) == 2),
+                      sum(1 for p in reg["parts"] if level_of(p) == 3),
                       len(reg.get("links", [])),
+                      sum(len(v) for v in load_rules()["rules"].values()),
                       "%d problems" % len(probs) if probs else "sound"))
             return 1 if probs else 0
         if a.words:
@@ -846,9 +948,43 @@ def cmd_sci(a):
             print("%s  %s / %s" % (s["id"], s["ar"], s["en"]))
             for d in s["disciplines"]:
                 n = sum(1 for p in reg["parts"] if discipline_of(p) == d
-                        and "." in p)
+                        and level_of(p) == 2)
                 print("  %s  %s / %s  (%d)" % (d, reg["parts"][d]["ar"],
                                                reg["parts"][d]["en"], n))
+        return 0
+    if act == "rules":
+        if not a.words or a.words[0] not in reg["parts"]:
+            die("sci rules PART (a number from the registry, such as "
+                "01.01.02)")
+        got = rules_of(a.words[0])
+        if a.json:
+            print(json.dumps([dict(r, part=k) for k, r in got],
+                             ensure_ascii=False, indent=1))
+            return 0
+        if not got:
+            print("no rules under %s" % a.words[0])
+            return 0
+        last, idx = None, rule_index()
+        for k, r in got:
+            if k != last:
+                print("%s  %s / %s" % (k, reg["parts"][k]["ar"],
+                                       reg["parts"][k]["en"]))
+                last = k
+            print("  %s  %s / %s" % (r["id"], r.get("ar", ""),
+                                     r.get("en", "")))
+            print("      %s" % r.get("formula", ""))
+            for c in r.get("conditions", []):
+                print("      - %s" % c)
+            if r.get("uses"):
+                print("      %s: %s" % ("استعمالات", "، ".join(r["uses"])))
+            for _, m in refs_of(r):
+                at = idx.get(m)
+                print("      uses %s%s" % (m, " (%s %s)" % (
+                    at[0], at[1].get("ar", "")) if at else " (unknown)"))
+            for k2, r2 in used_by(r["id"]):
+                print("      used in %s (%s %s)" % (r2["id"], k2,
+                                                     r2.get("ar", "")))
+        print("(%d rules; as the person gave them, unverified)" % len(got))
         return 0
     if act == "locate":
         text = " ".join(a.words)
@@ -919,7 +1055,7 @@ def add_sci_parser(sub):
                        "grounding, doing), the registry's disciplines and "
                        "branches, their links; correct it; the registry")
     s.add_argument("action", nargs="?", default="registry",
-                   choices=["locate", "parts", "fix", "registry"])
+                   choices=["locate", "parts", "fix", "registry", "rules"])
     s.add_argument("words", nargs="*", metavar="TEXT|ID")
     s.add_argument("--json", action="store_true", help="as JSON")
     s.add_argument("--linked", action="store_true",

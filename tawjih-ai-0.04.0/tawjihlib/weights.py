@@ -7,7 +7,7 @@ Python's standard library:
 
   input   stage      of a request: 1, 2, 3 or none;
           discipline of a request: one of the registry's 40, or none;
-          branch     within the discipline: one of the 357;
+          branch     within the discipline: one of the 357 (sub-branches count with their branch);
           kind/need  of an element of the envelope's content: concept,
                      fundamental, requirement, clause, rule; mandatory,
                      optional, alternative;
@@ -65,8 +65,10 @@ FILE = "weights.json"
 ALPHA = 0.5                 # smoothing
 MIN_P = 0.35                # stage, kind, need: below this, not known
 LEAD = 1.5                  # a discipline: this many times the next one
-FLOOR = 0.08                # ... and at least this probability
+FLOOR = 0.06                # ... and at least this probability (chosen
+                            # on the tuned requests, 2026-12-18)
 HEADS = ("stage", "disc", "branch", "kind", "need", "style")
+UNIFORM = ("disc", "branch")    # their prior: even
 CARD_KIND = {"definition": "concept", "laws": "rule",
              "assumptions": "fundamental", "limitations": "clause"}
 
@@ -124,10 +126,14 @@ def scores(head, feats):
         return []
     v = len(vocab)
     n = sum(head["prior"].values())
+    k = len(head["prior"])
     logs = {}
     for lab, pr in head["prior"].items():
         c, tot = head["counts"].get(lab, {}), head["total"].get(lab, 0)
-        s = math.log(pr / n)
+        # disciplines and branches: every class as likely before the words
+        # (how many words the registry has for one says nothing of how often
+        # it is asked about)
+        s = math.log(1 / k) if head.get("uniform") else math.log(pr / n)
         for f in known:
             s += math.log((c.get(f, 0) + ALPHA) / (tot + ALPHA * v))
         logs[lab] = s
@@ -190,6 +196,8 @@ def train(root=None, data=(), reg=None):
     if reg is None:
         reg, _ = load_registry()
     heads = {h: _head() for h in HEADS}
+    for h in UNIFORM:
+        heads[h]["uniform"] = True
     seen = {"registry": 0, "data": 0, "person": 0, "cards": 0,
             "styles": 0}
     for pid, p in reg["parts"].items():
