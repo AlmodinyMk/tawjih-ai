@@ -1,6 +1,6 @@
 {
- "about": "The registry of the scientific and technical knowledge engine: sections, disciplines and branches with fixed numbers, their names in Arabic and English, the words that point to them, and the links between them. Numbers are never reused.",
- "version": "1.0",
+ "about": "The registry of the scientific and technical knowledge engine: sections, disciplines, branches and sub-branches (NN.NN.NN) with fixed numbers, their names in Arabic and English, the words that point to them, and the links between them. Numbers are never reused.",
+ "version": "1.1",
  "sections": [
   {
    "id": "S1",
@@ -135,7 +135,112 @@
     "linear algebra",
     "جبر خطي",
     "كثيرات الحدود",
-    "polynomial"
+    "polynomial",
+    "الجبر الابتدائي",
+    "ذات الحدين",
+    "فييت",
+    "قيم ذاتية",
+    "كرامر",
+    "لوغاريتمات",
+    "متتابعات",
+    "متجهات ذاتية",
+    "متسلسلات",
+    "متطابقات",
+    "محددات",
+    "cramer",
+    "discriminant",
+    "eigenvalues",
+    "eigenvectors",
+    "elementary algebra",
+    "linear transformation",
+    "logarithms",
+    "vector space",
+    "vieta"
+   ]
+  },
+  "01.01.01": {
+   "ar": "الجبر الابتدائي والمتوسط",
+   "en": "Elementary & Intermediate Algebra",
+   "parent": "01.01",
+   "keywords": [
+    "الأس السالب",
+    "الأس الصفري",
+    "التحويل بين الجذر والأس",
+    "التعريف الأساسي للوغاريتم",
+    "الفرق بين مربعين",
+    "القانون العام للمعادلة التربيعية",
+    "المتتابعة والمتسلسلة الحسابية",
+    "المتتابعة والمتسلسلة الهندسية",
+    "المعادلة الخطية",
+    "تغيير أساس اللوغاريتم",
+    "ضرب القوى ذات الأساس المتشابه",
+    "ضرب وقسمة الجذور",
+    "علاقات فييت للمعادلة التربيعية",
+    "قسمة القوى ذات الأساس المتشابه",
+    "قوة القوة",
+    "لوغاريتم الضرب",
+    "لوغاريتم القسمة",
+    "لوغاريتم القوة",
+    "مجموع وفرق مكعبين",
+    "مربع مجموع أو فرق حدين",
+    "نظرية ذات الحدين",
+    "Arithmetic Sequence & Series",
+    "Binomial Theorem",
+    "Change of Base Formula",
+    "Difference of Squares",
+    "Fractional Exponent Rule",
+    "Geometric Sequence & Series",
+    "Linear Equation",
+    "Logarithm Definition",
+    "Logarithm Power Rule",
+    "Logarithm Product Rule",
+    "Logarithm Quotient Rule",
+    "Negative Exponent",
+    "Power of a Power",
+    "Product and Quotient of Radicals",
+    "Product of Powers",
+    "Quadratic Formula",
+    "Quotient of Powers",
+    "Square of a Binomial",
+    "Sum and Difference of Cubes",
+    "Vieta's Formulas",
+    "Zero Exponent"
+   ]
+  },
+  "01.01.02": {
+   "ar": "الجبر الخطي",
+   "en": "Linear Algebra",
+   "parent": "01.01",
+   "keywords": [
+    "الضرب الاتجاهي",
+    "الضرب القياسي (النقطي)",
+    "ضرب المصفوفات",
+    "طول المتجه (المعيار الإقليدي)",
+    "قاعدة كرامر",
+    "محدد المصفوفة 2×2",
+    "معادلة القيم والمتجهات الذاتية",
+    "معكوس المصفوفة",
+    "2x2 Determinant",
+    "Cramer's Rule",
+    "Cross Product",
+    "Dot Product",
+    "Eigenvalue Equation",
+    "Euclidean Norm (L2)",
+    "Matrix Inverse",
+    "Matrix Multiplication"
+   ]
+  },
+  "01.01.03": {
+   "ar": "الجبر المجرد",
+   "en": "Abstract Algebra",
+   "parent": "01.01",
+   "keywords": [
+    "الحقول المنتهية (حقول غالوا)",
+    "بديهيات الزمرة",
+    "مبرهنة لاغرانج",
+    "Finite Fields (Galois Fields)",
+    "Group Axioms",
+    "Lagrange's Theorem"
    ]
   },
   "01.02": {
@@ -149,7 +254,91 @@
     "مثلثات",
     "triangle",
     "زوايا",
-    "angles"
+    "angles",
+    "طوبولوجيا",
+    "فيثاغورس",
+    "قطع زائد",
+    "قطع مكافئ",
+    "قطع ناقص",
+    "مانيفولد",
+    "هندسة تفاضلية",
+    "هندسة غير إقليدية",
+    "differential geometry",
+    "ellipse",
+    "euclidean geometry",
+    "hyperbola",
+    "manifold",
+    "non-euclidean geometry",
+    "parabola",
+    "pythagorean",
+    "topology"
+   ]
+  },
+  "01.02.01": {
+   "ar": "الهندسة الإقليدية (المستوية والمجسمة)",
+   "en": "Euclidean Geometry (Plane & Solid)",
+   "parent": "01.02",
+   "keywords": [
+    "حجم الأسطوانة والمخروط",
+    "صيغة أويلر للمجسمات (متعددة السطوح)",
+    "صيغة هيرون لمساحة المثلث",
+    "قانون الجيوب",
+    "قانون جيب التمام",
+    "مجموع الزوايا الداخلية لمضلع",
+    "مجموع زوايا المثلث",
+    "محيط ومساحة الدائرة",
+    "مساحة سطح وحجم الكرة",
+    "نظرية فيثاغورس",
+    "Circle Circumference and Area",
+    "Cylinder and Cone Volume",
+    "Euler's Polyhedron Formula",
+    "Heron's Formula",
+    "Interior Angle Sum of a Polygon",
+    "Law of Cosines",
+    "Law of Sines",
+    "Pythagorean Theorem",
+    "Sphere Surface Area and Volume",
+    "Triangle Angle Sum"
+   ]
+  },
+  "01.02.02": {
+   "ar": "الهندسة التحليلية",
+   "en": "Analytic Geometry",
+   "parent": "01.02",
+   "keywords": [
+    "إحداثيات نقطة المنتصف",
+    "التحويل بين الإحداثيات القطبية والديكارتية",
+    "المسافة العمودية من نقطة إلى مستقيم",
+    "المسافة بين نقطتين",
+    "معادلة الخط المستقيم والميل",
+    "معادلة الدائرة",
+    "معادلة القطع الزائد",
+    "معادلة القطع المكافئ",
+    "معادلة القطع الناقص",
+    "Distance from Point to Line",
+    "Equation of a Circle",
+    "Equation of a Hyperbola",
+    "Equation of a Parabola",
+    "Equation of an Ellipse",
+    "Euclidean Distance Formula",
+    "Line Equation and Slope",
+    "Midpoint Formula",
+    "Polar-Cartesian Conversion"
+   ]
+  },
+  "01.02.03": {
+   "ar": "الهندسة التفاضلية وغير الإقليدية والطوبولوجيا",
+   "en": "Differential, Non-Euclidean Geometry & Topology",
+   "parent": "01.02",
+   "keywords": [
+    "انحناء المنحنى",
+    "مجموع زوايا المثلث في الهندسة الزائدية",
+    "مساحة المثلث الكروي (الهندسة الإهليلجية)",
+    "مميز أويلر الطوبولوجي",
+    "Curvature of a Plane Curve",
+    "Euler Characteristic",
+    "Hyperbolic Triangle Angle Sum",
+    "Spherical Triangle Area (Girard's Theorem)"
    ]
   },
   "01.03": {
@@ -165,9 +354,99 @@
     "integral",
     "derivative",
     "integration",
-    "تكامل بالتجزئة",
     "نهايات",
-    "limits"
+    "limits",
+    "تحليل حقيقي",
+    "تحليل مركب",
+    "تكامل غير محدود",
+    "تكامل محدود",
+    "كوشي ريمان",
+    "لوبيتال",
+    "ماكلورين",
+    "متسلسلة تايلور",
+    "مشتقات جزئية",
+    "نظرية غاوس",
+    "نظرية غرين",
+    "ياكوبي",
+    "cauchy-riemann",
+    "complex analysis",
+    "definite integral",
+    "divergence theorem",
+    "green's theorem",
+    "indefinite integral",
+    "jacobian",
+    "l'hopital",
+    "maclaurin series",
+    "partial derivatives",
+    "real analysis",
+    "taylor series"
+   ]
+  },
+  "01.03.01": {
+   "ar": "النهايات والاتصال",
+   "en": "Limits and Continuity",
+   "parent": "01.03",
+   "keywords": [
+    "تعريف النهاية (إبسيلون-دلتا)",
+    "شروط الاتصال عند نقطة",
+    "قاعدة لوبيتال",
+    "نظرية الشطيرة (الحصر)",
+    "Continuity at a Point",
+    "Epsilon-Delta Definition of Limit",
+    "L'Hôpital's Rule",
+    "Squeeze (Sandwich) Theorem"
+   ]
+  },
+  "01.03.02": {
+   "ar": "التفاضل (المشتقات وتطبيقاتها)",
+   "en": "Differential Calculus",
+   "parent": "01.03",
+   "keywords": [
+    "تعريف المشتقة",
+    "قاعدة السلسلة",
+    "قاعدة الضرب",
+    "قاعدة القسمة",
+    "قاعدة القوة للاشتقاق",
+    "متسلسلة تايلور وماكلورين",
+    "نظرية القيمة المتوسطة",
+    "Chain Rule",
+    "Definition of Derivative",
+    "Mean Value Theorem (MVT)",
+    "Power Rule",
+    "Product Rule",
+    "Quotient Rule",
+    "Taylor and Maclaurin Series"
+   ]
+  },
+  "01.03.03": {
+   "ar": "التكامل",
+   "en": "Integral Calculus",
+   "parent": "01.03",
+   "keywords": [
+    "التكامل بالتعويض",
+    "النظرية الأساسية للتفاضل والتكامل",
+    "قاعدة القوة للتكامل",
+    "Fundamental Theorem of Calculus",
+    "Integration by Parts",
+    "Power Rule for Integration",
+    "U-Substitution",
+    "التكامل بالتجزئة"
+   ]
+  },
+  "01.03.04": {
+   "ar": "التفاضل والتكامل متعدد المتغيرات والتحليل المركب",
+   "en": "Multivariable, Vector Calculus & Complex Analysis",
+   "parent": "01.03",
+   "keywords": [
+    "التباعد والالتفاف",
+    "التدرج (الغرينت)",
+    "معادلات كوشي-ريمان (التحليل المركب)",
+    "نظرية التباعد (غاوس)",
+    "نظرية ستوكس",
+    "Cauchy-Riemann Equations",
+    "Divergence Theorem (Gauss's Theorem)",
+    "Divergence and Curl",
+    "Stokes' Theorem"
    ]
   },
   "01.04": {
@@ -179,7 +458,83 @@
     "differential equation",
     "differential equations",
     "ode",
-    "pde"
+    "pde",
+    "تحويل فورييه",
+    "فصل المتغيرات",
+    "متسلسلات القوى",
+    "مسألة القيمة الابتدائية",
+    "مسألة القيمة الحدية",
+    "معادلات تامة",
+    "معادلات تفاضلية جزئية",
+    "معادلات تفاضلية عادية",
+    "معادلات متجانسة",
+    "معادلة الحرارة",
+    "معادلة شرودنغر",
+    "معادلة لابلاس",
+    "معامل التكامل",
+    "نظرية الفوضى",
+    "نظم ديناميكية",
+    "نقاط الاتزان",
+    "boundary value problem",
+    "chaos theory",
+    "dynamical systems",
+    "equilibrium points",
+    "exact equations",
+    "fourier transform",
+    "heat equation",
+    "initial value problem",
+    "integrating factor",
+    "laplace equation",
+    "wronskian"
+   ]
+  },
+  "01.04.01": {
+   "ar": "المعادلات التفاضلية العادية (ODEs)",
+   "en": "Ordinary Differential Equations",
+   "parent": "01.04",
+   "keywords": [
+    "المعادلات التفاضلية التامة",
+    "المعادلة الخطية المتجانسة من الرتبة الثانية (معاملات ثابتة)",
+    "المعادلة الخطية من الرتبة الأولى (معامل التكامل)",
+    "تحويل لابلاس",
+    "طريقة فصل المتغيرات",
+    "مبرهنة الوجود والوحدانية (بيكار-ليندلوف)",
+    "محدد رونسكي للاستقلال الخطي",
+    "معادلة برنولي التفاضلية",
+    "2nd-Order Linear Homogeneous ODE",
+    "Bernoulli Differential Equation",
+    "Exact Differential Equations",
+    "First-Order Linear ODE (Integrating Factor)",
+    "Laplace Transform",
+    "Picard-Lindelöf Existence & Uniqueness Theorem",
+    "Separation of Variables",
+    "Wronskian Determinant"
+   ]
+  },
+  "01.04.02": {
+   "ar": "المعادلات التفاضلية الجزئية (PDEs)",
+   "en": "Partial Differential Equations",
+   "parent": "01.04",
+   "keywords": [
+    "تصنيف المعادلات الجزئية من الرتبة الثانية",
+    "معادلة الحرارة (الانتشار)",
+    "معادلة الموجة",
+    "معادلة لابلاس (وبواسون)",
+    "Classification of 2nd-Order Linear PDEs",
+    "Heat (Diffusion) Equation",
+    "Laplace's (and Poisson's) Equation",
+    "Wave Equation"
+   ]
+  },
+  "01.04.03": {
+   "ar": "النظم الديناميكية ونظرية الفوضى",
+   "en": "Dynamical Systems & Chaos Theory",
+   "parent": "01.04",
+   "keywords": [
+    "أس ليابونوف (مؤشر الفوضى)",
+    "نقاط الاتزان والاستقرار (مصفوفة ياكوبي)",
+    "Equilibrium Points & Linear Stability",
+    "Lyapunov Exponent"
    ]
   },
   "01.05": {
@@ -192,7 +547,81 @@
     "graph theory",
     "نظرية البيان",
     "توافيق",
-    "combinatorics"
+    "combinatorics",
+    "تباديل",
+    "تدوين أو الكبرى",
+    "ترتيب جزئي",
+    "تركيبات",
+    "تعقيد حسابي",
+    "تلوين المخططات",
+    "دائرة أويلر",
+    "دوال توليد",
+    "ديكسترا",
+    "شجرة ممتدة",
+    "علاقات تكافؤ",
+    "علاقات تكرارية",
+    "مبدأ برج الحمام",
+    "مسار هاملتون",
+    "نظرية المخططات",
+    "big-o notation",
+    "computational complexity",
+    "dijkstra",
+    "equivalence relation",
+    "eulerian path",
+    "generating functions",
+    "graph coloring",
+    "hamiltonian cycle",
+    "inclusion-exclusion",
+    "partial order",
+    "recurrence relations",
+    "spanning tree"
+   ]
+  },
+  "01.05.01": {
+   "ar": "التركيبات ومبادئ العد",
+   "en": "Combinatorics & Counting",
+   "parent": "01.05",
+   "keywords": [
+    "التباديل (الترتيب مهم)",
+    "التوافيق (الترتيب غير مهم)",
+    "طريقة النجوم والأعمدة (توافيق مع تكرار)",
+    "مبدأ التضمين والإقصاء",
+    "مبدأ برج الحمام (ديريشلي)",
+    "Combinations",
+    "Inclusion-Exclusion Principle",
+    "Permutations",
+    "Pigeonhole Principle",
+    "Stars and Bars (Combinations with Repetition)"
+   ]
+  },
+  "01.05.02": {
+   "ar": "نظرية المخططات (البيانات)",
+   "en": "Graph Theory",
+   "parent": "01.05",
+   "keywords": [
+    "خصائص الشجرة (Tree)",
+    "خوارزمية ديكسترا لأقصر مسار",
+    "شروط المسار والدائرة الأويلرية",
+    "صيغة أويلر للمخططات المستوية",
+    "مبرهنة المصافحة",
+    "Dijkstra's Shortest Path",
+    "Euler's Formula for Planar Graphs",
+    "Eulerian Path & Circuit Conditions",
+    "Handshaking Lemma",
+    "Tree Edge-Vertex Property"
+   ]
+  },
+  "01.05.03": {
+   "ar": "العلاقات التكرارية والتعقيد الحسابي",
+   "en": "Recurrence Relations & Complexity",
+   "parent": "01.05",
+   "keywords": [
+    "المبرهنة الأساسية (Master Theorem)",
+    "تعريف تدوين أو الكبرى (Big-O)",
+    "شروط علاقة التكافؤ",
+    "Big-O Asymptotic Upper Bound",
+    "Equivalence Relation Axioms",
+    "Master Theorem"
    ]
   },
   "01.06": {
@@ -205,7 +634,80 @@
     "عدد أولي",
     "prime numbers",
     "prime number",
-    "قاسم مشترك"
+    "قاسم مشترك",
+    "الأعداد المثالية",
+    "التربيع المتبادل",
+    "التطابقات",
+    "الحساب المعياري",
+    "القاسم المشترك الأكبر",
+    "المضاعف المشترك الأصغر",
+    "المعادلات الديوفانتية",
+    "خوارزمية إقليدس",
+    "دالة أويلر",
+    "دالة موبيوس",
+    "قابلية القسمة",
+    "مبرهنة أويلر",
+    "نظرية الباقي الصينية",
+    "نظرية فيرما الصغرى",
+    "bezout's identity",
+    "chinese remainder theorem",
+    "congruences",
+    "diophantine equations",
+    "divisibility",
+    "euclidean algorithm",
+    "euler's theorem",
+    "euler's totient function",
+    "gcd",
+    "lcm",
+    "modular arithmetic",
+    "quadratic reciprocity"
+   ]
+  },
+  "01.06.01": {
+   "ar": "قابلية القسمة والأعداد الأولية",
+   "en": "Divisibility & Prime Numbers",
+   "parent": "01.06",
+   "keywords": [
+    "العلاقة بين القاسم الأكبر والمضاعف الأصغر",
+    "النظرية الأساسية في الحساب",
+    "خوارزمية إقليدس (القاسم المشترك الأكبر)",
+    "مبرهنة الأعداد الأولية",
+    "متطابقة بيزو",
+    "Bézout's Identity",
+    "Euclidean Algorithm (GCD)",
+    "Fundamental Theorem of Arithmetic",
+    "GCD-LCM Product Rule",
+    "Prime Number Theorem"
+   ]
+  },
+  "01.06.02": {
+   "ar": "الحساب المعياري والتطابقات",
+   "en": "Modular Arithmetic & Congruences",
+   "parent": "01.06",
+   "keywords": [
+    "تعريف التطابق المعياري",
+    "مبرهنة أويلر ودالة أويلر",
+    "مبرهنة الباقي الصينية",
+    "مبرهنة فيرما الصغرى",
+    "مبرهنة ويلسون",
+    "Chinese Remainder Theorem (CRT)",
+    "Euler's Theorem & Totient Function",
+    "Fermat's Little Theorem",
+    "Modular Congruence",
+    "Wilson's Theorem"
+   ]
+  },
+  "01.06.03": {
+   "ar": "المعادلات الديوفانتية والتشفير",
+   "en": "Diophantine Equations & Cryptography",
+   "parent": "01.06",
+   "keywords": [
+    "المعادلة الديوفانتية الخطية",
+    "مبرهنة فيرما الأخيرة",
+    "معادلات تشفير RSA",
+    "Fermat's Last Theorem",
+    "Linear Diophantine Equation",
+    "RSA Encryption & Decryption"
    ]
   },
   "01.07": {
@@ -215,7 +717,75 @@
    "keywords": [
     "set theory",
     "مجموعات",
-    "sets"
+    "sets",
+    "الأصلانية",
+    "بديهيات زيرميلو فرانكل",
+    "ضرب ديكارتي",
+    "غير قابلة للعد",
+    "قوانين دي مورغان",
+    "مبرهنة كانتور",
+    "مجموعات قابلة للعد",
+    "مجموعة القوى",
+    "مجموعة جزئية",
+    "مجموعة خالية",
+    "axiom of choice",
+    "bijection",
+    "cardinality",
+    "countable",
+    "de morgan's laws",
+    "empty set",
+    "power set",
+    "subset",
+    "uncountable",
+    "venn diagram",
+    "zfc"
+   ]
+  },
+  "01.07.01": {
+   "ar": "العمليات الأساسية وجبر المجموعات",
+   "en": "Basic Set Operations & Algebra of Sets",
+   "parent": "01.07",
+   "keywords": [
+    "الاتحاد والتقاطع والفرق والمتممة",
+    "الضرب الديكارتي للمجموعات",
+    "الفرق المتماثل",
+    "المجموعة الجزئية وتساوي المجموعات",
+    "قوانين التوزيع للمجموعات",
+    "قوانين دي مورغان للمجموعات",
+    "مجموعة القوى (Power Set)",
+    "Cartesian Product",
+    "De Morgan's Laws for Sets",
+    "Distributive Laws",
+    "Power Set Cardinality",
+    "Subset & Set Equality",
+    "Symmetric Difference",
+    "Union, Intersection, Difference & Complement"
+   ]
+  },
+  "01.07.02": {
+   "ar": "الأصلانية والمجموعات اللانهائية",
+   "en": "Cardinality & Infinite Sets",
+   "parent": "01.07",
+   "keywords": [
+    "قابلية العد (Countability)",
+    "مبرهنة شرودر-برنشتاين",
+    "مبرهنة كانتور (تفاوت أحجام اللانهاية)",
+    "Cantor's Theorem",
+    "Cantor-Schröder-Bernstein Theorem",
+    "Countable vs. Uncountable Sets"
+   ]
+  },
+  "01.07.03": {
+   "ar": "نظرية المجموعات البديهية (ZFC)",
+   "en": "Axiomatic Set Theory (ZFC)",
+   "parent": "01.07",
+   "keywords": [
+    "بديهية الاختيار",
+    "بديهية التمدد (ZFC)",
+    "مفارقة راسل",
+    "Axiom of Choice (AC)",
+    "Axiom of Extensionality",
+    "Russell's Paradox"
    ]
   },
   "01.08": {
@@ -227,7 +797,79 @@
     "منطق رياضي",
     "predicate logic",
     "جبر بولي",
-    "boolean algebra"
+    "boolean algebra",
+    "آلة تورينج",
+    "البرهان بالتناقض",
+    "التكافؤ المنطقي",
+    "العكس والنقيض",
+    "القياس الاستثنائي",
+    "المثال المضاد",
+    "المكممات",
+    "جداول الصدق",
+    "روابط منطقية",
+    "طرق البرهان",
+    "مبرهنة عدم الاكتمال لغودل",
+    "مكمم شمولي",
+    "مكمم وجودي",
+    "منطق القضايا",
+    "منطق المسندات",
+    "contrapositive",
+    "counterexample",
+    "existential quantifier",
+    "first-order logic",
+    "godel's incompleteness theorems",
+    "logical connectives",
+    "logical equivalence",
+    "modus ponens",
+    "modus tollens",
+    "proof by contradiction",
+    "proof methods",
+    "propositional logic",
+    "quantifiers",
+    "truth tables",
+    "universal quantifier"
+   ]
+  },
+  "01.08.01": {
+   "ar": "منطق القضايا وجبر بول",
+   "en": "Propositional Logic & Boolean Algebra",
+   "parent": "01.08",
+   "keywords": [
+    "القياس الشرطي المتسلسل",
+    "المعكوس الإيجابي (النقيض)",
+    "تكافؤ الاقتضاء الشرطي",
+    "قواعد الاستدلال (الوضع والرفع)",
+    "قوانين التوزيع والامتصاص في جبر بول",
+    "قوانين دي مورغان المنطقية",
+    "Conditional Implication Equivalence",
+    "Contrapositive Law",
+    "Distributive & Absorption Laws",
+    "Hypothetical Syllogism",
+    "Modus Ponens & Modus Tollens"
+   ]
+  },
+  "01.08.02": {
+   "ar": "منطق المسندات وطرق البرهان",
+   "en": "Predicate Logic & Proof Methods",
+   "parent": "01.08",
+   "keywords": [
+    "الاستقراء الرياضي",
+    "البرهان بالتناقض (الخُلف)",
+    "نفي المكممات (الشمولي والوجودي)",
+    "Mathematical Induction",
+    "Proof by Contradiction (Reductio ad Absurdum)",
+    "Quantifier Negation Laws"
+   ]
+  },
+  "01.08.03": {
+   "ar": "ما وراء الرياضيات والحوسبة",
+   "en": "Metamathematics & Computability",
+   "parent": "01.08",
+   "keywords": [
+    "مبرهنتا عدم الاكتمال لغودل",
+    "مشكلة التوقف (آلة تورينج)",
+    "Gödel's Incompleteness Theorems",
+    "Halting Problem (Undecidability)"
    ]
   },
   "01.09": {
@@ -246,7 +888,67 @@
     "متوسط",
     "انحراف معياري",
     "standard deviation",
-    "variance"
+    "variance",
+    "الاحتمال الشرطي",
+    "الانحدار الخطي",
+    "التوزيع الأسي",
+    "القيمة الاحتمالية",
+    "تباين مشترك",
+    "تحليل التباين",
+    "تقدير الإمكان الأقصى",
+    "توقع رياضي",
+    "فضاء العينة",
+    "قانون الأعداد الكبيرة",
+    "مبرهنة النهاية المركزية",
+    "نظرية بايز",
+    "anova",
+    "conditional probability",
+    "covariance",
+    "expected value",
+    "exponential distribution",
+    "law of large numbers",
+    "linear regression",
+    "maximum likelihood estimation",
+    "mle",
+    "sample space"
+   ]
+  },
+  "01.09.01": {
+   "ar": "نظرية الاحتمالات والمتغيرات العشوائية",
+   "en": "Probability Theory & Random Variables",
+   "parent": "01.09",
+   "keywords": [
+    "الاحتمال الشرطي والاستقلال",
+    "التوزيع الطبيعي (غاوس)",
+    "التوقع الرياضي والتباين",
+    "بديهيات كولموغوروف للاحتمال",
+    "توزيع بواسون",
+    "توزيع ذو الحدين",
+    "مبرهنة بايز",
+    "Bayes' Theorem",
+    "Binomial Distribution",
+    "Conditional Probability & Independence",
+    "Expected Value & Variance",
+    "Kolmogorov Axioms of Probability",
+    "Normal (Gaussian) Distribution",
+    "Poisson Distribution"
+   ]
+  },
+  "01.09.02": {
+   "ar": "الإحصاء الاستدلالي واختبار الفرضيات",
+   "en": "Inferential Statistics & Hypothesis Testing",
+   "parent": "01.09",
+   "keywords": [
+    "اختبار الفرضيات وأخطاء النوع الأول والثاني",
+    "الانحدار الخطي البسيط (المربعات الصغرى)",
+    "التباين المشترك ومعامل ارتباط بيرسون",
+    "فترة الثقة للمتوسط",
+    "مبرهنة النهاية المركزية (CLT)",
+    "Central Limit Theorem",
+    "Confidence Interval for Mean",
+    "Covariance & Pearson Correlation",
+    "Hypothesis Testing (p-value, α, β)",
+    "Simple Linear Regression (OLS)"
    ]
   },
   "01.10": {
@@ -258,7 +960,92 @@
     "طرق عددية",
     "numerical methods",
     "نيوتن رافسون",
-    "newton raphson"
+    "newton raphson",
+    "إيجاد الجذور",
+    "استقرار عددي",
+    "التفاضل العددي",
+    "التكامل العددي",
+    "المربعات الصغرى",
+    "تحليل LU",
+    "تحليل الخطأ",
+    "حذف غاوس",
+    "خطأ مطلق",
+    "خطأ نسبي",
+    "رونج كوتا",
+    "شبه المنحرف",
+    "طرق تكرارية",
+    "طريقة التنصيف",
+    "عدد الشرط",
+    "غاوس سيدل",
+    "قاعدة سيمبسون",
+    "absolute error",
+    "condition number",
+    "finite differences",
+    "gauss-seidel",
+    "gaussian elimination",
+    "interpolation",
+    "lagrange polynomial",
+    "least squares",
+    "numerical integration",
+    "numerical stability",
+    "relative error",
+    "rk4",
+    "root finding",
+    "runge-kutta",
+    "simpson's rule",
+    "trapezoidal rule"
+   ]
+  },
+  "01.10.01": {
+   "ar": "تحليل الخطأ والاستقرار العددي",
+   "en": "Error Analysis & Stability",
+   "parent": "01.10",
+   "keywords": [
+    "الخطأ المطلق والخطأ النسبي",
+    "عدد الشرط للمصفوفة (Condition Number)",
+    "Absolute and Relative Error",
+    "Matrix Condition Number"
+   ]
+  },
+  "01.10.02": {
+   "ar": "إيجاد جذور المعادلات غير الخطية",
+   "en": "Root-Finding Algorithms",
+   "parent": "01.10",
+   "keywords": [
+    "طريقة التنصيف (Bisection Method)",
+    "طريقة القاطع (Secant Method)",
+    "طريقة نيوتن-رافسون",
+    "Bisection Method",
+    "Newton-Raphson Method",
+    "Secant Method"
+   ]
+  },
+  "01.10.03": {
+   "ar": "الاستيفاء والتفاضل والتكامل العددي",
+   "en": "Interpolation, Numerical Differentiation & Integration",
+   "parent": "01.10",
+   "keywords": [
+    "استيفاء لاغرانج متعدد الحدود",
+    "الفروق المحدودة (التفاضل العددي)",
+    "قاعدة سيمبسون للتكامل العددي",
+    "قاعدة شبه المنحرف للتكامل العددي",
+    "Composite Simpson's 1/3 Rule",
+    "Composite Trapezoidal Rule",
+    "Finite Difference Approximations",
+    "Lagrange Interpolation"
+   ]
+  },
+  "01.10.04": {
+   "ar": "الحلول العددية للمعادلات التفاضلية والجبر الخطي",
+   "en": "Numerical ODEs & Linear Algebra",
+   "parent": "01.10",
+   "keywords": [
+    "تحليل LU للمصفوفات",
+    "طريقة أويلر لحل المعادلات التفاضلية",
+    "طريقة رونج-كوتا من الرتبة الرابعة (RK4)",
+    "Euler's Method",
+    "LU Decomposition",
+    "Runge-Kutta 4th Order (RK4)"
    ]
   },
   "01.11": {
@@ -272,7 +1059,84 @@
     "linear programming",
     "gradient descent",
     "انحدار التدرج",
-    "convex"
+    "convex",
+    "الانحدار التدريجي",
+    "البرمجة الديناميكية",
+    "البرمجة الصحيحة",
+    "التحسين المحدب",
+    "التحسين غير الخطي",
+    "دالة الهدف",
+    "شروط KKT",
+    "طريقة السمبلكس",
+    "مشكلة البائع المتجول",
+    "مصفوفة هيسيان",
+    "مضروبات لاغرانج",
+    "نقطة سرجية",
+    "نهاية صغرى عالمية",
+    "نهاية صغرى محلية",
+    "convex optimization",
+    "dynamic programming",
+    "global minimum",
+    "hessian matrix",
+    "integer programming",
+    "karush-kuhn-tucker",
+    "kkt conditions",
+    "local minimum",
+    "nonlinear optimization",
+    "objective function",
+    "saddle point",
+    "simplex method",
+    "stochastic gradient descent",
+    "traveling salesman problem"
+   ]
+  },
+  "01.11.01": {
+   "ar": "البرمجة الخطية (Linear Programming)",
+   "en": "Linear Programming",
+   "parent": "01.11",
+   "keywords": [
+    "الازدواجية القوية والضعيفة في البرمجة الخطية",
+    "الصيغة القياسية للبرمجة الخطية",
+    "النظرية الأساسية للبرمجة الخطية",
+    "Fundamental Theorem of Linear Programming",
+    "LP Weak and Strong Duality",
+    "Linear Programming Standard Form"
+   ]
+  },
+  "01.11.02": {
+   "ar": "التحسين غير المقيد",
+   "en": "Unconstrained Optimization",
+   "parent": "01.11",
+   "keywords": [
+    "خوارزمية الانحدار التدريجي (Gradient Descent)",
+    "شروط الرتبة الأولى والثانية للأمثلية (هيسيان)",
+    "طريقة نيوتن للتحسين",
+    "First & Second-Order Optimality Conditions",
+    "Newton's Method for Optimization"
+   ]
+  },
+  "01.11.03": {
+   "ar": "التحسين المقيد والتحسين المحدب",
+   "en": "Constrained & Convex Optimization",
+   "parent": "01.11",
+   "keywords": [
+    "الخاصية الأساسية للتحسين المحدب",
+    "شروط كاروش-كوهن-تاكر (KKT)",
+    "مضروبات لاغرانج (قيود المساواة)",
+    "Global Optimality of Convex Optimization",
+    "Karush-Kuhn-Tucker (KKT) Conditions",
+    "Lagrange Multipliers"
+   ]
+  },
+  "01.11.04": {
+   "ar": "التحسين المتقطع والبرمجة الديناميكية",
+   "en": "Discrete & Dynamic Optimization",
+   "parent": "01.11",
+   "keywords": [
+    "البرمجة الصحيحة (Integer Programming)",
+    "معادلة بيلمان (البرمجة الديناميكية)",
+    "Bellman Optimality Equation",
+    "Integer & Binary Linear Programming"
    ]
   },
   "02": {

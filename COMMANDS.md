@@ -243,7 +243,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `study` | `دراسة`, `ادرس` | the assistant's skills for the human and science faces: analyze a paper, take out its laws, order them by need, turn them into files, match its examples (حلل، استخرج، رتب، حوّل، قابل) | analyze, laws, order, convert, examples, expr, libs, say, solve, حلل, استخرج, رتب, حول, حوّل, قابل, أمثلة, مكتبات, قل, احسب, استنتج | analyze, laws, order, convert, examples, solve, expr, libs, say | `/study` |
 | `styles` | `قوالب` | the assistant's answer styles: structured, note, prose, research, report, steps, table, lesson, brief, and your own; list, show, default | list, show, default | — | `/styles` |
 | `saved` | `محفوظات` | saved answers, each with its own id and topic, apart from the files: list, show, export (md, html, json; docx, odt, pdf with Pandoc), bring into a face, link into the tree (the same id), rm | list, show, export, bring, link, rm | list, show, bring, link | `/saved` |
-| `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry | — | `/sci` |
+| `sci` | `علوم` | where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry | locate, parts, fix, registry, rules | — | `/sci` |
 | `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
 | `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list, draft, drafts, accept, reject | — | `/card` |
 | `weights` | `أوزان` | the envelope's weighted input and output system: a model trained from labeled examples that suggests a request's stage and parts, an element's kind and need, and the answer's style, measured against the rules | train, eval, locate, element, show, export | — | `/weights` |
@@ -2317,12 +2317,12 @@ tawjih saved [{list,show,export,bring,link,rm}] [ID [FILE] ...] [options]
 <details><summary><code>sci</code> (علوم): where a request sits: its stage (framing, grounding, doing), the registry's disciplines and branches, their links; correct it; the registry</summary>
 
 ```
-tawjih sci [{locate,parts,fix,registry}] [TEXT|ID ...] [options]
+tawjih sci [{locate,parts,fix,registry,rules}] [TEXT|ID ...] [options]
 ```
 
 | Argument | What it does |
 |---|---|
-| `[{locate,parts,fix,registry}]` | — |
+| `[{locate,parts,fix,registry,rules}]` | — |
 | `[TEXT\|ID ...]` | — |
 | `--json` | as JSON |
 | `--linked` | parts: also the parts linked to it |

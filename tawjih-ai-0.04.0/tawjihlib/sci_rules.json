@@ -1,0 +1,2639 @@
+{
+ "about": "Rules a person gave for parts of the registry (formula, conditions, uses), as written, each unverified: Tawjih shows them and checks their shape, not their truth.",
+ "version": "1.0",
+ "rules": {
+  "01.01.01": [
+   {
+    "id": "exp_product",
+    "ar": "ضرب القوى ذات الأساس المتشابه",
+    "en": "Product of Powers",
+    "formula": "a^m * a^n = a^(m + n)",
+    "conditions": [
+     "a ∈ R (or C)",
+     "If a == 0, then m > 0 and n > 0"
+    ],
+    "uses": [
+     "تبسيط التعبيرات العلمية",
+     "النمو الأسي",
+     "تحليل تعقيد الخوارزميات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "exp_quotient",
+    "ar": "قسمة القوى ذات الأساس المتشابه",
+    "en": "Quotient of Powers",
+    "formula": "a^m / a^n = a^(m - n)",
+    "conditions": [
+     "a != 0"
+    ],
+    "uses": [
+     "تبسيط الكسور الجبرية",
+     "الاضمحلال الأسي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "exp_power_of_power",
+    "ar": "قوة القوة",
+    "en": "Power of a Power",
+    "formula": "(a^m)^n = a^(m * n)",
+    "conditions": [
+     "a > 0 for arbitrary real m, n",
+     "a != 0 for negative integers"
+    ],
+    "uses": [
+     "الفائدة المركبة",
+     "الحسابات الفلكية والذرية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "exp_zero",
+    "ar": "الأس الصفري",
+    "en": "Zero Exponent",
+    "formula": "a^0 = 1",
+    "conditions": [
+     "a != 0"
+    ],
+    "uses": [
+     "تبسيط كثيرات الحدود",
+     "الحد الثابت في المتسلسلات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "exp_negative",
+    "ar": "الأس السالب",
+    "en": "Negative Exponent",
+    "formula": "a^(-n) = 1 / a^n",
+    "conditions": [
+     "a != 0"
+    ],
+    "uses": [
+     "الصيغة العلمية للأرقام الصغيرة جداً",
+     "التحويلات الهندسية العكسية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "radical_exp_conversion",
+    "ar": "التحويل بين الجذر والأس",
+    "en": "Fractional Exponent Rule",
+    "formula": "n√(a^m) = a^(m/n)",
+    "conditions": [
+     "n ∈ Z+, n >= 2",
+     "If n is even, then a >= 0 in R"
+    ],
+    "uses": [
+     "تطبيقات التفاضل والتكامل",
+     "حساب المسافات في الفضاء"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "radical_product_quotient",
+    "ar": "ضرب وقسمة الجذور",
+    "en": "Product and Quotient of Radicals",
+    "formula": "n√a * n√b = n√(a*b) ; n√a / n√b = n√(a/b)",
+    "conditions": [
+     "If n is even: a >= 0 and b >= 0 (for product)",
+     "b != 0 (for quotient)"
+    ],
+    "uses": [
+     "الانحراف المعياري",
+     "نظرية فيثاغورس",
+     "ترددات الموجات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "log_definition",
+    "ar": "التعريف الأساسي للوغاريتم",
+    "en": "Logarithm Definition",
+    "formula": "log_b(x) = y <=> b^y = x",
+    "conditions": [
+     "b > 0",
+     "b != 1",
+     "x > 0"
+    ],
+    "uses": [
+     "مقياس ريختر",
+     "الديسيبل",
+     "درجة الحموضة pH"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "log_product",
+    "ar": "لوغاريتم الضرب",
+    "en": "Logarithm Product Rule",
+    "formula": "log_b(x * y) = log_b(x) + log_b(y)",
+    "conditions": [
+     "b > 0, b != 1",
+     "x > 0",
+     "y > 0"
+    ],
+    "uses": [
+     "تحويل الضرب إلى جمع في الحسابات الرقمية",
+     "نظرية المعلومات (الإنتروبيا)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "log_quotient",
+    "ar": "لوغاريتم القسمة",
+    "en": "Logarithm Quotient Rule",
+    "formula": "log_b(x / y) = log_b(x) - log_b(y)",
+    "conditions": [
+     "b > 0, b != 1",
+     "x > 0",
+     "y > 0"
+    ],
+    "uses": [
+     "حساب نسب الإشارة إلى الضوضاء (SNR)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "log_power",
+    "ar": "لوغاريتم القوة",
+    "en": "Logarithm Power Rule",
+    "formula": "log_b(x^k) = k * log_b(x)",
+    "conditions": [
+     "b > 0, b != 1",
+     "x > 0",
+     "k ∈ R"
+    ],
+    "uses": [
+     "حل المعادلات الأسية",
+     "حساب زمن مضاعفة الاستثمار"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "log_change_base",
+    "ar": "تغيير أساس اللوغاريتم",
+    "en": "Change of Base Formula",
+    "formula": "log_b(x) = log_c(x) / log_c(b)",
+    "conditions": [
+     "b, c > 0",
+     "b != 1, c != 1",
+     "x > 0"
+    ],
+    "uses": [
+     "حساب اللوغاريتمات برمجياً باستخدام ln أو log10"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "id_diff_squares",
+    "ar": "الفرق بين مربعين",
+    "en": "Difference of Squares",
+    "formula": "a^2 - b^2 = (a - b)(a + b)",
+    "conditions": [
+     "True for all a, b ∈ R (or C)"
+    ],
+    "uses": [
+     "التحليل السريع",
+     "تبسيط الكسور الجبرية",
+     "إنطاق المقام"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "id_square_binomial",
+    "ar": "مربع مجموع أو فرق حدين",
+    "en": "Square of a Binomial",
+    "formula": "(a ± b)^2 = a^2 ± 2ab + b^2",
+    "conditions": [
+     "True for all a, b ∈ R (or C)"
+    ],
+    "uses": [
+     "إكمال المربع",
+     "حل المعادلات التربيعية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "id_sum_diff_cubes",
+    "ar": "مجموع وفرق مكعبين",
+    "en": "Sum and Difference of Cubes",
+    "formula": "a^3 ± b^3 = (a ± b)(a^2 ∓ ab + b^2)",
+    "conditions": [
+     "True for all a, b ∈ R (or C)"
+    ],
+    "uses": [
+     "تحليل كثيرات الحدود من الدرجة الثالثة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "eq_linear",
+    "ar": "المعادلة الخطية",
+    "en": "Linear Equation",
+    "formula": "a*x + b = 0 => x = -b / a",
+    "conditions": [
+     "a != 0 (for a unique solution)"
+    ],
+    "uses": [
+     "نقطة التعادل",
+     "تحويل الوحدات",
+     "النمذجة الخطية البسيطة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "eq_quadratic",
+    "ar": "القانون العام للمعادلة التربيعية",
+    "en": "Quadratic Formula",
+    "formula": "x = (-b ± √(b^2 - 4ac)) / (2a)",
+    "conditions": [
+     "a != 0",
+     "Delta = b^2 - 4ac > 0 => Two distinct real roots",
+     "Delta == 0 => One repeated real root",
+     "Delta < 0 => Two complex conjugate roots"
+    ],
+    "uses": [
+     "مسار المقذوفات",
+     "تصميم الهوائيات المكافئة",
+     "تحسين المساحات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "vieta_quadratic",
+    "ar": "علاقات فييت للمعادلة التربيعية",
+    "en": "Vieta's Formulas",
+    "formula": "x1 + x2 = -b/a ; x1 * x2 = c/a",
+    "conditions": [
+     "a != 0",
+     "x1, x2 are roots of ax^2 + bx + c = 0"
+    ],
+    "uses": [
+     "التحقق من الحلول",
+     "بناء المعادلات من جذورها",
+     "أنظمة التحكم"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "seq_arithmetic",
+    "ar": "المتتابعة والمتسلسلة الحسابية",
+    "en": "Arithmetic Sequence & Series",
+    "formula": "a_n = a_1 + (n-1)*d ; S_n = (n/2)*(a_1 + a_n)",
+    "conditions": [
+     "n ∈ Z+",
+     "d is constant difference"
+    ],
+    "uses": [
+     "جدولة الدفعات الثابتة",
+     "الحلقات التكرارية في البرمجة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "seq_geometric",
+    "ar": "المتتابعة والمتسلسلة الهندسية",
+    "en": "Geometric Sequence & Series",
+    "formula": "a_n = a_1 * r^(n-1) ; S_n = a_1 * (1 - r^n) / (1 - r) ; S_inf = a_1 / (1 - r)",
+    "conditions": [
+     "r != 1 for S_n",
+     "|r| < 1 for convergent infinite sum S_inf"
+    ],
+    "uses": [
+     "القروض والفائدة المركبة",
+     "الاضمحلال الإشعاعي",
+     "تجزئة الإشارات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "binomial_theorem",
+    "ar": "نظرية ذات الحدين",
+    "en": "Binomial Theorem",
+    "formula": "(a + b)^n = sum(k=0..n) [ C(n, k) * a^(n-k) * b^k ]",
+    "conditions": [
+     "n ∈ Z >= 0",
+     "C(n, k) = n! / (k! * (n-k)!)"
+    ],
+    "uses": [
+     "التوزيع ذو الحدين في الاحتمالات",
+     "توسيع كثيرات الحدود"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.01.02": [
+   {
+    "id": "vec_dot_product",
+    "ar": "الضرب القياسي (النقطي)",
+    "en": "Dot Product",
+    "formula": "u · v = sum(u_i * v_i) = ||u|| * ||v|| * cos(theta)",
+    "conditions": [
+     "dim(u) == dim(v)",
+     "u · v == 0 <=> u ⊥ v (orthogonal)"
+    ],
+    "uses": [
+     "حساب الشغل الفيزيائي",
+     "قياس التشابه cosine similarity في الذكاء الاصطناعي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "vec_cross_product",
+    "ar": "الضرب الاتجاهي",
+    "en": "Cross Product",
+    "formula": "||u × v|| = ||u|| * ||v|| * sin(theta)",
+    "conditions": [
+     "Defined in R^3 (and R^7)",
+     "Result is perpendicular to both u and v"
+    ],
+    "uses": [
+     "العزم الفيزيائي",
+     "حساب المتجهات العمودية للأسطح في رسوميات 3D"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "vec_norm",
+    "ar": "طول المتجه (المعيار الإقليدي)",
+    "en": "Euclidean Norm (L2)",
+    "formula": "||u|| = sqrt(sum(u_i^2))",
+    "conditions": [
+     "||u|| >= 0",
+     "||u|| == 0 <=> u == 0"
+    ],
+    "uses": [
+     "حساب المسافات",
+     "تنظيم النماذج (L2 Regularization) في تعلم الآلة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mat_multiplication",
+    "ar": "ضرب المصفوفات",
+    "en": "Matrix Multiplication",
+    "formula": "(A*B)_(i,j) = sum_k (A_(i,k) * B_(k,j))",
+    "conditions": [
+     "cols(A) == rows(B)",
+     "Non-commutative: A*B != B*A in general"
+    ],
+    "uses": [
+     "التحويلات الهندسية 3D",
+     "الشبكات العصبية العميقة (Deep Learning)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mat_det_2x2",
+    "ar": "محدد المصفوفة 2×2",
+    "en": "2x2 Determinant",
+    "formula": "det([[a, b], [c, d]]) = a*d - b*c",
+    "conditions": [
+     "Matrix must be square (n × n)"
+    ],
+    "uses": [
+     "معرفة قابلية عكس المصفوفة",
+     "حساب معامل تغيير المساحة أو الحجم"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mat_inverse",
+    "ar": "معكوس المصفوفة",
+    "en": "Matrix Inverse",
+    "formula": "A^(-1) = (1 / det(A)) * adj(A)",
+    "conditions": [
+     "A is square",
+     "det(A) != 0 (invertible / non-singular)"
+    ],
+    "uses": [
+     "حل نظم المعادلات الخطية",
+     "فك التشفير الخطي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cramers_rule",
+    "ar": "قاعدة كرامر",
+    "en": "Cramer's Rule",
+    "formula": "x_i = det(A_i) / det(A)",
+    "conditions": [
+     "System A*x = b is square",
+     "det(A) != 0"
+    ],
+    "uses": [
+     "حل الدوائر الكهربائية",
+     "إيجاد الحلول الرمزية لأنظمة المعادلات الصغيرة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "eigen_equation",
+    "ar": "معادلة القيم والمتجهات الذاتية",
+    "en": "Eigenvalue Equation",
+    "formula": "A * v = λ * v ; det(A - λ*I) = 0",
+    "conditions": [
+     "A is square (n × n)",
+     "v != 0 (non-zero eigenvector)"
+    ],
+    "uses": [
+     "تحليل المكونات الرئيسية (PCA)",
+     "Google PageRank",
+     "تحليل اهتزازات المنشآت"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.01.03": [
+   {
+    "id": "group_axioms",
+    "ar": "بديهيات الزمرة",
+    "en": "Group Axioms",
+    "formula": "(G, *) is a Group",
+    "conditions": [
+     "Closure: ∀a,b ∈ G, a*b ∈ G",
+     "Associativity: (a*b)*c = a*(b*c)",
+     "Identity: ∃e ∈ G, a*e = e*a = a",
+     "Inverse: ∀a ∈ G, ∃a^(-1) ∈ G, a*a^(-1) = e"
+    ],
+    "uses": [
+     "دراسة التماثل في البلورات والكيمياء",
+     "فيزياء الجسيمات الأولية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "lagrange_theorem",
+    "ar": "مبرهنة لاغرانج",
+    "en": "Lagrange's Theorem",
+    "formula": "|G| = [G : H] * |H|",
+    "conditions": [
+     "G is a finite group",
+     "H is a subgroup of G"
+    ],
+    "uses": [
+     "التشفير",
+     "إثبات مبرهنات نظرية الأعداد (فيرما وأويلر)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "galois_field",
+    "ar": "الحقول المنتهية (حقول غالوا)",
+    "en": "Finite Fields (Galois Fields)",
+    "formula": "GF(p^n)",
+    "conditions": [
+     "p must be a prime number",
+     "n ∈ Z+"
+    ],
+    "uses": [
+     "رموز QR وتصحيح الأخطاء (Reed-Solomon)",
+     "خوارزميات التشفير AES"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.02.01": [
+   {
+    "id": "pythagorean_theorem",
+    "ar": "نظرية فيثاغورس",
+    "en": "Pythagorean Theorem",
+    "formula": "a^2 + b^2 = c^2",
+    "conditions": [
+     "Right-angled triangle",
+     "c is the hypotenuse (longest side)"
+    ],
+    "uses": [
+     "حساب المسافات المباشرة",
+     "البناء والمعمار",
+     "الملاحة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "triangle_angle_sum",
+    "ar": "مجموع زوايا المثلث",
+    "en": "Triangle Angle Sum",
+    "formula": "A + B + C = 180° (or π rad)",
+    "conditions": [
+     "Euclidean (flat) plane"
+    ],
+    "uses": [
+     "حساب الزوايا المجهولة",
+     "المساحة الطبوغرافية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "polygon_angle_sum",
+    "ar": "مجموع الزوايا الداخلية لمضلع",
+    "en": "Interior Angle Sum of a Polygon",
+    "formula": "S = (n - 2) * 180°",
+    "conditions": [
+     "n >= 3 (number of sides)",
+     "Simple polygon in Euclidean plane"
+    ],
+    "uses": [
+     "التصميم الهندسي",
+     "تبليط الأسطح (Tessellation)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "law_of_sines",
+    "ar": "قانون الجيوب",
+    "en": "Law of Sines",
+    "formula": "a / sin(A) = b / sin(B) = c / sin(C) = 2R",
+    "conditions": [
+     "Any triangle",
+     "R is the circumradius"
+    ],
+    "uses": [
+     "الملاحة البحرية والجوية",
+     "تحديد مواقع الأجسام البعيدة (Triangulation)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "law_of_cosines",
+    "ar": "قانون جيب التمام",
+    "en": "Law of Cosines",
+    "formula": "c^2 = a^2 + b^2 - 2*a*b*cos(C)",
+    "conditions": [
+     "Any triangle",
+     "Generalization of Pythagorean theorem"
+    ],
+    "uses": [
+     "الميكانيكا (جمع المتجهات)",
+     "علم الفلك",
+     "المساحة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "herons_formula",
+    "ar": "صيغة هيرون لمساحة المثلث",
+    "en": "Heron's Formula",
+    "formula": "Area = sqrt(s*(s-a)*(s-b)*(s-c)) ; s = (a+b+c)/2",
+    "conditions": [
+     "a, b, c > 0",
+     "Triangle inequality holds: a+b>c, a+c>b, b+c>a"
+    ],
+    "uses": [
+     "حساب مساحة الأراضي غير المنتظمة",
+     "رسوميات الحاسوب"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "circle_properties",
+    "ar": "محيط ومساحة الدائرة",
+    "en": "Circle Circumference and Area",
+    "formula": "C = 2*π*r ; A = π*r^2",
+    "conditions": [
+     "r > 0 (radius)"
+    ],
+    "uses": [
+     "تصميم التروس والعجلات",
+     "حساب مقاطع الأنابيب والكابلات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "sphere_properties",
+    "ar": "مساحة سطح وحجم الكرة",
+    "en": "Sphere Surface Area and Volume",
+    "formula": "SA = 4*π*r^2 ; V = (4/3)*π*r^3",
+    "conditions": [
+     "r > 0"
+    ],
+    "uses": [
+     "الفيزياء الفلكية",
+     "تصميم الخزانات الكروية",
+     "علم الموائع"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cylinder_cone_volume",
+    "ar": "حجم الأسطوانة والمخروط",
+    "en": "Cylinder and Cone Volume",
+    "formula": "V_cyl = π*r^2*h ; V_cone = (1/3)*π*r^2*h",
+    "conditions": [
+     "r > 0",
+     "h > 0"
+    ],
+    "uses": [
+     "الهندسة المدنية",
+     "تصميم المحركات",
+     "حساب السعات التخزينية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "eulers_polyhedron_formula",
+    "ar": "صيغة أويلر للمجسمات (متعددة السطوح)",
+    "en": "Euler's Polyhedron Formula",
+    "formula": "V - E + F = 2",
+    "conditions": [
+     "Convex polyhedron (no holes, genus 0)",
+     "V: Vertices, E: Edges, F: Faces"
+    ],
+    "uses": [
+     "النمذجة ثلاثية الأبعاد (3D Mesh)",
+     "تصميم البلورات والكيمياء"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.02.02": [
+   {
+    "id": "distance_formula",
+    "ar": "المسافة بين نقطتين",
+    "en": "Euclidean Distance Formula",
+    "formula": "d = sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2)",
+    "conditions": [
+     "Points in Cartesian coordinate system"
+    ],
+    "uses": [
+     "أنظمة GPS",
+     "خوارزميات التصنيف (KNN) في الذكاء الاصطناعي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "midpoint_formula",
+    "ar": "إحداثيات نقطة المنتصف",
+    "en": "Midpoint Formula",
+    "formula": "M = ((x1+x2)/2, (y1+y2)/2)",
+    "conditions": [
+     "Points in Euclidean space"
+    ],
+    "uses": [
+     "الرسوميات الحاسوبية",
+     "توزيع الموارد الجغرافية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "line_equation_slope",
+    "ar": "معادلة الخط المستقيم والميل",
+    "en": "Line Equation and Slope",
+    "formula": "y = m*x + b ; m = (y2 - y1) / (x2 - x1)",
+    "conditions": [
+     "x2 != x1 (for finite slope m)",
+     "Parallel: m1 == m2",
+     "Perpendicular: m1 * m2 == -1"
+    ],
+    "uses": [
+     "الانحدار الخطي (Linear Regression)",
+     "رسم المسارات المستقيمة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "point_to_line_distance",
+    "ar": "المسافة العمودية من نقطة إلى مستقيم",
+    "en": "Distance from Point to Line",
+    "formula": "d = |A*x0 + B*y0 + C| / sqrt(A^2 + B^2)",
+    "conditions": [
+     "Line equation Ax + By + C = 0",
+     "A^2 + B^2 != 0"
+    ],
+    "uses": [
+     "كشف التصادم في الألعاب",
+     "آلات المتجهات الداعمة (SVM)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "conic_circle",
+    "ar": "معادلة الدائرة",
+    "en": "Equation of a Circle",
+    "formula": "(x - h)^2 + (y - k)^2 = r^2",
+    "conditions": [
+     "Center (h, k)",
+     "r > 0"
+    ],
+    "uses": [
+     "تصميم العدسات",
+     "حساب نطاق تغطية الأبراج والرادارات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "conic_parabola",
+    "ar": "معادلة القطع المكافئ",
+    "en": "Equation of a Parabola",
+    "formula": "(x - h)^2 = 4p*(y - k)",
+    "conditions": [
+     "p != 0 (distance from vertex to focus)"
+    ],
+    "uses": [
+     "أطباق الأقمار الصناعية",
+     "مصابيح السيارات",
+     "مسار المقذوفات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "conic_ellipse",
+    "ar": "معادلة القطع الناقص",
+    "en": "Equation of an Ellipse",
+    "formula": "((x - h)^2 / a^2) + ((y - k)^2 / b^2) = 1",
+    "conditions": [
+     "a > 0, b > 0",
+     "Eccentricity e = c/a where 0 < e < 1"
+    ],
+    "uses": [
+     "قوانين كبلر لمدارات الكواكب",
+     "الموجات الصوتية في القاعات البيضاوية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "conic_hyperbola",
+    "ar": "معادلة القطع الزائد",
+    "en": "Equation of a Hyperbola",
+    "formula": "((x - h)^2 / a^2) - ((y - k)^2 / b^2) = 1",
+    "conditions": [
+     "a > 0, b > 0",
+     "Eccentricity e = c/a > 1"
+    ],
+    "uses": [
+     "أنظمة الملاحة الراديوية (LORAN)",
+     "مسارات المذنبات المفتوحة",
+     "أبراج التبريد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "polar_cartesian_conversion",
+    "ar": "التحويل بين الإحداثيات القطبية والديكارتية",
+    "en": "Polar-Cartesian Conversion",
+    "formula": "x = r*cos(θ), y = r*sin(θ) ; r = sqrt(x^2 + y^2), θ = atan2(y, x)",
+    "conditions": [
+     "r >= 0"
+    ],
+    "uses": [
+     "الرادارات",
+     "الروبوتات (الأذرع الآلية)",
+     "تحليل الموجات الدائرية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.02.03": [
+   {
+    "id": "curvature_curve",
+    "ar": "انحناء المنحنى",
+    "en": "Curvature of a Plane Curve",
+    "formula": "κ = |y''| / (1 + (y')^2)^(3/2)",
+    "conditions": [
+     "Curve y = f(x) is twice differentiable"
+    ],
+    "uses": [
+     "تصميم منعطفات الطرق والسكك الحديدية",
+     "الرؤية الحاسوبية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "spherical_excess",
+    "ar": "مساحة المثلث الكروي (الهندسة الإهليلجية)",
+    "en": "Spherical Triangle Area (Girard's Theorem)",
+    "formula": "Area = R^2 * (A + B + C - π)",
+    "conditions": [
+     "On a sphere of radius R",
+     "A + B + C > π (sum exceeds 180°)"
+    ],
+    "uses": [
+     "الملاحة الجوية والبحرية على سطح الأرض",
+     "علم الفلك"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "hyperbolic_angle_sum",
+    "ar": "مجموع زوايا المثلث في الهندسة الزائدية",
+    "en": "Hyperbolic Triangle Angle Sum",
+    "formula": "A + B + C < 180° (or π rad)",
+    "conditions": [
+     "Constant negative curvature (K < 0)"
+    ],
+    "uses": [
+     "النظرية النسبية الخاصة",
+     "تصميم الشبكات العصبية الزائدية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "euler_characteristic_topology",
+    "ar": "مميز أويلر الطوبولوجي",
+    "en": "Euler Characteristic",
+    "formula": "χ = 2 - 2g",
+    "conditions": [
+     "Closed orientable surface",
+     "g is the genus (number of holes/handles)"
+    ],
+    "uses": [
+     "تصنيف الأسطح الطوبولوجية",
+     "فيزياء المادة المكثفة",
+     "تحليل البيانات الطوبولوجي (TDA)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.03.01": [
+   {
+    "id": "limit_definition",
+    "ar": "تعريف النهاية (إبسيلون-دلتا)",
+    "en": "Epsilon-Delta Definition of Limit",
+    "formula": "lim(x->a) f(x) = L <=> ∀ε>0, ∃δ>0: 0 < |x-a| < δ => |f(x)-L| < ε",
+    "conditions": [
+     "f(x) defined in an open interval around a (except possibly at a)"
+    ],
+    "uses": [
+     "الأساس الصارم للتفاضل والتكامل",
+     "تحليل استقرار الخوارزميات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "continuity_condition",
+    "ar": "شروط الاتصال عند نقطة",
+    "en": "Continuity at a Point",
+    "formula": "lim(x->a) f(x) = f(a)",
+    "conditions": [
+     "f(a) is defined",
+     "lim(x->a) f(x) exists",
+     "Limit equals f(a)"
+    ],
+    "uses": [
+     "نظرية القيمة الوسطى",
+     "ضمان عدم وجود قفزات في الإشارات الفيزيائية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "lhopitals_rule",
+    "ar": "قاعدة لوبيتال",
+    "en": "L'Hôpital's Rule",
+    "formula": "lim(x->a) [f(x)/g(x)] = lim(x->a) [f'(x)/g'(x)]",
+    "conditions": [
+     "Indeterminate form: 0/0 or ±∞/±∞",
+     "f and g differentiable near a",
+     "g'(x) != 0 near a",
+     "Right-hand limit exists or is ±∞"
+    ],
+    "uses": [
+     "حساب النهايات المعقدة",
+     "مقارنة معدلات نمو الدوال"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "squeeze_theorem",
+    "ar": "نظرية الشطيرة (الحصر)",
+    "en": "Squeeze (Sandwich) Theorem",
+    "formula": "g(x) <= f(x) <= h(x) and lim g(x) = lim h(x) = L => lim f(x) = L",
+    "conditions": [
+     "Inequality holds in an open interval around a (except possibly at a)"
+    ],
+    "uses": [
+     "إثبات نهايات الدوال المثلثية مثل sin(x)/x عند الصفر"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.03.02": [
+   {
+    "id": "derivative_definition",
+    "ar": "تعريف المشتقة",
+    "en": "Definition of Derivative",
+    "formula": "f'(x) = lim(h->0) [ (f(x+h) - f(x)) / h ]",
+    "conditions": [
+     "Limit must exist (implies f is continuous at x)"
+    ],
+    "uses": [
+     "حساب السرعة اللحظية",
+     "ميل المماس للمنحنى",
+     "معدل التغير اللحظي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "power_rule",
+    "ar": "قاعدة القوة للاشتقاق",
+    "en": "Power Rule",
+    "formula": "d/dx (x^n) = n * x^(n-1)",
+    "conditions": [
+     "n ∈ R",
+     "If n < 1, x != 0 (or x > 0 for fractional n)"
+    ],
+    "uses": [
+     "اشتقاق كثيرات الحدود والدوال الجذرية والكسريّة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "product_rule",
+    "ar": "قاعدة الضرب",
+    "en": "Product Rule",
+    "formula": "(f * g)' = f' * g + f * g'",
+    "conditions": [
+     "f and g are differentiable at x"
+    ],
+    "uses": [
+     "اشتقاق حاصل ضرب دالتين في الفيزياء والاقتصاد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "quotient_rule",
+    "ar": "قاعدة القسمة",
+    "en": "Quotient Rule",
+    "formula": "(f / g)' = (f' * g - f * g') / g^2",
+    "conditions": [
+     "f and g differentiable at x",
+     "g(x) != 0"
+    ],
+    "uses": [
+     "اشتقاق الدوال النسبية ومعدلات الكفاءة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "chain_rule",
+    "ar": "قاعدة السلسلة",
+    "en": "Chain Rule",
+    "formula": "d/dx [f(g(x))] = f'(g(x)) * g'(x)",
+    "conditions": [
+     "g differentiable at x",
+     "f differentiable at g(x)"
+    ],
+    "uses": [
+     "خوارزمية الانتشار العكسي (Backpropagation) في الشبكات العصبية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mean_value_theorem",
+    "ar": "نظرية القيمة المتوسطة",
+    "en": "Mean Value Theorem (MVT)",
+    "formula": "f'(c) = (f(b) - f(a)) / (b - a)",
+    "conditions": [
+     "f continuous on [a, b]",
+     "f differentiable on (a, b)",
+     "∃c ∈ (a, b)"
+    ],
+    "uses": [
+     "تحليل الأخطاء العددية",
+     "إثبات خصائص تزايد وتناقص الدوال"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "taylor_series",
+    "ar": "متسلسلة تايلور وماكلورين",
+    "en": "Taylor and Maclaurin Series",
+    "formula": "f(x) = sum(n=0..∞) [ (f^(n)(a) / n!) * (x - a)^n ]",
+    "conditions": [
+     "f infinitely differentiable at a",
+     "Maclaurin is special case a = 0"
+    ],
+    "uses": [
+     "تقريب الدوال غير الخطية في الحواسيب والآلات الحاسبة",
+     "الفيزياء الهندسية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.03.03": [
+   {
+    "id": "ftc_part_1_2",
+    "ar": "النظرية الأساسية للتفاضل والتكامل",
+    "en": "Fundamental Theorem of Calculus",
+    "formula": "∫[a to b] f(x) dx = F(b) - F(a), where F'(x) = f(x)",
+    "conditions": [
+     "f continuous on [a, b]"
+    ],
+    "uses": [
+     "حساب المساحات تحت المنحنيات",
+     "حساب المسافة المقطوعة من السرعة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "integral_power_rule",
+    "ar": "قاعدة القوة للتكامل",
+    "en": "Power Rule for Integration",
+    "formula": "∫ x^n dx = (x^(n+1) / (n+1)) + C ; ∫ (1/x) dx = ln|x| + C",
+    "conditions": [
+     "n != -1 for first formula",
+     "x != 0 for 1/x"
+    ],
+    "uses": [
+     "تكامل كثيرات الحدود والدوال الأسية النسبية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "integration_by_parts",
+    "ar": "التكامل بالتجزئة",
+    "en": "Integration by Parts",
+    "formula": "∫ u dv = u*v - ∫ v du",
+    "conditions": [
+     "u and v are continuously differentiable"
+    ],
+    "uses": [
+     "تحويلات فورييه ولابلاس",
+     "تكامل الدوال اللوغاريتمية والمثلثية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "u_substitution",
+    "ar": "التكامل بالتعويض",
+    "en": "U-Substitution",
+    "formula": "∫ f(g(x)) * g'(x) dx = ∫ f(u) du, where u = g(x)",
+    "conditions": [
+     "g continuously differentiable",
+     "f continuous on range of g"
+    ],
+    "uses": [
+     "تبسيط التكاملات المركبة (عكس قاعدة السلسلة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.03.04": [
+   {
+    "id": "gradient_vector",
+    "ar": "التدرج (الغرينت)",
+    "en": "Gradient",
+    "formula": "∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z)",
+    "conditions": [
+     "f is a differentiable scalar field"
+    ],
+    "uses": [
+     "خوارزمية الانحدار التدريجي (Gradient Descent) في تعلم الآلة",
+     "تدفق الحرارة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "divergence_curl",
+    "ar": "التباعد والالتفاف",
+    "en": "Divergence and Curl",
+    "formula": "div(F) = ∇ · F ; curl(F) = ∇ × F",
+    "conditions": [
+     "F is a differentiable vector field in R^3"
+    ],
+    "uses": [
+     "معادلات ماكسويل للكهرومغناطيسية",
+     "ديناميكا الموائع"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "divergence_theorem_gauss",
+    "ar": "نظرية التباعد (غاوس)",
+    "en": "Divergence Theorem (Gauss's Theorem)",
+    "formula": "∭_V (∇ · F) dV = ∬_S (F · n) dS",
+    "conditions": [
+     "V is a bounded solid with piecewise smooth closed boundary S",
+     "n outward unit normal"
+    ],
+    "uses": [
+     "الكهرومغناطيسية",
+     "حفظ الكتلة والطاقة في الفيزياء"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "stokes_theorem",
+    "ar": "نظرية ستوكس",
+    "en": "Stokes' Theorem",
+    "formula": "∬_S (∇ × F) · dS = ∮_C F · dr",
+    "conditions": [
+     "S is an oriented smooth surface bounded by closed curve C"
+    ],
+    "uses": [
+     "قانون فاراداي وأمبير",
+     "الدوامات في حركة الموائع"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "cauchy_riemann_equations",
+    "ar": "معادلات كوشي-ريمان (التحليل المركب)",
+    "en": "Cauchy-Riemann Equations",
+    "formula": "∂u/∂x = ∂v/∂y  and  ∂u/∂y = -∂v/∂x",
+    "conditions": [
+     "f(z) = u(x,y) + i*v(x,y) is holomorphic (complex differentiable)"
+    ],
+    "uses": [
+     "معالجة الإشارات",
+     "الهندسة الكهربائية",
+     "ميكانيكا الكم"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.04.01": [
+   {
+    "id": "ode_separable",
+    "ar": "طريقة فصل المتغيرات",
+    "en": "Separation of Variables",
+    "formula": "dy/dx = g(x) * h(y) => ∫ (1/h(y)) dy = ∫ g(x) dx",
+    "conditions": [
+     "h(y) != 0",
+     "g and h are continuous"
+    ],
+    "uses": [
+     "نمو السكان (النموذج الأسي واللوجستي)",
+     "التبريد لنيوتن",
+     "الاضمحلال الإشعاعي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ode_first_order_linear",
+    "ar": "المعادلة الخطية من الرتبة الأولى (معامل التكامل)",
+    "en": "First-Order Linear ODE (Integrating Factor)",
+    "formula": "y' + P(x)*y = Q(x) => μ(x) = e^(∫ P(x) dx) ; y = (1/μ) * ∫ μ(x)*Q(x) dx",
+    "conditions": [
+     "P(x) and Q(x) continuous on an open interval"
+    ],
+    "uses": [
+     "تحليل الدوائر الكهربائية (RC و RL)",
+     "مشاكل الخلط الكيميائي في الخزانات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ode_exact",
+    "ar": "المعادلات التفاضلية التامة",
+    "en": "Exact Differential Equations",
+    "formula": "M(x,y)dx + N(x,y)dy = 0 ; Solution: F(x,y) = C where ∂F/∂x = M, ∂F/∂y = N",
+    "conditions": [
+     "∂M/∂y = ∂N/∂x (Exactness condition)",
+     "M, N have continuous first partial derivatives"
+    ],
+    "uses": [
+     "الديناميكا الحرارية (الجهود الحرارية)",
+     "حقول القوى المحافظة في الفيزياء"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ode_bernoulli",
+    "ar": "معادلة برنولي التفاضلية",
+    "en": "Bernoulli Differential Equation",
+    "formula": "y' + P(x)*y = Q(x) * y^n => substitute v = y^(1-n)",
+    "conditions": [
+     "n != 0 and n != 1 (reduces to linear ODE)"
+    ],
+    "uses": [
+     "ميكانيكا الموائع",
+     "النمذجة الاقتصادية والنمو السكاني المقيد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ode_second_order_constant_coeff",
+    "ar": "المعادلة الخطية المتجانسة من الرتبة الثانية (معاملات ثابتة)",
+    "en": "2nd-Order Linear Homogeneous ODE",
+    "formula": "a*y'' + b*y' + c*y = 0 => Characteristic Eq: a*r^2 + b*r + c = 0",
+    "conditions": [
+     "a != 0",
+     "Real distinct r1, r2 => y = C1*e^(r1*x) + C2*e^(r2*x)",
+     "Repeated r => y = (C1 + C2*x)*e^(r*x)",
+     "Complex α ± βi => y = e^(αx)*(C1*cos(βx) + C2*sin(βx))"
+    ],
+    "uses": [
+     "الاهتزازات الميكانيكية (الزنبرك والكتلة)",
+     "دوائر RLC الرنانة",
+     "نظم التعليق في السيارات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "wronskian_test",
+    "ar": "محدد رونسكي للاستقلال الخطي",
+    "en": "Wronskian Determinant",
+    "formula": "W(y1, y2) = y1*y2' - y1'*y2",
+    "conditions": [
+     "W != 0 at some point in interval => linearly independent solutions"
+    ],
+    "uses": [
+     "ضمان الحصول على الحل العام الكامل للمعادلات ذات الرتب العليا"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "laplace_transform_ode",
+    "ar": "تحويل لابلاس",
+    "en": "Laplace Transform",
+    "formula": "L{f(t)} = F(s) = ∫[0 to ∞] e^(-s*t) * f(t) dt",
+    "conditions": [
+     "f(t) is piecewise continuous and of exponential order",
+     "s > α"
+    ],
+    "uses": [
+     "تحويل المعادلات التفاضلية إلى جبرية",
+     "هندسة التحكم الآلي (Control Systems)",
+     "معالجة الإشارات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "picard_lindelof",
+    "ar": "مبرهنة الوجود والوحدانية (بيكار-ليندلوف)",
+    "en": "Picard-Lindelöf Existence & Uniqueness Theorem",
+    "formula": "y' = f(x, y), y(x0) = y0 has a unique local solution",
+    "conditions": [
+     "f(x, y) and ∂f/∂y are continuous in a rectangle around (x0, y0)"
+    ],
+    "uses": [
+     "ضمان أن النماذج الفيزيائية لها حل وحيد قبل محاولة حلها عددياً"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.04.02": [
+   {
+    "id": "pde_heat_equation",
+    "ar": "معادلة الحرارة (الانتشار)",
+    "en": "Heat (Diffusion) Equation",
+    "formula": "∂u/∂t = α * ∇²u  (1D: u_t = α * u_xx)",
+    "conditions": [
+     "Parabolic PDE",
+     "α > 0 (thermal diffusivity)",
+     "Requires initial & boundary conditions"
+    ],
+    "uses": [
+     "انتقال الحرارة",
+     "انتشار الجزيئات",
+     "تسعير الخيارات المالية (معادلة بلاك-شولز)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "pde_wave_equation",
+    "ar": "معادلة الموجة",
+    "en": "Wave Equation",
+    "formula": "∂²u/∂t² = c² * ∇²u  (1D: u_tt = c² * u_xx)",
+    "conditions": [
+     "Hyperbolic PDE",
+     "c > 0 (wave propagation speed)"
+    ],
+    "uses": [
+     "الصوتيات والموسيقى (الأوتار المهتزة)",
+     "الموجات الكهرومغناطيسية",
+     "الزلازل"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "pde_laplace_equation",
+    "ar": "معادلة لابلاس (وبواسون)",
+    "en": "Laplace's (and Poisson's) Equation",
+    "formula": "∇²u = 0  (Laplace) ; ∇²u = f  (Poisson)",
+    "conditions": [
+     "Elliptic PDE",
+     "Steady-state (time-independent) systems"
+    ],
+    "uses": [
+     "الجهد الكهربائي والجاذبية",
+     "تدفق الموائع المثالية",
+     "معالجة الصور"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "pde_classification",
+    "ar": "تصنيف المعادلات الجزئية من الرتبة الثانية",
+    "en": "Classification of 2nd-Order Linear PDEs",
+    "formula": "A*u_xx + B*u_xy + C*u_yy + ... = 0 ; Δ = B² - 4AC",
+    "conditions": [
+     "Δ < 0 => Elliptic (إهليلجية)",
+     "Δ == 0 => Parabolic (مكافئة)",
+     "Δ > 0 => Hyperbolic (زائدية)"
+    ],
+    "uses": [
+     "تحديد الطريقة العددية أو التحليلية المناسبة لحل المعادلة"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.04.03": [
+   {
+    "id": "equilibrium_stability",
+    "ar": "نقاط الاتزان والاستقرار (مصفوفة ياكوبي)",
+    "en": "Equilibrium Points & Linear Stability",
+    "formula": "f(x*) = 0 ; Check eigenvalues (λ) of Jacobian J(x*)",
+    "conditions": [
+     "Re(λ) < 0 for all λ => Asymptotically stable (مستقرة)",
+     "∃λ with Re(λ) > 0 => Unstable (غير مستقرة)",
+     "Re(λ) == 0 => Center / Marginal stability"
+    ],
+    "uses": [
+     "تحليل استقرار الروبوتات والطائرات",
+     "ديناميكا الأنظمة البيئية (المفترس والفريسة)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "lyapunov_exponent",
+    "ar": "أس ليابونوف (مؤشر الفوضى)",
+    "en": "Lyapunov Exponent",
+    "formula": "|δZ(t)| ≈ e^(λ*t) * |δZ0|",
+    "conditions": [
+     "λ > 0 => Chaotic system (حساسة جداً للشروط الابتدائية)"
+    ],
+    "uses": [
+     "التنبؤ بالطقس (نظام لورنز)",
+     "تحليل الأسواق المالية المتقلبة"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.05.01": [
+   {
+    "id": "comb_permutations",
+    "ar": "التباديل (الترتيب مهم)",
+    "en": "Permutations",
+    "formula": "P(n, r) = n! / (n - r)!",
+    "conditions": [
+     "0 <= r <= n",
+     "n, r ∈ Z",
+     "Order matters, no repetition"
+    ],
+    "uses": [
+     "حساب عدد كلمات المرور الممكنة",
+     "جدولة المهام والسباقات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "comb_combinations",
+    "ar": "التوافيق (الترتيب غير مهم)",
+    "en": "Combinations",
+    "formula": "C(n, r) = n! / (r! * (n - r)!)",
+    "conditions": [
+     "0 <= r <= n",
+     "n, r ∈ Z",
+     "Order does not matter, no repetition"
+    ],
+    "uses": [
+     "تشكيل اللجان والفرق",
+     "حساب احتمالات اليانصيب والسحب العشوائي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "comb_inclusion_exclusion",
+    "ar": "مبدأ التضمين والإقصاء",
+    "en": "Inclusion-Exclusion Principle",
+    "formula": "|A ∪ B| = |A| + |B| - |A ∩ B| ; |A ∪ B ∪ C| = |A|+|B|+|C| - |A∩B| - |A∩C| - |B∩C| + |A∩B∩C|",
+    "conditions": [
+     "Finite sets"
+    ],
+    "uses": [
+     "الاستعلامات المعقدة في قواعد البيانات",
+     "حساب الاحتمالات للأحداث غير المتنافية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "comb_pigeonhole_principle",
+    "ar": "مبدأ برج الحمام (ديريشلي)",
+    "en": "Pigeonhole Principle",
+    "formula": "If n items are put into m containers with n > m, at least one container has >= ceil(n/m) items",
+    "conditions": [
+     "n, m ∈ Z+",
+     "n > m"
+    ],
+    "uses": [
+     "إثبات حدوث التصادم في جداول التجزئة (Hash Collisions)",
+     "خوارزميات ضغط البيانات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "comb_stars_and_bars",
+    "ar": "طريقة النجوم والأعمدة (توافيق مع تكرار)",
+    "en": "Stars and Bars (Combinations with Repetition)",
+    "formula": "C(n + r - 1, r)",
+    "conditions": [
+     "Choosing r identical/indistinguishable items from n distinct types (or vice versa)",
+     "n >= 1, r >= 0"
+    ],
+    "uses": [
+     "توزيع الموارد المتماثلة على خوادم أو حاويات متعددة"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.05.02": [
+   {
+    "id": "graph_handshaking_lemma",
+    "ar": "مبرهنة المصافحة",
+    "en": "Handshaking Lemma",
+    "formula": "sum(deg(v) for v in V) = 2 * |E|",
+    "conditions": [
+     "Undirected graph G = (V, E)",
+     "Implies even number of odd-degree vertices"
+    ],
+    "uses": [
+     "التحقق من صحة تصميم الشبكات",
+     "تحليل شبكات التواصل الاجتماعي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "graph_tree_edges",
+    "ar": "خصائص الشجرة (Tree)",
+    "en": "Tree Edge-Vertex Property",
+    "formula": "|E| = |V| - 1",
+    "conditions": [
+     "Graph is connected and acyclic (no cycles)"
+    ],
+    "uses": [
+     "هياكل البيانات (Binary Trees, B-Trees)",
+     "تصميم شبكات التوصيل بأقل تكلفة (MST)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "graph_euler_planar",
+    "ar": "صيغة أويلر للمخططات المستوية",
+    "en": "Euler's Formula for Planar Graphs",
+    "formula": "V - E + F = 2",
+    "conditions": [
+     "Connected planar graph (drawn without crossing edges)",
+     "F includes outer infinite face"
+    ],
+    "uses": [
+     "تصميم الدوائر المطبوعة (PCB)",
+     "تخطيط المدن والخرائط الجغرافية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "graph_eulerian_conditions",
+    "ar": "شروط المسار والدائرة الأويلرية",
+    "en": "Eulerian Path & Circuit Conditions",
+    "formula": "Circuit: all deg(v) even ; Path: 0 or 2 vertices with odd degree",
+    "conditions": [
+     "Connected graph (ignoring isolated vertices)"
+    ],
+    "uses": [
+     "تخطيط مسارات شاحنات النظافة وتوزيع البريد",
+     "تجميع تسلسل الحمض النووي (DNA Sequencing)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "graph_dijkstra",
+    "ar": "خوارزمية ديكسترا لأقصر مسار",
+    "en": "Dijkstra's Shortest Path",
+    "formula": "dist[v] = min(dist[v], dist[u] + weight(u, v))",
+    "conditions": [
+     "Non-negative edge weights: weight(u, v) >= 0"
+    ],
+    "uses": [
+     "تطبيقات الخرائط والملاحة (GPS)",
+     "بروتوكولات توجيه الإنترنت (OSPF)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.05.03": [
+   {
+    "id": "master_theorem",
+    "ar": "المبرهنة الأساسية (Master Theorem)",
+    "en": "Master Theorem",
+    "formula": "T(n) = a * T(n/b) + f(n) ; c_crit = log_b(a)",
+    "conditions": [
+     "a >= 1, b > 1",
+     "Case 1: f(n) = O(n^(c_crit - ε)) => T(n) = Θ(n^c_crit)",
+     "Case 2: f(n) = Θ(n^c_crit * log^k(n)) => T(n) = Θ(n^c_crit * log^(k+1)(n))",
+     "Case 3: f(n) = Ω(n^(c_crit + ε)) => T(n) = Θ(f(n))"
+    ],
+    "uses": [
+     "تحليل أداء خوارزميات فرّق تسد مثل Merge Sort و Quick Sort"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "big_o_definition",
+    "ar": "تعريف تدوين أو الكبرى (Big-O)",
+    "en": "Big-O Asymptotic Upper Bound",
+    "formula": "f(n) = O(g(n)) <=> ∃c > 0, n0 >= 0: ∀n >= n0, 0 <= f(n) <= c * g(n)",
+    "conditions": [
+     "Measures worst-case growth rate as n -> ∞"
+    ],
+    "uses": [
+     "قياس كفاءة الخوارزميات من حيث الوقت والذاكرة (Time & Space Complexity)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "equivalence_relation_axioms",
+    "ar": "شروط علاقة التكافؤ",
+    "en": "Equivalence Relation Axioms",
+    "formula": "R on set A is an equivalence relation",
+    "conditions": [
+     "Reflexive (انعكاسية): ∀a ∈ A, (a, a) ∈ R",
+     "Symmetric (متماثلة): (a, b) ∈ R => (b, a) ∈ R",
+     "Transitive (متعدية): (a, b) ∈ R and (b, c) ∈ R => (a, c) ∈ R"
+    ],
+    "uses": [
+     "تجزئة البيانات في قواعد البيانات",
+     "تجميع الفئات في علم الحاسب"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.06.01": [
+   {
+    "id": "fundamental_theorem_arithmetic",
+    "ar": "النظرية الأساسية في الحساب",
+    "en": "Fundamental Theorem of Arithmetic",
+    "formula": "n = p1^(e1) * p2^(e2) * ... * pk^(ek)",
+    "conditions": [
+     "n ∈ Z, n > 1",
+     "p_i are distinct primes",
+     "e_i ∈ Z+",
+     "Unique factorization up to order"
+    ],
+    "uses": [
+     "أمان خوارزميات التشفير الحديثة",
+     "حساب عدد القواسم ومجموعها"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "euclidean_algorithm_gcd",
+    "ar": "خوارزمية إقليدس (القاسم المشترك الأكبر)",
+    "en": "Euclidean Algorithm (GCD)",
+    "formula": "gcd(a, b) = gcd(b, a mod b) ; gcd(a, 0) = |a|",
+    "conditions": [
+     "a, b ∈ Z, not both zero"
+    ],
+    "uses": [
+     "تبسيط الكسور",
+     "إيجاد المعكوس الضربي المعياري في التشفير"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "gcd_lcm_relation",
+    "ar": "العلاقة بين القاسم الأكبر والمضاعف الأصغر",
+    "en": "GCD-LCM Product Rule",
+    "formula": "gcd(a, b) * lcm(a, b) = |a * b|",
+    "conditions": [
+     "a, b ∈ Z, non-zero"
+    ],
+    "uses": [
+     "حساب الدورات الزمنية المتزامنة",
+     "جدولة الأنظمة المدمجة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "bezouts_identity",
+    "ar": "متطابقة بيزو",
+    "en": "Bézout's Identity",
+    "formula": "a*x + b*y = gcd(a, b)",
+    "conditions": [
+     "a, b ∈ Z, not both zero",
+     "∃ x, y ∈ Z (found via Extended Euclidean Algorithm)"
+    ],
+    "uses": [
+     "حل المعادلات الديوفانتية الخطية",
+     "توليد المفاتيح الخاصة في خوارزمية RSA"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prime_number_theorem",
+    "ar": "مبرهنة الأعداد الأولية",
+    "en": "Prime Number Theorem",
+    "formula": "π(x) ≈ x / ln(x)",
+    "conditions": [
+     "As x -> ∞",
+     "π(x) counts primes <= x"
+    ],
+    "uses": [
+     "تقدير كثافة الأعداد الأولية لتوليد مفاتيح التشفير الكبيرة"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.06.02": [
+   {
+    "id": "congruence_definition",
+    "ar": "تعريف التطابق المعياري",
+    "en": "Modular Congruence",
+    "formula": "a ≡ b (mod m) <=> m | (a - b)",
+    "conditions": [
+     "m ∈ Z+",
+     "a, b ∈ Z"
+    ],
+    "uses": [
+     "الحساب الساعي",
+     "أرقام التحقق (Checksums / IBAN)",
+     "دوال التجزئة (Hashing)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "fermats_little_theorem",
+    "ar": "مبرهنة فيرما الصغرى",
+    "en": "Fermat's Little Theorem",
+    "formula": "a^(p - 1) ≡ 1 (mod p)  ;  a^p ≡ a (mod p)",
+    "conditions": [
+     "p is a prime number",
+     "gcd(a, p) = 1 (for first form)"
+    ],
+    "uses": [
+     "اختبارات الأولية الاحتمالية (مثل Fermat و Miller-Rabin)",
+     "تبسيط الأسس الضخمة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "eulers_totient_theorem",
+    "ar": "مبرهنة أويلر ودالة أويلر",
+    "en": "Euler's Theorem & Totient Function",
+    "formula": "a^(φ(n)) ≡ 1 (mod n) ; φ(n) = n * ∏(p|n) (1 - 1/p)",
+    "conditions": [
+     "n ∈ Z+",
+     "gcd(a, n) = 1"
+    ],
+    "uses": [
+     "الأساس الرياضي المباشر لخوارزمية التشفير RSA"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "chinese_remainder_theorem",
+    "ar": "مبرهنة الباقي الصينية",
+    "en": "Chinese Remainder Theorem (CRT)",
+    "formula": "x ≡ a_i (mod m_i) has a unique solution mod M = ∏ m_i",
+    "conditions": [
+     "m_1, m_2, ..., m_k are pairwise coprime: gcd(m_i, m_j) = 1 for i != j"
+    ],
+    "uses": [
+     "تسريع فك تشفير RSA بمقدار 4 أضعاف",
+     "الحساب المتوازي للأعداد الكبيرة جداً"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "wilsons_theorem",
+    "ar": "مبرهنة ويلسون",
+    "en": "Wilson's Theorem",
+    "formula": "(p - 1)! ≡ -1 (mod p)",
+    "conditions": [
+     "If and only if p is a prime number (p > 1)"
+    ],
+    "uses": [
+     "الإثباتات النظرية للأعداد الأولية (غير عملية حسابياً للأعداد الكبيرة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.06.03": [
+   {
+    "id": "linear_diophantine",
+    "ar": "المعادلة الديوفانتية الخطية",
+    "en": "Linear Diophantine Equation",
+    "formula": "a*x + b*y = c",
+    "conditions": [
+     "Has integer solutions <=> gcd(a, b) | c",
+     "General solution: x = x0 + (b/d)*t, y = y0 - (a/d)*t where d = gcd(a, b), t ∈ Z"
+    ],
+    "uses": [
+     "توزيع الموارد غير القابلة للتجزئة",
+     "جدولة الأنظمة والمشاكل الاقتصادية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "fermats_last_theorem",
+    "ar": "مبرهنة فيرما الأخيرة",
+    "en": "Fermat's Last Theorem",
+    "formula": "x^n + y^n = z^n has NO positive integer solutions",
+    "conditions": [
+     "n ∈ Z, n > 2",
+     "x, y, z ∈ Z+"
+    ],
+    "uses": [
+     "تطوير نظرية المنحنيات الإهليلجية (Elliptic Curves) المستخدمة في تشفير العملات الرقمية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "rsa_encryption_core",
+    "ar": "معادلات تشفير RSA",
+    "en": "RSA Encryption & Decryption",
+    "formula": "n = p*q ; e*d ≡ 1 (mod φ(n)) ; c ≡ m^e (mod n) ; m ≡ c^d (mod n)",
+    "conditions": [
+     "p, q are distinct large primes",
+     "gcd(e, φ(n)) = 1",
+     "0 <= m < n"
+    ],
+    "uses": [
+     "تأمين الاتصالات عبر الإنترنت (HTTPS / SSL / TLS)",
+     "التوقيعات الرقمية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.07.01": [
+   {
+    "id": "set_subset_equality",
+    "ar": "المجموعة الجزئية وتساوي المجموعات",
+    "en": "Subset & Set Equality",
+    "formula": "A ⊆ B <=> (∀x, x∈A => x∈B) ; A = B <=> (A ⊆ B and B ⊆ A)",
+    "conditions": [
+     "Empty set ∅ is a subset of every set"
+    ],
+    "uses": [
+     "إثبات تطابق المجموعات في البراهين الرياضية",
+     "التحقق من شروط قواعد البيانات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_union_intersection_diff",
+    "ar": "الاتحاد والتقاطع والفرق والمتممة",
+    "en": "Union, Intersection, Difference & Complement",
+    "formula": "A ∪ B = {x: x∈A or x∈B} ; A ∩ B = {x: x∈A and x∈B} ; A \\ B = {x: x∈A and x∉B} ; A^c = U \\ A",
+    "conditions": [
+     "U is the universal set for complement A^c"
+    ],
+    "uses": [
+     "استعلامات SQL (UNION, INTERSECT, EXCEPT)",
+     "تصنيف البيانات والبحث"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_symmetric_difference",
+    "ar": "الفرق المتماثل",
+    "en": "Symmetric Difference",
+    "formula": "A Δ B = (A \\ B) ∪ (B \\ A) = (A ∪ B) \\ (A ∩ B)",
+    "conditions": [
+     "Equivalent to logical XOR on membership"
+    ],
+    "uses": [
+     "مقارنة الفروقات بين الملفات أو مجموعات البيانات (Data Diffing)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_de_morgan_laws",
+    "ar": "قوانين دي مورغان للمجموعات",
+    "en": "De Morgan's Laws for Sets",
+    "formula": "(A ∪ B)^c = A^c ∩ B^c  ;  (A ∩ B)^c = A^c ∪ B^c",
+    "conditions": [
+     "Complements taken with respect to the same universal set U"
+    ],
+    "uses": [
+     "تبسيط الشروط المنطقية في البرمجة",
+     "تصميم الدوائر الرقمية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_distributive_laws",
+    "ar": "قوانين التوزيع للمجموعات",
+    "en": "Distributive Laws",
+    "formula": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) ; A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)",
+    "conditions": [
+     "Holds for all sets A, B, C"
+    ],
+    "uses": [
+     "تحسين استعلامات قواعد البيانات (Query Optimization)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_power_set",
+    "ar": "مجموعة القوى (Power Set)",
+    "en": "Power Set Cardinality",
+    "formula": "P(A) = {S : S ⊆ A} ; |P(A)| = 2^(|A|)",
+    "conditions": [
+     "Formula |P(A)| = 2^n holds for finite sets with |A| = n"
+    ],
+    "uses": [
+     "تحليل الخوارزميات الأسية",
+     "توليد جميع المجموعات الجزئية في البرمجة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_cartesian_product",
+    "ar": "الضرب الديكارتي للمجموعات",
+    "en": "Cartesian Product",
+    "formula": "A × B = {(a, b) : a∈A and b∈B} ; |A × B| = |A| * |B|",
+    "conditions": [
+     "Ordered pairs: A × B != B × A in general (unless A=B or one is empty)"
+    ],
+    "uses": [
+     "الجداول العلائقية في قواعد البيانات (CROSS JOIN)",
+     "بناء الفضاءات الإحداثية R^n"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.07.02": [
+   {
+    "id": "set_cantor_theorem",
+    "ar": "مبرهنة كانتور (تفاوت أحجام اللانهاية)",
+    "en": "Cantor's Theorem",
+    "formula": "|A| < |P(A)|",
+    "conditions": [
+     "True for all sets A, both finite and infinite"
+    ],
+    "uses": [
+     "إثبات وجود عدد لانهائي من أحجام اللانهاية",
+     "إثبات عدم قابلية عد الأعداد الحقيقية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_schroder_bernstein",
+    "ar": "مبرهنة شرودر-برنشتاين",
+    "en": "Cantor-Schröder-Bernstein Theorem",
+    "formula": "If |A| <= |B| and |B| <= |A|, then |A| = |B|",
+    "conditions": [
+     "Requires existence of injective functions f: A->B and g: B->A"
+    ],
+    "uses": [
+     "إثبات تكافؤ مجموعتين لانهائيتين دون الحاجة لبناء دالة تقابل صريحة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_countability",
+    "ar": "قابلية العد (Countability)",
+    "en": "Countable vs. Uncountable Sets",
+    "formula": "|N| = |Z| = |Q| = ℵ₀ (Aleph-null) < |R| = c = 2^(ℵ₀)",
+    "conditions": [
+     "Countable: finite or bijection with natural numbers N"
+    ],
+    "uses": [
+     "إثبات وجود مسائل لا يمكن لأي حاسوب حلها (Non-computable problems)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.07.03": [
+   {
+    "id": "set_russells_paradox",
+    "ar": "مفارقة راسل",
+    "en": "Russell's Paradox",
+    "formula": "R = {x : x ∉ x} => (R ∈ R <=> R ∉ R) [Contradiction]",
+    "conditions": [
+     "Exposed inconsistency in Naive Set Theory (unrestricted comprehension)"
+    ],
+    "uses": [
+     "دفع العلماء لتأسيس بديهيات ZFC لحماية الرياضيات من التناقض"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_zfc_extensionality",
+    "ar": "بديهية التمدد (ZFC)",
+    "en": "Axiom of Extensionality",
+    "formula": "∀A ∀B [ ∀x (x∈A <=> x∈B) => A = B ]",
+    "conditions": [
+     "Sets are uniquely determined solely by their elements"
+    ],
+    "uses": [
+     "الأساس المنطقي لتعريف المجموعات في البرمجة ولغات الإثبات الآلي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "set_axiom_of_choice",
+    "ar": "بديهية الاختيار",
+    "en": "Axiom of Choice (AC)",
+    "formula": "For any collection of non-empty sets, there exists a choice function picking one element from each",
+    "conditions": [
+     "Independent of ZF axioms; equivalent to Zorn's Lemma and Well-Ordering Theorem"
+    ],
+    "uses": [
+     "إثبات وجود أساس (Basis) لكل فضاء متجهي في الجبر الخطي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.08.01": [
+   {
+    "id": "logic_implication_equivalence",
+    "ar": "تكافؤ الاقتضاء الشرطي",
+    "en": "Conditional Implication Equivalence",
+    "formula": "(P -> Q) ≡ (¬P ∨ Q) ; ¬(P -> Q) ≡ (P ∧ ¬Q)",
+    "conditions": [
+     "P -> Q is false ONLY when P is True and Q is False"
+    ],
+    "uses": [
+     "تصميم الشروط البرمجية (if-then)",
+     "تحليل المتطلبات المنطقية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_contrapositive",
+    "ar": "المعكوس الإيجابي (النقيض)",
+    "en": "Contrapositive Law",
+    "formula": "(P -> Q) ≡ (¬Q -> ¬P)",
+    "conditions": [
+     "Note: Converse (Q -> P) is NOT logically equivalent to (P -> Q)"
+    ],
+    "uses": [
+     "البرهان الرياضي غير المباشر",
+     "اختبار الفرضيات المنطقية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_de_morgan",
+    "ar": "قوانين دي مورغان المنطقية",
+    "en": "De Morgan's Laws",
+    "formula": "¬(P ∧ Q) ≡ (¬P ∨ ¬Q) ; ¬(P ∨ Q) ≡ (¬P ∧ ¬Q)",
+    "conditions": [
+     "Valid in Boolean algebra and classical propositional logic"
+    ],
+    "uses": [
+     "تبسيط البوابات المنطقية في المعالجات",
+     "تبسيط شروط التصفية في البرمجة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_modus_ponens_tollens",
+    "ar": "قواعد الاستدلال (الوضع والرفع)",
+    "en": "Modus Ponens & Modus Tollens",
+    "formula": "Modus Ponens: [(P -> Q) ∧ P] => Q ; Modus Tollens: [(P -> Q) ∧ ¬Q] => ¬P",
+    "conditions": [
+     "Fundamental valid rules of deductive inference"
+    ],
+    "uses": [
+     "الأنظمة الخبيرة (Rule-based AI)",
+     "الاستدلال الآلي في علوم الحاسب"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_hypothetical_syllogism",
+    "ar": "القياس الشرطي المتسلسل",
+    "en": "Hypothetical Syllogism",
+    "formula": "[(P -> Q) ∧ (Q -> R)] => (P -> R)",
+    "conditions": [
+     "Transitivity of logical implication"
+    ],
+    "uses": [
+     "بناء سلاسل الاستنتاج في محركات القواعد (Inference Engines)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_distributive_absorption",
+    "ar": "قوانين التوزيع والامتصاص في جبر بول",
+    "en": "Distributive & Absorption Laws",
+    "formula": "P ∧ (Q ∨ R) ≡ (P∧Q) ∨ (P∧R) ; P ∨ (P ∧ Q) ≡ P ; P ∧ (P ∨ Q) ≡ P",
+    "conditions": [
+     "True for all Boolean variables P, Q, R"
+    ],
+    "uses": [
+     "تقليل عدد الترانزستورات والبوابات في تصميم الدوائر الرقمية (Karnaugh Maps)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.08.02": [
+   {
+    "id": "logic_quantifier_negation",
+    "ar": "نفي المكممات (الشمولي والوجودي)",
+    "en": "Quantifier Negation Laws",
+    "formula": "¬(∀x P(x)) ≡ ∃x ¬P(x) ; ¬(∃x P(x)) ≡ ∀x ¬P(x)",
+    "conditions": [
+     "Domain of discourse must be non-empty for standard equivalence"
+    ],
+    "uses": [
+     "دحض النظريات باستخدام المثال المضاد (Counterexample)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_proof_by_contradiction",
+    "ar": "البرهان بالتناقض (الخُلف)",
+    "en": "Proof by Contradiction (Reductio ad Absurdum)",
+    "formula": "(¬P -> (Q ∧ ¬Q)) => P",
+    "conditions": [
+     "Requires Law of Excluded Middle (P ∨ ¬P) in classical logic"
+    ],
+    "uses": [
+     "إثبات لانهائية الأعداد الأولية",
+     "إثبات عدم نسبية الجذر التربيعي لـ 2"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "logic_mathematical_induction",
+    "ar": "الاستقراء الرياضي",
+    "en": "Mathematical Induction",
+    "formula": "[P(n0) ∧ ∀k>=n0 (P(k) -> P(k+1))] => ∀n>=n0 P(n)",
+    "conditions": [
+     "n0 is the base case (typically 0 or 1)",
+     "Requires Base Case + Inductive Step"
+    ],
+    "uses": [
+     "إثبات صحة الخوارزميات التكرارية (Loop Invariants)",
+     "إثبات صيغ المتسلسلات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.08.03": [
+   {
+    "id": "godel_incompleteness",
+    "ar": "مبرهنتا عدم الاكتمال لغودل",
+    "en": "Gödel's Incompleteness Theorems",
+    "formula": "Any consistent formal system capable of basic arithmetic is incomplete and cannot prove its own consistency",
+    "conditions": [
+     "System must be effectively axiomatized, consistent, and expressive enough for Peano arithmetic"
+    ],
+    "uses": [
+     "تحديد الحدود النظرية للرياضيات والذكاء الاصطناعي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "turing_halting_problem",
+    "ar": "مشكلة التوقف (آلة تورينج)",
+    "en": "Halting Problem (Undecidability)",
+    "formula": "No general algorithm exists to decide whether an arbitrary program halts on a given input",
+    "conditions": [
+     "Proven via diagonalization / proof by contradiction"
+    ],
+    "uses": [
+     "تحديد الحدود المطلقة لما يمكن للحواسيب حسابه (Computability Theory)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.09.01": [
+   {
+    "id": "prob_kolmogorov_axioms",
+    "ar": "بديهيات كولموغوروف للاحتمال",
+    "en": "Kolmogorov Axioms of Probability",
+    "formula": "P(A) >= 0 ; P(Ω) = 1 ; P(A ∪ B) = P(A) + P(B) for disjoint A, B",
+    "conditions": [
+     "Ω is the sample space",
+     "A ∩ B = ∅ for additivity"
+    ],
+    "uses": [
+     "الأساس الرياضي لجميع نماذج المخاطر والتأمين والمحاكاة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prob_conditional_independence",
+    "ar": "الاحتمال الشرطي والاستقلال",
+    "en": "Conditional Probability & Independence",
+    "formula": "P(A|B) = P(A ∩ B) / P(B) ; Independent <=> P(A ∩ B) = P(A) * P(B)",
+    "conditions": [
+     "P(B) > 0 for conditional probability"
+    ],
+    "uses": [
+     "تحليل الاعتمادية في الأنظمة الهندسية",
+     "نماذج ماركوف (Markov Chains)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prob_bayes_theorem",
+    "ar": "مبرهنة بايز",
+    "en": "Bayes' Theorem",
+    "formula": "P(A|B) = [ P(B|A) * P(A) ] / P(B)",
+    "conditions": [
+     "P(B) > 0",
+     "P(B) = sum_i P(B|A_i)*P(A_i) (Law of Total Probability)"
+    ],
+    "uses": [
+     "التشخيص الطبي",
+     "مرشحات البريد المزعج (Naive Bayes)",
+     "الاستدلال البايزي في الذكاء الاصطناعي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prob_expectation_variance",
+    "ar": "التوقع الرياضي والتباين",
+    "en": "Expected Value & Variance",
+    "formula": "E[X] = sum(x*P(x)) ; Var(X) = E[(X - μ)^2] = E[X^2] - (E[X])^2 ; SD(X) = sqrt(Var(X))",
+    "conditions": [
+     "Linearity: E[aX + bY] = aE[X] + bE[Y]",
+     "Var(aX + b) = a^2 * Var(X)"
+    ],
+    "uses": [
+     "تقييم العائد والمخاطرة في الاستثمارات المالية",
+     "نظرية القرار"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prob_binomial_dist",
+    "ar": "توزيع ذو الحدين",
+    "en": "Binomial Distribution",
+    "formula": "P(X = k) = C(n, k) * p^k * (1 - p)^(n - k) ; E[X] = n*p ; Var(X) = n*p*(1-p)",
+    "conditions": [
+     "Fixed n independent trials",
+     "Two outcomes (success/failure)",
+     "Constant probability p"
+    ],
+    "uses": [
+     "مراقبة الجودة (نسبة المنتجات المعيبة)",
+     "اختبارات A/B في التسويق"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prob_poisson_dist",
+    "ar": "توزيع بواسون",
+    "en": "Poisson Distribution",
+    "formula": "P(X = k) = (λ^k * e^(-λ)) / k! ; E[X] = Var(X) = λ",
+    "conditions": [
+     "λ > 0 (average event rate)",
+     "Independent events occurring in fixed time/space interval"
+    ],
+    "uses": [
+     "توقع عدد المكالمات في مراكز الدعم",
+     "حوادث المرور",
+     "انبعاث الجسيمات المشعة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "prob_normal_dist",
+    "ar": "التوزيع الطبيعي (غاوس)",
+    "en": "Normal (Gaussian) Distribution",
+    "formula": "f(x) = [ 1 / (σ * sqrt(2π)) ] * e^( -0.5 * ((x - μ) / σ)^2 )",
+    "conditions": [
+     "σ > 0",
+     "Empirical rule: ~68% within 1σ, ~95% within 2σ, ~99.7% within 3σ"
+    ],
+    "uses": [
+     "نمذجة الظواهر الطبيعية (الطول، الذكاء، أخطاء القياس)",
+     "ضبط العمليات الصناعية (Six Sigma)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.09.02": [
+   {
+    "id": "stat_central_limit_theorem",
+    "ar": "مبرهنة النهاية المركزية (CLT)",
+    "en": "Central Limit Theorem",
+    "formula": "(X̄ - μ) / (σ / sqrt(n)) -> N(0, 1) as n -> ∞",
+    "conditions": [
+     "i.i.d. random variables with finite mean μ and variance σ^2",
+     "Rule of thumb: n >= 30"
+    ],
+    "uses": [
+     "استخدام التوزيع الطبيعي لتقدير متوسطات المجتمعات حتى لو لم يكن توزيعها طبيعياً"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "stat_confidence_interval",
+    "ar": "فترة الثقة للمتوسط",
+    "en": "Confidence Interval for Mean",
+    "formula": "CI = X̄ ± z_(α/2) * (σ / sqrt(n))  [or use t-score with s if σ unknown]",
+    "conditions": [
+     "Random sampling",
+     "Normal population or large n (by CLT)"
+    ],
+    "uses": [
+     "تقدير هامش الخطأ في استطلاعات الرأي والتجارب السريرية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "stat_correlation_covariance",
+    "ar": "التباين المشترك ومعامل ارتباط بيرسون",
+    "en": "Covariance & Pearson Correlation",
+    "formula": "Cov(X, Y) = E[(X - μ_X)(Y - μ_Y)] ; r = Cov(X, Y) / (σ_X * σ_Y)",
+    "conditions": [
+     "-1 <= r <= 1",
+     "Measures linear relationship only (correlation != causation)"
+    ],
+    "uses": [
+     "تحليل تنويع المحافظ الاستثمارية",
+     "اختيار الميزات (Feature Selection) في تعلم الآلة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "stat_ols_regression",
+    "ar": "الانحدار الخطي البسيط (المربعات الصغرى)",
+    "en": "Simple Linear Regression (OLS)",
+    "formula": "ŷ = b0 + b1*x ; b1 = Cov(X, Y) / Var(X) ; b0 = ȳ - b1*x̄",
+    "conditions": [
+     "Minimizes sum of squared residuals ∑(y_i - ŷ_i)^2",
+     "Assumes linearity and homoscedasticity"
+    ],
+    "uses": [
+     "التنبؤ بالمبيعات والأسعار",
+     "تحليل الاتجاهات الاقتصادية والبيئية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "stat_hypothesis_testing_errors",
+    "ar": "اختبار الفرضيات وأخطاء النوع الأول والثاني",
+    "en": "Hypothesis Testing (p-value, α, β)",
+    "formula": "Reject H0 if p-value <= α ; Type I error = α ; Type II error = β ; Power = 1 - β",
+    "conditions": [
+     "α is significance level (commonly 0.05)"
+    ],
+    "uses": [
+     "إثبات فعالية الأدوية الجديدة",
+     "اتخاذ القرارات المبنية على البيانات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.10.01": [
+   {
+    "id": "num_abs_rel_error",
+    "ar": "الخطأ المطلق والخطأ النسبي",
+    "en": "Absolute and Relative Error",
+    "formula": "E_abs = |x_true - x_approx| ; E_rel = |x_true - x_approx| / |x_true|",
+    "conditions": [
+     "x_true != 0 for relative error"
+    ],
+    "uses": [
+     "تقييم دقة الحسابات العلمية والهندسية",
+     "تحديد شروط التوقف في الخوارزميات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_condition_number",
+    "ar": "عدد الشرط للمصفوفة (Condition Number)",
+    "en": "Matrix Condition Number",
+    "formula": "κ(A) = ||A|| * ||A^(-1)||",
+    "conditions": [
+     "κ(A) >= 1",
+     "κ(A) ≈ 1 => well-conditioned",
+     "κ(A) >> 1 => ill-conditioned (حساسة جداً للأخطاء)"
+    ],
+    "uses": [
+     "معرفة مدى موثوقية حل أنظمة المعادلات الخطية الضخمة"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.10.02": [
+   {
+    "id": "num_bisection",
+    "ar": "طريقة التنصيف (Bisection Method)",
+    "en": "Bisection Method",
+    "formula": "c = (a + b) / 2 ; Error after n steps <= (b - a) / 2^n",
+    "conditions": [
+     "f continuous on [a, b]",
+     "f(a) * f(b) < 0 (Intermediate Value Theorem)"
+    ],
+    "uses": [
+     "ضمان إيجاد الجذر عند فشل الطرق الأسرع",
+     "حساب معدلات العائد الداخلي (IRR)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_newton_raphson",
+    "ar": "طريقة نيوتن-رافسون",
+    "en": "Newton-Raphson Method",
+    "formula": "x_(n+1) = x_n - f(x_n) / f'(x_n)",
+    "conditions": [
+     "f differentiable",
+     "f'(x_n) != 0",
+     "Initial guess x0 close to root",
+     "Quadratic convergence"
+    ],
+    "uses": [
+     "حساب الجذور التربيعية في المعالجات",
+     "تحسين النماذج الهندسية والمالية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_secant",
+    "ar": "طريقة القاطع (Secant Method)",
+    "en": "Secant Method",
+    "formula": "x_(n+1) = x_n - f(x_n) * [ (x_n - x_(n-1)) / (f(x_n) - f(x_(n-1))) ]",
+    "conditions": [
+     "f(x_n) != f(x_(n-1))",
+     "Superlinear convergence (~1.618)"
+    ],
+    "uses": [
+     "إيجاد الجذور عندما يصعب أو يطول حساب المشتقة التحليلية f'(x)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.10.03": [
+   {
+    "id": "num_lagrange_interpolation",
+    "ar": "استيفاء لاغرانج متعدد الحدود",
+    "en": "Lagrange Interpolation",
+    "formula": "P(x) = sum(i=0..n) [ y_i * L_i(x) ] ; L_i(x) = prod(j!=i) [ (x - x_j) / (x_i - x_j) ]",
+    "conditions": [
+     "All nodes x_i must be distinct",
+     "Unique polynomial of degree <= n"
+    ],
+    "uses": [
+     "تقدير القيم المفقودة بين نقاط القياس",
+     "معالجة الإشارات والصور"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_finite_differences",
+    "ar": "الفروق المحدودة (التفاضل العددي)",
+    "en": "Finite Difference Approximations",
+    "formula": "Forward: (f(x+h)-f(x))/h ; Central: (f(x+h)-f(x-h))/(2h) ; 2nd: (f(x+h)-2f(x)+f(x-h))/h^2",
+    "conditions": [
+     "h > 0 small step size",
+     "Central difference has O(h^2) error (more accurate)"
+    ],
+    "uses": [
+     "محاكاة انتقال الحرارة والموائع (CFD)",
+     "حساب المشتقات في النظم الحاسوبية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_trapezoidal_rule",
+    "ar": "قاعدة شبه المنحرف للتكامل العددي",
+    "en": "Composite Trapezoidal Rule",
+    "formula": "∫[a to b] f(x)dx ≈ (h/2) * [ f(x0) + 2*sum(f(x_i)) + f(x_n) ] ; h = (b - a)/n",
+    "conditions": [
+     "n >= 1 equal subintervals",
+     "Error is O(h^2)"
+    ],
+    "uses": [
+     "حساب المساحة تحت منحنى البيانات التجريبية",
+     "تحليل إشارات المستشعرات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_simpsons_rule",
+    "ar": "قاعدة سيمبسون للتكامل العددي",
+    "en": "Composite Simpson's 1/3 Rule",
+    "formula": "∫[a to b] f(x)dx ≈ (h/3) * [ f(x0) + 4*sum_odd(f(x_i)) + 2*sum_even(f(x_i)) + f(x_n) ]",
+    "conditions": [
+     "n must be an EVEN positive integer",
+     "Error is O(h^4)"
+    ],
+    "uses": [
+     "حساب الحجوم والمساحات المعقدة بدقة عالية في الهندسة البحرية والمدنية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.10.04": [
+   {
+    "id": "num_euler_method",
+    "ar": "طريقة أويلر لحل المعادلات التفاضلية",
+    "en": "Euler's Method",
+    "formula": "y_(n+1) = y_n + h * f(t_n, y_n)",
+    "conditions": [
+     "Initial value problem y' = f(t, y), y(t0) = y0",
+     "Global error O(h)"
+    ],
+    "uses": [
+     "المحاكاة الفيزيائية البسيطة في الألعاب",
+     "النماذج الأولية السريعة"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_rk4",
+    "ar": "طريقة رونج-كوتا من الرتبة الرابعة (RK4)",
+    "en": "Runge-Kutta 4th Order (RK4)",
+    "formula": "y_(n+1) = y_n + (h/6) * (k1 + 2*k2 + 2*k3 + k4)",
+    "conditions": [
+     "k1 = f(t_n, y_n)",
+     "k2 = f(t_n + h/2, y_n + h*k1/2)",
+     "k3 = f(t_n + h/2, y_n + h*k2/2)",
+     "k4 = f(t_n + h, y_n + h*k3)",
+     "Global error O(h^4)"
+    ],
+    "uses": [
+     "حساب مدارات الأقمار الصناعية والصواريخ",
+     "محاكاة الدوائر الإلكترونية والأنظمة الميكانيكية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "num_lu_decomposition",
+    "ar": "تحليل LU للمصفوفات",
+    "en": "LU Decomposition",
+    "formula": "A = L * U  (Solve L*y = b then U*x = y)",
+    "conditions": [
+     "L: lower triangular, U: upper triangular",
+     "With partial pivoting (PA = LU) for stability"
+    ],
+    "uses": [
+     "حل أنظمة معادلات خطية متعددة بنفس المصفوفة A بسرعة عالية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.11.01": [
+   {
+    "id": "opt_lp_standard_form",
+    "ar": "الصيغة القياسية للبرمجة الخطية",
+    "en": "Linear Programming Standard Form",
+    "formula": "min (c^T * x)  subject to:  A*x <= b,  x >= 0",
+    "conditions": [
+     "Objective function and all constraints are linear",
+     "Feasible region is a convex polytope"
+    ],
+    "uses": [
+     "تخطيط الإنتاج في المصانع",
+     "إدارة سلاسل الإمداد والنقل",
+     "جدولة الرحلات الجوية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_fundamental_theorem_lp",
+    "ar": "النظرية الأساسية للبرمجة الخطية",
+    "en": "Fundamental Theorem of Linear Programming",
+    "formula": "Optimal solution (if exists and bounded) occurs at a vertex (extreme point) of the feasible polytope",
+    "conditions": [
+     "Feasible region is non-empty and bounded"
+    ],
+    "uses": [
+     "الأساس الرياضي لخوارزمية السمبلكس (Simplex Method)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_lp_duality",
+    "ar": "الازدواجية القوية والضعيفة في البرمجة الخطية",
+    "en": "LP Weak and Strong Duality",
+    "formula": "Primal: min c^T*x (Ax>=b, x>=0) ; Dual: max b^T*y (A^T*y<=c, y>=0) ; At optimum: c^T*x* = b^T*y*",
+    "conditions": [
+     "Strong duality holds if both primal and dual are feasible"
+    ],
+    "uses": [
+     "التسعير الاقتصادي (Shadow Prices)",
+     "تسريع حل مسائل التحسين الضخمة"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.11.02": [
+   {
+    "id": "opt_first_second_order_conditions",
+    "ar": "شروط الرتبة الأولى والثانية للأمثلية (هيسيان)",
+    "en": "First & Second-Order Optimality Conditions",
+    "formula": "∇f(x*) = 0  ;  H(x*) > 0 (Positive Definite => Local Min) ; H(x*) < 0 (Local Max)",
+    "conditions": [
+     "f is twice continuously differentiable",
+     "If H has both positive & negative eigenvalues => Saddle point"
+    ],
+    "uses": [
+     "إيجاد النقاط الحرجة في الهندسة والفيزياء والاقتصاد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_gradient_descent",
+    "ar": "خوارزمية الانحدار التدريجي (Gradient Descent)",
+    "en": "Gradient Descent",
+    "formula": "x_(k+1) = x_k - α * ∇f(x_k)",
+    "conditions": [
+     "α > 0 (learning rate / step size)",
+     "α too large => divergence; too small => slow convergence"
+    ],
+    "uses": [
+     "العمود الفقري لتدريب الشبكات العصبية والذكاء الاصطناعي (SGD, Adam)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_newtons_method",
+    "ar": "طريقة نيوتن للتحسين",
+    "en": "Newton's Method for Optimization",
+    "formula": "x_(k+1) = x_k - [H(x_k)]^(-1) * ∇f(x_k)",
+    "conditions": [
+     "Hessian matrix H(x_k) must be invertible and positive definite",
+     "Quadratic convergence near optimum"
+    ],
+    "uses": [
+     "النماذج الإحصائية (Logistic Regression)",
+     "أنظمة التحكم المثالي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.11.03": [
+   {
+    "id": "opt_lagrange_multipliers",
+    "ar": "مضروبات لاغرانج (قيود المساواة)",
+    "en": "Lagrange Multipliers",
+    "formula": "L(x, λ) = f(x) + sum(λ_i * g_i(x)) ; ∇_x L = 0 and g_i(x) = 0",
+    "conditions": [
+     "Equality constraints g_i(x) = 0",
+     "Gradients ∇g_i(x*) are linearly independent"
+    ],
+    "uses": [
+     "الميكانيكا الكلاسيكية (معادلات أويلر-لاغرانج)",
+     "تعظيم المنفعة تحت قيد الميزانية في الاقتصاد"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_kkt_conditions",
+    "ar": "شروط كاروش-كوهن-تاكر (KKT)",
+    "en": "Karush-Kuhn-Tucker (KKT) Conditions",
+    "formula": "∇f + ∑λ_i*∇g_i + ∑μ_j*∇h_j = 0 ; λ_i >= 0 ; g_i(x) <= 0 ; λ_i * g_i(x) = 0 (Complementary Slackness)",
+    "conditions": [
+     "Handles both inequality (g_i <= 0) and equality (h_j = 0) constraints",
+     "Sufficient for global optimum if problem is convex"
+    ],
+    "uses": [
+     "آلات المتجهات الداعمة (SVM) في تعلم الآلة",
+     "إدارة شبكات الطاقة الكهربائية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_convex_property",
+    "ar": "الخاصية الأساسية للتحسين المحدب",
+    "en": "Global Optimality of Convex Optimization",
+    "formula": "Every local minimum is a global minimum",
+    "conditions": [
+     "Objective function f(x) is convex",
+     "Feasible set C is convex (g_i convex, h_j affine)"
+    ],
+    "uses": [
+     "تحسين المحافظ المالية (Markowitz)",
+     "معالجة الإشارات",
+     "الروبوتات (MPC)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "01.11.04": [
+   {
+    "id": "opt_bellman_equation",
+    "ar": "معادلة بيلمان (البرمجة الديناميكية)",
+    "en": "Bellman Optimality Equation",
+    "formula": "V*(s) = max_a [ R(s, a) + γ * sum(P(s'|s, a) * V*(s')) ]",
+    "conditions": [
+     "0 <= γ < 1 (discount factor)",
+     "Satisfies Principle of Optimality (overlapping subproblems)"
+    ],
+    "uses": [
+     "التعلم المعزز (Reinforcement Learning / Q-Learning)",
+     "تحديد أقصر المسارات (Bellman-Ford)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_integer_programming",
+    "ar": "البرمجة الصحيحة (Integer Programming)",
+    "en": "Integer & Binary Linear Programming",
+    "formula": "min c^T*x  subject to: A*x <= b,  x ∈ Z^n (or {0, 1}^n)",
+    "conditions": [
+     "NP-hard in general; solved via Branch-and-Bound or Cutting Planes"
+    ],
+    "uses": [
+     "مشكلة حقيبة الظهر (Knapsack)",
+     "مشكلة البائع المتجول (TSP)",
+     "جدولة الموظفين والمناوبات"
+    ],
+    "evidence": "unverified"
+   }
+  ]
+ }
+}

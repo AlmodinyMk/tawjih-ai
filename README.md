@@ -285,10 +285,17 @@ line above the answer:
   **3** managing the work ("a plan…", "tasks…", "a schedule…"). A request
   may have more than one stage. A project goes on to 2 and 3.
 - **The parts** of the registry (`sci_registry.json`): 9 sections, 40
-  disciplines and 357 branches, each with a fixed number such as `07.09`.
-  It is matched by whole words, with Arabic forms evened, never by
-  letters. Up to three disciplines are given, and a branch when one
-  stands out. Outside the registry, it says so and guesses nothing.
+  disciplines and 357 branches, each with a fixed number such as `07.09`,
+  and under some branches sub-branches (`01.01.02` Linear Algebra, under
+  Algebra), with the rules a person gave for them: formula, conditions,
+  uses (`sci_rules.json`; `tawjih sci rules 01.01.02`; shown, never
+  trusted). It is matched by whole words, with Arabic forms evened, never
+  by letters. Up to three disciplines are given, a branch when one stands
+  out, and a sub-branch when one stands out in it. Outside the registry,
+  it says so and guesses nothing. A domain spec of yours (a Python dict of
+  subdomains and rules) comes in with `python scripts/import_domain.py
+  SPEC.py --into 01.01`, which lists the words it leaves out because they
+  name more than one thing.
 - **The links** between parts: `requires`, `applied_in`, and `shared` for
   a branch that appears under two disciplines.
 - **The style**: your choice comes first (in the message, the
@@ -442,18 +449,23 @@ exporting are yours; the assistant cannot call them.
 | A request, an element | `weights locate "TEXT"`, `weights element "TEXT"` |
 | For Hugging Face | `weights export DIR` (weights.json and README.md) |
 
-Measured on 40 requests and 16 elements not used in training (2026-12-17):
+Measured on 40 requests and 16 elements not used in training (registry
+1.1, with all 11 mathematics branches split into 35 sub-branches, 2026-12-18):
 
 | | top1 | top3 | stage |
 |---|---|---|---|
-| rules | 75% | 78% | 100% |
-| weights | 75% | 78% | 98% |
-| both (the rules, else the weights) | **78%** | **80%** | 100% |
+| rules | 78% | 78% | 100% |
+| weights | 70% | 70% | 98% |
+| both (the rules, else the weights) | 78% | 78% | 100% |
 
-The gain of "both" is one request of 40 (the rules' 95% interval is 60%
-to 86%): not yet a significant gain. In five-fold cross-validation over
-all 140 labeled requests the weights alone reach 83% top1 (116 of 140),
-the rules 92% (but they were tuned on 100 of them), and both 92%.
+On these 40 the weights trail the rules by three requests, and "both"
+gains nothing: the one request it gained with registry 1.0 (the
+paper's numbers) is no longer gained. In five-fold cross-validation over
+all 140 labeled requests the weights alone reach 81% top1 (114 of 140),
+the rules 93% (but they were tuned on 100 of them), and both 92%. Since
+mathematics has many more words than the other disciplines, the
+discipline and branch heads count every class as equally likely before
+the words, and the floor was chosen again on the tuned requests (0.06).
 Reproduce with `python bench/weights_cv.py`; the method and the
 references are in the paper, `tawjih-ai-0.04.0/docs/weights-paper.md`
 (Arabic: `weights-paper_ar.md`).
@@ -557,7 +569,7 @@ A second CI job installs the optional libraries (SymPy, NetworkX,
 Pydantic, NLTK) and runs the tests again, so the paths that use them are
 tested too, and checks the code with pyflakes.
 
-Tawjih AI's own tests (775: the study skills, answer styles, saved
+Tawjih AI's own tests (783: the study skills, answer styles, saved
 answers, the research list and web search across engines, standing rules,
 privacy of the index, the DOX, where a request sits and its elements, the
 control layer, concept cards, their drafts and the training pairs made

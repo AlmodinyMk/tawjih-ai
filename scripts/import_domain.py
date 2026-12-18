@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Bring a domain spec into the registry: its subdomains become sub-branches
+(NN.NN.NN) of a branch, and its rules go into sci_rules.json under them.
+
+    python scripts/import_domain.py SPEC.py --into 01.01 [--dry-run]
+
+SPEC.py is a person's file holding one dict such as ALGEBRA_DOMAIN_SPEC =
+{...}: "ar", "en", "keywords" and "subdomains", each subdomain with "ar",
+"en" and "rules" (id, name_ar, name_en, formula, conditions, uses). It is
+read as data (ast.literal_eval), never run.
+
+What it writes:
+
+  the registry   each subdomain a sub-branch with the next free number
+                 under the branch (a number is never reused), its names,
+                 and its rules' names as words that point to it; the
+                 domain's keywords added to the branch, except those that
+                 would pull requests elsewhere (listed, for the person);
+  the rules      tawjihlib/sci_rules.json: each rule under its sub-branch,
+                 as the person wrote it, marked unverified.
+
+A subdomain already there (same Arabic name under the branch) keeps its
+number and is updated. Then run `tawjih sci registry --check`.
+
+Part of Tawjih. Copyright (c) 2026 Mohammed Khalid Almodiny
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+"""
+
+import argparse
+import ast
+import json
+import re
+import sys
+from pathlib import Path
+
+TOP = Path(__file__).resolve().parent.parent
+VERSIONS = json.loads((TOP / "VERSIONS.json").read_text(encoding="utf-8"))
+TAWJIH = TOP / VERSIONS["tawjih"]["folder"]
+sys.path.insert(0, str(TAWJIH))
+
+from tawjihlib.sci import _generic, keys  # noqa: E402
+
+REGISTRY = TAWJIH / "tawjihlib" / "sci_registry.json"
+RULES = TAWJIH / "tawjihlib" / "sci_rules.json"
+
+# single words that name more than one thing across the registry's fields:
+# as a lone keyword they would pull requests away from their place
+AMBIGUOUS = {
+    # Arabic
+    "تحليل", "قوى", "حلقات", "حقول", "زمر", "اتصال", "مساحة", "حجم", "زاوية",
+    "مربع", "دائرة", "مستقيم", "محيط", "ميل", "مستطيل", "مضلع", "تطابق",
+    "تشابه", "توازي", "تعامد", "إحداثيات", "ديكارتي", "قطبي", "انحناء",
+    "أسطح", "منحنيات", "تدرج", "تباعد", "التفاف", "متجهات", "معادلات",
+    "متباينات", "جذور", "أسس", "تحويل خطي", "فضاء متجهي", "المميز",
+    "أشجار", "رسوم بيانية", "اتحاد", "تقاطع", "متممة", "عدد العناصر",
+    "الارتباط", "الاستقلال", "تباين", "منوال", "وسيط", "أويلر", "لاغرانج",
+    "جاكوبي", "الاستيفاء", "الأمثلة", "الازدواجية", "تخصيص الموارد",
+    "تشفير", "RSA",
+    # English
+    "equations", "inequalities", "exponents", "powers", "radicals", "roots",
+    "identities", "factoring", "sequences", "series", "vectors", "groups",
+    "rings", "fields", "line", "area", "perimeter", "volume", "angle",
+    "square", "circle", "rectangle", "polygon", "triangle", "congruence",
+    "similarity", "parallel", "perpendicular", "coordinates", "cartesian",
+    "polar", "slope", "curvature", "substitution", "continuity", "gradient",
+    "divergence", "curl", "differentiation", "limits", "homogeneous",
+    "graphs", "trees", "set", "union", "intersection", "complement",
+    "independence", "correlation", "mean", "median", "mode", "jacobi",
+    "duality", "resource allocation", "cryptography", "rsa", "stability",
+}
+
+
+def read_spec(path):
+    """The one dict a spec file assigns, read as data."""
+    tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+    for node in tree.body:
+        value = getattr(node, "value", None)
+        if isinstance(node, (ast.Assign, ast.AnnAssign)) and \
+                isinstance(value, ast.Dict):
+            return ast.literal_eval(value)
+    sys.exit("%s: no dict assigned in it" % path)
+
+
+def _known(reg):
+    """phrase keys -> the parts that already have them."""
+    out = {}
+    for pid, p in reg["parts"].items():
+        for ph in [p.get("ar", ""), p.get("en", "")] + p.get("keywords", []):
+            k = tuple(keys(ph))
+            if k:
+                out.setdefault(k, set()).add(pid)
+    return out
+
+
+def sort_keywords(words, branch, reg):
+    """(taken, skipped with a reason)."""
+    known = _known(reg)
+    gen = _generic()
+    taken, skipped = [], []
+    disc = branch.split(".")[0]
+    for w in sorted(words, key=lambda x: (not re.search(r"[\u0600-\u06ff]",
+                                                        x), x)):
+        k = tuple(keys(w))
+        if not k:
+            skipped.append((w, "no telling word"))
+        elif w.strip().lower() in AMBIGUOUS or w.strip() in AMBIGUOUS:
+            skipped.append((w, "names more than one thing"))
+        elif len(k) == 1 and k[0] in gen:
+            skipped.append((w, "a general word"))
+        elif known.get(k) and any(p.split(".")[0] != disc
+                                  for p in known[k]):
+            skipped.append((w, "already points to %s" % ", ".join(
+                sorted(known[k]))))
+        elif known.get(k):
+            skipped.append((w, "already there (%s)" % ", ".join(
+                sorted(known[k]))))
+        else:
+            taken.append(w)
+    return taken, skipped
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("spec")
+    ap.add_argument("--into", required=True, metavar="NN.NN",
+                    help="the branch the subdomains go under")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--registry", type=Path, default=REGISTRY,
+                    help="another registry file (for tests)")
+    ap.add_argument("--rules", type=Path, default=RULES,
+                    help="another rules file (for tests)")
+    a = ap.parse_args()
+    reg = json.loads(a.registry.read_text(encoding="utf-8"))
+    rules = json.loads(a.rules.read_text(encoding="utf-8")) if \
+        a.rules.is_file() else {
+            "about": "Rules a person gave for parts of the registry "
+                     "(formula, conditions, uses), as written, each "
+                     "unverified: Tawjih shows them and checks their "
+                     "shape, not their truth.",
+            "version": "1.0", "rules": {}}
+    br = a.into
+    if not re.fullmatch(r"\d{2}\.\d{2}", br) or br not in reg["parts"]:
+        sys.exit("--into: a branch of the registry, such as 01.01")
+    spec = read_spec(a.spec)
+    b = reg["parts"][br]
+    print("%s %s / %s  <-  %s (%s)" % (br, b["ar"], b["en"], spec.get("ar"),
+                                       Path(a.spec).name))
+
+    # a rule's name points to its own sub-branch, not to the branch
+    rule_keys = {tuple(keys(r.get(f, "")))
+                 for sub in spec.get("subdomains", {}).values()
+                 for r in sub.get("rules", []) for f in ("name_ar", "name_en")}
+    rule_keys |= {tuple(keys(sub.get(f, "")))
+                  for sub in spec.get("subdomains", {}).values()
+                  for f in ("ar", "en")}
+    domain_words = [w for w in spec.get("keywords", [])
+                    if tuple(keys(w)) not in rule_keys]
+    taken, skipped = sort_keywords(domain_words, br, reg)
+
+    children = {p["ar"]: pid for pid, p in reg["parts"].items()
+                if pid.startswith(br + ".") and pid.count(".") == 2}
+    used = [int(pid.rsplit(".", 1)[1]) for pid in reg["parts"]
+            if pid.startswith(br + ".") and pid.count(".") == 2]
+    nxt = max(used or [0]) + 1
+    for sub in spec.get("subdomains", {}).values():
+        pid = children.get(sub["ar"])
+        if not pid:
+            pid = "%s.%02d" % (br, nxt)
+            nxt += 1
+        words = []
+        for r in sub.get("rules", []):
+            words += [r.get("name_ar", ""), r.get("name_en", "")]
+        reg_now = dict(reg, parts={k: v for k, v in reg["parts"].items()
+                                   if k != pid})
+        w_taken, w_skipped = sort_keywords([w for w in words if w], br,
+                                           reg_now)
+        # a rule's name the branch already has moves to the sub-branch
+        moved = [w for w, why in w_skipped
+                 if why == "already there (%s)" % br]
+        for w in moved:
+            k = tuple(keys(w))
+            b["keywords"] = [x for x in b.get("keywords", [])
+                             if tuple(keys(x)) != k]
+        w_taken += moved
+        w_skipped = [x for x in w_skipped if x[0] not in moved]
+        reg["parts"][pid] = {"ar": sub["ar"], "en": sub["en"],
+                             "parent": br, "keywords": w_taken}
+        rules["rules"][pid] = [{
+            "id": r["id"], "ar": r.get("name_ar", ""),
+            "en": r.get("name_en", ""), "formula": r.get("formula", ""),
+            "conditions": list(r.get("conditions", [])),
+            "uses": list(r.get("uses", [])), "evidence": "unverified"}
+            for r in sub.get("rules", [])]
+        print("  %s %s / %s: %d rules, %d words%s" % (
+            pid, sub["ar"], sub["en"], len(rules["rules"][pid]),
+            len(w_taken), "" if not w_skipped else "; not added: " +
+            ", ".join("%s (%s)" % x for x in w_skipped)))
+
+    b.setdefault("keywords", []).extend(taken)
+    print("  branch words added: %s" % (", ".join(taken) or "-"))
+    for w, why in skipped:
+        print("  not added: %s (%s)" % (w, why))
+
+    if a.dry_run:
+        print("(dry run: nothing written)")
+        return
+    reg["parts"] = dict(sorted(reg["parts"].items(),
+                               key=lambda x: [int(n) for n in
+                                              x[0].split(".")]))
+    rules["rules"] = dict(sorted(rules["rules"].items()))
+    a.registry.write_text(json.dumps(reg, ensure_ascii=False, indent=1) +
+                          "\n", encoding="utf-8")
+    a.rules.write_text(json.dumps(rules, ensure_ascii=False, indent=1) + "\n",
+                       encoding="utf-8")
+    print("written: %s, %s" % (a.registry.name, a.rules.name))
+
+
+if __name__ == "__main__":
+    main()

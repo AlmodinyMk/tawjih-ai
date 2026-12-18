@@ -42,6 +42,14 @@ class TestTraining(Weights):
         g = W.guess(w, "كيف يعمل المحول الكهربائي؟")
         self.assertEqual(g["parts"][0]["discipline"], "06")
 
+    def test_a_discipline_with_more_words_does_not_pull_others(self):
+        # mathematics has many more registry words since its sub-branches:
+        # with an even prior, unrelated text stays where it belongs
+        w = self.train()
+        g = W.guess(w, "What's the weather in Riyadh tomorrow?")
+        self.assertEqual(g["parts"][0]["discipline"], "04")
+        self.assertTrue(w["heads"]["disc"]["uniform"])
+
     def test_the_same_examples_give_the_same_file(self):
         a = W.train(self.root, [REQ])
         b = W.train(self.root, [REQ])
