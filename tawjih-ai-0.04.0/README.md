@@ -1290,6 +1290,13 @@ code for a rule, the numbers come from that code, never from a model:
     tawjih calc run ds_sample_size_cochran z=1.96 p=0.5 e=0.05 n_pop=1000
     tawjih calc plan "توقفات في خط الانتاج وخوف من نفاد المخزون" --with ind_oee availability=0.78 performance=0.92 quality=0.96 --with ind_reorder_point avg_daily_demand=120 lead_time_days=4 safety_stock=100
 
+A request finds its rules by evidence of each rule's own: its name or a
+phrase said, or its words in a hybrid search (BM25 on the rule's words,
+character trigrams for typos and word order, fused by their ranks), behind
+a gate chosen on labeled requests; the place a request sits in is not
+enough by itself («انكسار القلب» is not Snell's law). Measured in
+`BENCHMARKS.md` (section 6).
+
 `--then` passes the values a step leaves (here, without the outlier 95)
 to the next. `plan --with` gives the plan and computes each rule given
 its inputs in the same call; one that fails says why and the others go
@@ -1317,6 +1324,15 @@ computes (a failed one is refused; a sentence stays for you to read). A
 temperature may carry its unit (`T_H=227C`) in a rule that asks for
 kelvin, and 0 K or below is refused there. In other rules `e` is a name
 you give, not Euler's number, unless the formula raises it to a power.
+
+With SymPy installed, an equation is solved by symbols and the answer
+shows the formula rearranged (`T = P*V/(R*n)`), every real root with it;
+with Pint, a value may carry any unit (`v=7.2km/h L=5cm`) and is turned
+into SI, unless the rule names units of its own (km/h in a road's rule),
+where it is refused. Without them the numbers are the same, solved
+numerically, and units other than a temperature are asked for in SI.
+Equations SymPy can hang on (fractional powers, long ones) are solved
+numerically. `TAWJIH_STUDY_OFF=sympy,pint` turns them off.
 
     tawjih calc run em_ohm_kirchhoff I=2 R=5                      V: 10
     tawjih calc run thermo_carnot_efficiency T_C=27C T_H=227C     eta_max: 0.3999

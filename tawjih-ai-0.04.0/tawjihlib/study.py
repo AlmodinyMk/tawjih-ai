@@ -76,6 +76,7 @@ LIBS = [
     ("sympy", "sympy", "formulas solved for any symbol, equal laws found, "
      "missing values of an example worked out"),
     ("pydantic", "pydantic", "laws, examples and model answers checked"),
+    ("pint", "pint", "calc: a value with its unit (100 km/h) in SI"),
     ("transformers", "transformers",
      "a local model (--ai) and an NLI check of examples"),
     ("xgrammar", "xgrammar", "a local model's output held to the schema"),

@@ -30,6 +30,7 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 import ast
 import json
+from collections import Counter
 import math
 import operator
 import re
@@ -38,7 +39,7 @@ from .core import die
 from .styles import is_arabic
 from .sci import keys, load_registry, load_rules, locate, rule_index, \
     rules_of
-from .study import FUNCS, UNI, evaluate, to_python
+from .study import FUNCS, UNI, evaluate, lib, to_python
 
 TOP = 3
 # the order of work in data science (the spec's stage_order): collect,
@@ -262,9 +263,10 @@ EXECUTORS = {
 def value(text):
     """A command-line value: a number, or numbers joined by commas."""
     text = text.strip()
-    if temperature(text) is not None and not re.fullmatch(
-            r"[-+]?\d+(?:\.\d+)?", text):
-        return text                     # 25C: read by run for kelvin
+    if re.fullmatch(r"[-+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?\s*[^\d\s,.].*",
+                    text) and not re.fullmatch(
+                        r"[-+]?\d+(?:\.\d+)?e[-+]?\d+", text):
+        return text                     # a value with its unit: run reads it
     try:
         if "," in text:
             return [float(x) for x in text.split(",") if x.strip()]
@@ -282,15 +284,19 @@ def run(rid, inputs, want=None):
         if rid not in idx:
             raise ValueError("%s: no such rule (tawjih sci rules)" % rid)
         rule = idx[rid][1]
+        notes = []
         if kelvin(rule):
-            inputs = {k: (temperature(v) if isinstance(v, str) else v)
-                      for k, v in inputs.items()}
-        bad = [k for k, v in inputs.items() if isinstance(v, str)]
-        if bad:
-            raise ValueError("%s: a unit is read only for a temperature in a "
-                             "rule that asks for kelvin (%s)" % (
-                                 rid, ", ".join(bad)))
+            for k, v in list(inputs.items()):
+                if isinstance(v, str) and temperature(v) is not None:
+                    notes.append("%s = %s K" % (v, round(temperature(v),
+                                                         4)))
+                    inputs[k] = temperature(v)
+        for k, v in list(inputs.items()):
+            if isinstance(v, str):
+                inputs[k], note = si(v, rule)
+                notes.append(note)
         out = solve(rule, inputs, want)
+        out["units"] = notes
         out["result"] = out.pop("values")
         return out
     fn, names, optional = EXECUTORS[rid]
@@ -485,6 +491,50 @@ def _roots(fn):
     return uniq
 
 
+def _sympy_roots(q, known, x):
+    """With SymPy (when installed and not turned off): the equation
+    solved for x by symbols, its forms and real values given the known
+    ones; None without SymPy or when it cannot."""
+    sp = lib("sympy")
+    if sp is None:
+        return None
+    text = q["left"] + " " + q["right"]
+    if re.search(r"\*\*\s*\(?\s*-?\d*\.\d", text) or \
+            len(re.findall(r"[-+*/]", text)) > 24:
+        return None             # SymPy can hang on these: numbers then
+    try:
+        names = set(_names(q["left"], not q["euler"])) | \
+            set(_names(q["right"], not q["euler"]))
+        local = {n: sp.Symbol(n) for n in names}
+        local.update({"sqrt": sp.sqrt, "sin": sp.sin, "cos": sp.cos,
+                      "tan": sp.tan, "log": sp.log, "ln": sp.log,
+                      "exp": sp.exp, "abs": sp.Abs, "pi": sp.pi,
+                      "log10": lambda v: sp.log(v, 10),
+                      "log2": lambda v: sp.log(v, 2), "min": sp.Min,
+                      "max": sp.Max, "floor": sp.floor,
+                      "ceil": sp.ceiling})
+        if q["euler"]:
+            local["e"] = sp.E
+        parse = __import__("sympy.parsing.sympy_parser",
+                           fromlist=["parse_expr"]).parse_expr
+        expr = parse(q["left"], local_dict=local) - \
+            parse(q["right"], local_dict=local)
+        sym = local[x]
+        forms = sp.solve(expr, sym)
+        subs = {local[k]: v for k, v in known.items() if k in local}
+        vals = []
+        for f in forms:
+            v = complex(f.subs(subs).evalf())
+            if abs(v.imag) <= 1e-12 * (1 + abs(v.real)):
+                vals.append(v.real)
+        if not vals:
+            return None
+        return {"values": vals, "forms": ["%s = %s" % (x, f)
+                                          for f in forms]}
+    except Exception:                   # SymPy could not: numbers then
+        return None
+
+
 def temperature(text):
     """25C, 77F or 298.15K as kelvin, or None when it carries no unit."""
     m = re.fullmatch(r"\s*([-+]?\d+(?:\.\d+)?)\s*°?\s*([CFK])\s*", text)
@@ -493,6 +543,33 @@ def temperature(text):
     v, u = float(m.group(1)), m.group(2)
     return v + 273.15 if u == "C" else (v - 32) * 5 / 9 + 273.15 \
         if u == "F" else v
+
+
+# a rule that names its own units: a value's unit is not turned into SI
+OWN_UNITS = re.compile(r"km/h|mm/h|m/min|\bmil\b|mil²|\bRPM\b|\bkWh\b|"
+                       r"\bmAh\b|\bppm\b|km²|\bdBm?\b|\bmph\b|\bft\b|"
+                       r"°C|\bin (?:hours|minutes|days|liters)\b", re.I)
+
+
+def si(text, rule):
+    """A value with its unit (100 km/h, 2.5 kg, 3 mA) in SI with Pint
+    (when installed and not turned off): (number, "100 km/h = 27.78
+    m/s"). ValueError when there is no Pint, the unit is not known, or the
+    rule names units of its own."""
+    if OWN_UNITS.search(" ".join(rule.get("conditions", [])) + " " +
+                        rule.get("formula", "")):
+        raise ValueError("%s names its own units: give %r as a number in "
+                         "them" % (rule["id"], text))
+    pint = lib("pint")
+    if pint is None:
+        raise ValueError("%r: a unit is read with Pint (pip install pint), "
+                         "or give the number in SI" % text)
+    try:
+        q = pint.UnitRegistry().Quantity(text).to_base_units()
+    except Exception as e:
+        raise ValueError("%r: not a quantity Pint reads (%s)" % (text, e))
+    return float(q.magnitude), "%s = %s %s" % (text, round(q.magnitude, 10),
+                                               format(q.units, "~"))
 
 
 def kelvin(rule):
@@ -575,13 +652,19 @@ def solve(rule, given, want=None):
                 how = "read"
                 vals = [val]
             else:
-                try:
-                    vals = _roots(lambda v: _f(q, known, v, x))
-                except KeyError:
-                    continue
-                how = "solved"
+                sym = _sympy_roots(q, known, x)
+                if sym:
+                    vals, how = sym["values"], "solved by SymPy: %s" % \
+                        " or ".join(sym["forms"])
+                else:
+                    try:
+                        vals = _roots(lambda v: _f(q, known, v, x))
+                    except KeyError:
+                        continue
+                    how = "solved"
                 if not vals:
                     continue
+            vals = sorted(vals)
             pos = [v for v in vals if v > 0]
             val = (pos or vals)[0]
             known[x] = val
@@ -621,6 +704,80 @@ def computes(r):
 
 # ---- finding rules for a request ----
 
+# the hybrid search: BM25 on a rule's words, character trigrams for typos
+# and word order, fused by their ranks (RRF), behind a gate tuned on the
+# tune half of tests/data/calc_requests.json (bench/calc_match.py)
+GATE = {"bm25": 2.0, "cosine": 0.4, "bm25_placed": 99.0,
+        "bm25_alone": 10.0}  # 99: off; chosen by bench/calc_match.py --tune
+RRF_K = 60
+PRONOUN = ("ها", "هم", "هن", "كم", "نا")
+_HYB = {}
+
+
+def _toks(text):
+    """keys, and an attached pronoun off an Arabic word (تطبيعها)."""
+    out = []
+    for k in keys(text):
+        if re.search(r"[\u0600-\u06ff]", k):
+            for p_ in PRONOUN:
+                if k.endswith(p_) and len(k) - len(p_) >= 3:
+                    k = k[:-len(p_)]
+                    break
+        out.append(k)
+    return out
+
+
+def _grams(text, n=3):
+    t = " %s " % " ".join(_toks(text))
+    return Counter(t[i:i + n] for i in range(max(1, len(t) - n + 1)))
+
+
+def _hybrid_index(rules, reg):
+    """[(part, rule, tokens, trigram counts)], document frequencies, the
+    mean length: built once per rules and registry."""
+    key = (id(rules), id(reg))
+    if key not in _HYB:
+        docs = []
+        for pid in sorted(rules.get("rules", {})):
+            part = reg["parts"].get(pid, {})
+            for r in rules["rules"][pid]:
+                text = " ".join([r.get("ar", ""), r.get("en", ""),
+                                 " ".join(r.get("keywords", [])),
+                                 part.get("ar", ""), part.get("en", "")])
+                docs.append((pid, r, _toks(text), _grams(text)))
+        df = Counter(t for d in docs for t in set(d[2]))
+        avg = sum(len(d[2]) for d in docs) / max(1, len(docs))
+        _HYB.clear()
+        _HYB[key] = (docs, df, avg)
+    return _HYB[key]
+
+
+def _cosine(a, b):
+    dot = sum(v * b[k] for k, v in a.items() if k in b)
+    na = math.sqrt(sum(v * v for v in a.values()))
+    nb = math.sqrt(sum(v * v for v in b.values()))
+    return dot / (na * nb) if na and nb else 0.0
+
+
+def hybrid(text, reg, rules, k1=1.5, b=0.75):
+    """{rule id: (part, rule, bm25, cosine)} for every rule with any
+    evidence."""
+    docs, df, avg = _hybrid_index(rules, reg)
+    q, qg = set(_toks(text)), _grams(text)
+    n, out = len(docs), {}
+    for pid, r, toks, grams in docs:
+        tf = Counter(toks)
+        s = 0.0
+        for t in q:
+            if t in tf:
+                idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
+                s += idf * tf[t] * (k1 + 1) / (
+                    tf[t] + k1 * (1 - b + b * len(toks) / avg))
+        c = _cosine(qg, grams)
+        if s > 0 or c > 0.1:
+            out[r["id"]] = (pid, r, s, c)
+    return out
+
 def _same(word, key):
     """A word of the request and a key: the same, or the key with up to
     two letters after it (an attached pronoun: تطبيعها, تنظيفها), for keys
@@ -650,7 +807,54 @@ def _said(r, words, phrases=False):
                        _has(w, words))
 
 
-def match(text, loc=None, reg=None, rules=None, top=TOP):
+def evidence(text, loc=None, reg=None, rules=None):
+    """Each candidate rule's evidence, before any gate: {rule id: (part,
+    rule, said, bm25, cosine, place rank or None)}."""
+    reg = reg or load_registry()[0]
+    rules = rules if rules is not None else load_rules()
+    placed = {r["id"]: (pid, r, rank) for rank, (pid, r, _) in enumerate(
+        _placed(text, loc, reg, rules, top=10 ** 6))}
+    hy = hybrid(text, reg, rules)
+    words = keys(text)
+    out = {}
+    for rid in set(placed) | set(hy):
+        pid, r = (placed.get(rid) or hy.get(rid))[:2]
+        bm, cs = (hy[rid][2], hy[rid][3]) if rid in hy else (0.0, 0.0)
+        out[rid] = (pid, r, _said(r, words), bm, cs,
+                    placed[rid][2] if rid in placed else None)
+    return out
+
+
+def gated(ev, gate=None, top=TOP):
+    """The evidence through the gate, ranked by fused ranks (RRF)."""
+    gate = dict(GATE, **(gate or {}))
+    feats = {rid: x for rid, x in ev.items()
+             if x[2] >= 2 or (x[3] >= gate["bm25"] and x[4] >= gate["cosine"])
+             or x[3] >= gate["bm25_alone"]
+             or (x[5] is not None and x[3] >= gate["bm25_placed"])}
+    fused = Counter()
+    for i in (2, 3, 4):
+        order = sorted((x for x in feats.values() if x[i] > 0),
+                       key=lambda x: -x[i])
+        for rank, x in enumerate(order):
+            fused[x[1]["id"]] += 1 / (RRF_K + rank + 1)
+    for rid, x in feats.items():
+        if x[5] is not None:
+            fused[rid] += 1 / (RRF_K + x[5] + 1)
+    return [(feats[rid][0], feats[rid][1], round(v * 1000, 3))
+            for rid, v in fused.most_common()][:top]
+
+
+def match(text, loc=None, reg=None, rules=None, top=TOP, gate=None):
+    """The rules a request names, best first: [(part, rule, score)]. A
+    rule is kept only on evidence of its own: the request says its name
+    or a phrase of it, or its words pass the gate (BM25 and trigrams),
+    or a lower BM25 when the request sits in its part; the kept ones are
+    ranked by the fused ranks of the four (RRF)."""
+    return gated(evidence(text, loc, reg, rules), gate, top)
+
+
+def _placed(text, loc=None, reg=None, rules=None, top=TOP):
     """The rules a request names, best first: those under the parts it
     sits in (by what it says of them, then the part's rank), and those
     of the same disciplines that it names by name or by their own words
@@ -875,6 +1079,8 @@ def cmd_calc(a):
                 print("  condition %s: %s" % (
                     {True: "holds", False: "FAILS", None: "not checked"}[ok],
                     c))
+            for u in r.get("units", []):
+                print("  unit: %s" % u)
             if r.get("missing"):
                 print("  not computed (not given): %s" % ", ".join(
                     r["missing"]))
