@@ -200,6 +200,16 @@ class TestFormulas(unittest.TestCase):
         out = C.solve(rule, {"p": 0.5, "n": 2})["conditions"]
         self.assertEqual(out, [("0 < p < 1", True), ("n >= 1", True)])
 
+    def test_a_condition_on_a_long_name_is_checked(self):
+        # a name of four letters or more is not a sentence (review)
+        rule = {"id": "t", "formula": "y = theta1 * MTBF",
+                "conditions": ["theta1 < 1.57", "MTBF > 0"]}
+        self.assertEqual(C.check_conditions(rule, {"theta1": 3.0,
+                                                   "MTBF": -1}),
+                         [("theta1 < 1.57", False), ("MTBF > 0", False)])
+        with self.assertRaises(ValueError):
+            C.solve(rule, {"theta1": 3.0, "MTBF": 2})
+
     def test_what_is_not_plain_algebra_is_not_read(self):
         def eqs(f):
             return [q["text"] for q in C.equations({"id": "t",
@@ -330,6 +340,23 @@ class TestFinding(unittest.TestCase):
         self.assertEqual(C.match("critical buckling load of a slender "
                                  "column")[0][1]["id"], "cv_euler_buckling")
 
+    def test_a_single_word_counts_only_where_the_request_sits(self):
+        # جودة is a word of the Cpk rule; the food's quality is not Cpk
+        self.assertEqual(C.match("جودة الطعام في المطعم ممتازة"), [])
+        self.assertEqual(C.match("مؤشر مقدرة العملية cpk للجودة")[0][1][
+            "id"], "ind_process_capability_cpk")
+
+    def test_the_index_follows_the_rules_it_was_built_for(self):
+        # held by reference, not by id: another rules dict gets its own
+        reg = sci.load_registry()[0]
+        mine = {"rules": {"02.03": [{"id": "only_here", "ar": "قاعدة الزرافة "
+                                     "الطائرة", "en": "Flying giraffe rule",
+                                     "formula": "g = r * f"}]}}
+        self.assertEqual([r["id"] for _, r, _ in C.match(
+            "flying giraffe rule", reg=reg, rules=mine)], ["only_here"])
+        self.assertNotIn("only_here", [r["id"] for _, r, _ in C.match(
+            "flying giraffe rule", reg=reg)])
+
     def test_a_place_alone_is_no_rule(self):
         # انكسار puts it in optics; Snell's law it is not
         for q in ("انكسار القلب بعد الفراق", "مثلث برمودا وأسراره",
@@ -337,7 +364,7 @@ class TestFinding(unittest.TestCase):
             self.assertEqual(C.match(q), [], q)
 
     def test_measured_on_the_held_out_half(self):
-        # floors: tune 28/30 and 2 wrong of 30, held out 27/28 and 3 of 28
+        # floors: tune 28/30 and 0 wrong of 30, held out 27/28 and 0 of 28
         # (bench/calc_match.py); these keep them from going back
         D = json.loads((Path(__file__).parent / "data" /
                         "calc_requests.json").read_text(
@@ -349,7 +376,7 @@ class TestFinding(unittest.TestCase):
                    got[d["text"]][0] in d["want"])
         wrong = sum(1 for d in held if not d["want"] and got[d["text"]])
         self.assertGreaterEqual(top1, 25)
-        self.assertLessEqual(wrong, 4)
+        self.assertLessEqual(wrong, 2)
 
     def test_nothing_outside_the_registry(self):
         self.assertEqual(C.match("مرحبا يا صديقي كيف حالك"), [])

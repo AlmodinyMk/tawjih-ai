@@ -592,8 +592,12 @@ def check_conditions(rule, known):
         for clause in bits:
             clause = clause.strip()
             parts = COMPARE.split(clause)
-            if len(parts) < 3 or re.search(r"[A-Za-z]{4,}", COMPARE.sub(
-                    " ", clause).replace("sqrt", "").replace("sin", "")):
+            rest = COMPARE.sub(" ", clause)
+            for n in sorted(set(known) | set(FUNCS) | {"pi"}, key=len,
+                            reverse=True):
+                rest = re.sub(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" %
+                              re.escape(n), " ", rest)
+            if len(parts) < 3 or re.search(r"[A-Za-z]{4,}", rest):
                 if clause:
                     out.append((clause, None))
                 continue
@@ -735,8 +739,7 @@ def _grams(text, n=3):
 def _hybrid_index(rules, reg):
     """[(part, rule, tokens, trigram counts)], document frequencies, the
     mean length: built once per rules and registry."""
-    key = (id(rules), id(reg))
-    if key not in _HYB:
+    if _HYB.get("rules") is not rules or _HYB.get("reg") is not reg:
         docs = []
         for pid in sorted(rules.get("rules", {})):
             part = reg["parts"].get(pid, {})
@@ -744,19 +747,15 @@ def _hybrid_index(rules, reg):
                 text = " ".join([r.get("ar", ""), r.get("en", ""),
                                  " ".join(r.get("keywords", [])),
                                  part.get("ar", ""), part.get("en", "")])
-                docs.append((pid, r, _toks(text), _grams(text)))
+                g = _grams(text)
+                docs.append((pid, r, _toks(text), g,
+                             math.sqrt(sum(v * v for v in g.values())),
+                             Counter(_toks(text))))
         df = Counter(t for d in docs for t in set(d[2]))
         avg = sum(len(d[2]) for d in docs) / max(1, len(docs))
-        _HYB.clear()
-        _HYB[key] = (docs, df, avg)
-    return _HYB[key]
-
-
-def _cosine(a, b):
-    dot = sum(v * b[k] for k, v in a.items() if k in b)
-    na = math.sqrt(sum(v * v for v in a.values()))
-    nb = math.sqrt(sum(v * v for v in b.values()))
-    return dot / (na * nb) if na and nb else 0.0
+        # held by reference: an id can be reused by another dict later
+        _HYB.update(rules=rules, reg=reg, index=(docs, df, avg))
+    return _HYB["index"]
 
 
 def hybrid(text, reg, rules, k1=1.5, b=0.75):
@@ -764,16 +763,17 @@ def hybrid(text, reg, rules, k1=1.5, b=0.75):
     evidence."""
     docs, df, avg = _hybrid_index(rules, reg)
     q, qg = set(_toks(text)), _grams(text)
+    qn = math.sqrt(sum(v * v for v in qg.values()))
     n, out = len(docs), {}
-    for pid, r, toks, grams in docs:
-        tf = Counter(toks)
+    for pid, r, toks, grams, gn, tf in docs:
         s = 0.0
         for t in q:
             if t in tf:
                 idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
                 s += idf * tf[t] * (k1 + 1) / (
                     tf[t] + k1 * (1 - b + b * len(toks) / avg))
-        c = _cosine(qg, grams)
+        c = (sum(v * grams.get(k, 0) for k, v in qg.items()) / (qn * gn)
+             if qn and gn else 0.0)
         if s > 0 or c > 0.1:
             out[r["id"]] = (pid, r, s, c)
     return out
@@ -820,8 +820,10 @@ def evidence(text, loc=None, reg=None, rules=None):
     for rid in set(placed) | set(hy):
         pid, r = (placed.get(rid) or hy.get(rid))[:2]
         bm, cs = (hy[rid][2], hy[rid][3]) if rid in hy else (0.0, 0.0)
-        out[rid] = (pid, r, _said(r, words), bm, cs,
-                    placed[rid][2] if rid in placed else None)
+        # a rule's single words (جودة, quality) count only where the
+        # request sits; elsewhere only its phrases and name
+        out[rid] = (pid, r, _said(r, words, phrases=rid not in placed),
+                    bm, cs, placed[rid][2] if rid in placed else None)
     return out
 
 
