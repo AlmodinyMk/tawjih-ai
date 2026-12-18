@@ -1295,7 +1295,23 @@ phrase said, or its words in a hybrid search (BM25 on the rule's words,
 character trigrams for typos and word order, fused by their ranks), behind
 a gate chosen on labeled requests; the place a request sits in is not
 enough by itself («انكسار القلب» is not Snell's law). Measured in
-`BENCHMARKS.md` (section 6).
+`BENCHMARKS.md` (section 6) on 116 requests written by hand, Arabic and
+English, half naming no rule though they use a registry word:
+
+| | held out: the rule first | wrong on requests with no rule |
+|---|---|---|
+| by place and phrases (before) | 18/28 | 5/28 |
+| hybrid with the gate | 27/28 | 0/28 |
+
+A rule's single words (جودة, quality) count only inside the request's
+discipline, so «جودة الطعام» finds no rule while «مؤشر مقدرة العملية cpk
+للجودة» finds Cpk. A condition is checked on any of the rule's names,
+long ones too (`theta1 < 1.57`, `MTBF > 0`). Finding takes about 0.07 s a
+message. The held-out half was looked at during the work, so its numbers
+lean optimistic, and 58 requests each way are few; a set from your own
+questions would measure it best. Known misses: a short request below the
+gate (`اشرح معادلة نيرنست`; its fuller name finds it) and spellings far
+from the rule's (بيرنولي).
 
 `--then` passes the values a step leaves (here, without the outlier 95)
 to the next. `plan --with` gives the plan and computes each rule given
