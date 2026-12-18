@@ -49,6 +49,10 @@
   labels, its own answers and length apart, Tawjih's assistant answering
   and being graded, the person's labels (refused to the assistant), the
   report (text, Arabic, HTML), and that its verdicts feed nothing.
+- `test_calc.py` covers the rules at work: each calculation checked by
+  hand, its inputs refused when wrong, a step's values passed on, a
+  request finding its rules and their order, the rules reaching the
+  assistant as data, and `calc` refused to the assistant.
 - `test_privacy.py` checks that private files and the policy hold for
   embedders.
 - The other files cover one area each, named after it.

@@ -79,6 +79,7 @@ from .sci import add_sci_parser
 from .track import add_track_parser
 from .cards import add_card_parser
 from .weights import add_weights_parser
+from .calc import add_calc_parser
 from .judge import add_judge_parser
 from .router import add_router_parser
 from .runtimes import KINDS as RUNTIME_KINDS, TEMPLATES as RUNTIME_TEMPLATES, cmd_runtime  # noqa: E501
@@ -1313,6 +1314,7 @@ def build_parser():
     add_track_parser(sub)
     add_card_parser(sub)
     add_weights_parser(sub)
+    add_calc_parser(sub)
     add_router_parser(sub)
 
     s = sub.add_parser("provider", help="named providers (providers.json): "

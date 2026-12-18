@@ -17,7 +17,10 @@
   the branch of its name (or of `--map KEY=NN.NN`; `--name VAR` picks one dict of a file that has several), its rules on the branch itself, with `math_refs`
   (rule ids it uses) kept. Words that name more than one thing (`AMBIGUOUS`) or
   already point elsewhere are listed, not added. Running it twice changes
-  nothing.
+  nothing. A file of rules keyed by id (`rule_id`, `ai_action_guide`,
+  `pitfalls`, `alternatives`, `inputs_schema`, `keywords`) adds these
+  to rules already there (`guide`, `pitfalls`, `alternatives`,
+  `inputs`, `keywords`), for `calc`.
 
 ## Local Contracts
 

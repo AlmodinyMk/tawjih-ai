@@ -8844,6 +8844,637 @@
     ],
     "evidence": "unverified"
    }
+  ],
+  "15.01": [
+   {
+    "id": "ds_sample_size_cochran",
+    "ar": "معادلة حجم العينة (كوكران / Cochran's Formula)",
+    "en": "Cochran's Sample Size Formula",
+    "formula": "n_0 = (Z^2 * p * (1 - p)) / e^2  ;  n = n_0 / (1 + (n_0 - 1) / N)",
+    "conditions": [
+     "Z: z-score for confidence level (1.96 for 95%)",
+     "p: estimated proportion (0.5 maximizes sample size)",
+     "e: margin of error",
+     "N: finite population size (if applicable)"
+    ],
+    "uses": [
+     "تحديد أقل حجم عينة ممثلة إحصائياً للاستطلاعات والتجارب وتقييم النماذج"
+    ],
+    "cs_refs": [
+     "cs_bdp_network"
+    ],
+    "cs_used": [
+     "الشبكات (بروتوكولات HTTP/API)"
+    ],
+    "ind_refs": [
+     "ind_process_capability_cpk"
+    ],
+    "ind_used": [
+     "إدارة الجودة (العينات الإحصائية)"
+    ],
+    "math_refs": [
+     "prob_normal_dist",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوزيع الطبيعي والتباين)"
+    ],
+    "evidence": "unverified",
+    "guide": "استخدم هذه القاعدة لتحديد أقل عدد مطلوب من الاستجابات أو العينات قبل بدء جمع البيانات أو اختبار A/B.",
+    "pitfalls": "لا تفترض أن العينة غير المتحيزة تُحل بزيادة الحجم فقط؛ تحيز الاختيار يبقى قائماً مهما كبرت العينة.",
+    "alternatives": [
+     "تحليل القوة الإحصائية (Power Analysis) لاختبارات A/B والمقارنات بين مجموعتين."
+    ],
+    "inputs": {
+     "z": {
+      "type": "float",
+      "desc": "القيمة المعيارية لمستوى الثقة (1.96 لثقة 95%)"
+     },
+     "p": {
+      "type": "float",
+      "desc": "النسبة المتوقعة (0.5 تعطي أكبر حجم عينة آمن)"
+     },
+     "e": {
+      "type": "float",
+      "desc": "هامش الخطأ المقبول (مثلاً 0.05)"
+     },
+     "n_pop": {
+      "type": "float|None",
+      "desc": "حجم المجتمع الكلي إن كان محدوداً"
+     }
+    },
+    "keywords": [
+     "cochran",
+     "margin of error",
+     "sample size",
+     "sampling",
+     "survey",
+     "استبيان",
+     "جمع البيانات",
+     "حجم العينة",
+     "عينات",
+     "كم عينة احتاج",
+     "كوكران",
+     "هامش الخطأ"
+    ]
+   }
+  ],
+  "15.02": [
+   {
+    "id": "ds_scaling_minmax_zscore",
+    "ar": "التطبيع والمعيارية (Min-Max & Z-Score Scaling)",
+    "en": "Min-Max Normalization & Z-Score Standardization",
+    "formula": "x_minmax = (x - x_min) / (x_max - x_min)  ;  z = (x - μ) / σ",
+    "conditions": [
+     "Min-Max requires x_max != x_min; sensitive to outliers",
+     "Z-score requires σ > 0; targets zero mean & unit variance"
+    ],
+    "uses": [
+     "تجهيز البيانات الرقمية لخوارزميات التعلم الآلي المعتمدة على المسافات والتدرج"
+    ],
+    "cs_refs": [
+     "cs_master_theorem"
+    ],
+    "cs_used": [
+     "الخوارزميات (تحسين سرعة التقارب)"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "eq_linear"
+    ],
+    "math_used": [
+     "الإحصاء (المتوسط والانحراف المعياري)",
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified",
+    "guide": "طبّق Scaling فقط على بيانات التدريب ثم استخدم نفس معاملاتها لتحويل بيانات الاختبار (لمنع Data Leakage).",
+    "pitfalls": "Min-Max شديد الحساسية للقيم الشاذة وقد يضغط معظم البيانات في مجال ضيق جداً.",
+    "alternatives": [
+     "RobustScaler (باستخدام الوسيط والمدى الربيعي IQR) عند وجود قيم شاذة."
+    ],
+    "inputs": {
+     "values": {
+      "type": "list[float]",
+      "desc": "قائمة القيم الرقمية للميزة"
+     }
+    },
+    "keywords": [
+     "data preprocessing",
+     "feature scaling",
+     "min-max",
+     "normalization",
+     "standardization",
+     "z-score",
+     "تطبيع",
+     "تقييس",
+     "توحيد النطاق",
+     "معالجة البيانات",
+     "معيارية"
+    ]
+   }
+  ],
+  "15.03": [
+   {
+    "id": "ds_iqr_outlier_detection",
+    "ar": "كشف القيم الشاذة بطريقة المدى الربيعي (IQR / Tukey Fences)",
+    "en": "Interquartile Range (IQR) Outlier Rule",
+    "formula": "IQR = Q_3 - Q_1 ; Lower = Q_1 - 1.5 * IQR ; Upper = Q_3 + 1.5 * IQR",
+    "conditions": [
+     "Non-parametric (robust against skewed distributions)",
+     "Values outside [Lower, Upper] are flagged as outliers"
+    ],
+    "uses": [
+     "إزالة أو معالجة القراءات الشاذة من بيانات المستشعرات والسجلات المالية"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الإحصاء الوصفي (الربيعيات)",
+     "المتباينات"
+    ],
+    "se_refs": [
+     "se_defect_density"
+    ],
+    "se_used": [
+     "جودة البرمجيات (كثافة العيوب)"
+    ],
+    "evidence": "unverified",
+    "guide": "افحص القيم الخارجة عن الحدود أولاً: هل هي خطأ إدخال/حساس أم حدث حقيقي نادر (مثل احتيال مالي)؟ لا تحذفها آلياً.",
+    "pitfalls": "حذف القيم الشاذة بشكل أعمى في بيانات الأمن أو المال قد يحذف الإشارة الأهم في المشروع.",
+    "alternatives": [
+     "Z-score (للتوزيع الطبيعي فقط)",
+     "Isolation Forest للبيانات متعددة الأبعاد."
+    ],
+    "inputs": {
+     "values": {
+      "type": "list[float]",
+      "desc": "قائمة الأرقام المراد فحصها"
+     }
+    },
+    "keywords": [
+     "anomaly",
+     "data cleaning",
+     "iqr",
+     "outlier",
+     "outliers",
+     "tukey",
+     "ارقام غريبة",
+     "تنظيف البيانات",
+     "شذوذ",
+     "قيم شاذة",
+     "قيم متطرفة",
+     "مدى ربيعي"
+    ]
+   }
+  ],
+  "15.04": [
+   {
+    "id": "ds_pearson_correlation",
+    "ar": "معامل ارتباط بيرسون (Pearson Correlation Coefficient)",
+    "en": "Pearson Linear Correlation",
+    "formula": "r = cov(X, Y) / (σ_X * σ_Y) = ∑(x_i - x̄)(y_i - ȳ) / sqrt(∑(x_i - x̄)^2 * ∑(y_i - ȳ)^2)",
+    "conditions": [
+     "-1 <= r <= 1",
+     "Measures ONLY linear relationship; correlation != causation"
+    ],
+    "uses": [
+     "اكتشاف العلاقات الخطية بين المتغيرات واختيار الميزات المؤثرة"
+    ],
+    "math_refs": [
+     "stat_ols_regression",
+     "vec_norm",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الإحصاء (التباين والانحدار)",
+     "الجبر الخطي (معيار المتجهات)"
+    ],
+    "evidence": "unverified",
+    "guide": "استخدمه في مرحلة الاستكشاف (EDA) لاكتشاف العلاقات الخطية، وذكّر المستخدم دائماً أن الارتباط لا يعني السببية.",
+    "pitfalls": "قد يعطي r ≈ 0 رغم وجود علاقة تربيعية أو دورية قوية جداً بين المتغيرين.",
+    "alternatives": [
+     "معامل سبيرمان (Spearman) للعلاقات الرتيبة غير الخطية."
+    ],
+    "inputs": {
+     "x": {
+      "type": "list[float]",
+      "desc": "المتغير الأول"
+     },
+     "y": {
+      "type": "list[float]",
+      "desc": "المتغير الثاني"
+     }
+    },
+    "keywords": [
+     "correlation",
+     "covariance",
+     "data analysis",
+     "eda",
+     "pearson",
+     "ارتباط",
+     "بيرسون",
+     "تحليل استكشافي",
+     "تحليل البيانات",
+     "علاقة بين متغيرين"
+    ]
+   }
+  ],
+  "15.05": [
+   {
+    "id": "ds_ttest_confidence_interval",
+    "ar": "اختبار ويلش (Welch's t-test) وفترة الثقة",
+    "en": "Welch's Two-Sample t-Statistic & Confidence Interval",
+    "formula": "t = (x̄_1 - x̄_2) / sqrt(s_1^2/n_1 + s_2^2/n_2) ; CI = x̄ ± t_{α/2, df} * (s / sqrt(n))",
+    "conditions": [
+     "Independent samples with possibly unequal variances (Welch's t-test)",
+     "Degrees of freedom df approximated via Welch–Satterthwaite equation",
+     "Approximately normal distributions or large n (Central Limit Theorem)"
+    ],
+    "uses": [
+     "اتخاذ القرارات المبنية على البيانات في اختبارات A/B والبحوث العلمية والطبية"
+    ],
+    "ind_refs": [
+     "ind_process_capability_cpk",
+     "ind_safety_stock"
+    ],
+    "ind_used": [
+     "إدارة الجودة (SPC)",
+     "سلاسل الإمداد (مخزون الأمان)"
+    ],
+    "math_refs": [
+     "prob_normal_dist",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوزيع الطبيعي والتباين)"
+    ],
+    "evidence": "unverified",
+    "guide": "يفضّل استخدام Welch's t-test افتراضياً في اختبارات A/B ومقارنة مجموعتين مستقلتين بدلاً من اختبار t الكلاسيكي.",
+    "pitfalls": "الاعتماد على p-value وحدها دون النظر لحجم الأثر العملي (Effect Size) قد يضلل القرار.",
+    "alternatives": [
+     "Mann-Whitney U test عند انحراف البيانات بشدة في عينات صغيرة."
+    ],
+    "inputs": {
+     "mean1": {
+      "type": "float",
+      "desc": "متوسط العينة الأولى"
+     },
+     "mean2": {
+      "type": "float",
+      "desc": "متوسط العينة الثانية"
+     },
+     "s1": {
+      "type": "float",
+      "desc": "الانحراف المعياري للأولى"
+     },
+     "s2": {
+      "type": "float",
+      "desc": "الانحراف المعياري للثانية"
+     },
+     "n1": {
+      "type": "int",
+      "desc": "حجم العينة الأولى"
+     },
+     "n2": {
+      "type": "int",
+      "desc": "حجم العينة الثانية"
+     }
+    },
+    "keywords": [
+     "a/b test",
+     "hypothesis testing",
+     "p-value",
+     "t-test",
+     "welch",
+     "اختبار t",
+     "اختبار الفرضيات",
+     "الاحصاء التطبيقي",
+     "فترة الثقة",
+     "مقارنة مجموعتين",
+     "ويلش"
+    ]
+   }
+  ],
+  "15.06": [
+   {
+    "id": "ds_association_rules_apriori",
+    "ar": "مقاييس قواعد الارتباط (Support, Confidence, Lift)",
+    "en": "Association Rule Mining Metrics (Apriori)",
+    "formula": "Support(A⇒B) = P(A∩B) ; Conf(A⇒B) = P(A∩B)/P(A) ; Lift(A⇒B) = Conf(A⇒B)/P(B)",
+    "conditions": [
+     "Lift > 1: positive association",
+     "Lift == 1: independent",
+     "Lift < 1: negative association"
+    ],
+    "uses": [
+     "تحليل سلة المشتريات (Market Basket Analysis) وأنظمة التوصية"
+    ],
+    "cs_refs": [
+     "cs_master_theorem"
+    ],
+    "cs_used": [
+     "الخوارزميات (تعقيد البحث)"
+    ],
+    "math_refs": [
+     "set_de_morgan_laws",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات (الاحتمال الشرطي)",
+     "نظرية المجموعات"
+    ],
+    "evidence": "unverified",
+    "guide": "لا تعتمد على Confidence وحدها؛ إذا كان B شائعاً جداً ستكون Confidence عالية بشكل مضلل. اعتمد على Lift.",
+    "pitfalls": "ارتفاع زمن الحساب أسياً عند انخفاض عتبة Support في قواعد البيانات الكبيرة.",
+    "alternatives": [
+     "FP-Growth كخوارزمية أسرع من Apriori للبيانات الضخمة."
+    ],
+    "inputs": {
+     "n_total": {
+      "type": "int",
+      "desc": "إجمالي عدد السلات/المعاملات"
+     },
+     "n_a": {
+      "type": "int",
+      "desc": "عدد المعاملات التي تحوي A"
+     },
+     "n_b": {
+      "type": "int",
+      "desc": "عدد المعاملات التي تحوي B"
+     },
+     "n_ab": {
+      "type": "int",
+      "desc": "عدد المعاملات التي تحوي A و B معاً"
+     }
+    },
+    "keywords": [
+     "apriori",
+     "confidence",
+     "data mining",
+     "lift",
+     "market basket",
+     "support",
+     "التنقيب عن البيانات",
+     "توصية",
+     "سلة المشتريات",
+     "قواعد الارتباط"
+    ]
+   }
+  ],
+  "15.07": [
+   {
+    "id": "ds_columnar_compression_scan",
+    "ar": "كفاءة القراءة في التخزين العمودي (Columnar Scan Cost)",
+    "en": "Columnar vs Row-Store I/O Selectivity",
+    "formula": "IO_col ≈ (k / m) * (Raw_Size / CR_col)  vs  IO_row = Raw_Size / CR_row",
+    "conditions": [
+     "k: queried columns << m: total columns",
+     "CR: compression ratio (typically CR_col >> CR_row)",
+     "Assumes approximately uniform column widths; otherwise use sum of queried column sizes"
+    ],
+    "uses": [
+     "تسريع الاستعلامات التحليلية (OLAP) في مستودعات البيانات (Snowflake, BigQuery, Parquet)"
+    ],
+    "ce_refs": [
+     "ce_memory_bandwidth",
+     "ce_memory_amat"
+    ],
+    "ce_used": [
+     "الذاكرة وأنظمة I/O (عرض النطاق)"
+    ],
+    "cs_refs": [
+     "cs_btree_disk_io"
+    ],
+    "cs_used": [
+     "قواعد البيانات (فهارس B+ Tree)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "evidence": "unverified",
+    "guide": "وجّه العميل لتجنب SELECT * في مستودعات البيانات العمودية (Parquet/BigQuery/Snowflake) لتقليل التكلفة وزمن القراءة.",
+    "pitfalls": "التخزين العمودي غير مناسب لعمليات الإدخال والتحديث الفردي المتكرر (OLTP).",
+    "alternatives": [
+     "قواعد البيانات الصفية (PostgreSQL/MySQL) للمعاملات السريعة (OLTP)."
+    ],
+    "inputs": {
+     "k": {
+      "type": "int",
+      "desc": "عدد الأعمدة المطلوبة في الاستعلام"
+     },
+     "m": {
+      "type": "int",
+      "desc": "إجمالي عدد أعمدة الجدول"
+     },
+     "raw_size_gb": {
+      "type": "float",
+      "desc": "حجم البيانات الخام"
+     }
+    },
+    "keywords": [
+     "bigquery",
+     "columnar",
+     "data warehouse",
+     "olap",
+     "parquet",
+     "snowflake",
+     "star schema",
+     "تخزين عمودي",
+     "قواعد البيانات التحليلية",
+     "مستودع البيانات"
+    ]
+   }
+  ],
+  "15.08": [
+   {
+    "id": "ds_pca_projection",
+    "ar": "تحليل المكونات الرئيسية لتخفيض الأبعاد والتصور (PCA)",
+    "en": "Principal Component Analysis (PCA) Projection",
+    "formula": "Σ = (1/(n-1)) * X_c^T * X_c ; Σ * v = λ * v ; Explained_Var = λ_i / ∑λ_j",
+    "conditions": [
+     "X_c MUST be mean-centered (and scaled if feature units differ)"
+    ],
+    "uses": [
+     "ضغط البيانات عالية الأبعاد وتصويرها في 2D/3D مع الحفاظ على أكبر تباين"
+    ],
+    "math_refs": [
+     "eigen_equation",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "الجبر الخطي (القيم والمتجهات الذاتية والمصفوفات)"
+    ],
+    "evidence": "unverified",
+    "guide": "استخدم PCA لضغط الأبعاد أو عرض البيانات عالية الأبعاد في 2D/3D، وتأكد من عرض نسبة التباين المفسّر (Explained Variance).",
+    "pitfalls": "المكونات الناتجة خطية ويصعب تفسير معناها التجاري مباشرة مقارنة بالميزات الأصلية.",
+    "alternatives": [
+     "t-SNE أو UMAP للتصور غير الخطي (لكن لا تستخدما كميزات لنموذج خطي)."
+    ],
+    "inputs": {
+     "X_c": {
+      "type": "matrix",
+      "desc": "مصفوفة البيانات بعد التمركز حول المتوسط"
+     },
+     "n_components": {
+      "type": "int",
+      "desc": "عدد المكونات المطلوبة (مثلاً 2 أو 3 للرسم)"
+     }
+    },
+    "keywords": [
+     "dimensionality reduction",
+     "eigen",
+     "explained variance",
+     "pca",
+     "visualization",
+     "تخفيض الابعاد",
+     "تصور البيانات",
+     "ضغط البيانات"
+    ]
+   }
+  ],
+  "15.09": [
+   {
+    "id": "ds_pipeline_throughput_sla",
+    "ar": "إنتاجية خط البيانات وزمن التأخير (ETL/ELT Throughput & SLA)",
+    "en": "Data Pipeline Throughput & End-to-End Latency",
+    "formula": "Throughput = Total_Records / T_total ; L_end2end = ∑(L_stage_i) + L_queue",
+    "conditions": [
+     "DAG execution where parallel branches execute concurrently",
+     "SLA: T_total <= Window"
+    ],
+    "uses": [
+     "بناء خطوط معالجة موثوقة لنقل البيانات بين المصادر ومستودعات البيانات"
+    ],
+    "ce_refs": [
+     "ce_littles_law_architecture"
+    ],
+    "ce_used": [
+     "معمارية الحاسوب (قانون ليتل)"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma",
+     "prob_poisson_dist"
+    ],
+    "math_used": [
+     "نظرية المخططات (DAG)",
+     "الاحتمالات (ليتل)"
+    ],
+    "se_refs": [
+     "se_dora_metrics"
+    ],
+    "se_used": [
+     "DevOps وCI/CD (مؤشرات DORA)"
+    ],
+    "evidence": "unverified",
+    "guide": "قسّم الخط إلى مراحل مستقلة قابلة لإعادة المحاولة (Idempotent) لتسهيل التعافي عند الأعطال.",
+    "pitfalls": "عنصر بطيء واحد في مرحلة التجميع (Bottleneck) يؤخر الخط بأكمله بغض النظر عن سرعة بقية المراحل.",
+    "alternatives": [
+     "المعالجة اللحظية (Streaming) بدلاً من الدفعات (Batch) عند الحاجة لزمن تأخير منخفض جداً."
+    ],
+    "inputs": {
+     "total_records": {
+      "type": "int",
+      "desc": "عدد السجلات المعالجة"
+     },
+     "t_total_sec": {
+      "type": "float",
+      "desc": "الزمن الكلي بالثواني"
+     }
+    },
+    "keywords": [
+     "airflow",
+     "dag",
+     "data engineering",
+     "data pipeline",
+     "elt",
+     "etl",
+     "latency",
+     "sla",
+     "throughput",
+     "خط بيانات",
+     "هندسة البيانات"
+    ]
+   }
+  ],
+  "15.10": [
+   {
+    "id": "ds_distributed_mapreduce_scaling",
+    "ar": "زمن المعالجة الموزعة في MapReduce و Spark",
+    "en": "Distributed MapReduce Execution Time",
+    "formula": "T_total = T_map / P + T_shuffle(N_bytes / BW_net) + T_reduce / R + T_overhead",
+    "conditions": [
+     "P: map workers, R: reduce workers",
+     "T_overhead: scheduling, task startup, and synchronization latency",
+     "Data skew causes stragglers (tail latency)"
+    ],
+    "uses": [
+     "معالجة التيرابايت والبيتابايت من السجلات والنصوص على عناقيد الخوادم"
+    ],
+    "ce_refs": [
+     "ce_amdahl_gustafson"
+    ],
+    "ce_used": [
+     "المعالجات متعددة الأنوية (أمدال وغوستافسون)"
+    ],
+    "cs_refs": [
+     "cs_parallel_efficiency",
+     "cs_cap_theorem",
+     "cs_bdp_network"
+    ],
+    "cs_used": [
+     "الحوسبة المتوازية (التسريع)",
+     "الحوسبة الموزعة (CAP)",
+     "الشبكات (BDP)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified",
+    "guide": "لتسريع مهام Spark/MapReduce، قلّل حجم البيانات المنقولة في مرحلة Shuffle (استخدم التصفية والتجميع المسبق قبل النقل).",
+    "pitfalls": "زيادة عدد العقد لا يسرّع العمل إذا كان Shuffle أو Overhead يمثلان أغلب الزمن.",
+    "alternatives": [
+     "أدوات محلية سريعة مثل DuckDB أو Polars إذا كانت البيانات تناسب ذاكرة جهاز واحد."
+    ],
+    "inputs": {
+     "t_map": {
+      "type": "float",
+      "desc": "زمن مرحلة Map"
+     },
+     "p_workers": {
+      "type": "int",
+      "desc": "عدد عقد/عمال Map"
+     },
+     "t_reduce": {
+      "type": "float",
+      "desc": "زمن مرحلة Reduce"
+     },
+     "r_workers": {
+      "type": "int",
+      "desc": "عدد عقد/عمال Reduce"
+     }
+    },
+    "keywords": [
+     "big data",
+     "data skew",
+     "hadoop",
+     "mapreduce",
+     "sharding",
+     "shuffle",
+     "spark",
+     "البيانات الضخمة",
+     "توزيع البيانات",
+     "سبارك",
+     "هادوب"
+    ]
+   }
   ]
  }
 }

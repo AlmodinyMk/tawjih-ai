@@ -4697,7 +4697,23 @@
     "جمع البيانات",
     "استبيان",
     "survey",
-    "scraping"
+    "scraping",
+    "تحيز الاختيار",
+    "حجم العينة",
+    "كشط الويب",
+    "معادلة حجم العينة",
+    "معادلة حجم العينة (كوكران / Cochran's Formula)",
+    "هامش الخطأ",
+    "Cochran's Sample Size Formula",
+    "api ingestion",
+    "margin of error",
+    "sample size",
+    "stratified sampling",
+    "telemetry",
+    "web scraping",
+    "كم عينة احتاج",
+    "كوكران",
+    "cochran"
    ]
   },
   "15.02": {
@@ -4707,7 +4723,22 @@
    "keywords": [
     "data processing",
     "معالجة البيانات",
-    "etl"
+    "etl",
+    "التطبيع والمعيارية",
+    "التطبيع والمعيارية (Min-Max & Z-Score Scaling)",
+    "تحويل لوغاريتمي",
+    "ترميز الفئات",
+    "هندسة الميزات",
+    "Min-Max",
+    "Min-Max Normalization & Z-Score Standardization",
+    "One-Hot",
+    "Z-score",
+    "data preprocessing",
+    "feature engineering",
+    "log transform",
+    "min-max scaling",
+    "توحيد النطاق",
+    "feature scaling"
    ]
   },
   "15.03": {
@@ -4722,7 +4753,26 @@
     "missing values",
     "البيانات المفقودة",
     "قيم مفقودة",
-    "مفقودة"
+    "مفقودة",
+    "المدى الربيعي",
+    "تضارب التنسيق",
+    "تعويض القيم",
+    "جودة البيانات",
+    "قيم شاذة",
+    "كشف القيم الشاذة بطريقة المدى الربيعي",
+    "كشف القيم الشاذة بطريقة المدى الربيعي (IQR / Tukey Fences)",
+    "IQR",
+    "Interquartile Range (IQR) Outlier Rule",
+    "Interquartile Range Outlier Rule",
+    "anomaly detection",
+    "data quality",
+    "deduplication",
+    "imputation",
+    "outliers",
+    "ارقام غريبة",
+    "قيم متطرفة",
+    "anomaly",
+    "tukey"
    ]
   },
   "15.04": {
@@ -4733,7 +4783,22 @@
     "data analysis",
     "تحليل البيانات",
     "pandas",
-    "excel"
+    "excel",
+    "بيرسون",
+    "تحليل استكشافي",
+    "سبيرمان",
+    "مؤشرات الأداء",
+    "مصفوفة الارتباط",
+    "معامل ارتباط بيرسون",
+    "معامل ارتباط بيرسون (Pearson Correlation Coefficient)",
+    "EDA",
+    "Pearson Linear Correlation",
+    "kpi",
+    "ols regression",
+    "pearson",
+    "spearman",
+    "trend analysis",
+    "علاقة بين متغيرين"
    ]
   },
   "15.05": {
@@ -4743,7 +4808,16 @@
    "keywords": [
     "applied statistics",
     "regression",
-    "انحدار"
+    "انحدار",
+    "اختبار ويلش (Welch's t-test) وفترة الثقة",
+    "اختبار ويلش وفترة الثقة",
+    "مربع كاي",
+    "ويلش",
+    "Welch's Two-Sample t-Statistic & Confidence Interval",
+    "chi-square",
+    "welch t-test",
+    "مقارنة مجموعتين",
+    "welch"
    ]
   },
   "15.06": {
@@ -4754,7 +4828,19 @@
     "data mining",
     "تنقيب",
     "clustering",
-    "تجميع"
+    "تجميع",
+    "إنتروبيا المعلومات",
+    "قواعد الارتباط",
+    "مقاييس قواعد الارتباط",
+    "مقاييس قواعد الارتباط (Support, Confidence, Lift)",
+    "Apriori",
+    "Association Rule Mining Metrics",
+    "Association Rule Mining Metrics (Apriori)",
+    "K-Means",
+    "association rules",
+    "information gain",
+    "سلة المشتريات",
+    "market basket"
    ]
   },
   "15.07": {
@@ -4764,7 +4850,20 @@
    "keywords": [
     "data warehouse",
     "مستودع بيانات",
-    "olap"
+    "olap",
+    "استعلامات SQL",
+    "تخزين عمودي",
+    "كفاءة القراءة في التخزين العمودي",
+    "كفاءة القراءة في التخزين العمودي (Columnar Scan Cost)",
+    "مخطط النجمة",
+    "مخطط الندفة",
+    "Columnar vs Row-Store I/O Selectivity",
+    "columnar storage",
+    "parquet",
+    "snowflake schema",
+    "star schema",
+    "bigquery",
+    "columnar"
    ]
   },
   "15.08": {
@@ -4778,7 +4877,25 @@
     "رسم بياني",
     "chart",
     "charts",
-    "dashboard"
+    "dashboard",
+    "المدرج التكراري",
+    "تحليل المكونات الرئيسية لتخفيض الأبعاد والتصور",
+    "تحليل المكونات الرئيسية لتخفيض الأبعاد والتصور (PCA)",
+    "تخفيض الأبعاد",
+    "خريطة حرارية",
+    "لوحة معلومات",
+    "مخطط الصندوق",
+    "PCA",
+    "Principal Component Analysis (PCA) Projection",
+    "Principal Component Analysis Projection",
+    "boxplot",
+    "dimensionality reduction",
+    "heatmap",
+    "histogram",
+    "scatter plot",
+    "t-SNE",
+    "ضغط البيانات",
+    "explained variance"
    ]
   },
   "15.09": {
@@ -4787,7 +4904,20 @@
    "parent": "15",
    "keywords": [
     "data engineering",
-    "data pipeline"
+    "data pipeline",
+    "إنتاجية خط البيانات وزمن التأخير",
+    "إنتاجية خط البيانات وزمن التأخير (ETL/ELT Throughput & SLA)",
+    "بحيرة البيانات",
+    "تدفق البيانات",
+    "خطوط البيانات",
+    "Data Lake",
+    "Data Pipeline Throughput & End-to-End Latency",
+    "ELT",
+    "airflow",
+    "cdc",
+    "lakehouse",
+    "schema evolution",
+    "خط بيانات"
    ]
   },
   "15.10": {
@@ -4799,7 +4929,21 @@
     "بيانات ضخمة",
     "البيانات الضخمة",
     "hadoop",
-    "spark"
+    "spark",
+    "الحجم والسرعة والتنوع",
+    "تجزئة البيانات",
+    "زمن المعالجة الموزعة في MapReduce و Spark",
+    "سبارك",
+    "كافكا",
+    "هادوب",
+    "5Vs",
+    "Distributed MapReduce Execution Time",
+    "MapReduce",
+    "Sharding",
+    "distributed processing",
+    "kafka",
+    "توزيع البيانات",
+    "data skew"
    ]
   },
   "16": {

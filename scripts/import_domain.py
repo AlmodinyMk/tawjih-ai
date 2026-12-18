@@ -68,7 +68,9 @@ AMBIGUOUS = {
     "صدمة", "رافع", "خطي", "دفة", "تخصيص", "نقل", "اختناق", "لين",
     "تنبؤية", "كومة", "مخطط", "تزامن", "خيوط", "استعلام", "تطبيع", "فهارس",
     "تأخير", "توجيه", "إجماع", "تسلسلية", "تسريع", "تجزئة", "اقتران",
-    "تفرع", "دمج", "فرع", "حاويات", "ليتل",
+    "تفرع", "دمج", "فرع", "حاويات", "ليتل", "عينات", "تقييس", "معيارية",
+    "ارتباط", "الثقة", "الدعم", "العنقدة", "فهرسة", "أوركسترا", "داشبورد",
+    "بايز", "شذوذ",
     # English
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
@@ -95,7 +97,9 @@ AMBIGUOUS = {
     "pipeline", "kernel", "sensor", "concrete", "dsp", "pitch", "roll",
     "yaw", "array", "graph", "heap", "functional", "cohesion", "structural",
     "strategy", "adapter", "behavioral", "branch", "merge", "sla", "ir",
-    "cp", "forecasting", "indexing", "normalization",
+    "cp", "forecasting", "indexing", "normalization", "api", "sampling",
+    "encoding", "standardization", "support", "confidence", "bi",
+    "streaming", "partitioning", "bayes", "eigen", "snowflake", "shuffle",
 }
 
 
@@ -282,6 +286,47 @@ def import_domain(spec, br, reg, rules):
         print("  not added: %s (%s)" % (w, why))
 
 
+V2 = {"ai_action_guide": "guide", "pitfalls": "pitfalls",
+      "alternatives": "alternatives", "inputs_schema": "inputs"}
+
+
+def enrich(spec, reg, rules):
+    """A file of rules keyed by id (rule_id, ai_action_guide, pitfalls,
+    alternatives, inputs_schema, keywords): adds these to rules already
+    in the rules file, and the words to the rule's part, sorted as
+    always. A rule that is not there is listed, not added."""
+    idx = {r["id"]: (pid, r) for pid, rs in rules["rules"].items()
+           for r in rs}
+    for rid, r in spec.items():
+        rid = r.get("rule_id", rid)
+        if rid not in idx:
+            print("  %s: no such rule here (import its domain first)" % rid)
+            continue
+        pid, have = idx[rid]
+        for f, to in V2.items():
+            if r.get(f):
+                v = r[f]
+                have[to] = list(v) if isinstance(v, (list, tuple)) else v
+        if r.get("cross_refs"):
+            given = {x for v in r["cross_refs"].values() for x in v}
+            known = {x for f in have if f.endswith("_refs")
+                     for x in have[f]}
+            if given - known:
+                print("  %s: cross_refs not in its *_refs: %s" % (
+                    rid, ", ".join(sorted(given - known))))
+        if r.get("keywords"):            # all of them, for calc.match
+            have["keywords"] = sorted(set(have.get("keywords", [])) |
+                                      set(r["keywords"]))
+        have["evidence"] = "unverified"
+        taken, skipped = sort_keywords(list(r.get("keywords", [])), pid, reg)
+        reg["parts"][pid].setdefault("keywords", []).extend(taken)
+        print("  %s %s: %s; words added: %s%s" % (
+            pid, rid, ", ".join(sorted(t for f, t in V2.items()
+                                       if r.get(f))) or "-",
+            ", ".join(taken) or "-", "" if not skipped else
+            "; not added: " + ", ".join("%s (%s)" % x for x in skipped)))
+
+
 def main():
     # Arabic names print on a Windows console too (cp1252 and the like)
     for stream in (sys.stdout, sys.stderr):
@@ -289,7 +334,7 @@ def main():
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
-    ap.add_argument("--into", required=True, metavar="NN.NN",
+    ap.add_argument("--into", metavar="NN.NN",
                     help="the branch the domain goes under, or the "
                          "discipline (NN) for a file of several domains, "
                          "each matched to its branch by name")
@@ -314,9 +359,19 @@ def main():
                      "shape, not their truth.",
             "version": "1.0", "rules": {}}
     spec = read_spec(a.spec, a.name)
+    todo = None
+    if spec and all(isinstance(v, dict) and "rule_id" in v
+                    for v in spec.values()):
+        print("rules to enrich  <-  %s" % Path(a.spec).name)
+        enrich(spec, reg, rules)
+        todo = []
+    elif not a.into:
+        sys.exit("--into: the branch (or discipline) the domain goes to")
     many = "ar" not in spec and spec and all(
         isinstance(v, dict) and "ar" in v for v in spec.values())
-    if many:
+    if todo is not None:
+        pass
+    elif many:
         if not re.fullmatch(r"\d{2}", a.into) or a.into not in reg["parts"]:
             sys.exit("--into: a file of several domains goes into a "
                      "discipline, such as 02")

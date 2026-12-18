@@ -479,6 +479,34 @@ Element kind: 62% (always the commonest kind: 31%). Element need: 75%,
 below always answering "mandatory" (81%): too few examples yet. The
 weights grow with your corrections and cards.
 
+### The rules at work: `tawjih calc`
+
+The rules of the registry (`tawjih sci rules`) are not only shown. For a
+request, Tawjih finds the rules of the parts it sits in, and of the same
+disciplines when the request names them by their words (a word such as
+«تطبيع», kept out of the registry for its other meanings, means scaling
+inside data science); it orders them as the work goes (in data science:
+collect, clean, prepare, analyze, test, mine, show, store, move, scale);
+and the assistant reads them as data: formula, conditions, the person's
+guide, pitfalls and alternatives, each unverified. Where Tawjih has the
+code for a rule, the numbers come from that code, never from a model:
+
+    tawjih calc list                       the rules Tawjih computes (6)
+    tawjih calc show ds_iqr_outlier_detection
+    tawjih calc plan "عندي ارقام غريبة اريد تنظيفها ثم تطبيعها"
+    tawjih calc run ds_iqr_outlier_detection values=10,12,13,14,15,16,18,95 --then ds_scaling_minmax_zscore
+    tawjih calc run ds_sample_size_cochran z=1.96 p=0.5 e=0.05 n_pop=1000
+
+`--then` passes the values a step leaves (here, without the outlier 95)
+to the next. The six: Cochran's sample size, Tukey's fences (IQR), support,
+confidence and lift, min-max and z-score, Pearson's r, and Welch's t with
+its degrees of freedom (no p-value: the t distribution is not computed).
+They are written anew in the standard library from the author's data
+science spec. A result is arithmetic, not evidence that the rule fits
+your data. The assistant is told to give no number of such a rule unless
+Tawjih computed it; running `calc` itself is not yet among the commands
+it may call.
+
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 
 A model can grade answers fast, but it has known faults: it favors the
