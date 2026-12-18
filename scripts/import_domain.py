@@ -55,7 +55,9 @@ AMBIGUOUS = {
     "أشجار", "رسوم بيانية", "اتحاد", "تقاطع", "متممة", "عدد العناصر",
     "الارتباط", "الاستقلال", "تباين", "منوال", "وسيط", "أويلر", "لاغرانج",
     "جاكوبي", "الاستيفاء", "الأمثلة", "الازدواجية", "تخصيص الموارد",
-    "تشفير", "RSA",
+    "تشفير", "RSA", "غاوس", "توصيل", "تدفق", "تردد", "مرونة", "تداخل",
+    "اندماج", "شغل", "تصادمات", "تكافؤ", "مول", "تركيز", "امتصاص",
+    "انتشار", "تثبيط", "نانو", "تحفيز", "بنزين",
     # English
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
@@ -67,6 +69,8 @@ AMBIGUOUS = {
     "graphs", "trees", "set", "union", "intersection", "complement",
     "independence", "correlation", "mean", "median", "mode", "jacobi",
     "duality", "resource allocation", "cryptography", "rsa", "stability",
+    "frequency", "nucleus", "reflection", "collisions", "symmetry",
+    "inhibition", "mole", "diffusion",
 }
 
 
@@ -114,47 +118,71 @@ def sort_keywords(words, branch, reg):
         elif known.get(k):
             skipped.append((w, "already there (%s)" % ", ".join(
                 sorted(known[k]))))
+        elif any(tuple(keys(t)) == k for t in taken):
+            skipped.append((w, "given twice"))
         else:
             taken.append(w)
     return taken, skipped
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("spec")
-    ap.add_argument("--into", required=True, metavar="NN.NN",
-                    help="the branch the subdomains go under")
-    ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--registry", type=Path, default=REGISTRY,
-                    help="another registry file (for tests)")
-    ap.add_argument("--rules", type=Path, default=RULES,
-                    help="another rules file (for tests)")
-    a = ap.parse_args()
-    reg = json.loads(a.registry.read_text(encoding="utf-8"))
-    rules = json.loads(a.rules.read_text(encoding="utf-8")) if \
-        a.rules.is_file() else {
-            "about": "Rules a person gave for parts of the registry "
-                     "(formula, conditions, uses), as written, each "
-                     "unverified: Tawjih shows them and checks their "
-                     "shape, not their truth.",
-            "version": "1.0", "rules": {}}
-    br = a.into
-    if not re.fullmatch(r"\d{2}\.\d{2}", br) or br not in reg["parts"]:
-        sys.exit("--into: a branch of the registry, such as 01.01")
-    spec = read_spec(a.spec)
-    b = reg["parts"][br]
-    print("%s %s / %s  <-  %s (%s)" % (br, b["ar"], b["en"], spec.get("ar"),
-                                       Path(a.spec).name))
+def _rule(r):
+    """A rule as the rules file keeps it."""
+    out = {"id": r["id"], "ar": r.get("name_ar", ""),
+           "en": r.get("name_en", ""), "formula": r.get("formula", ""),
+           "conditions": list(r.get("conditions", [])),
+           "uses": list(r.get("uses", []))}
+    for f in sorted(r):
+        if (f.endswith("_refs") or f.endswith("_used")) and r[f]:
+            out[f] = list(r[f])
+    out["evidence"] = "unverified"
+    return out
 
+
+def _names(r):
+    """A rule's names, and each without what is in brackets."""
+    out = []
+    for f in ("name_ar", "name_en"):
+        n = (r.get(f) or "").strip()
+        short = re.sub(r"\s*\([^)]*\)", "", n).strip()
+        out += [x for x in (n, short) if x and x not in out]
+    return out
+
+
+def _bare(name):
+    """A name without what is in brackets, for matching."""
+    return tuple(keys(re.sub(r"\([^)]*\)", " ", name or "")))
+
+
+def match_branches(specs, disc, reg):
+    """{domain key: branch} by the branch's Arabic or English name."""
+    out, missing = {}, []
+    branches = {pid: p for pid, p in reg["parts"].items()
+                if pid.startswith(disc + ".") and pid.count(".") == 1}
+    for key, d in specs.items():
+        hit = [pid for pid, p in branches.items()
+               if _bare(p["ar"]) == _bare(d.get("ar"))
+               or _bare(p["en"]) == _bare(d.get("en"))]
+        if len(hit) == 1:
+            out[key] = hit[0]
+        else:
+            missing.append("%s (%s / %s)" % (key, d.get("ar"), d.get("en")))
+    return out, missing
+
+
+def import_domain(spec, br, reg, rules):
+    """Put one domain under branch br: its subdomains as sub-branches, or
+    its rules on the branch itself."""
+    b = reg["parts"][br]
+    subs = spec.get("subdomains", {})
     # a rule's name points to its own sub-branch, not to the branch
-    rule_keys = {tuple(keys(r.get(f, "")))
-                 for sub in spec.get("subdomains", {}).values()
-                 for r in sub.get("rules", []) for f in ("name_ar", "name_en")}
+    rule_keys = {tuple(keys(n)) for sub in subs.values()
+                 for r in sub.get("rules", []) for n in _names(r)}
     rule_keys |= {tuple(keys(sub.get(f, "")))
-                  for sub in spec.get("subdomains", {}).values()
-                  for f in ("ar", "en")}
+                  for sub in subs.values() for f in ("ar", "en")}
     domain_words = [w for w in spec.get("keywords", [])
                     if tuple(keys(w)) not in rule_keys]
+    if not subs:
+        domain_words += [n for r in spec.get("rules", []) for n in _names(r)]
     taken, skipped = sort_keywords(domain_words, br, reg)
 
     children = {p["ar"]: pid for pid, p in reg["parts"].items()
@@ -162,14 +190,14 @@ def main():
     used = [int(pid.rsplit(".", 1)[1]) for pid in reg["parts"]
             if pid.startswith(br + ".") and pid.count(".") == 2]
     nxt = max(used or [0]) + 1
-    for sub in spec.get("subdomains", {}).values():
+    for sub in subs.values():
         pid = children.get(sub["ar"])
         if not pid:
             pid = "%s.%02d" % (br, nxt)
             nxt += 1
         words = []
         for r in sub.get("rules", []):
-            words += [r.get("name_ar", ""), r.get("name_en", "")]
+            words += _names(r)
         reg_now = dict(reg, parts={k: v for k, v in reg["parts"].items()
                                    if k != pid})
         w_taken, w_skipped = sort_keywords([w for w in words if w], br,
@@ -185,21 +213,65 @@ def main():
         w_skipped = [x for x in w_skipped if x[0] not in moved]
         reg["parts"][pid] = {"ar": sub["ar"], "en": sub["en"],
                              "parent": br, "keywords": w_taken}
-        rules["rules"][pid] = [{
-            "id": r["id"], "ar": r.get("name_ar", ""),
-            "en": r.get("name_en", ""), "formula": r.get("formula", ""),
-            "conditions": list(r.get("conditions", [])),
-            "uses": list(r.get("uses", [])), "evidence": "unverified"}
-            for r in sub.get("rules", [])]
+        rules["rules"][pid] = [_rule(r) for r in sub.get("rules", [])]
         print("  %s %s / %s: %d rules, %d words%s" % (
             pid, sub["ar"], sub["en"], len(rules["rules"][pid]),
             len(w_taken), "" if not w_skipped else "; not added: " +
             ", ".join("%s (%s)" % x for x in w_skipped)))
+    if not subs and spec.get("rules"):
+        rules["rules"][br] = [_rule(r) for r in spec["rules"]]
+        print("  %s: %d rules on the branch itself" % (
+            br, len(rules["rules"][br])))
 
     b.setdefault("keywords", []).extend(taken)
     print("  branch words added: %s" % (", ".join(taken) or "-"))
     for w, why in skipped:
         print("  not added: %s (%s)" % (w, why))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("spec")
+    ap.add_argument("--into", required=True, metavar="NN.NN",
+                    help="the branch the domain goes under, or the "
+                         "discipline (NN) for a file of several domains, "
+                         "each matched to its branch by name")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--registry", type=Path, default=REGISTRY,
+                    help="another registry file (for tests)")
+    ap.add_argument("--rules", type=Path, default=RULES,
+                    help="another rules file (for tests)")
+    a = ap.parse_args()
+    reg = json.loads(a.registry.read_text(encoding="utf-8"))
+    rules = json.loads(a.rules.read_text(encoding="utf-8")) if \
+        a.rules.is_file() else {
+            "about": "Rules a person gave for parts of the registry "
+                     "(formula, conditions, uses), as written, each "
+                     "unverified: Tawjih shows them and checks their "
+                     "shape, not their truth.",
+            "version": "1.0", "rules": {}}
+    spec = read_spec(a.spec)
+    many = "ar" not in spec and spec and all(
+        isinstance(v, dict) and "ar" in v for v in spec.values())
+    if many:
+        if not re.fullmatch(r"\d{2}", a.into) or a.into not in reg["parts"]:
+            sys.exit("--into: a file of several domains goes into a "
+                     "discipline, such as 02")
+        where, missing = match_branches(spec, a.into, reg)
+        if missing:
+            sys.exit("no single branch of %s has the name of: %s"
+                     % (a.into, "; ".join(missing)))
+        todo = [(spec[k], where[k]) for k in spec]
+    else:
+        if not re.fullmatch(r"\d{2}\.\d{2}", a.into) or \
+                a.into not in reg["parts"]:
+            sys.exit("--into: a branch of the registry, such as 01.01")
+        todo = [(spec, a.into)]
+    for one, br in todo:
+        b = reg["parts"][br]
+        print("%s %s / %s  <-  %s (%s)" % (br, b["ar"], b["en"],
+                                           one.get("ar"), Path(a.spec).name))
+        import_domain(one, br, reg, rules)
 
     if a.dry_run:
         print("(dry run: nothing written)")

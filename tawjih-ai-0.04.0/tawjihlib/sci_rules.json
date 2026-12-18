@@ -2634,6 +2634,1328 @@
     ],
     "evidence": "unverified"
    }
+  ],
+  "02.01": [
+   {
+    "id": "mech_newton_2",
+    "ar": "قانون نيوتن الثاني",
+    "en": "Newton's Second Law",
+    "formula": "F = d(p)/dt = m * a",
+    "conditions": [
+     "Non-relativistic speeds (v << c)",
+     "Inertial frame of reference",
+     "Constant mass for F = m*a"
+    ],
+    "uses": [
+     "تحليل القوى على الهياكل والمركبات",
+     "حساب مسارات الأجسام"
+    ],
+    "math_refs": [
+     "derivative_definition",
+     "vec_norm",
+     "ode_second_order_constant_coeff"
+    ],
+    "math_used": [
+     "التفاضل والتكامل (المشتقات)",
+     "الجبر الخطي (المتجهات)",
+     "المعادلات التفاضلية العادية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mech_universal_gravitation",
+    "ar": "قانون الجذب العام لنيوتن",
+    "en": "Newton's Law of Universal Gravitation",
+    "formula": "F = G * (m1 * m2) / r^2",
+    "conditions": [
+     "Point masses or spherically symmetric bodies",
+     "r > 0"
+    ],
+    "uses": [
+     "حساب مدارات الكواكب والأقمار الصناعية",
+     "تحديد سرعة الإفلات"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "distance_formula",
+     "gradient_vector"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس والكسور)",
+     "الهندسة التحليلية (المسافة)",
+     "التفاضل متعدد المتغيرات"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mech_euler_lagrange",
+    "ar": "معادلات أويلر-لاغرانج",
+    "en": "Euler-Lagrange Equations",
+    "formula": "d/dt (∂L / ∂q̇) - (∂L / ∂q) = 0 ; L = T - V",
+    "conditions": [
+     "Conservative forces (or generalized forces added)",
+     "Holonomic constraints"
+    ],
+    "uses": [
+     "تحليل الروبوتات والأذرع الميكانيكية المعقدة",
+     "ميكانيكا المدارات"
+    ],
+    "math_refs": [
+     "opt_lagrange_multipliers",
+     "derivative_definition",
+     "ode_second_order_constant_coeff"
+    ],
+    "math_used": [
+     "التحسين الرياضي (مضروبات لاغرانج)",
+     "المشتقات الجزئية",
+     "المعادلات التفاضلية العادية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mech_conservation_energy",
+    "ar": "حفظ الطاقة الميكانيكية",
+    "en": "Conservation of Mechanical Energy",
+    "formula": "K_i + U_i = K_f + U_f ; K = (1/2)*m*v^2",
+    "conditions": [
+     "Only conservative forces do work (no friction/drag)"
+    ],
+    "uses": [
+     "تصميم الأفعوانيات والسدود الكهرومائية",
+     "حساب السرعات عند ارتفاعات مختلفة"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل الخطي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.02": [
+   {
+    "id": "dyn_kinematics_constant_acc",
+    "ar": "معادلات الحركة بتسارع ثابت",
+    "en": "Constant Acceleration Kinematics",
+    "formula": "v = v0 + a*t ; x = x0 + v0*t + (1/2)*a*t^2 ; v^2 = v0^2 + 2*a*(x - x0)",
+    "conditions": [
+     "Acceleration a is constant in magnitude and direction"
+    ],
+    "uses": [
+     "حساب مسافات التوقف للسيارات",
+     "حركة المقذوفات والسقوط الحر"
+    ],
+    "math_refs": [
+     "eq_quadratic",
+     "eq_linear",
+     "integral_power_rule"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المعادلة التربيعية)",
+     "التفاضل والتكامل"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "dyn_torque_rotational",
+    "ar": "العزم والزخم الزاوي",
+    "en": "Torque & Angular Momentum",
+    "formula": "τ = r × F = I * α ; L = r × p = I * ω",
+    "conditions": [
+     "Rigid body rotating about a fixed axis"
+    ],
+    "uses": [
+     "تصميم المحركات والتوربينات",
+     "الجيروسكوبات وأنظمة توازن الطائرات"
+    ],
+    "math_refs": [
+     "vec_cross_product",
+     "mat_det_2x2",
+     "derivative_definition"
+    ],
+    "math_used": [
+     "الجبر الخطي (الضرب الاتجاهي والمصفوفات)",
+     "الهندسة التحليلية",
+     "المعادلات التفاضلية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "dyn_impulse_momentum",
+    "ar": "الدفع والزخم الخطي",
+    "en": "Impulse-Momentum Theorem",
+    "formula": "J = ∫ F dt = Δp = m*(v_f - v_i)",
+    "conditions": [
+     "Isolated system for conservation (∑F_ext = 0)"
+    ],
+    "uses": [
+     "تحليل حوادث وتصادمات السيارات",
+     "أنظمة الدفع الصاروخي"
+    ],
+    "math_refs": [
+     "ftc_part_1_2",
+     "vec_norm"
+    ],
+    "math_used": [
+     "التكامل المحدود",
+     "الجبر الخطي (المتجهات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.03": [
+   {
+    "id": "em_coulomb_law",
+    "ar": "قانون كولوم",
+    "en": "Coulomb's Law",
+    "formula": "F = k_e * (q1 * q2) / r^2",
+    "conditions": [
+     "Point charges in vacuum/electrostatic equilibrium",
+     "k_e = 1/(4π*ε0)"
+    ],
+    "uses": [
+     "حساب القوى بين الجسيمات المشحونة",
+     "تصميم المكثفات والمرسبات الكهروستاتيكية"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "distance_formula",
+     "vec_norm"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "الجبر الخطي (المتجهات)",
+     "الهندسة التحليلية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "em_maxwell_equations",
+    "ar": "معادلات ماكسويل الأربع",
+    "en": "Maxwell's Equations",
+    "formula": "∇·E = ρ/ε0 ; ∇·B = 0 ; ∇×E = -∂B/∂t ; ∇×B = μ0*J + μ0*ε0*∂E/∂t",
+    "conditions": [
+     "Classical macroscopic electrodynamics"
+    ],
+    "uses": [
+     "الاتصالات اللاسلكية",
+     "تصميم الهوائيات والرادارات",
+     "انتشار موجات الضوء"
+    ],
+    "math_refs": [
+     "divergence_curl",
+     "divergence_theorem_gauss",
+     "stokes_theorem",
+     "pde_wave_equation"
+    ],
+    "math_used": [
+     "التفاضل متعدد المتغيرات (التباعد والالتفاف)",
+     "نظريات غاوس وستوكس",
+     "المعادلات التفاضلية الجزئية (PDEs)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "em_lorentz_force",
+    "ar": "قوة لورنتز",
+    "en": "Lorentz Force Law",
+    "formula": "F = q * (E + v × B)",
+    "conditions": [
+     "Point charge q moving at velocity v in fields E and B"
+    ],
+    "uses": [
+     "مسرعات الجسيمات",
+     "المحركات الكهربائية",
+     "مطياف الكتلة"
+    ],
+    "math_refs": [
+     "vec_cross_product",
+     "vec_dot_product"
+    ],
+    "math_used": [
+     "الجبر الخطي (الضرب الاتجاهي وجمع المتجهات)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "em_ohm_kirchhoff",
+    "ar": "قانون أوم وقوانين كيرشوف",
+    "en": "Ohm's Law & Kirchhoff's Laws",
+    "formula": "V = I * R ; ∑I_in = ∑I_out ; ∑V_loop = 0",
+    "conditions": [
+     "Ohmic linear resistors",
+     "Lumped-element circuit model"
+    ],
+    "uses": [
+     "تحليل وتصميم جميع الدوائر الإلكترونية وشبكات الطاقة"
+    ],
+    "math_refs": [
+     "mat_inverse",
+     "cramers_rule",
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "الجبر الخطي (المصفوفات وحل الأنظمة الخطية)",
+     "نظرية المخططات (Graph Theory)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.04": [
+   {
+    "id": "thermo_ideal_gas",
+    "ar": "قانون الغاز المثالي",
+    "en": "Ideal Gas Law",
+    "formula": "P * V = n * R * T",
+    "conditions": [
+     "Low pressure, high temperature (negligible molecular volume & forces)"
+    ],
+    "uses": [
+     "المحركات الحرارية",
+     "الأرصاد الجوية",
+     "تصميم خزانات الغاز والضواغط"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ode_exact"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (التناسب)",
+     "المشتقات الجزئية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "thermo_first_law",
+    "ar": "القانون الأول للديناميكا الحرارية",
+    "en": "First Law of Thermodynamics",
+    "formula": "ΔU = Q - W ; dU = T*dS - P*dV",
+    "conditions": [
+     "Closed system",
+     "Conservation of energy"
+    ],
+    "uses": [
+     "تحليل محطات الطاقة البخارية ومحركات الاحتراق الداخلي"
+    ],
+    "math_refs": [
+     "ode_exact",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "التفاضل متعدد المتغيرات (التفاضلات التامة)",
+     "التكامل المحدود"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "thermo_boltzmann_entropy",
+    "ar": "معادلة بولتزمان للإنتروبيا",
+    "en": "Boltzmann's Entropy Formula",
+    "formula": "S = k_B * ln(Ω)",
+    "conditions": [
+     "Isolated system in thermodynamic equilibrium (microcanonical ensemble)"
+    ],
+    "uses": [
+     "الميكانيكا الإحصائية",
+     "تحديد اتجاه التفاعلات الكيميائية ونظرية المعلومات"
+    ],
+    "math_refs": [
+     "log_definition",
+     "comb_combinations",
+     "prob_kolmogorov_axioms"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "الرياضيات المتقطعة (التوافيق)",
+     "الاحتمالات والإحصاء"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "thermo_carnot_efficiency",
+    "ar": "كفاءة دورة كارنو",
+    "en": "Carnot Engine Efficiency",
+    "formula": "η_max = 1 - (T_C / T_H)",
+    "conditions": [
+     "Temperatures T_C, T_H MUST be in Kelvin",
+     "Reversible cycle"
+    ],
+    "uses": [
+     "تحديد السقف النظري لكفاءة الثلاجات ومحطات توليد الكهرباء"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التحسين الرياضي (الحد الأقصى النظري)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.05": [
+   {
+    "id": "opt_snells_law",
+    "ar": "قانون سنيل للانكسار",
+    "en": "Snell's Law",
+    "formula": "n1 * sin(θ1) = n2 * sin(θ2)",
+    "conditions": [
+     "Monochromatic light crossing isotropic boundary",
+     "Angles measured from normal"
+    ],
+    "uses": [
+     "تصميم العدسات والنظارات",
+     "الألياف البصرية (الانعكاس الكلي الداخلي)"
+    ],
+    "math_refs": [
+     "law_of_sines",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "الهندسة الرياضية (حساب المثلثات)",
+     "التحسين الرياضي (مبدأ فيرما لأقل زمن)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_thin_lens",
+    "ar": "معادلة العدسة الرقيقة",
+    "en": "Thin Lens Equation",
+    "formula": "1/f = 1/d_o + 1/d_i ; M = -d_i / d_o",
+    "conditions": [
+     "Paraxial approximation (small angles)",
+     "Lens thickness << focal length f"
+    ],
+    "uses": [
+     "الكاميرات",
+     "المجاهر (الميكروسكوبات)",
+     "التلسكوبات"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "triangle_angle_sum"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المعادلات الكسرية)",
+     "الهندسة الإقليدية (تشابه المثلثات)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "opt_bragg_diffraction",
+    "ar": "قانون براغ للحيود",
+    "en": "Bragg's Law",
+    "formula": "n * λ = 2 * d * sin(θ)",
+    "conditions": [
+     "n ∈ Z+ (diffraction order)",
+     "Constructive interference in crystal planes"
+    ],
+    "uses": [
+     "تحليل بنية البلورات والأدوية بالأشعة السينية (XRD)"
+    ],
+    "math_refs": [
+     "law_of_sines",
+     "cauchy_riemann_equations"
+    ],
+    "math_used": [
+     "الهندسة الرياضية (المثلثات)",
+     "التحليل المركب (الأطوار الموجية)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.06": [
+   {
+    "id": "qm_schrodinger_equation",
+    "ar": "معادلة شرودنغر الزمنية",
+    "en": "Time-Dependent Schrödinger Equation",
+    "formula": "i * ħ * (∂ψ / ∂t) = Ĥ * ψ",
+    "conditions": [
+     "Non-relativistic quantum particles",
+     "|ψ|^2 is probability density"
+    ],
+    "uses": [
+     "تصميم أشباه الموصلات",
+     "الكيمياء الكمومية",
+     "الحوسبة الكمومية"
+    ],
+    "math_refs": [
+     "pde_heat_equation",
+     "eigen_equation",
+     "cauchy_riemann_equations"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية الجزئية (PDEs)",
+     "الجبر الخطي (القيم والمتجهات الذاتية)",
+     "التحليل المركب"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "qm_heisenberg_uncertainty",
+    "ar": "مبدأ عدم اليقين لهايزنبرغ",
+    "en": "Heisenberg Uncertainty Principle",
+    "formula": "Δx * Δp >= ħ / 2 ; ΔE * Δt >= ħ / 2",
+    "conditions": [
+     "Non-commuting conjugate operators [x̂, p̂] = i*ħ"
+    ],
+    "uses": [
+     "تحديد حدود دقة المجاهر الإلكترونية",
+     "تفسير استقرار الذرة"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (الانحراف المعياري)",
+     "الجبر الخطي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "qm_planck_de_broglie",
+    "ar": "طاقة الفوتون وموجة دي برولي",
+    "en": "Planck-Einstein & de Broglie Relations",
+    "formula": "E = h * f ; λ = h / p",
+    "conditions": [
+     "h is Planck's constant",
+     "Wave-particle duality"
+    ],
+    "uses": [
+     "الخلايا الشمسية (التأثير الكهروضوئي)",
+     "المجهر الإلكتروني"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التناسب العكسي والطردي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.07": [
+   {
+    "id": "nuc_mass_energy",
+    "ar": "تكافؤ الكتلة والطاقة (أينشتاين)",
+    "en": "Mass-Energy Equivalence",
+    "formula": "E = Δm * c^2",
+    "conditions": [
+     "c is speed of light in vacuum (~3×10^8 m/s)",
+     "Δm is mass defect"
+    ],
+    "uses": [
+     "حساب الطاقة الناتجة من المفاعلات النووية وتفاعلات النجوم"
+    ],
+    "math_refs": [
+     "exp_product"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الأسس)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "nuc_radioactive_decay",
+    "ar": "قانون الاضمحلال الإشعاعي وعمر النصف",
+    "en": "Radioactive Decay Law & Half-Life",
+    "formula": "N(t) = N0 * e^(-λ * t) ; t_(1/2) = ln(2) / λ",
+    "conditions": [
+     "λ > 0 (decay constant)",
+     "Stochastic process for large number of nuclei"
+    ],
+    "uses": [
+     "التأريخ بالكربون المشع",
+     "العلاج الإشعاعي للسرطان والطب النووي"
+    ],
+    "math_refs": [
+     "ode_separable",
+     "log_definition",
+     "exp_negative",
+     "prob_poisson_dist"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (فصل المتغيرات)",
+     "الأسس واللوغاريتمات",
+     "الاحتمالات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.08": [
+   {
+    "id": "mat_stress_strain",
+    "ar": "قانون هوك ومعامل يونغ للمرونة",
+    "en": "Hooke's Law & Young's Modulus",
+    "formula": "σ = E * ε  ;  σ = F / A  ;  ε = ΔL / L0",
+    "conditions": [
+     "Within linear elastic limit (before yielding)"
+    ],
+    "uses": [
+     "اختبار متانة الجسور والطائرات",
+     "اختيار المواد الهندسية"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "الجبر الخطي (المصفوفات والموترات)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "mat_fermi_dirac",
+    "ar": "توزيع فيرمي-ديراك للإلكترونات",
+    "en": "Fermi-Dirac Statistics",
+    "formula": "f(E) = 1 / [ e^((E - μ) / (k_B * T)) + 1 ]",
+    "conditions": [
+     "Fermions (half-integer spin, obey Pauli exclusion principle)"
+    ],
+    "uses": [
+     "فهم عمل الترانزستورات والرقائق الإلكترونية وأشباه الموصلات"
+    ],
+    "math_refs": [
+     "prob_kolmogorov_axioms",
+     "exp_negative"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء",
+     "الدوال الأسية واللوغاريتمية"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.09": [
+   {
+    "id": "fluid_bernoulli",
+    "ar": "معادلة برنولي",
+    "en": "Bernoulli's Equation",
+    "formula": "P + (1/2)*ρ*v^2 + ρ*g*h = Constant",
+    "conditions": [
+     "Incompressible, inviscid (zero viscosity), steady flow along a streamline"
+    ],
+    "uses": [
+     "تفسير قوة الرفع في أجنحة الطائرات",
+     "حساب سرعة التدفق في الأنابيب"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل الخطي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "fluid_navier_stokes",
+    "ar": "معادلات نافييه-ستوكس",
+    "en": "Navier-Stokes Equations",
+    "formula": "ρ * (∂u/∂t + u·∇u) = -∇P + μ*∇²u + f",
+    "conditions": [
+     "Newtonian viscous fluid"
+    ],
+    "uses": [
+     "التنبؤ بالطقس والمناخ",
+     "تصميم السيارات السريعة والغواصات",
+     "محاكاة تدفق الدم"
+    ],
+    "math_refs": [
+     "pde_classification",
+     "gradient_vector",
+     "divergence_curl",
+     "num_finite_differences"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية الجزئية (PDEs)",
+     "التحليل العددي (CFD)",
+     "التفاضل المتجهي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "fluid_reynolds_number",
+    "ar": "رقم رينولدز",
+    "en": "Reynolds Number",
+    "formula": "Re = (ρ * v * L) / μ",
+    "conditions": [
+     "Re < 2300 => Laminar (طبقي)",
+     "Re > 4000 => Turbulent (مضطرب) in pipes"
+    ],
+    "uses": [
+     "تحديد نوع الجريان في خطوط النفط والأنابيب",
+     "اختبار النماذج المصغرة في أنفاق الرياح"
+    ],
+    "math_refs": [
+     "exp_quotient"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب اللابعدية)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "02.10": [
+   {
+    "id": "wave_shm",
+    "ar": "الحركة التوافقية البسيطة (SHM)",
+    "en": "Simple Harmonic Motion",
+    "formula": "d²x/dt² + ω² * x = 0 ; x(t) = A * cos(ω*t + φ) ; ω = sqrt(k/m)",
+    "conditions": [
+     "Restoring force strictly proportional to displacement (F = -k*x)",
+     "No damping"
+    ],
+    "uses": [
+     "تصميم الساعات الميكانيكية",
+     "نمذجة اهتزاز الذرات والجسور"
+    ],
+    "math_refs": [
+     "ode_second_order_constant_coeff"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (ODEs)",
+     "الدوال المثلثية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "wave_equation_speed",
+    "ar": "معادلة الموجة وسرعة الانتشار",
+    "en": "Wave Speed & PDE",
+    "formula": "v = f * λ ; ∂²y/∂t² = v² * ∂²y/∂x²",
+    "conditions": [
+     "Constant medium properties",
+     "Linear non-dispersive wave"
+    ],
+    "uses": [
+     "الهندسة الصوتية والموسيقى",
+     "رصد الزلازل",
+     "نقل الإشارات"
+    ],
+    "math_refs": [
+     "pde_wave_equation"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية الجزئية (PDEs)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "wave_doppler",
+    "ar": "تأثير دوبلر",
+    "en": "Doppler Effect",
+    "formula": "f_obs = f_src * (v ± v_obs) / (v ∓ v_src)",
+    "conditions": [
+     "Classical non-relativistic speeds (v_obs, v_src << v)"
+    ],
+    "uses": [
+     "الرادارات المرورية",
+     "تصوير القلب بالموجات فوق الصوتية",
+     "قياس توسع الكون (الانزياح نحو الأحمر)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب والكسور)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.01": [
+   {
+    "id": "chem_molarity_dilution",
+    "ar": "المولارية وقانون التخفيف",
+    "en": "Molarity & Dilution Law",
+    "formula": "M = n / V ; M1 * V1 = M2 * V2 ; n = m / MM",
+    "conditions": [
+     "V in Liters (L)",
+     "Conservation of moles of solute during dilution"
+    ],
+    "uses": [
+     "تحضير المحاليل المخبرية والطبية",
+     "المعايرة الكيميائية"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب والمعادلات الخطية)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "chem_ph_poh",
+    "ar": "الرقم الهيدروجيني (pH & pOH)",
+    "en": "pH and pOH Equations",
+    "formula": "pH = -log10([H+]) ; pOH = -log10([OH-]) ; pH + pOH = 14",
+    "conditions": [
+     "Aqueous solution at 25°C (298 K)",
+     "[H+] > 0 in mol/L"
+    ],
+    "uses": [
+     "قياس حموضة التربة والمياه",
+     "العمليات الحيوية في الدم",
+     "صناعة الأغذية"
+    ],
+    "math_refs": [
+     "log_definition",
+     "log_change_base"
+    ],
+    "math_used": [
+     "اللوغاريتمات (تغيير الأساس وتعريف اللوغاريتم)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "chem_henderson_hasselbalch",
+    "ar": "معادلة هندرسون-هاسلبالخ (المحاليل المنظمة)",
+    "en": "Henderson-Hasselbalch Equation",
+    "formula": "pH = pKa + log10([A-] / [HA])",
+    "conditions": [
+     "Weak acid HA and its conjugate base A-",
+     "Dilute aqueous buffer"
+    ],
+    "uses": [
+     "تنظيم درجة حموضة الدم في جسم الإنسان",
+     "تحضير المحاليل المنظمة في المختبرات"
+    ],
+    "math_refs": [
+     "log_quotient"
+    ],
+    "math_used": [
+     "اللوغاريتمات (لوغاريتم القسمة)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "chem_ideal_gas",
+    "ar": "قانون الغاز المثالي والضغوط الجزئية",
+    "en": "Ideal Gas Law & Dalton's Law",
+    "formula": "P * V = n * R * T ; P_total = sum(P_i)",
+    "conditions": [
+     "Low pressure, high temperature",
+     "Non-reacting gas mixture"
+    ],
+    "uses": [
+     "حساب كميات الغازات في التفاعلات الكيميائية",
+     "الغوص والتنفس الصناعي"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "thermo_ideal_gas"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (قانون الغاز المثالي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.02": [
+   {
+    "id": "org_degree_unsaturation",
+    "ar": "درجة عدم التشبع (IHD)",
+    "en": "Degree of Unsaturation (IHD)",
+    "formula": "IHD = (2C + 2 + N - H - X) / 2",
+    "conditions": [
+     "C: Carbon, H: Hydrogen, N: Nitrogen, X: Halogens",
+     "Oxygen/Sulfur ignored"
+    ],
+    "uses": [
+     "تحديد عدد الحلقات والروابط المضاعفة في الجزيئات العضوية من الصيغة الجزيئية"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "org_huckels_rule",
+    "ar": "قاعدة هوكل للعطرية (Aromaticity)",
+    "en": "Hückel's Rule",
+    "formula": "π_electrons = 4n + 2",
+    "conditions": [
+     "n ∈ Z >= 0",
+     "Cyclic, planar, completely conjugated molecule"
+    ],
+    "uses": [
+     "توقع استقرار المركبات الحلقية (مثل البنزين) في تصميم الأدوية والبتروكيماويات"
+    ],
+    "math_refs": [
+     "congruence_definition",
+     "seq_arithmetic"
+    ],
+    "math_used": [
+     "نظرية الأعداد (التطابقات المعيارية)",
+     "المتتابعات الحسابية"
+    ],
+    "physics_refs": [
+     "qm_schrodinger_equation"
+    ],
+    "physics_used": [
+     "فيزياء الكم (المدارات الجزيئية)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "org_stereoisomers_count",
+    "ar": "عدد المتماكبات الفراغية (Chiral Centers)",
+    "en": "Maximum Number of Stereoisomers",
+    "formula": "N_max = 2^n",
+    "conditions": [
+     "n is number of chiral centers (assuming no meso compounds)"
+    ],
+    "uses": [
+     "صناعة الأدوية (لأن المتماكب الأيمن قد يختلف تأثيره الدوائي عن الأيسر)"
+    ],
+    "math_refs": [
+     "set_power_set"
+    ],
+    "math_used": [
+     "الرياضيات المتقطعة (مبدأ العد والأسس)"
+    ],
+    "physics_used": [
+     "البصريات (الاستقطاب وتدوير الضوء)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.03": [
+   {
+    "id": "inorg_cfse",
+    "ar": "طاقة استقرار المجال البلوري (CFSE)",
+    "en": "Crystal Field Stabilization Energy",
+    "formula": "CFSE = (-0.4 * n_t2g + 0.6 * n_eg) * Δ_o + P_energy",
+    "conditions": [
+     "Octahedral transition metal complex",
+     "High-spin vs Low-spin depends on Δ_o vs P"
+    ],
+    "uses": [
+     "تفسير ألوان وخصائص المغناطيسية لمركبات العناصر الانتقالية"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (التوليفات الخطية)"
+    ],
+    "physics_refs": [
+     "qm_schrodinger_equation"
+    ],
+    "physics_used": [
+     "فيزياء الكم (انقسام مستويات الطاقة)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "inorg_symmetry_groups",
+    "ar": "نظرية الزمر والتماثل الجزيئي (Point Groups)",
+    "en": "Molecular Symmetry & Point Groups",
+    "formula": "G = {E, C_n, σ, i, S_n} ; Character Table Orthogonality",
+    "conditions": [
+     "Finite symmetry operations leaving center of mass fixed"
+    ],
+    "uses": [
+     "توقع أطياف الأشعة تحت الحمراء (IR) ورامان للجزيئات"
+    ],
+    "math_refs": [
+     "group_axioms",
+     "lagrange_theorem",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "الجبر المجرد (نظرية الزمر ومبرهنة لاغرانج)",
+     "الجبر الخطي (المصفوفات)"
+    ],
+    "physics_used": [
+     "فيزياء المواد (البلورات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.04": [
+   {
+    "id": "pchem_gibbs_free_energy",
+    "ar": "طاقة جيبس الحرة وعلاقتها بالاتزان",
+    "en": "Gibbs Free Energy & Equilibrium",
+    "formula": "ΔG = ΔH - T * ΔS ; ΔG° = -R * T * ln(K_eq)",
+    "conditions": [
+     "Constant temperature T (in Kelvin) and pressure P",
+     "ΔG < 0 => Spontaneous"
+    ],
+    "uses": [
+     "تحديد ما إذا كان التفاعل الكيميائي سيحدث تلقائياً أم لا"
+    ],
+    "math_refs": [
+     "log_definition",
+     "eq_linear"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "thermo_first_law",
+     "thermo_boltzmann_entropy"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية (القانون الأول والإنتروبيا)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "pchem_arrhenius",
+    "ar": "معادلة أرهينيوس لسرعة التفاعل",
+    "en": "Arrhenius Equation",
+    "formula": "k = A * e^(-E_a / (R * T)) ; ln(k) = ln(A) - E_a/(R*T)",
+    "conditions": [
+     "T in Kelvin",
+     "E_a is activation energy (J/mol)"
+    ],
+    "uses": [
+     "تحديد صلاحية الأدوية والأغذية عند درجات حرارة مختلفة",
+     "تصميم المحفزات"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "log_definition",
+     "line_equation_slope"
+    ],
+    "math_used": [
+     "الأسس واللوغاريتمات",
+     "الهندسة التحليلية (معادلة الخط المستقيم)"
+    ],
+    "physics_refs": [
+     "thermo_boltzmann_entropy"
+    ],
+    "physics_used": [
+     "الديناميكا الحرارية والميكانيكا الإحصائية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "pchem_integrated_rate_laws",
+    "ar": "قوانين سرعة التفاعل المتكاملة",
+    "en": "Integrated Rate Laws (0th, 1st, 2nd Order)",
+    "formula": "1st: [A] = [A]0 * e^(-k*t) ; 2nd: 1/[A] = 1/[A]0 + k*t",
+    "conditions": [
+     "Constant temperature",
+     "Single reactant limiting rate"
+    ],
+    "uses": [
+     "حساب عمر التفاعل وتحديد آلية حدوثه"
+    ],
+    "math_refs": [
+     "ode_separable",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية العادية (فصل المتغيرات)",
+     "التكامل المحدود"
+    ],
+    "physics_refs": [
+     "nuc_radioactive_decay"
+    ],
+    "physics_used": [
+     "الفيزياء النووية (مشابهة لقانون الاضمحلال الإشعاعي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.05": [
+   {
+    "id": "anal_beer_lambert",
+    "ar": "قانون بير-لامبرت للامتصاص الضوئي",
+    "en": "Beer-Lambert Law",
+    "formula": "A = ε * l * c = -log10(I / I0)",
+    "conditions": [
+     "Dilute solutions (typically A < 1.0)",
+     "Monochromatic light"
+    ],
+    "uses": [
+     "قياس تركيز المواد في التحاليل الطبية ومياه الشرب (Spectrophotometry)"
+    ],
+    "math_refs": [
+     "log_definition",
+     "stat_ols_regression"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "الهندسة التحليلية (الانحدار الخطي)"
+    ],
+    "physics_refs": [
+     "qm_planck_de_broglie"
+    ],
+    "physics_used": [
+     "البصريات (الضوء والامتصاص)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "anal_calibration_lod",
+    "ar": "منحنى المعايرة وحد الكشف (LOD)",
+    "en": "Calibration Curve & Limit of Detection",
+    "formula": "y = m*x + b ; LOD = 3.3 * (σ / S) ; LOQ = 10 * (σ / S)",
+    "conditions": [
+     "Linear dynamic range",
+     "σ: std dev of blank/residuals, S: slope"
+    ],
+    "uses": [
+     "ضبط الجودة في مصانع الأدوية وكشف الملوثات بتركيزات متناهية الصغر"
+    ],
+    "math_refs": [
+     "stat_ols_regression",
+     "prob_expectation_variance",
+     "num_abs_rel_error"
+    ],
+    "math_used": [
+     "الإحصاء الاستدلالي (الانحدار الخطي والانحراف المعياري)",
+     "تحليل الخطأ"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.06": [
+   {
+    "id": "echem_nernst",
+    "ar": "معادلة نيرنست لجهد الخلية",
+    "en": "Nernst Equation",
+    "formula": "E = E° - (R * T / (n * F)) * ln(Q)",
+    "conditions": [
+     "Non-standard conditions",
+     "n: moles of electrons transferred",
+     "F = 96485 C/mol"
+    ],
+    "uses": [
+     "تصميم بطاريات الليثيوم وأجهزة قياس الـ pH والنبضات العصبية"
+    ],
+    "math_refs": [
+     "log_definition",
+     "eq_linear"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "الجبر الابتدائي"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff",
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية",
+     "الديناميكا الحرارية (ΔG = -nFE)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "echem_faraday_electrolysis",
+    "ar": "قانون فاراداي للتحليل الكهربائي",
+    "en": "Faraday's Law of Electrolysis",
+    "formula": "m = (Q * MM) / (n * F) = (I * t * MM) / (n * F)",
+    "conditions": [
+     "Constant current I over time t (100% Faradaic efficiency)"
+    ],
+    "uses": [
+     "الطلاء الكهربائي للمعادن",
+     "استخلاص الألومنيوم",
+     "إنتاج الهيدروجين الأخضر"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل (لتيار متغير Q = ∫ I dt)"
+    ],
+    "physics_refs": [
+     "em_ohm_kirchhoff"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (التيار والشحنة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.07": [
+   {
+    "id": "matchem_ficks_laws",
+    "ar": "قوانين فيك للانتشار",
+    "en": "Fick's Laws of Diffusion",
+    "formula": "J = -D * (∂C / ∂x)  ;  ∂C / ∂t = D * (∂²C / ∂x²)",
+    "conditions": [
+     "Isotropic medium",
+     "D > 0 (diffusion coefficient)"
+    ],
+    "uses": [
+     "تطعيم أشباه الموصلات (Doping)",
+     "تصميم أنظمة توصيل الدواء",
+     "الأغشية الصناعية"
+    ],
+    "math_refs": [
+     "pde_heat_equation",
+     "num_finite_differences"
+    ],
+    "math_used": [
+     "المعادلات التفاضلية الجزئية (معادلة الحرارة/الانتشار)",
+     "المشتقات الجزئية"
+    ],
+    "physics_refs": [
+     "thermo_first_law"
+    ],
+    "physics_used": [
+     "فيزياء المواد (الحالة الصلبة)",
+     "الديناميكا الحرارية"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "matchem_polymer_dp",
+    "ar": "درجة البلمرة ومعادلة كاروثرز",
+    "en": "Degree of Polymerization (Carothers Eq)",
+    "formula": "DP_n = M_n / M_0 ; X_n = 1 / (1 - p)",
+    "conditions": [
+     "Step-growth polymerization with stoichiometric balance",
+     "0 <= p < 1 (conversion)"
+    ],
+    "uses": [
+     "تصنيع البلاستيك والمطاط والألياف الصناعية عالية القوة"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "seq_geometric"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "المتتابعات الهندسية"
+    ],
+    "physics_refs": [
+     "mat_stress_strain"
+    ],
+    "physics_used": [
+     "فيزياء المواد (المرونة والإجهاد)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.08": [
+   {
+    "id": "ind_mass_balance",
+    "ar": "معادلة موازنة الكتلة للمفاعلات",
+    "en": "General Mass Balance Equation",
+    "formula": "Accumulation = Input - Output + Generation - Consumption",
+    "conditions": [
+     "Steady-state => Accumulation = 0"
+    ],
+    "uses": [
+     "تصميم مصافي النفط ومصانع البتروكيماويات والأسمدة"
+    ],
+    "math_refs": [
+     "mat_inverse",
+     "ode_first_order_linear",
+     "opt_lp_standard_form"
+    ],
+    "math_used": [
+     "الجبر الخطي (حل أنظمة المعادلات)",
+     "المعادلات التفاضلية العادية",
+     "البرمجة الخطية"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (التدفق)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "ind_yield_atom_economy",
+    "ar": "المردود المئوي والاقتصاد الذري",
+    "en": "Percent Yield & Atom Economy",
+    "formula": "%Yield = (Actual / Theoretical) * 100 ; Atom Economy = (MW_desired / sum(MW_reactants)) * 100",
+    "conditions": [
+     "Theoretical yield > 0"
+    ],
+    "uses": [
+     "الكيمياء الخضراء وتقليل النفايات والتكاليف في المصانع"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "opt_lp_standard_form"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب المئوية)",
+     "التحسين الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "03.09": [
+   {
+    "id": "bio_michaelis_menten",
+    "ar": "معادلة ميكايليس-مينتن لحركية الإنزيمات",
+    "en": "Michaelis-Menten Equation",
+    "formula": "v = (V_max * [S]) / (K_m + [S])",
+    "conditions": [
+     "Steady-state assumption for [ES] complex",
+     "Initial reaction velocity"
+    ],
+    "uses": [
+     "تصميم الأدوية ومثبطات الإنزيمات",
+     "دراسة سرعة العمليات الحيوية في الخلايا"
+    ],
+    "math_refs": [
+     "num_newton_raphson",
+     "stat_ols_regression"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (الدوال الكسرية)",
+     "التحليل العددي (تقدير المعاملات غير الخطية)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "bio_isoelectric_point",
+    "ar": "نقطة التعادل الكهربائي للأحماض الأمينية (pI)",
+    "en": "Isoelectric Point (pI)",
+    "formula": "pI = (pKa1 + pKa2) / 2",
+    "conditions": [
+     "For neutral amino acids (average of the two pKa values around the zwitterion)"
+    ],
+    "uses": [
+     "فصل وتنقية البروتينات باستخدام الرحلان الكهربائي (Electrophoresis)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتوسط الحسابي)"
+    ],
+    "physics_refs": [
+     "em_coulomb_law"
+    ],
+    "physics_used": [
+     "الكهرباء والمغناطيسية (الشحنة الصافية صفر)"
+    ],
+    "evidence": "unverified"
+   }
   ]
  }
 }

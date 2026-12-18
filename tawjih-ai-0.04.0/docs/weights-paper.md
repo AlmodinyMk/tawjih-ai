@@ -430,14 +430,16 @@ https://doi.org/10.1080/01621459.1927.10502953
 
 The numbers above are for registry 1.0. Registry 1.1 splits the 11
 branches of mathematics into 35 sub-branches (`01.01.02` and so on) with
-174 rules from the author's domain specs, which adds many mathematics
+174 rules from the author's domain specs (and, on the ten physics
+branches, 31 physics rules, and on the nine chemistry branches 22 chemistry rules,
+that name the mathematics and physics they use), which adds many mathematics
 words. To keep mathematics from pulling other requests, the discipline
 and branch heads now use a uniform prior, and the floor was chosen again
 on the 100 tuned requests (0.06). On the 40 unseen requests the rules
-reach 31/40, the weights 28/40 and "both" 31/40: the one request that
+reach 33/40, the weights 28/40 and "both" 33/40: the one request that
 "both" gained in Section 6 is no longer gained, so the claim that the two
 together beat the rules does not hold on registry 1.1. In five-fold
-cross-validation: weights 114/140, rules 130/140, both 129/140.
+cross-validation: weights 116/140, rules 132/140, both 131/140.
 
 ---
 

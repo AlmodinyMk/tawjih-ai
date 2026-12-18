@@ -289,12 +289,16 @@ line above the answer:
   and under some branches sub-branches (`01.01.02` Linear Algebra, under
   Algebra), with the rules a person gave for them: formula, conditions,
   uses (`sci_rules.json`; `tawjih sci rules 01.01.02`; shown, never
-  trusted). It is matched by whole words, with Arabic forms evened, never
+  trusted). A rule may name the rules it uses (`math_refs`, `physics_refs`, as the
+  physics rules on 02 and the chemistry rules on 03 do), and `sci rules` shows it both ways:
+  `uses vec_cross_product` under Lorentz's force, and `used in
+  em_lorentz_force` under the cross product. It is matched by whole words, with Arabic forms evened, never
   by letters. Up to three disciplines are given, a branch when one stands
   out, and a sub-branch when one stands out in it. Outside the registry,
   it says so and guesses nothing. A domain spec of yours (a Python dict of
   subdomains and rules) comes in with `python scripts/import_domain.py
-  SPEC.py --into 01.01`, which lists the words it leaves out because they
+  SPEC.py --into 01.01` (a file of several domains, each with its rules:
+  `--into 02`, each to the branch of its name), which lists the words it leaves out because they
   name more than one thing.
 - **The links** between parts: `requires`, `applied_in`, and `shared` for
   a branch that appears under two disciplines.
@@ -450,19 +454,21 @@ exporting are yours; the assistant cannot call them.
 | For Hugging Face | `weights export DIR` (weights.json and README.md) |
 
 Measured on 40 requests and 16 elements not used in training (registry
-1.1, with all 11 mathematics branches split into 35 sub-branches, 2026-12-18):
+1.1, with all 11 mathematics branches split into 35 sub-branches and the
+physics and chemistry rules, 2026-12-18):
 
 | | top1 | top3 | stage |
 |---|---|---|---|
-| rules | 78% | 78% | 100% |
+| rules | 82% | 82% | 100% |
 | weights | 70% | 70% | 98% |
-| both (the rules, else the weights) | 78% | 78% | 100% |
+| both (the rules, else the weights) | 82% | 82% | 100% |
 
-On these 40 the weights trail the rules by three requests, and "both"
+On these 40 the rules gained two requests (from the
+new words), the weights trail them by five, and "both"
 gains nothing: the one request it gained with registry 1.0 (the
 paper's numbers) is no longer gained. In five-fold cross-validation over
-all 140 labeled requests the weights alone reach 81% top1 (114 of 140),
-the rules 93% (but they were tuned on 100 of them), and both 92%. Since
+all 140 labeled requests the weights alone reach 83% top1 (116 of 140),
+the rules 94% (but they were tuned on 100 of them), and both 94%. Since
 mathematics has many more words than the other disciplines, the
 discipline and branch heads count every class as equally likely before
 the words, and the floor was chosen again on the tuned requests (0.06).

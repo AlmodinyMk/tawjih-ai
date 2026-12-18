@@ -153,6 +153,28 @@ def rules_of(pid, rules=None):
             for r in rules["rules"][k]]
 
 
+def rule_index(rules=None):
+    """rule id -> (part, rule)."""
+    rules = rules if rules is not None else load_rules()
+    return {r.get("id"): (k, r) for k, rs in rules.get("rules", {}).items()
+            for r in rs if r.get("id")}
+
+
+def refs_of(r):
+    """The rule ids a rule says it uses, from every field ending in _refs
+    (math_refs, physics_refs, ...): [(field, id)]."""
+    return [(f, x) for f in sorted(r) if f.endswith("_refs")
+            and isinstance(r[f], list) for x in r[f]]
+
+
+def used_by(rid, rules=None):
+    """The rules that name rule rid among what they use: [(part, rule)]."""
+    rules = rules if rules is not None else load_rules()
+    return [(k, r) for k in sorted(rules.get("rules", {}))
+            for r in rules["rules"][k]
+            if rid in [x for _, x in refs_of(r)]]
+
+
 def check_rules(reg, rules=None):
     """What is wrong with the rules file (a list; empty when sound)."""
     rules = rules if rules is not None else load_rules()
@@ -169,9 +191,19 @@ def check_rules(reg, rules=None):
             seen[rid] = pid
             if not r.get("formula"):
                 out.append("%s %s: no formula" % (pid, rid))
+            for f in r:
+                if f.endswith("_refs") and not isinstance(r[f], list):
+                    out.append("%s %s: %s is a list of rule ids"
+                               % (pid, rid, f))
             if r.get("evidence", "unverified") != "unverified":
                 out.append("%s %s: a rule given here stays unverified"
                            % (pid, rid))
+    for pid, rs in rules.get("rules", {}).items():
+        for r in rs:
+            for _, m in refs_of(r):
+                if m not in seen:
+                    out.append("%s %s: uses %s, which is no rule here"
+                               % (pid, r.get("id"), m))
     return out
 
 
@@ -932,7 +964,7 @@ def cmd_sci(a):
         if not got:
             print("no rules under %s" % a.words[0])
             return 0
-        last = None
+        last, idx = None, rule_index()
         for k, r in got:
             if k != last:
                 print("%s  %s / %s" % (k, reg["parts"][k]["ar"],
@@ -945,6 +977,13 @@ def cmd_sci(a):
                 print("      - %s" % c)
             if r.get("uses"):
                 print("      %s: %s" % ("استعمالات", "، ".join(r["uses"])))
+            for _, m in refs_of(r):
+                at = idx.get(m)
+                print("      uses %s%s" % (m, " (%s %s)" % (
+                    at[0], at[1].get("ar", "")) if at else " (unknown)"))
+            for k2, r2 in used_by(r["id"]):
+                print("      used in %s (%s %s)" % (r2["id"], k2,
+                                                     r2.get("ar", "")))
         print("(%d rules; as the person gave them, unverified)" % len(got))
         return 0
     if act == "locate":

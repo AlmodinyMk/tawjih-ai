@@ -509,6 +509,25 @@ class TestSubBranches(Plus):
             self.assertTrue(any(want in p for p in probs), want)
 
 
+class TestMathRefs(Plus):
+    """A rule names the mathematics it uses; the reverse is found."""
+
+    def test_physics_names_its_mathematics(self):
+        reg = sci.load_registry()[0]
+        self.assertEqual(sci.check_rules(reg), [])
+        idx = sci.rule_index()
+        self.assertEqual(idx["em_lorentz_force"][0], "02.03")
+        self.assertEqual(idx["vec_cross_product"][0], "01.01.02")
+        users = {r["id"] for _, r in sci.used_by("vec_cross_product")}
+        self.assertEqual(users, {"dyn_torque_rotational", "em_lorentz_force"})
+
+    def test_the_rules_cli_shows_both_ways(self):
+        out = self.cli("sci", "rules", "02.03")[1]
+        self.assertIn("uses vec_cross_product (01.01.02", out)
+        out = self.cli("sci", "rules", "01.01.02")[1]
+        self.assertIn("used in em_lorentz_force (02.03", out)
+
+
 class TestImportDomain(Plus):
     """scripts/import_domain.py: a person's domain spec read as data."""
 
@@ -523,6 +542,7 @@ class TestImportDomain(Plus):
 '''
 
     def run_import(self, *extra):
+        into = [] if "--into" in extra else ["--into", "01.01"]
         import shutil
         import subprocess
         import sys
@@ -534,9 +554,9 @@ class TestImportDomain(Plus):
         spec.write_text(self.SPEC, encoding="utf-8")
         script = Path(__file__).resolve().parents[2] / "scripts" / \
             "import_domain.py"
-        r = subprocess.run([sys.executable, "-I", str(script), str(spec),
-                            "--into", "01.01", "--registry", str(reg),
-                            "--rules", str(rules)] + list(extra),
+        r = subprocess.run([sys.executable, "-I", str(script), str(spec)] +
+                           into + ["--registry", str(reg),
+                                   "--rules", str(rules)] + list(extra),
                            capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return r.stdout, reg, rules
@@ -564,6 +584,43 @@ class TestImportDomain(Plus):
                           if r2["parts"][p]["ar"] == "فرع تجريبي"], [pid])
         self.assertEqual(r2["parts"]["01.01"]["keywords"].count("قيم ذاتية"),
                          1)
+
+    def test_several_domains_go_to_their_branches(self):
+        """A file of domains with rules on each (as the physics spec):
+        each to the branch of its name, rules on the branch itself."""
+        self.SPEC = '''P = {
+    "a": {"ar": "البصريات", "en": "Optics", "keywords": {"مرايا"},
+          "rules": [{"id": "t_snell", "name_ar": "قانون تجريبي للانكسار",
+                     "name_en": "Trial Snell", "formula": "n1 = n2",
+                     "math_refs": ["vec_norm"], "math_used": ["متجهات"]}]},
+    "b": {"ar": "فيزياء المواد (الحالة الصلبة)", "en": "Materials",
+          "rules": [{"id": "t_hooke", "name_ar": "قاعدة هوك التجريبية",
+                     "formula": "s = E e"}]}}
+def f():
+    return 1
+'''
+        out, reg, rules = self.run_import("--into", "02")
+        r = json.loads(reg.read_text(encoding="utf-8"))
+        got = json.loads(rules.read_text(encoding="utf-8"))
+        self.assertEqual(got["rules"]["02.05"][0]["math_refs"], ["vec_norm"])
+        self.assertEqual(got["rules"]["02.08"][0]["id"], "t_hooke")
+        self.assertIn("مرايا", r["parts"]["02.05"]["keywords"])
+        self.assertFalse([p for p in r["parts"] if p.startswith("02.05.")])
+        # vec_norm is not in this rules file, so the reference is named
+        self.assertIn("02.05 t_snell: uses vec_norm, which is no rule here",
+                      sci.check_rules(r, got))
+        self.SPEC = 'P = {"a": {"ar": "لا شيء", "en": "Nothing", "rules": []}}'
+        import subprocess
+        import sys
+        script = Path(__file__).resolve().parents[2] / "scripts" / \
+            "import_domain.py"
+        (Path(self.dir) / "spec.py").write_text(self.SPEC, encoding="utf-8")
+        bad = subprocess.run([sys.executable, "-I", str(script),
+                              str(Path(self.dir) / "spec.py"), "--into", "02",
+                              "--registry", str(reg), "--rules", str(rules)],
+                             capture_output=True, text=True, encoding="utf-8")
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("no single branch of 02", bad.stderr)
 
     def test_a_spec_is_read_not_run(self):
         self.SPEC = "import os\nos.system('echo ran > ran.txt')\nX = 1\n"

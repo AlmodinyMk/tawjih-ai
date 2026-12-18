@@ -213,8 +213,10 @@
    "parent": "01.01",
    "keywords": [
     "الضرب الاتجاهي",
+    "الضرب القياسي",
     "الضرب القياسي (النقطي)",
     "ضرب المصفوفات",
+    "طول المتجه",
     "طول المتجه (المعيار الإقليدي)",
     "قاعدة كرامر",
     "محدد المصفوفة 2×2",
@@ -225,7 +227,7 @@
     "Cross Product",
     "Dot Product",
     "Eigenvalue Equation",
-    "Euclidean Norm (L2)",
+    "Euclidean Norm",
     "Matrix Inverse",
     "Matrix Multiplication"
    ]
@@ -235,9 +237,11 @@
    "en": "Abstract Algebra",
    "parent": "01.01",
    "keywords": [
+    "الحقول المنتهية",
     "الحقول المنتهية (حقول غالوا)",
     "بديهيات الزمرة",
     "مبرهنة لاغرانج",
+    "Finite Fields",
     "Finite Fields (Galois Fields)",
     "Group Axioms",
     "Lagrange's Theorem"
@@ -280,6 +284,7 @@
    "parent": "01.02",
    "keywords": [
     "حجم الأسطوانة والمخروط",
+    "صيغة أويلر للمجسمات",
     "صيغة أويلر للمجسمات (متعددة السطوح)",
     "صيغة هيرون لمساحة المثلث",
     "قانون الجيوب",
@@ -333,11 +338,13 @@
    "keywords": [
     "انحناء المنحنى",
     "مجموع زوايا المثلث في الهندسة الزائدية",
+    "مساحة المثلث الكروي",
     "مساحة المثلث الكروي (الهندسة الإهليلجية)",
     "مميز أويلر الطوبولوجي",
     "Curvature of a Plane Curve",
     "Euler Characteristic",
     "Hyperbolic Triangle Angle Sum",
+    "Spherical Triangle Area",
     "Spherical Triangle Area (Girard's Theorem)"
    ]
   },
@@ -371,7 +378,6 @@
     "cauchy-riemann",
     "complex analysis",
     "definite integral",
-    "divergence theorem",
     "green's theorem",
     "indefinite integral",
     "jacobian",
@@ -387,14 +393,17 @@
    "en": "Limits and Continuity",
    "parent": "01.03",
    "keywords": [
+    "تعريف النهاية",
     "تعريف النهاية (إبسيلون-دلتا)",
     "شروط الاتصال عند نقطة",
     "قاعدة لوبيتال",
+    "نظرية الشطيرة",
     "نظرية الشطيرة (الحصر)",
     "Continuity at a Point",
     "Epsilon-Delta Definition of Limit",
     "L'Hôpital's Rule",
-    "Squeeze (Sandwich) Theorem"
+    "Squeeze (Sandwich) Theorem",
+    "Squeeze Theorem"
    ]
   },
   "01.03.02": {
@@ -411,6 +420,7 @@
     "نظرية القيمة المتوسطة",
     "Chain Rule",
     "Definition of Derivative",
+    "Mean Value Theorem",
     "Mean Value Theorem (MVT)",
     "Power Rule",
     "Product Rule",
@@ -430,6 +440,7 @@
     "Integration by Parts",
     "Power Rule for Integration",
     "U-Substitution",
+    "التكامل بالتجزئة",
     "التكامل بالتجزئة"
    ]
   },
@@ -439,11 +450,15 @@
    "parent": "01.03",
    "keywords": [
     "التباعد والالتفاف",
+    "التدرج",
     "التدرج (الغرينت)",
+    "معادلات كوشي-ريمان",
     "معادلات كوشي-ريمان (التحليل المركب)",
+    "نظرية التباعد",
     "نظرية التباعد (غاوس)",
     "نظرية ستوكس",
     "Cauchy-Riemann Equations",
+    "Divergence Theorem",
     "Divergence Theorem (Gauss's Theorem)",
     "Divergence and Curl",
     "Stokes' Theorem"
@@ -468,9 +483,7 @@
     "معادلات تفاضلية جزئية",
     "معادلات تفاضلية عادية",
     "معادلات متجانسة",
-    "معادلة الحرارة",
     "معادلة شرودنغر",
-    "معادلة لابلاس",
     "معامل التكامل",
     "نظرية الفوضى",
     "نظم ديناميكية",
@@ -481,10 +494,8 @@
     "equilibrium points",
     "exact equations",
     "fourier transform",
-    "heat equation",
     "initial value problem",
     "integrating factor",
-    "laplace equation",
     "wronskian"
    ]
   },
@@ -494,16 +505,20 @@
    "parent": "01.04",
    "keywords": [
     "المعادلات التفاضلية التامة",
+    "المعادلة الخطية المتجانسة من الرتبة الثانية",
     "المعادلة الخطية المتجانسة من الرتبة الثانية (معاملات ثابتة)",
+    "المعادلة الخطية من الرتبة الأولى",
     "المعادلة الخطية من الرتبة الأولى (معامل التكامل)",
     "تحويل لابلاس",
     "طريقة فصل المتغيرات",
+    "مبرهنة الوجود والوحدانية",
     "مبرهنة الوجود والوحدانية (بيكار-ليندلوف)",
     "محدد رونسكي للاستقلال الخطي",
     "معادلة برنولي التفاضلية",
     "2nd-Order Linear Homogeneous ODE",
     "Bernoulli Differential Equation",
     "Exact Differential Equations",
+    "First-Order Linear ODE",
     "First-Order Linear ODE (Integrating Factor)",
     "Laplace Transform",
     "Picard-Lindelöf Existence & Uniqueness Theorem",
@@ -517,12 +532,16 @@
    "parent": "01.04",
    "keywords": [
     "تصنيف المعادلات الجزئية من الرتبة الثانية",
+    "معادلة الحرارة",
     "معادلة الحرارة (الانتشار)",
     "معادلة الموجة",
+    "معادلة لابلاس",
     "معادلة لابلاس (وبواسون)",
     "Classification of 2nd-Order Linear PDEs",
     "Heat (Diffusion) Equation",
+    "Heat Equation",
     "Laplace's (and Poisson's) Equation",
+    "Laplace's Equation",
     "Wave Equation"
    ]
   },
@@ -531,7 +550,9 @@
    "en": "Dynamical Systems & Chaos Theory",
    "parent": "01.04",
    "keywords": [
+    "أس ليابونوف",
     "أس ليابونوف (مؤشر الفوضى)",
+    "نقاط الاتزان والاستقرار",
     "نقاط الاتزان والاستقرار (مصفوفة ياكوبي)",
     "Equilibrium Points & Linear Stability",
     "Lyapunov Exponent"
@@ -546,9 +567,7 @@
     "رسم بياني",
     "graph theory",
     "نظرية البيان",
-    "توافيق",
     "combinatorics",
-    "تباديل",
     "تدوين أو الكبرى",
     "ترتيب جزئي",
     "تركيبات",
@@ -560,7 +579,6 @@
     "شجرة ممتدة",
     "علاقات تكافؤ",
     "علاقات تكرارية",
-    "مبدأ برج الحمام",
     "مسار هاملتون",
     "نظرية المخططات",
     "big-o notation",
@@ -582,16 +600,21 @@
    "en": "Combinatorics & Counting",
    "parent": "01.05",
    "keywords": [
+    "التباديل",
     "التباديل (الترتيب مهم)",
     "التوافيق (الترتيب غير مهم)",
+    "طريقة النجوم والأعمدة",
     "طريقة النجوم والأعمدة (توافيق مع تكرار)",
     "مبدأ التضمين والإقصاء",
+    "مبدأ برج الحمام",
     "مبدأ برج الحمام (ديريشلي)",
     "Combinations",
     "Inclusion-Exclusion Principle",
     "Permutations",
     "Pigeonhole Principle",
-    "Stars and Bars (Combinations with Repetition)"
+    "Stars and Bars",
+    "Stars and Bars (Combinations with Repetition)",
+    "التوافيق"
    ]
   },
   "01.05.02": {
@@ -599,6 +622,7 @@
    "en": "Graph Theory",
    "parent": "01.05",
    "keywords": [
+    "خصائص الشجرة",
     "خصائص الشجرة (Tree)",
     "خوارزمية ديكسترا لأقصر مسار",
     "شروط المسار والدائرة الأويلرية",
@@ -616,7 +640,9 @@
    "en": "Recurrence Relations & Complexity",
    "parent": "01.05",
    "keywords": [
+    "المبرهنة الأساسية",
     "المبرهنة الأساسية (Master Theorem)",
+    "تعريف تدوين أو الكبرى",
     "تعريف تدوين أو الكبرى (Big-O)",
     "شروط علاقة التكافؤ",
     "Big-O Asymptotic Upper Bound",
@@ -642,7 +668,6 @@
     "القاسم المشترك الأكبر",
     "المضاعف المشترك الأصغر",
     "المعادلات الديوفانتية",
-    "خوارزمية إقليدس",
     "دالة أويلر",
     "دالة موبيوس",
     "قابلية القسمة",
@@ -650,11 +675,9 @@
     "نظرية الباقي الصينية",
     "نظرية فيرما الصغرى",
     "bezout's identity",
-    "chinese remainder theorem",
     "congruences",
     "diophantine equations",
     "divisibility",
-    "euclidean algorithm",
     "euler's theorem",
     "euler's totient function",
     "gcd",
@@ -670,10 +693,12 @@
    "keywords": [
     "العلاقة بين القاسم الأكبر والمضاعف الأصغر",
     "النظرية الأساسية في الحساب",
+    "خوارزمية إقليدس",
     "خوارزمية إقليدس (القاسم المشترك الأكبر)",
     "مبرهنة الأعداد الأولية",
     "متطابقة بيزو",
     "Bézout's Identity",
+    "Euclidean Algorithm",
     "Euclidean Algorithm (GCD)",
     "Fundamental Theorem of Arithmetic",
     "GCD-LCM Product Rule",
@@ -690,6 +715,7 @@
     "مبرهنة الباقي الصينية",
     "مبرهنة فيرما الصغرى",
     "مبرهنة ويلسون",
+    "Chinese Remainder Theorem",
     "Chinese Remainder Theorem (CRT)",
     "Euler's Theorem & Totient Function",
     "Fermat's Little Theorem",
@@ -723,12 +749,9 @@
     "ضرب ديكارتي",
     "غير قابلة للعد",
     "قوانين دي مورغان",
-    "مبرهنة كانتور",
     "مجموعات قابلة للعد",
-    "مجموعة القوى",
     "مجموعة جزئية",
     "مجموعة خالية",
-    "axiom of choice",
     "bijection",
     "cardinality",
     "countable",
@@ -752,6 +775,7 @@
     "المجموعة الجزئية وتساوي المجموعات",
     "قوانين التوزيع للمجموعات",
     "قوانين دي مورغان للمجموعات",
+    "مجموعة القوى",
     "مجموعة القوى (Power Set)",
     "Cartesian Product",
     "De Morgan's Laws for Sets",
@@ -767,8 +791,10 @@
    "en": "Cardinality & Infinite Sets",
    "parent": "01.07",
    "keywords": [
+    "قابلية العد",
     "قابلية العد (Countability)",
     "مبرهنة شرودر-برنشتاين",
+    "مبرهنة كانتور",
     "مبرهنة كانتور (تفاوت أحجام اللانهاية)",
     "Cantor's Theorem",
     "Cantor-Schröder-Bernstein Theorem",
@@ -781,8 +807,10 @@
    "parent": "01.07",
    "keywords": [
     "بديهية الاختيار",
+    "بديهية التمدد",
     "بديهية التمدد (ZFC)",
     "مفارقة راسل",
+    "Axiom of Choice",
     "Axiom of Choice (AC)",
     "Axiom of Extensionality",
     "Russell's Paradox"
@@ -799,7 +827,6 @@
     "جبر بولي",
     "boolean algebra",
     "آلة تورينج",
-    "البرهان بالتناقض",
     "التكافؤ المنطقي",
     "العكس والنقيض",
     "القياس الاستثنائي",
@@ -822,7 +849,6 @@
     "logical equivalence",
     "modus ponens",
     "modus tollens",
-    "proof by contradiction",
     "proof methods",
     "propositional logic",
     "quantifiers",
@@ -836,8 +862,10 @@
    "parent": "01.08",
    "keywords": [
     "القياس الشرطي المتسلسل",
+    "المعكوس الإيجابي",
     "المعكوس الإيجابي (النقيض)",
     "تكافؤ الاقتضاء الشرطي",
+    "قواعد الاستدلال",
     "قواعد الاستدلال (الوضع والرفع)",
     "قوانين التوزيع والامتصاص في جبر بول",
     "قوانين دي مورغان المنطقية",
@@ -854,9 +882,12 @@
    "parent": "01.08",
    "keywords": [
     "الاستقراء الرياضي",
+    "البرهان بالتناقض",
     "البرهان بالتناقض (الخُلف)",
+    "نفي المكممات",
     "نفي المكممات (الشمولي والوجودي)",
     "Mathematical Induction",
+    "Proof by Contradiction",
     "Proof by Contradiction (Reductio ad Absurdum)",
     "Quantifier Negation Laws"
    ]
@@ -867,8 +898,10 @@
    "parent": "01.08",
    "keywords": [
     "مبرهنتا عدم الاكتمال لغودل",
+    "مشكلة التوقف",
     "مشكلة التوقف (آلة تورينج)",
     "Gödel's Incompleteness Theorems",
+    "Halting Problem",
     "Halting Problem (Undecidability)"
    ]
   },
@@ -883,8 +916,6 @@
     "إحصائي",
     "probability",
     "statistics",
-    "توزيع طبيعي",
-    "normal distribution",
     "متوسط",
     "انحراف معياري",
     "standard deviation",
@@ -899,7 +930,6 @@
     "توقع رياضي",
     "فضاء العينة",
     "قانون الأعداد الكبيرة",
-    "مبرهنة النهاية المركزية",
     "نظرية بايز",
     "anova",
     "conditional probability",
@@ -931,7 +961,9 @@
     "Expected Value & Variance",
     "Kolmogorov Axioms of Probability",
     "Normal (Gaussian) Distribution",
-    "Poisson Distribution"
+    "Poisson Distribution",
+    "التوزيع الطبيعي",
+    "Normal Distribution"
    ]
   },
   "01.09.02": {
@@ -940,14 +972,17 @@
    "parent": "01.09",
    "keywords": [
     "اختبار الفرضيات وأخطاء النوع الأول والثاني",
+    "الانحدار الخطي البسيط",
     "الانحدار الخطي البسيط (المربعات الصغرى)",
     "التباين المشترك ومعامل ارتباط بيرسون",
     "فترة الثقة للمتوسط",
+    "مبرهنة النهاية المركزية",
     "مبرهنة النهاية المركزية (CLT)",
     "Central Limit Theorem",
     "Confidence Interval for Mean",
     "Covariance & Pearson Correlation",
     "Hypothesis Testing (p-value, α, β)",
+    "Simple Linear Regression",
     "Simple Linear Regression (OLS)"
    ]
   },
@@ -974,7 +1009,6 @@
     "رونج كوتا",
     "شبه المنحرف",
     "طرق تكرارية",
-    "طريقة التنصيف",
     "عدد الشرط",
     "غاوس سيدل",
     "قاعدة سيمبسون",
@@ -1002,6 +1036,7 @@
    "parent": "01.10",
    "keywords": [
     "الخطأ المطلق والخطأ النسبي",
+    "عدد الشرط للمصفوفة",
     "عدد الشرط للمصفوفة (Condition Number)",
     "Absolute and Relative Error",
     "Matrix Condition Number"
@@ -1012,7 +1047,9 @@
    "en": "Root-Finding Algorithms",
    "parent": "01.10",
    "keywords": [
+    "طريقة التنصيف",
     "طريقة التنصيف (Bisection Method)",
+    "طريقة القاطع",
     "طريقة القاطع (Secant Method)",
     "طريقة نيوتن-رافسون",
     "Bisection Method",
@@ -1026,6 +1063,7 @@
    "parent": "01.10",
    "keywords": [
     "استيفاء لاغرانج متعدد الحدود",
+    "الفروق المحدودة",
     "الفروق المحدودة (التفاضل العددي)",
     "قاعدة سيمبسون للتكامل العددي",
     "قاعدة شبه المنحرف للتكامل العددي",
@@ -1042,9 +1080,11 @@
    "keywords": [
     "تحليل LU للمصفوفات",
     "طريقة أويلر لحل المعادلات التفاضلية",
+    "طريقة رونج-كوتا من الرتبة الرابعة",
     "طريقة رونج-كوتا من الرتبة الرابعة (RK4)",
     "Euler's Method",
     "LU Decomposition",
+    "Runge-Kutta 4th Order",
     "Runge-Kutta 4th Order (RK4)"
    ]
   },
@@ -1062,7 +1102,6 @@
     "convex",
     "الانحدار التدريجي",
     "البرمجة الديناميكية",
-    "البرمجة الصحيحة",
     "التحسين المحدب",
     "التحسين غير الخطي",
     "دالة الهدف",
@@ -1070,7 +1109,6 @@
     "طريقة السمبلكس",
     "مشكلة البائع المتجول",
     "مصفوفة هيسيان",
-    "مضروبات لاغرانج",
     "نقطة سرجية",
     "نهاية صغرى عالمية",
     "نهاية صغرى محلية",
@@ -1108,7 +1146,9 @@
    "en": "Unconstrained Optimization",
    "parent": "01.11",
    "keywords": [
+    "خوارزمية الانحدار التدريجي",
     "خوارزمية الانحدار التدريجي (Gradient Descent)",
+    "شروط الرتبة الأولى والثانية للأمثلية",
     "شروط الرتبة الأولى والثانية للأمثلية (هيسيان)",
     "طريقة نيوتن للتحسين",
     "First & Second-Order Optimality Conditions",
@@ -1121,10 +1161,13 @@
    "parent": "01.11",
    "keywords": [
     "الخاصية الأساسية للتحسين المحدب",
+    "شروط كاروش-كوهن-تاكر",
     "شروط كاروش-كوهن-تاكر (KKT)",
+    "مضروبات لاغرانج",
     "مضروبات لاغرانج (قيود المساواة)",
     "Global Optimality of Convex Optimization",
     "Karush-Kuhn-Tucker (KKT) Conditions",
+    "Karush-Kuhn-Tucker Conditions",
     "Lagrange Multipliers"
    ]
   },
@@ -1133,7 +1176,9 @@
    "en": "Discrete & Dynamic Optimization",
    "parent": "01.11",
    "keywords": [
+    "البرمجة الصحيحة",
     "البرمجة الصحيحة (Integer Programming)",
+    "معادلة بيلمان",
     "معادلة بيلمان (البرمجة الديناميكية)",
     "Bellman Optimality Equation",
     "Integer & Binary Linear Programming"
@@ -1175,7 +1220,25 @@
     "تسارع",
     "acceleration",
     "سرعة",
-    "velocity"
+    "velocity",
+    "الجاذبية",
+    "حفظ الطاقة",
+    "حفظ الطاقة الميكانيكية",
+    "عزم القصور الذاتي",
+    "قانون الجذب العام لنيوتن",
+    "قانون نيوتن الثاني",
+    "كبلر",
+    "معادلات أويلر-لاغرانج",
+    "هاملتون",
+    "Conservation of Mechanical Energy",
+    "Euler-Lagrange Equations",
+    "Newton's Law of Universal Gravitation",
+    "Newton's Second Law",
+    "gravitation",
+    "hamiltonian",
+    "inertia",
+    "kepler",
+    "lagrangian"
    ]
   },
   "02.02": {
@@ -1187,7 +1250,26 @@
     "ديناميكا",
     "زخم",
     "momentum",
-    "عزم"
+    "عزم",
+    "الدفع والزخم الخطي",
+    "العزم والزخم الزاوي",
+    "حركة دورانية",
+    "زخم زاوي",
+    "عزم الدوران",
+    "قوة طاردة",
+    "قوة مركزية",
+    "كينماتيكا",
+    "معادلات الحركة بتسارع ثابت",
+    "مقذوفات",
+    "Constant Acceleration Kinematics",
+    "Impulse-Momentum Theorem",
+    "Torque & Angular Momentum",
+    "angular momentum",
+    "centripetal force",
+    "kinematics",
+    "projectile motion",
+    "rotational motion",
+    "torque"
    ]
   },
   "02.03": {
@@ -1205,7 +1287,21 @@
     "charge",
     "ماكسويل",
     "maxwell",
-    "حث كهرومغناطيسي"
+    "حث كهرومغناطيسي",
+    "أمبير",
+    "فاراداي",
+    "قانون كولوم",
+    "قوة لورنتز",
+    "كولوم",
+    "معادلات ماكسويل الأربع",
+    "مغناطيسية",
+    "Coulomb's Law",
+    "Lorentz Force Law",
+    "Maxwell's Equations",
+    "ampere's law",
+    "faraday's law",
+    "gauss's law",
+    "lorentz force"
    ]
   },
   "02.04": {
@@ -1221,7 +1317,25 @@
     "entropy",
     "القانون الأول للديناميكا",
     "درجة الحرارة",
-    "temperature"
+    "temperature",
+    "إنتالبي",
+    "القانون الأول للديناميكا الحرارية",
+    "جيبس",
+    "طاقة حرة",
+    "غاز مثالي",
+    "قانون الغاز المثالي",
+    "كارنو",
+    "كفاءة دورة كارنو",
+    "معادلة بولتزمان للإنتروبيا",
+    "Boltzmann's Entropy Formula",
+    "Carnot Engine Efficiency",
+    "First Law of Thermodynamics",
+    "Ideal Gas Law",
+    "boltzmann",
+    "carnot",
+    "enthalpy",
+    "gibbs free energy",
+    "ideal gas"
    ]
   },
   "02.05": {
@@ -1242,7 +1356,23 @@
     "laser",
     "ألياف بصرية",
     "optical fiber",
-    "fiber optics"
+    "fiber optics",
+    "استقطاب",
+    "انعكاس",
+    "حيود",
+    "سنيل",
+    "فوتونات",
+    "قانون براغ للحيود",
+    "قانون سنيل للانكسار",
+    "مرايا",
+    "معادلة العدسة الرقيقة",
+    "Bragg's Law",
+    "Snell's Law",
+    "Thin Lens Equation",
+    "diffraction",
+    "interference",
+    "lenses",
+    "polarization"
    ]
   },
   "02.06": {
@@ -1256,7 +1386,27 @@
     "ميكانيكا الكم",
     "quantum mechanics",
     "فوتون",
-    "photon"
+    "photon",
+    "تأثير كهروضوئي",
+    "تكميم",
+    "دالة موجية",
+    "دي برولي",
+    "شرودنغر",
+    "طاقة الفوتون وموجة دي برولي",
+    "مبدأ عدم اليقين",
+    "مبدأ عدم اليقين لهايزنبرغ",
+    "معادلة شرودنغر الزمنية",
+    "نفق كمي",
+    "هايزنبرغ",
+    "Heisenberg Uncertainty Principle",
+    "Planck-Einstein & de Broglie Relations",
+    "Time-Dependent Schrödinger Equation",
+    "de broglie",
+    "heisenberg uncertainty",
+    "photoelectric effect",
+    "quantum tunneling",
+    "schrodinger",
+    "wavefunction"
    ]
   },
   "02.07": {
@@ -1273,7 +1423,21 @@
     "fusion",
     "إشعاع",
     "radiation",
-    "نواة"
+    "نواة",
+    "اضمحلال إشعاعي",
+    "تكافؤ الكتلة والطاقة",
+    "تكافؤ الكتلة والطاقة (أينشتاين)",
+    "طاقة الربط",
+    "عمر النصف",
+    "قانون الاضمحلال الإشعاعي وعمر النصف",
+    "كتلة وطاقة",
+    "نظائر",
+    "Mass-Energy Equivalence",
+    "Radioactive Decay Law & Half-Life",
+    "binding energy",
+    "half-life",
+    "isotopes",
+    "radioactive decay"
    ]
   },
   "02.08": {
@@ -1284,7 +1448,20 @@
     "materials physics",
     "solid state",
     "الحالة الصلبة",
-    "فيزياء الحالة الصلبة"
+    "فيزياء الحالة الصلبة",
+    "توزيع فيرمي-ديراك للإلكترونات",
+    "توصيل فائق",
+    "فيرمي ديراك",
+    "قانون هوك ومعامل يونغ للمرونة",
+    "معامل يونغ",
+    "هوك",
+    "Fermi-Dirac Statistics",
+    "Hooke's Law & Young's Modulus",
+    "fermi-dirac",
+    "hooke's law",
+    "solid-state physics",
+    "superconductivity",
+    "young's modulus"
    ]
   },
   "02.09": {
@@ -1300,7 +1477,22 @@
     "برنولي",
     "bernoulli",
     "لزوجة",
-    "viscosity"
+    "viscosity",
+    "أرخميدس",
+    "رقم رينولدز",
+    "رينولدز",
+    "ضغط هيدروستاتيكي",
+    "طفو",
+    "معادلات نافييه-ستوكس",
+    "معادلة برنولي",
+    "نافييه ستوكس",
+    "Bernoulli's Equation",
+    "Navier-Stokes Equations",
+    "Reynolds Number",
+    "archimedes",
+    "buoyancy",
+    "hydrostatic pressure",
+    "navier-stokes"
    ]
   },
   "02.10": {
@@ -1318,7 +1510,25 @@
     "رنين",
     "resonance",
     "صوت",
-    "sound"
+    "sound",
+    "الحركة التوافقية البسيطة",
+    "الحركة التوافقية البسيطة (SHM)",
+    "بندول",
+    "تأثير دوبلر",
+    "تحليل فورييه",
+    "تخميد",
+    "دوبلر",
+    "طول موجي",
+    "معادلة الموجة وسرعة الانتشار",
+    "Doppler Effect",
+    "Simple Harmonic Motion",
+    "Wave Speed & PDE",
+    "acoustics",
+    "damping",
+    "pendulum",
+    "shm",
+    "vibrations",
+    "wavelength"
    ]
   },
   "03": {
@@ -1355,7 +1565,31 @@
     "تساهمية",
     "covalent",
     "أيونية",
-    "ionic"
+    "ionic",
+    "أفوغادرو",
+    "الرقم الهيدروجيني",
+    "الرقم الهيدروجيني (pH & pOH)",
+    "المولارية وقانون التخفيف",
+    "تخفيف",
+    "حفظ الكتلة",
+    "حمض وقاعدة",
+    "قانون الغاز المثالي والضغوط الجزئية",
+    "معادلة هندرسون-هاسلبالخ",
+    "معادلة هندرسون-هاسلبالخ (المحاليل المنظمة)",
+    "مولارية",
+    "وزن المعادلات",
+    "Henderson-Hasselbalch Equation",
+    "Ideal Gas Law & Dalton's Law",
+    "Molarity & Dilution Law",
+    "acid-base",
+    "avogadro",
+    "conservation of mass",
+    "dilution",
+    "limiting reactant",
+    "molarity",
+    "pH and pOH Equations",
+    "ph",
+    "stoichiometry"
    ]
   },
   "03.02": {
@@ -1368,7 +1602,36 @@
     "organic",
     "هيدروكربون",
     "hydrocarbon",
-    "كربون"
+    "كربون",
+    "أحماض كربوكسيلية",
+    "ألكان",
+    "ألكاين",
+    "ألكين",
+    "إستر",
+    "تماكب فراغي",
+    "درجة عدم التشبع",
+    "درجة عدم التشبع (IHD)",
+    "عدد المتماكبات الفراغية",
+    "عدد المتماكبات الفراغية (Chiral Centers)",
+    "عطرية",
+    "قاعدة هوكل للعطرية",
+    "قاعدة هوكل للعطرية (Aromaticity)",
+    "كحول",
+    "كيرالية",
+    "هكل",
+    "هيدروكربونات",
+    "Degree of Unsaturation",
+    "Degree of Unsaturation (IHD)",
+    "Hückel's Rule",
+    "Maximum Number of Stereoisomers",
+    "alkane",
+    "alkene",
+    "alkyne",
+    "aromatic",
+    "chirality",
+    "enantiomers",
+    "huckel's rule",
+    "stereochemistry"
    ]
   },
   "03.03": {
@@ -1380,7 +1643,29 @@
     "غير العضوية",
     "inorganic",
     "فلزات",
-    "metals"
+    "metals",
+    "التماثل الجزيئي",
+    "الشبكة البلورية",
+    "زمر النقاط",
+    "طاقات التأين",
+    "طاقة استقرار المجال البلوري",
+    "طاقة استقرار المجال البلوري (CFSE)",
+    "ليجند",
+    "مركبات تناسقية",
+    "معقدات",
+    "نظرية الزمر والتماثل الجزيئي",
+    "نظرية الزمر والتماثل الجزيئي (Point Groups)",
+    "نظرية المجال البلوري",
+    "هابر",
+    "Crystal Field Stabilization Energy",
+    "Molecular Symmetry & Point Groups",
+    "born-haber",
+    "cfse",
+    "coordination compounds",
+    "crystal field theory",
+    "kapustinskii",
+    "lattice energy",
+    "point groups"
    ]
   },
   "03.04": {
@@ -1392,7 +1677,25 @@
     "حركية كيميائية",
     "kinetics",
     "اتزان كيميائي",
-    "equilibrium"
+    "equilibrium",
+    "أرهينيوس",
+    "ثابت الاتزان",
+    "حركية التفاعل",
+    "راولت",
+    "طاقة التنشيط",
+    "طاقة جيبس الحرة",
+    "طاقة جيبس الحرة وعلاقتها بالاتزان",
+    "قوانين سرعة التفاعل المتكاملة",
+    "كلوسيوس كلابيرون",
+    "معادلة أرهينيوس لسرعة التفاعل",
+    "Arrhenius Equation",
+    "Gibbs Free Energy & Equilibrium",
+    "Integrated Rate Laws",
+    "Integrated Rate Laws (0th, 1st, 2nd Order)",
+    "activation energy",
+    "clausius-clapeyron",
+    "equilibrium constant",
+    "raoult's law"
    ]
   },
   "03.05": {
@@ -1406,7 +1709,21 @@
     "كروماتوغرافيا",
     "chromatography",
     "طيف",
-    "spectroscopy"
+    "spectroscopy",
+    "بير لامبرت",
+    "تحليل إحصائي",
+    "حد الكشف",
+    "قانون بير-لامبرت للامتصاص الضوئي",
+    "مطيافية",
+    "منحنى المعايرة",
+    "منحنى المعايرة وحد الكشف",
+    "منحنى المعايرة وحد الكشف (LOD)",
+    "Beer-Lambert Law",
+    "Calibration Curve & Limit of Detection",
+    "absorbance",
+    "calibration curve",
+    "lod",
+    "loq"
    ]
   },
   "03.06": {
@@ -1422,7 +1739,24 @@
     "redox",
     "بطارية",
     "battery",
-    "خلية جلفانية"
+    "خلية جلفانية",
+    "أكسدة واختزال",
+    "تآكل",
+    "تحليل كهربائي",
+    "جهد الخلية",
+    "خلايا وقود",
+    "طلاء كهربائي",
+    "قانون فاراداي للتحليل الكهربائي",
+    "معادلة نيرنست لجهد الخلية",
+    "نيرنست",
+    "Faraday's Law of Electrolysis",
+    "Nernst Equation",
+    "batteries",
+    "cell potential",
+    "corrosion",
+    "electrolysis",
+    "faraday's laws",
+    "fuel cells"
    ]
   },
   "03.07": {
@@ -1433,7 +1767,22 @@
     "materials chemistry",
     "بوليمر",
     "polymer",
-    "polymers"
+    "polymers",
+    "أغشية",
+    "الوزن الجزيئي",
+    "درجة البلمرة",
+    "درجة البلمرة ومعادلة كاروثرز",
+    "سيراميك",
+    "فيك",
+    "قوانين فيك للانتشار",
+    "Degree of Polymerization",
+    "Degree of Polymerization (Carothers Eq)",
+    "Fick's Laws of Diffusion",
+    "ceramics",
+    "composites",
+    "crystallography",
+    "fick's law",
+    "nanomaterials"
    ]
   },
   "03.08": {
@@ -1443,7 +1792,26 @@
    "keywords": [
     "industrial chemistry",
     "بتروكيماويات",
-    "petrochemicals"
+    "petrochemicals",
+    "الاستخلاص",
+    "الاقتصاد الذري",
+    "المردود المئوي",
+    "المردود المئوي والاقتصاد الذري",
+    "تقطير",
+    "معادلة موازنة الكتلة للمفاعلات",
+    "مفاعلات كيميائية",
+    "موازنة الطاقة",
+    "موازنة الكتلة",
+    "General Mass Balance Equation",
+    "Percent Yield & Atom Economy",
+    "atom economy",
+    "catalysis",
+    "chemical reactors",
+    "distillation",
+    "energy balance",
+    "mass balance",
+    "percent yield",
+    "process optimization"
    ]
   },
   "03.09": {
@@ -1456,7 +1824,21 @@
     "إنزيمات",
     "enzyme",
     "بروتين",
-    "protein"
+    "protein",
+    "أحماض أمينية",
+    "أيض",
+    "معادلة ميكايليس-مينتن لحركية الإنزيمات",
+    "ميكايليس مينتن",
+    "نقطة التعادل الكهربائي",
+    "نقطة التعادل الكهربائي للأحماض الأمينية",
+    "نقطة التعادل الكهربائي للأحماض الأمينية (pI)",
+    "Isoelectric Point",
+    "Isoelectric Point (pI)",
+    "Michaelis-Menten Equation",
+    "atp",
+    "lineweaver-burk",
+    "metabolism",
+    "michaelis-menten"
    ]
   },
   "04": {
@@ -1779,7 +2161,9 @@
     "جهد",
     "voltage",
     "كيرشوف",
-    "kirchhoff"
+    "kirchhoff",
+    "قانون أوم",
+    "ohm's law"
    ]
   },
   "06.02": {
