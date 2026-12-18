@@ -64,7 +64,11 @@ AMBIGUOUS = {
     "تخزين", "مقاطعات", "التزامن", "الجمود", "ترحيل", "صفحات", "مؤقتات",
     "المراقبة", "اضطرابات", "تناسبي", "لايقين", "مناور", "أعمدة", "توقف",
     "تصريف", "إضاءة", "إضافات", "انضغاط", "تناسب", "مقياس", "محركات",
-    "احتكاك", "عزوم", "حفريات", "مواصلات", "تماسك", "تعدين",
+    "احتكاك", "عزوم", "حفريات", "مواصلات", "تماسك", "تعدين", "جناح",
+    "صدمة", "رافع", "خطي", "دفة", "تخصيص", "نقل", "اختناق", "لين",
+    "تنبؤية", "كومة", "مخطط", "تزامن", "خيوط", "استعلام", "تطبيع", "فهارس",
+    "تأخير", "توجيه", "إجماع", "تسلسلية", "تسريع", "تجزئة", "اقتران",
+    "تفرع", "دمج", "فرع", "حاويات", "ليتل",
     # English
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
@@ -88,19 +92,37 @@ AMBIGUOUS = {
     "rms", "control", "feedback", "measurement", "efficiency", "torque",
     "resonance", "radiation", "convection", "conduction", "dynamics",
     "statics", "equilibrium", "transformer", "transistor", "cache",
-    "pipeline", "kernel", "sensor", "concrete", "dsp",
+    "pipeline", "kernel", "sensor", "concrete", "dsp", "pitch", "roll",
+    "yaw", "array", "graph", "heap", "functional", "cohesion", "structural",
+    "strategy", "adapter", "behavioral", "branch", "merge", "sla", "ir",
+    "cp", "forecasting", "indexing", "normalization",
 }
 
 
-def read_spec(path):
-    """The one dict a spec file assigns, read as data."""
+def _target(node):
+    t = node.target if isinstance(node, ast.AnnAssign) else node.targets[0]
+    return getattr(t, "id", "")
+
+
+def read_spec(path, name=None):
+    """The dict a spec file assigns (the first, or the one named), read as
+    data."""
     tree = ast.parse(Path(path).read_text(encoding="utf-8"))
+    names = []
     for node in tree.body:
         value = getattr(node, "value", None)
         if isinstance(node, (ast.Assign, ast.AnnAssign)) and \
                 isinstance(value, ast.Dict):
-            return ast.literal_eval(value)
-    sys.exit("%s: no dict assigned in it" % path)
+            names.append(_target(node))
+            if name is None or _target(node) == name:
+                try:
+                    return ast.literal_eval(value)
+                except ValueError:
+                    if name:
+                        sys.exit("%s: %s is not plain data" % (path, name))
+    sys.exit("%s: no dict%s assigned in it%s" % (
+        path, " " + name if name else "",
+        " (it has: %s)" % ", ".join(names) if names else ""))
 
 
 def _known(reg):
@@ -275,6 +297,8 @@ def main():
                     metavar="KEY=NN.NN",
                     help="send domain KEY of a file of several to branch "
                          "NN.NN, when its name does not say which")
+    ap.add_argument("--name", metavar="VAR",
+                    help="which dict of the file, when it has several")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--registry", type=Path, default=REGISTRY,
                     help="another registry file (for tests)")
@@ -289,7 +313,7 @@ def main():
                      "unverified: Tawjih shows them and checks their "
                      "shape, not their truth.",
             "version": "1.0", "rules": {}}
-    spec = read_spec(a.spec)
+    spec = read_spec(a.spec, a.name)
     many = "ar" not in spec and spec and all(
         isinstance(v, dict) and "ar" in v for v in spec.values())
     if many:

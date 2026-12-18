@@ -7834,6 +7834,1016 @@
     ],
     "evidence": "unverified"
    }
+  ],
+  "11.01": [
+   {
+    "id": "aero_lift_drag_equations",
+    "ar": "معادلتا قوتي الرفع والسحب (Lift & Drag)",
+    "en": "Aerodynamic Lift and Drag Equations",
+    "formula": "L = 0.5 * ρ * V^2 * S * C_L ; D = 0.5 * ρ * V^2 * S * C_D ; C_D = C_D0 + C_L^2 / (π * AR * e)",
+    "conditions": [
+     "S: wing reference area",
+     "AR = b^2 / S (aspect ratio)",
+     "e: Oswald efficiency factor"
+    ],
+    "uses": [
+     "تصميم أجنحة الطائرات، الشفرات، وتحسين كفاءة استهلاك الوقود"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "eq_quadratic"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التحسين الرياضي"
+    ],
+    "mech_refs": [
+     "me_continuity_equation"
+    ],
+    "mech_used": [
+     "ميكانيكا الموائع التطبيقية (الاستمرارية)"
+    ],
+    "physics_refs": [
+     "fluid_bernoulli",
+     "fluid_navier_stokes"
+    ],
+    "physics_used": [
+     "ميكانيكا الموائع (برنولي ونافييه-ستوكس)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "11.02": [
+   {
+    "id": "aero_breguet_range",
+    "ar": "معادلة بريغيه لمدى الطائرة النفاثة (Breguet Range)",
+    "en": "Breguet Range Equation (Jet Aircraft)",
+    "formula": "R = (V / TSFC) * (L / D) * ln(W_initial / W_final)",
+    "conditions": [
+     "Steady level cruise at constant V, L/D, and TSFC"
+    ],
+    "uses": [
+     "حساب أقصى مدى طيران وحمولة الوقود المطلوبة للرحلات الجوية"
+    ],
+    "math_refs": [
+     "log_definition",
+     "log_quotient",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "اللوغاريتمات (لوغاريتم القسمة)",
+     "التكامل"
+    ],
+    "physics_refs": [
+     "mech_conservation_energy"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (حفظ الطاقة)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "11.03": [
+   {
+    "id": "aero_tsiolkovsky_rocket",
+    "ar": "معادلة تسيولكوفسكي الصاروخية (Tsiolkovsky Rocket Equation)",
+    "en": "Ideal Rocket Equation",
+    "formula": "Δv = v_e * ln(m_0 / m_f) = I_sp * g_0 * ln(m_0 / m_f)",
+    "conditions": [
+     "No external gravity or drag losses",
+     "Constant effective exhaust velocity v_e"
+    ],
+    "uses": [
+     "حساب الوقود اللازم لإطلاق الصواريخ وتغيير مدارات الأقمار الصناعية"
+    ],
+    "math_refs": [
+     "log_definition",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "اللوغاريتمات",
+     "التكامل المحدود"
+    ],
+    "mech_refs": [
+     "me_rankine_brayton_work"
+    ],
+    "mech_used": [
+     "المحركات والمولدات (دورة برايتون)"
+    ],
+    "physics_refs": [
+     "mech_newton_2"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (حفظ الزخم)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "11.04": [
+   {
+    "id": "aero_bredt_batho_torsion",
+    "ar": "معادلة بريدت-باثو لالتواء الهياكل رقيقة الجدار",
+    "en": "Bredt-Batho Torsion Formula (Thin-Walled Closed Sections)",
+    "formula": "q = T / (2 * A_m) ; τ = q / t",
+    "conditions": [
+     "Closed single-cell thin-walled beam (wing box / fuselage)",
+     "A_m: enclosed midline area"
+    ],
+    "uses": [
+     "تصميم صناديق الأجنحة وأجسام الطائرات بأقل وزن وأعلى مقاومة"
+    ],
+    "cv_refs": [
+     "cv_euler_buckling"
+    ],
+    "cv_used": [
+     "هندسة الإنشاءات (انبعاج أويلر)"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "ftc_part_1_2"
+    ],
+    "math_used": [
+     "الجبر الابتدائي",
+     "التكامل الخطي"
+    ],
+    "mech_refs": [
+     "me_torsion_shaft",
+     "me_fatigue_goodman"
+    ],
+    "mech_used": [
+     "الميكانيكا الهندسية (الالتواء)",
+     "تصميم الآلات (غودمان للكلل)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "11.05": [
+   {
+    "id": "aero_gps_trilateration",
+    "ar": "معادلة التثليث المكاني في الملاحة (GPS Pseudorange)",
+    "en": "GNSS Pseudorange Trilateration",
+    "formula": "ρ_i = sqrt((x - x_i)^2 + (y - y_i)^2 + (z - z_i)^2) + c * Δt_clock",
+    "conditions": [
+     "Requires at least 4 satellites to solve for (x, y, z, Δt_clock)"
+    ],
+    "uses": [
+     "تحديد موقع الطائرات والصواريخ والطائرات المسيرة بدقة عالية"
+    ],
+    "ctrl_refs": [
+     "ctrl_kalman_filter_update"
+    ],
+    "ctrl_used": [
+     "أنظمة الاستشعار (مرشح كالمان)"
+    ],
+    "math_refs": [
+     "num_newton_raphson",
+     "vec_norm"
+    ],
+    "math_used": [
+     "الجبر الخطي",
+     "التحليل العددي (نيوتن-رافسون)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "11.06": [
+   {
+    "id": "aero_6dof_attitude_control",
+    "ar": "معادلات التحكم في توجيه الطائرة (6-DOF Linearized State-Space)",
+    "en": "Linearized Aircraft Flight Dynamics State-Space",
+    "formula": "ẋ = A*x + B*u  (x = [u, w, q, θ]^T longitudinal ; [β, p, r, φ]^T lateral)",
+    "conditions": [
+     "Small perturbations around trimmed steady level flight"
+    ],
+    "uses": [
+     "تصميم أنظمة الطيار الآلي (Autopilot) والطيران الإلكتروني (Fly-by-Wire)"
+    ],
+    "ctrl_refs": [
+     "ctrl_state_space_model",
+     "ctrl_mit_rule_mrac",
+     "ctrl_bibo_poles_stability"
+    ],
+    "ctrl_used": [
+     "نظرية التحكم (فضاء الحالة)",
+     "التحكم التكيفي (MRAC)",
+     "الاستقرار"
+    ],
+    "math_refs": [
+     "eigen_equation",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "الجبر الخطي (القيم الذاتية)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "11.07": [
+   {
+    "id": "aero_vis_viva_orbital",
+    "ar": "معادلة فيس-فيفا للسرعة المدارية (Vis-Viva Equation)",
+    "en": "Vis-Viva Orbital Velocity Equation",
+    "formula": "v^2 = μ * ( (2 / r) - (1 / a) ) ; v_escape = sqrt(2 * μ / r)",
+    "conditions": [
+     "μ = G * M (standard gravitational parameter)",
+     "a: semi-major axis"
+    ],
+    "uses": [
+     "حساب مدارات الأقمار الصناعية ومناورات الالتقاء الفضائي"
+    ],
+    "math_refs": [
+     "eq_linear",
+     "radical_product_quotient"
+    ],
+    "math_used": [
+     "الهندسة التحليلية (القطع الناقص)",
+     "الجبر الابتدائي"
+    ],
+    "mech_refs": [
+     "me_stefan_boltzmann_radiation"
+    ],
+    "mech_used": [
+     "انتقال الحرارة (الإشعاع الحراري في الفضاء)"
+    ],
+    "physics_refs": [
+     "mech_conservation_energy"
+    ],
+    "physics_used": [
+     "الميكانيكا الكلاسيكية (حفظ الطاقة والجاذبية)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.01": [
+   {
+    "id": "ind_lp_optimization",
+    "ar": "النموذج القياسي للبرمجة الخطية (Linear Programming)",
+    "en": "Standard Linear Programming Formulation",
+    "formula": "min c^T * x   subject to   A * x = b ,  x >= 0",
+    "conditions": [
+     "Linear objective function and linear constraints",
+     "Global optimum guaranteed at a vertex"
+    ],
+    "uses": [
+     "تعظيم الأرباح وتقليل التكاليف وتوزيع الموارد في المصانع والشركات"
+    ],
+    "elec_refs": [
+     "ee_economic_dispatch"
+    ],
+    "elec_used": [
+     "أنظمة الطاقة (التوزيع الاقتصادي للأحمال)"
+    ],
+    "math_refs": [
+     "opt_lp_standard_form",
+     "mat_multiplication"
+    ],
+    "math_used": [
+     "التحسين الرياضي (البرمجة الخطية)",
+     "الجبر الخطي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.02": [
+   {
+    "id": "ind_takt_time",
+    "ar": "زمن التاكت وإنتاجية خط الإنتاج (Takt Time)",
+    "en": "Takt Time & Line Balancing Efficiency",
+    "formula": "Takt_Time = Net_Available_Time / Customer_Demand ; η_line = ∑t_i / (N_stations * Cycle_Time)",
+    "conditions": [
+     "Cycle_Time <= Takt_Time to meet customer demand"
+    ],
+    "uses": [
+     "موازنة محطات العمل والقضاء على الهدر والاختناقات في المصانع"
+    ],
+    "ctrl_refs": [
+     "ctrl_industrial_oee"
+    ],
+    "ctrl_used": [
+     "الأتمتة الصناعية (مقياس OEE)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.03": [
+   {
+    "id": "ind_eoq_model",
+    "ar": "الكمية الاقتصادية للطلب (EOQ Model)",
+    "en": "Economic Order Quantity (EOQ)",
+    "formula": "EOQ = sqrt( (2 * D * S) / H ) ; ROP = d * L + SS",
+    "conditions": [
+     "Constant demand rate D",
+     "S: ordering cost per order",
+     "H: annual holding cost per unit"
+    ],
+    "uses": [
+     "تقليل إجمالي تكاليف الطلب والتخزين في المستودعات والمصانع"
+    ],
+    "math_refs": [
+     "derivative_definition",
+     "opt_first_second_order_conditions"
+    ],
+    "math_used": [
+     "التفاضل (النهايات الصغرى)",
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.04": [
+   {
+    "id": "ind_pert_expected_time",
+    "ar": "الوقت المتوقع والتباين في تحليل PERT/CPM",
+    "en": "PERT Expected Activity Duration & Variance",
+    "formula": "t_e = (a + 4*m + b) / 6 ; σ^2 = ((b - a) / 6)^2",
+    "conditions": [
+     "a: optimistic, m: most likely, b: pessimistic duration (Beta distribution)"
+    ],
+    "uses": [
+     "تخطيط المشاريع الهندسية الكبرى وحساب احتمالية إنجازها في الوقت المحدد"
+    ],
+    "math_refs": [
+     "prob_expectation_variance",
+     "prob_normal_dist"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوقع والتباين)",
+     "نظرية المخططات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.05": [
+   {
+    "id": "ind_process_capability_cpk",
+    "ar": "مؤشر مقدرة العملية (Cp & Cpk)",
+    "en": "Process Capability Indices (Cp, Cpk)",
+    "formula": "C_p = (USL - LSL) / (6 * σ) ; C_pk = min( (USL - μ)/(3*σ) , (μ - LSL)/(3*σ) )",
+    "conditions": [
+     "Process must be statistically in control and approximately normal"
+    ],
+    "uses": [
+     "ضمان مطابقة المنتجات للمواصفات وتقليل نسبة العيوب"
+    ],
+    "math_refs": [
+     "prob_normal_dist",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوزيع الطبيعي)"
+    ],
+    "mech_refs": [
+     "me_taylor_tool_life"
+    ],
+    "mech_used": [
+     "التصنيع والإنتاج الهندسي (التفاوتات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.06": [
+   {
+    "id": "ind_capacity_utilization",
+    "ar": "معدل استغلال الطاقة الإنتاجية والكفاءة",
+    "en": "Capacity Utilization & Efficiency",
+    "formula": "Utilization = Actual_Output / Design_Capacity ; Efficiency = Actual_Output / Effective_Capacity",
+    "conditions": [
+     "Effective_Capacity <= Design_Capacity"
+    ],
+    "uses": [
+     "تخطيط توسع المصانع وتحديد عدد الآلات والعمال المطلوبين"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "mech_refs": [
+     "me_mrr_machining"
+    ],
+    "mech_used": [
+     "التصنيع والإنتاج (معدل إزالة المادة MRR)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.07": [
+   {
+    "id": "ind_safety_stock",
+    "ar": "معادلة مخزون الأمان (Safety Stock)",
+    "en": "Safety Stock with Stochastic Demand & Lead Time",
+    "formula": "SS = z_α * sqrt( L * σ_D^2 + D^2 * σ_L^2 )",
+    "conditions": [
+     "z_α: normal z-score for desired cycle service level",
+     "Independent demand & lead time"
+    ],
+    "uses": [
+     "حماية سلاسل الإمداد من نفاد المخزون أثناء تقلبات الطلب أو تأخر الشحن"
+    ],
+    "math_refs": [
+     "prob_normal_dist",
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوزيع الطبيعي والتباين)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.08": [
+   {
+    "id": "ind_mm1_queue",
+    "ar": "نموذج صفوف الانتظار (M/M/1 Queue)",
+    "en": "M/M/1 Queuing System Metrics",
+    "formula": "ρ = λ / μ < 1 ; L = ρ / (1 - ρ) ; W = 1 / (μ - λ) ; L = λ * W",
+    "conditions": [
+     "Poisson arrivals (λ), exponential service time (μ), single server"
+    ],
+    "uses": [
+     "محاكاة طوابير المستشفيات، مراكز الاتصال، ومنافذ التفتيش وخطوط الإنتاج"
+    ],
+    "ce_refs": [
+     "ce_littles_law_architecture"
+    ],
+    "ce_used": [
+     "معمارية الحاسوب (قانون ليتل)"
+    ],
+    "math_refs": [
+     "prob_poisson_dist"
+    ],
+    "math_used": [
+     "الاحتمالات (توزيع بواسون)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "12.09": [
+   {
+    "id": "ind_weibull_reliability",
+    "ar": "دالة الاعتمادية لتوزيع وايبل (Weibull Reliability)",
+    "en": "Weibull Reliability Function",
+    "formula": "R(t) = e^(-(t / η)^β) ; R_series = ∏ R_i ; R_parallel = 1 - ∏(1 - R_i)",
+    "conditions": [
+     "β < 1 (infant mortality), β = 1 (random/constant rate), β > 1 (wear-out)"
+    ],
+    "uses": [
+     "جدولة الصيانة الوقائية والتنبؤية للمعدات الصناعية والطائرات والمحطات"
+    ],
+    "ce_refs": [
+     "ce_system_availability_mtbf"
+    ],
+    "ce_used": [
+     "أنظمة الإدخال والإخراج (التوافرية MTBF)"
+    ],
+    "math_refs": [
+     "exp_negative",
+     "prob_poisson_dist"
+    ],
+    "math_used": [
+     "الدوال الأسية",
+     "الاحتمالات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.01": [
+   {
+    "id": "cs_master_theorem",
+    "ar": "مبرهنة الماستر لتعقيد خوارزميات فرّق تسد",
+    "en": "Master Theorem for Recurrences",
+    "formula": "T(n) = a * T(n / b) + f(n)  ;  Compare f(n) with n^(log_b(a))",
+    "conditions": [
+     "a >= 1, b > 1",
+     "Applies to balanced divide-and-conquer recurrences"
+    ],
+    "uses": [
+     "تحليل كفاءة خوارزميات الفرز (Merge Sort) وتحويل فورييه السريع (FFT)"
+    ],
+    "math_refs": [
+     "log_change_base",
+     "log_definition"
+    ],
+    "math_used": [
+     "اللوغاريتمات (تغيير الأساس)",
+     "المتتاليات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.02": [
+   {
+    "id": "cs_hash_table_load_factor",
+    "ar": "معامل التحميل وتعقيد جداول التجزئة (Hash Tables)",
+    "en": "Hash Table Load Factor & Expected Lookup",
+    "formula": "α = n / m ; Separate Chaining E[time] = O(1 + α)",
+    "conditions": [
+     "Simple uniform hashing assumption",
+     "m: number of buckets, n: stored keys"
+    ],
+    "uses": [
+     "تخزين واسترجاع البيانات في زمن ثابت O(1) في القواميس وقواعد البيانات"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء (التوقع الرياضي)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.03": [
+   {
+    "id": "cs_p_np_completeness",
+    "ar": "التعقيد الحسابي والاختزال في حدود زمن كثير الحدود (P vs NP)",
+    "en": "Polynomial-Time Reduction & NP-Completeness",
+    "formula": "A ≤_p B  =>  ∃ poly-time f: x ∈ A <=> f(x) ∈ B",
+    "conditions": [
+     "B is NP-Complete iff B ∈ NP and ∀A ∈ NP, A ≤_p B"
+    ],
+    "uses": [
+     "تحديد ما إذا كانت المسألة قابلة للحل الدقيق السريع أم تتطلب خوارزميات تقريبية"
+    ],
+    "math_refs": [
+     "logic_de_morgan",
+     "set_power_set"
+    ],
+    "math_used": [
+     "المنطق الرياضي",
+     "نظرية المجموعات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.04": [
+   {
+    "id": "cs_lambda_beta_reduction",
+    "ar": "تخفيض بيتا في حساب لامدا (Lambda Calculus)",
+    "en": "Beta-Reduction Rule",
+    "formula": "(λx. M) N  →_β  M[x := N]",
+    "conditions": [
+     "Capture-avoiding substitution of free occurrences of x in M with N"
+    ],
+    "uses": [
+     "الأساس النظري للبرمجة الوظيفية، الدوال المجهولة (Lambdas)، والمفسرات"
+    ],
+    "math_refs": [
+     "logic_de_morgan"
+    ],
+    "math_used": [
+     "المنطق الرياضي (التعويض والربط)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.05": [
+   {
+    "id": "cs_cfg_parsing_complexity",
+    "ar": "القواعد الخالية من السياق وتعقيد التحليل النحوي (CFG & LL/LR)",
+    "en": "Context-Free Grammar Parsing Complexity",
+    "formula": "LL(k) / LR(k): O(n) time ; General CYK: O(n^3 * |G|)",
+    "conditions": [
+     "Deterministic unambiguous grammar for O(n) linear parsing"
+    ],
+    "uses": [
+     "بناء المترجمات والمفسرات ومحللات اللغات المتخصصة (DSLs)"
+    ],
+    "ce_refs": [
+     "ce_isa_encoding_capacity"
+    ],
+    "ce_used": [
+     "هندسة التعليمات (ISA)"
+    ],
+    "math_refs": [
+     "set_power_set"
+    ],
+    "math_used": [
+     "نظرية المجموعات",
+     "المنطق"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.06": [
+   {
+    "id": "cs_coffman_deadlock",
+    "ar": "شروط كوفمان الأربعة لحدوث الجمود (Deadlock)",
+    "en": "Coffman Deadlock Conditions",
+    "formula": "Deadlock <=> MutualExclusion ∧ HoldAndWait ∧ NoPreemption ∧ CircularWait",
+    "conditions": [
+     "Breaking any single condition prevents deadlock"
+    ],
+    "uses": [
+     "منع تجمد الأنظمة وقواعد البيانات عند تنافس العمليات على الموارد"
+    ],
+    "ce_refs": [
+     "ce_os_effective_access_time",
+     "ce_os_scheduling_metrics"
+    ],
+    "ce_used": [
+     "أنظمة التشغيل (EAT والجدولة)"
+    ],
+    "math_refs": [
+     "logic_de_morgan"
+    ],
+    "math_used": [
+     "المنطق الرياضي (العطف المنطقي)",
+     "نظرية المخططات (كشف الدورات)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.07": [
+   {
+    "id": "cs_btree_disk_io",
+    "ar": "تعقيد البحث والإدخال في فهارس B+ Tree",
+    "en": "B+ Tree Height & Disk I/O Cost",
+    "formula": "Height h <= ceil( log_B(N) )",
+    "conditions": [
+     "N: total keys/records",
+     "B: branching factor (fanout per disk page)"
+    ],
+    "uses": [
+     "تسريع استعلامات قواعد البيانات العلائقية (RDBMS) وأنظمة الملفات"
+    ],
+    "ce_refs": [
+     "ce_memory_amat"
+    ],
+    "ce_used": [
+     "الذاكرة وأنظمة I/O"
+    ],
+    "math_refs": [
+     "log_change_base"
+    ],
+    "math_used": [
+     "اللوغاريتمات (تغيير الأساس)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.08": [
+   {
+    "id": "cs_bdp_network",
+    "ar": "حاصل عرض النطاق في زمن الذهاب والإياب (BDP)",
+    "en": "Bandwidth-Delay Product (BDP)",
+    "formula": "BDP (bits) = Bandwidth (bps) * RTT (s) ; Max_TCP_Rate <= Window_Size / RTT",
+    "conditions": [
+     "RTT: Round-Trip Time",
+     "Determines optimal TCP receive/congestion window"
+    ],
+    "uses": [
+     "ضبط أداء الشبكات عالية السرعة وبروتوكولات نقل الملفات والخوادم السحابية"
+    ],
+    "elx_refs": [
+     "elx_shannon_hartley"
+    ],
+    "elx_used": [
+     "أنظمة الإشارات (سعة شانون)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.09": [
+   {
+    "id": "cs_cap_theorem",
+    "ar": "مبرهنة CAP للأنظمة الموزعة",
+    "en": "CAP Theorem (Brewer's Theorem)",
+    "formula": "Under Network Partition (P): choose Consistency (C) OR Availability (A)",
+    "conditions": [
+     "Asynchronous network with possible message loss/partitioning"
+    ],
+    "uses": [
+     "تصميم قواعد البيانات الموزعة وخدمات السحابة عالية التوافرية"
+    ],
+    "ce_refs": [
+     "ce_system_availability_mtbf"
+    ],
+    "ce_used": [
+     "أنظمة الإدخال والإخراج (التوافرية MTBF)"
+    ],
+    "math_refs": [
+     "logic_de_morgan"
+    ],
+    "math_used": [
+     "المنطق الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.10": [
+   {
+    "id": "cs_parallel_efficiency",
+    "ar": "التسريع وكفاءة الحوسبة المتوازية",
+    "en": "Parallel Speedup & Efficiency",
+    "formula": "S(p) = T_1 / T_p ; E(p) = S(p) / p",
+    "conditions": [
+     "p: number of processors/cores",
+     "Ideal linear scaling: S(p) = p, E(p) = 1.0"
+    ],
+    "uses": [
+     "تشغيل المحاكاة العلمية وتدريب نماذج الذكاء الاصطناعي على عناقيد الحوسبة"
+    ],
+    "ce_refs": [
+     "ce_amdahl_gustafson",
+     "ce_gpu_roofline_model"
+    ],
+    "ce_used": [
+     "المعالجات متعددة الأنوية (أمدال وغوستافسون)",
+     "وحدات GPU"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "13.11": [
+   {
+    "id": "cs_rsa_modular_exp",
+    "ar": "معادلة التشفير وفك التشفير في RSA",
+    "en": "RSA Encryption & Decryption",
+    "formula": "c ≡ m^e (mod n) ; m ≡ c^d (mod n) ; n = p*q ; e*d ≡ 1 (mod φ(n))",
+    "conditions": [
+     "p, q large distinct primes",
+     "φ(n) = (p-1)*(q-1)",
+     "gcd(e, φ(n)) = 1"
+    ],
+    "uses": [
+     "تأمين الاتصالات عبر الإنترنت (HTTPS/TLS) والتوقيعات الرقمية والمصادقة"
+    ],
+    "math_refs": [
+     "exp_product"
+    ],
+    "math_used": [
+     "نظرية الأعداد (الحساب النمطي وأويلر)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.01": [
+   {
+    "id": "se_function_points",
+    "ar": "تقدير حجم النظام بنقاط الوظيفة (Function Points)",
+    "en": "Function Point (FP) Estimation",
+    "formula": "FP = UFP * VAF ; VAF = 0.65 + 0.01 * ∑(F_i)",
+    "conditions": [
+     "F_i ∈ [0..5] for 14 general system characteristics"
+    ],
+    "uses": [
+     "تقدير الجهد والتكلفة والمدة الزمنية قبل بدء كتابة الكود"
+    ],
+    "ind_refs": [
+     "ind_pert_expected_time"
+    ],
+    "ind_used": [
+     "تحليل الأنظمة (PERT)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (المتوسط الموزون)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.02": [
+   {
+    "id": "se_instability_metric",
+    "ar": "مقياس عدم الاستقرار والاقتران (Robert C. Martin)",
+    "en": "Package Instability Metric (I)",
+    "formula": "I = C_e / (C_a + C_e)",
+    "conditions": [
+     "C_a: afferent coupling (incoming)",
+     "C_e: efferent coupling (outgoing)",
+     "I ∈ [0, 1]"
+    ],
+    "uses": [
+     "تقييم متانة التصميم البرمجي وسهولة تغييره دون كسر الوحدات الأخرى"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "نظرية المخططات (درجات العقد)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.03": [
+   {
+    "id": "se_composite_availability",
+    "ar": "التوافرية المركبة للأنظمة البرمجية (SLA Availability)",
+    "en": "Series & Parallel System Availability",
+    "formula": "Series: A = ∏ A_i ; Parallel: A = 1 - ∏(1 - A_i)",
+    "conditions": [
+     "Independent component failure modes"
+    ],
+    "uses": [
+     "تحقيق اتفاقيات مستوى الخدمة (99.9% أو 99.99% Uptime) في الأنظمة السحابية"
+    ],
+    "ce_refs": [
+     "ce_system_availability_mtbf"
+    ],
+    "ce_used": [
+     "أنظمة الإدخال والإخراج (MTBF)"
+    ],
+    "ind_refs": [
+     "ind_weibull_reliability"
+    ],
+    "ind_used": [
+     "الاعتمادية والصيانة (وايبل)"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.04": [
+   {
+    "id": "se_pattern_coupling_reduction",
+    "ar": "تقليل الاقتران عبر الأنماط السلوكية والإنشائية",
+    "en": "Dependency Inversion via Design Patterns",
+    "formula": "Coupling_Density = E / (V * (V - 1))",
+    "conditions": [
+     "Lower coupling density improves extensibility and testability"
+    ],
+    "uses": [
+     "بناء شيفرة قابلة لإعادة الاستخدام وسهلة التوسع في المشاريع الكبيرة"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "نظرية المخططات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.05": [
+   {
+    "id": "se_git_dag_model",
+    "ar": "نموذج المخطط الموجه غير الدوري (DAG) لإدارة الإصدارات",
+    "en": "Content-Addressable DAG in Git",
+    "formula": "Commit_ID = Hash(Tree_Hash, Parent_Hashes, Author, Message)",
+    "conditions": [
+     "Acyclic directed graph ensures immutable history and deterministic merges"
+    ],
+    "uses": [
+     "تتبع التغييرات، العمل الجماعي، والرجوع الآمن لأي إصدار سابق"
+    ],
+    "cs_refs": [
+     "cs_rsa_modular_exp"
+    ],
+    "cs_used": [
+     "الأمن السيبراني (دوال التجزئة التشفيرية)"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "نظرية المخططات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.06": [
+   {
+    "id": "se_cyclomatic_complexity",
+    "ar": "التعقيد السايكلوماتي لمكابي (McCabe Cyclomatic Complexity)",
+    "en": "Cyclomatic Complexity & Basis Paths",
+    "formula": "V(G) = E - N + 2 * P",
+    "conditions": [
+     "E: edges, N: nodes, P: connected components in CFG",
+     "Minimum tests for branch coverage <= V(G)"
+    ],
+    "uses": [
+     "تحديد عدد حالات الاختبار المطلوبة لتغطية جميع المسارات المنطقية في الدالة"
+    ],
+    "math_refs": [
+     "graph_handshaking_lemma"
+    ],
+    "math_used": [
+     "نظرية المخططات (أويلر)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.07": [
+   {
+    "id": "se_hoare_triple",
+    "ar": "ثلاثية هور للتحقق الرسمي (Hoare Logic Triple)",
+    "en": "Hoare Triple for Program Correctness",
+    "formula": "{P}  C  {Q}",
+    "conditions": [
+     "If precondition P holds before executing C, postcondition Q holds after C terminates"
+    ],
+    "uses": [
+     "التحقق الرياضي من صحة البرمجيات الحرجة في الطيران والفضاء والطب"
+    ],
+    "math_refs": [
+     "logic_de_morgan"
+    ],
+    "math_used": [
+     "المنطق الرياضي"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.08": [
+   {
+    "id": "se_maintainability_index",
+    "ar": "مؤشر قابلية الصيانة (Maintainability Index)",
+    "en": "Software Maintainability Index (MI)",
+    "formula": "MI = max(0, (171 - 5.2*ln(V) - 0.23*G - 16.2*ln(LOC)) * 100 / 171)",
+    "conditions": [
+     "V: Halstead volume, G: cyclomatic complexity, LOC: lines of code"
+    ],
+    "uses": [
+     "رصد تدهور جودة الكود وجدولة عمليات إعادة الهيكلة (Refactoring)"
+    ],
+    "math_refs": [
+     "log_definition"
+    ],
+    "math_used": [
+     "اللوغاريتمات"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.09": [
+   {
+    "id": "se_defect_density",
+    "ar": "كثافة العيوب البرمجية (Defect Density)",
+    "en": "Defect Density Metric",
+    "formula": "Defect_Density = Total_Defects / KLOC",
+    "conditions": [
+     "KLOC: thousands of lines of code"
+    ],
+    "uses": [
+     "مقارنة جودة الإصدارات البرمجية وتوجيه جهود الاختبار والمراجعة"
+    ],
+    "ind_refs": [
+     "ind_process_capability_cpk"
+    ],
+    "ind_used": [
+     "إدارة الجودة (مقدرة العملية Cpk)"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "math_used": [
+     "الجبر الابتدائي (النسب)"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "14.10": [
+   {
+    "id": "se_dora_metrics",
+    "ar": "مؤشرات DORA لأداء التطوير والتشغيل",
+    "en": "DORA DevOps Performance Metrics",
+    "formula": "CFR = Failed_Deploys / Total_Deploys ; Availability = MTBF / (MTBF + MTTR)",
+    "conditions": [
+     "Measured continuously across CI/CD pipelines and production incidents"
+    ],
+    "uses": [
+     "قياس سرعة واستقرار تسليم الميزات الجديدة للمستخدمين في بيئات الإنتاج"
+    ],
+    "ce_refs": [
+     "ce_system_availability_mtbf"
+    ],
+    "ce_used": [
+     "أنظمة الإدخال والإخراج (MTBF/MTTR)"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "math_used": [
+     "الاحتمالات والإحصاء"
+    ],
+    "evidence": "unverified"
+   }
   ]
  }
 }

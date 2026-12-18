@@ -290,7 +290,7 @@ line above the answer:
   Algebra), with the rules a person gave for them: formula, conditions,
   uses (`sci_rules.json`; `tawjih sci rules 01.01.02`; shown, never
   trusted). A rule may name the rules it uses (`math_refs`, `physics_refs`, as the
-  rules of 02 to 10 do), and `sci rules` shows it both ways:
+  rules of 02 to 14 do), and `sci rules` shows it both ways:
   `uses vec_cross_product` under Lorentz's force, and `used in
   em_lorentz_force` under the cross product. It is matched by whole words, with Arabic forms evened, never
   by letters. Up to three disciplines are given, a branch when one stands
@@ -455,20 +455,19 @@ exporting are yours; the assistant cannot call them.
 
 Measured on 40 requests and 16 elements not used in training (registry
 1.1, with all 11 mathematics branches split into 35 sub-branches and the
-rules of ten sciences and engineering disciplines, 2026-12-18):
+rules of 14 sciences and engineering disciplines, 2026-12-18):
 
 | | top1 | top3 | stage |
 |---|---|---|---|
 | rules | 85% | 85% | 100% |
-| weights | 72% | 72% | 98% |
-| both (the rules, else the weights) | 85% | 85% | 100% |
+| weights | 75% | 75% | 98% |
+| both (the rules, else the weights) | 88% | 88% | 100% |
 
-On these 40 the rules gained three requests (from the
-new words), the weights trail them by five, and "both"
-gains nothing: the one request it gained with registry 1.0 (the
-paper's numbers) is no longer gained. In five-fold cross-validation over
-all 140 labeled requests the weights alone reach 85% top1 (119 of 140),
-the rules 95% (but they were tuned on 100 of them), and both 95%. Since
+On these 40 the rules gained three requests over registry 1.0 (from the
+new words) and "both" gains one more, as with registry 1.0: still one
+request of 40, not a significant gain. In five-fold cross-validation over
+all 140 labeled requests the weights alone reach 86% top1 (120 of 140),
+the rules 95% (but they were tuned on 100 of them), and both 96%. Since
 mathematics has many more words than the other disciplines, the
 discipline and branch heads count every class as equally likely before
 the words, and the floor was chosen again on the tuned requests (0.06).

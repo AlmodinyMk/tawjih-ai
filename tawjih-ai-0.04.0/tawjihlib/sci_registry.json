@@ -3896,7 +3896,19 @@
     "lift",
     "سحب هوائي",
     "drag",
-    "ترتفع"
+    "ترتفع",
+    "أيروفويل",
+    "انسياب هوائي",
+    "عدد ماخ",
+    "كوتا جوكوفسكي",
+    "معادلتا قوتي الرفع والسحب",
+    "معادلتا قوتي الرفع والسحب (Lift & Drag)",
+    "Aerodynamic Lift and Drag Equations",
+    "airfoil",
+    "kutta-joukowski",
+    "mach number",
+    "reynolds",
+    "shock wave"
    ]
   },
   "11.02": {
@@ -3906,7 +3918,21 @@
    "keywords": [
     "flight mechanics",
     "طيران الطائرة",
-    "flight"
+    "flight",
+    "أداء الطائرة",
+    "اتزان الطائرة",
+    "سرعة الانهيار",
+    "معادلة بريغيه للمدى",
+    "معادلة بريغيه لمدى الطائرة النفاثة",
+    "معادلة بريغيه لمدى الطائرة النفاثة (Breguet Range)",
+    "معدل الصعود",
+    "نسبة الرفع إلى السحب",
+    "Breguet Range Equation",
+    "Breguet Range Equation (Jet Aircraft)",
+    "breguet range",
+    "l/d ratio",
+    "rate of climb",
+    "stall speed"
    ]
   },
   "11.03": {
@@ -3921,7 +3947,20 @@
     "jet engine",
     "jet",
     "صاروخ",
-    "rocket"
+    "rocket",
+    "تسيولكوفسكي",
+    "دفع نوعي",
+    "دلتا في",
+    "فوهة",
+    "محرك صاروخي",
+    "معادلة تسيولكوفسكي الصاروخية",
+    "معادلة تسيولكوفسكي الصاروخية (Tsiolkovsky Rocket Equation)",
+    "Ideal Rocket Equation",
+    "delta-v",
+    "isp",
+    "rocket equation",
+    "specific impulse",
+    "tsiolkovsky"
    ]
   },
   "11.04": {
@@ -3930,7 +3969,19 @@
    "parent": "11",
    "keywords": [
     "airframe",
-    "هيكل الطائرة"
+    "هيكل الطائرة",
+    "ألمنيوم",
+    "ألياف الكربون",
+    "جسم الطائرة",
+    "عامل التحميل",
+    "قص رقيق الجدار",
+    "معادلة بريدت-باثو لالتواء الهياكل رقيقة الجدار",
+    "مواد مركبة",
+    "Bredt-Batho Torsion Formula",
+    "Bredt-Batho Torsion Formula (Thin-Walled Closed Sections)",
+    "fuselage",
+    "shear flow",
+    "thin-walled"
    ]
   },
   "11.05": {
@@ -3940,7 +3991,17 @@
    "keywords": [
     "navigation",
     "ملاحة",
-    "gps"
+    "gps",
+    "رباعيات",
+    "زوايا أويلر",
+    "معادلة التثليث المكاني في الملاحة",
+    "معادلة التثليث المكاني في الملاحة (GPS Pseudorange)",
+    "ملاحة بالقصور الذاتي",
+    "ملاحة جوية",
+    "GNSS Pseudorange Trilateration",
+    "INS",
+    "gnss",
+    "quaternions"
    ]
   },
   "11.06": {
@@ -3950,7 +4011,15 @@
    "keywords": [
     "flight control",
     "autopilot",
-    "طيار آلي"
+    "طيار آلي",
+    "استقرار الطائرة",
+    "تحكم بالسلك",
+    "جنيحات",
+    "زوايا الطيران",
+    "معادلات التحكم في توجيه الطائرة",
+    "معادلات التحكم في توجيه الطائرة (6-DOF Linearized State-Space)",
+    "Linearized Aircraft Flight Dynamics State-Space",
+    "fly-by-wire"
    ]
   },
   "11.07": {
@@ -3963,7 +4032,21 @@
     "قمر صناعي",
     "أقمار صناعية",
     "مدار",
-    "orbit"
+    "orbit",
+    "اتزان حراري فضائي",
+    "تحويل هومان",
+    "سرعة الهروب",
+    "فيز فيفا",
+    "كيبلر",
+    "مدار جغرافي ثابت",
+    "معادلة فيس-فيفا للسرعة المدارية",
+    "معادلة فيس-فيفا للسرعة المدارية (Vis-Viva Equation)",
+    "هندسة الفضاء",
+    "Vis-Viva Orbital Velocity Equation",
+    "escape velocity",
+    "hohmann",
+    "space engineering",
+    "vis-viva"
    ]
   },
   "12": {
@@ -3987,7 +4070,15 @@
     "operations research",
     "بحوث العمليات",
     "جدولة",
-    "scheduling"
+    "scheduling",
+    "النموذج القياسي للبرمجة الخطية",
+    "النموذج القياسي للبرمجة الخطية (Linear Programming)",
+    "سمبلكس",
+    "صفوف الانتظار",
+    "نظرية الألعاب",
+    "Standard Linear Programming Formulation",
+    "queuing theory",
+    "simplex"
    ]
   },
   "12.02": {
@@ -3998,7 +4089,15 @@
     "process improvement",
     "تحسين العمليات",
     "كفاءة",
-    "efficiency"
+    "efficiency",
+    "زمن التاكت وإنتاجية خط الإنتاج",
+    "زمن التاكت وإنتاجية خط الإنتاج (Takt Time)",
+    "زمن الدورة",
+    "ستة سيجما",
+    "Takt Time & Line Balancing Efficiency",
+    "bottleneck",
+    "cycle time",
+    "takt time"
    ]
   },
   "12.03": {
@@ -4008,7 +4107,15 @@
    "keywords": [
     "resource planning",
     "erp",
-    "تخطيط الموارد"
+    "تخطيط الموارد",
+    "الكمية الاقتصادية للطلب",
+    "الكمية الاقتصادية للطلب (EOQ Model)",
+    "نقطة إعادة الطلب",
+    "EOQ",
+    "Economic Order Quantity",
+    "Economic Order Quantity (EOQ)",
+    "MRP",
+    "reorder point"
    ]
   },
   "12.04": {
@@ -4016,7 +4123,16 @@
    "en": "Systems Analysis",
    "parent": "12",
    "keywords": [
-    "systems analysis"
+    "systems analysis",
+    "المسار الحرج",
+    "الوقت المتوقع والتباين في تحليل PERT/CPM",
+    "نقطة التعادل",
+    "هندسة النظم",
+    "CPM",
+    "PERT",
+    "PERT Expected Activity Duration & Variance",
+    "break-even",
+    "critical path"
    ]
   },
   "12.05": {
@@ -4024,7 +4140,17 @@
    "en": "Quality Management",
    "parent": "12",
    "keywords": [
-    "quality management"
+    "quality management",
+    "خرائط التحكم",
+    "ضبط الجودة الإحصائي",
+    "مؤشر مقدرة العملية",
+    "مؤشر مقدرة العملية (Cp & Cpk)",
+    "مقدرة العملية",
+    "Cpk",
+    "Process Capability Indices",
+    "Process Capability Indices (Cp, Cpk)",
+    "SPC",
+    "control charts"
    ]
   },
   "12.06": {
@@ -4036,7 +4162,14 @@
     "إنتاج",
     "خط الإنتاج",
     "خط إنتاج",
-    "production line"
+    "production line",
+    "تكلفة الوحدة",
+    "طاقة إنتاجية",
+    "معدل استغلال الطاقة الإنتاجية والكفاءة",
+    "وقت التجهيز",
+    "Capacity Utilization & Efficiency",
+    "capacity planning",
+    "makespan"
    ]
   },
   "12.07": {
@@ -4051,7 +4184,15 @@
     "لوجستيات",
     "logistics",
     "مخزون",
-    "inventory"
+    "inventory",
+    "تأثير السوط",
+    "تنبؤ بالطلب",
+    "مخزون الأمان",
+    "معادلة مخزون الأمان",
+    "معادلة مخزون الأمان (Safety Stock)",
+    "Safety Stock with Stochastic Demand & Lead Time",
+    "bullwhip effect",
+    "safety stock"
    ]
   },
   "12.08": {
@@ -4060,7 +4201,14 @@
    "parent": "12",
    "keywords": [
     "industrial simulation",
-    "محاكاة صناعية"
+    "محاكاة صناعية",
+    "محاكاة الأحداث المتقطعة",
+    "مونت كارلو",
+    "نموذج صفوف الانتظار",
+    "نموذج صفوف الانتظار (M/M/1 Queue)",
+    "M/M/1 Queuing System Metrics",
+    "discrete event simulation",
+    "monte carlo"
    ]
   },
   "12.09": {
@@ -4069,7 +4217,14 @@
    "parent": "12",
    "keywords": [
     "maintenance",
-    "صيانة"
+    "صيانة",
+    "دالة الاعتمادية لتوزيع وايبل",
+    "دالة الاعتمادية لتوزيع وايبل (Weibull Reliability)",
+    "وايبل",
+    "Weibull Reliability Function",
+    "hazard rate",
+    "series parallel",
+    "weibull"
    ]
   },
   "13": {
@@ -4098,7 +4253,12 @@
     "فرز",
     "ترتيب",
     "تعقيد زمني",
-    "complexity"
+    "complexity",
+    "خوارزميات جشعة",
+    "مبرهنة الماستر لتعقيد خوارزميات فرّق تسد",
+    "نظرية الماستر",
+    "Big O",
+    "Master Theorem for Recurrences"
    ]
   },
   "13.02": {
@@ -4118,7 +4278,13 @@
     "linked list",
     "hash table",
     "مكدس",
-    "stack"
+    "stack",
+    "جدول هاش",
+    "قائمة متصلة",
+    "معامل التحميل وتعقيد جداول التجزئة",
+    "معامل التحميل وتعقيد جداول التجزئة (Hash Tables)",
+    "Hash Table Load Factor & Expected Lookup",
+    "binary tree"
    ]
   },
   "13.03": {
@@ -4130,7 +4296,18 @@
     "آلة تورنج",
     "turing machine",
     "automata",
-    "أوتوماتا"
+    "أوتوماتا",
+    "آلة تورنغ",
+    "أتمتة محدودة",
+    "التعقيد الحسابي والاختزال في حدود زمن كثير الحدود",
+    "التعقيد الحسابي والاختزال في حدود زمن كثير الحدود (P vs NP)",
+    "قابلية الحوسبة",
+    "لغات صورية",
+    "DFA",
+    "NFA",
+    "P vs NP",
+    "Polynomial-Time Reduction & NP-Completeness",
+    "np-complete"
    ]
   },
   "13.04": {
@@ -4146,7 +4323,17 @@
     "python",
     "java",
     "جافا",
-    "c++"
+    "c++",
+    "أنواع البيانات",
+    "برمجة وظيفية",
+    "تخفيض بيتا في حساب لامدا",
+    "تخفيض بيتا في حساب لامدا (Lambda Calculus)",
+    "كائنية التوجه",
+    "لامدا كالكولس",
+    "Beta-Reduction Rule",
+    "lambda calculus",
+    "oop",
+    "type system"
    ]
   },
   "13.05": {
@@ -4159,7 +4346,17 @@
     "مترجم",
     "مترجمات",
     "parser",
-    "interpreter"
+    "interpreter",
+    "القواعد الخالية من السياق وتعقيد التحليل النحوي",
+    "القواعد الخالية من السياق وتعقيد التحليل النحوي (CFG & LL/LR)",
+    "توليد الكود",
+    "شجرة الإعراب",
+    "محلل لغوي",
+    "AST",
+    "Context-Free Grammar Parsing Complexity",
+    "cfg",
+    "lexer",
+    "ssa"
    ]
   },
   "13.06": {
@@ -4175,7 +4372,11 @@
     "لينكس",
     "windows",
     "kernel",
-    "نواة النظام"
+    "نواة النظام",
+    "شروط كوفمان الأربعة لحدوث الجمود",
+    "شروط كوفمان الأربعة لحدوث الجمود (Deadlock)",
+    "صفحات الذاكرة",
+    "Coffman Deadlock Conditions"
    ]
   },
   "13.07": {
@@ -4190,7 +4391,11 @@
     "sql",
     "علائقية",
     "relational",
-    "nosql"
+    "nosql",
+    "تعقيد البحث والإدخال في فهارس B+ Tree",
+    "ACID",
+    "B+ Tree Height & Disk I/O Cost",
+    "rdbms"
    ]
   },
   "13.08": {
@@ -4199,7 +4404,12 @@
    "parent": "13",
    "keywords": [
     "computer networks",
-    "شبكات الحاسوب"
+    "شبكات الحاسوب",
+    "حاصل عرض النطاق في زمن الذهاب والإياب",
+    "حاصل عرض النطاق في زمن الذهاب والإياب (BDP)",
+    "Bandwidth-Delay Product",
+    "Bandwidth-Delay Product (BDP)",
+    "bdp"
    ]
   },
   "13.09": {
@@ -4211,7 +4421,16 @@
     "حوسبة موزعة",
     "موزعة",
     "cluster",
-    "عنقود"
+    "عنقود",
+    "تحمل الأخطاء",
+    "مبرهنة CAP للأنظمة الموزعة",
+    "CAP",
+    "CAP Theorem",
+    "CAP Theorem (Brewer's Theorem)",
+    "Paxos",
+    "Raft",
+    "consensus",
+    "distributed systems"
    ]
   },
   "13.10": {
@@ -4223,7 +4442,9 @@
     "حوسبة متوازية",
     "متوازية",
     "mpi",
-    "openmp"
+    "openmp",
+    "التسريع وكفاءة الحوسبة المتوازية",
+    "Parallel Speedup & Efficiency"
    ]
   },
   "13.11": {
@@ -4241,7 +4462,12 @@
     "تشفير",
     "encryption",
     "sql injection",
-    "حقن sql"
+    "حقن sql",
+    "توقيع رقمي",
+    "معادلة التشفير وفك التشفير في RSA",
+    "AES",
+    "SHA",
+    "tls"
    ]
   },
   "14": {
@@ -4269,7 +4495,15 @@
    "parent": "14",
    "keywords": [
     "requirements analysis",
-    "تحليل المتطلبات"
+    "تحليل المتطلبات",
+    "تقدير حجم النظام بنقاط الوظيفة",
+    "تقدير حجم النظام بنقاط الوظيفة (Function Points)",
+    "حالات الاستخدام",
+    "نقاط الوظيفة",
+    "Function Point (FP) Estimation",
+    "Function Point Estimation",
+    "function points",
+    "use case"
    ]
   },
   "14.02": {
@@ -4279,7 +4513,13 @@
    "keywords": [
     "software design",
     "تصميم البرمجيات",
-    "uml"
+    "uml",
+    "فصل الاهتمامات",
+    "مقياس عدم الاستقرار والاقتران",
+    "مقياس عدم الاستقرار والاقتران (Robert C. Martin)",
+    "Package Instability Metric",
+    "coupling",
+    "modularity"
    ]
   },
   "14.03": {
@@ -4289,7 +4529,15 @@
    "keywords": [
     "software architecture",
     "microservices",
-    "خدمات مصغرة"
+    "خدمات مصغرة",
+    "التوافرية المركبة للأنظمة البرمجية",
+    "التوافرية المركبة للأنظمة البرمجية (SLA Availability)",
+    "توازن الحمل",
+    "معمارية البرمجيات",
+    "مونوليث",
+    "Series & Parallel System Availability",
+    "load balancing",
+    "monolith"
    ]
   },
   "14.04": {
@@ -4302,7 +4550,11 @@
     "أنماط التصميم",
     "نمط تصميم",
     "singleton",
-    "observer"
+    "observer",
+    "تقليل الاقتران عبر الأنماط السلوكية والإنشائية",
+    "Dependency Inversion via Design Patterns",
+    "creational",
+    "gof"
    ]
   },
   "14.05": {
@@ -4315,7 +4567,13 @@
     "git",
     "إصدار",
     "إصدارات",
-    "release"
+    "release",
+    "نموذج المخطط الموجه غير الدوري (DAG) لإدارة الإصدارات",
+    "نموذج المخطط الموجه غير الدوري لإدارة الإصدارات",
+    "Content-Addressable DAG in Git",
+    "DAG",
+    "semver",
+    "version control"
    ]
   },
   "14.06": {
@@ -4332,7 +4590,15 @@
     "testing",
     "اختبار",
     "اختبارات",
-    "tests"
+    "tests",
+    "التعقيد السايكلوماتي لمكابي",
+    "التعقيد السايكلوماتي لمكابي (McCabe Cyclomatic Complexity)",
+    "تعقيد سايكلوماتيك",
+    "تغطية الكود",
+    "Cyclomatic Complexity & Basis Paths",
+    "code coverage",
+    "cyclomatic complexity",
+    "pytest"
    ]
   },
   "14.07": {
@@ -4340,7 +4606,16 @@
    "en": "Verification and Validation",
    "parent": "14",
    "keywords": [
-    "verification and validation"
+    "verification and validation",
+    "إثبات الصحة",
+    "ثلاثية هور للتحقق الرسمي",
+    "ثلاثية هور للتحقق الرسمي (Hoare Logic Triple)",
+    "طرق رسمية",
+    "منطق هور",
+    "Hoare Triple for Program Correctness",
+    "formal methods",
+    "hoare logic",
+    "model checking"
    ]
   },
   "14.08": {
@@ -4349,7 +4624,16 @@
    "parent": "14",
    "keywords": [
     "software maintenance",
-    "refactoring"
+    "refactoring",
+    "إعادة هيكلة",
+    "دين تقني",
+    "صيانة البرمجيات",
+    "مؤشر القابلية للصيانة",
+    "مؤشر قابلية الصيانة (Maintainability Index)",
+    "Software Maintainability Index",
+    "Software Maintainability Index (MI)",
+    "maintainability index",
+    "technical debt"
    ]
   },
   "14.09": {
@@ -4360,7 +4644,14 @@
     "software quality",
     "code quality",
     "bugs",
-    "أخطاء برمجية"
+    "أخطاء برمجية",
+    "كثافة العيوب",
+    "كثافة العيوب البرمجية",
+    "كثافة العيوب البرمجية (Defect Density)",
+    "مراجعة الكود",
+    "Defect Density Metric",
+    "code review",
+    "defect density"
    ]
   },
   "14.10": {
@@ -4374,7 +4665,16 @@
     "cd",
     "pipeline",
     "docker",
-    "kubernetes"
+    "kubernetes",
+    "تكامل مستمر",
+    "زمن الاستعادة",
+    "مؤشرات DORA",
+    "مؤشرات DORA لأداء التطوير والتشغيل",
+    "نشر مستمر",
+    "DORA DevOps Performance Metrics",
+    "dora metrics",
+    "lead time",
+    "mttr"
    ]
   },
   "15": {
