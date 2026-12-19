@@ -10414,10 +10414,12 @@
      "البروتين"
     ],
     "see_also": [
-     "bio_michaelis_menten_pcr",
-     "xdisc_shannon_entropy"
+     "bio_michaelis_menten_pcr"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "xdisc_shannon_entropy"
+    ]
    }
   ],
   "18.04": [
@@ -10664,10 +10666,10 @@
     ],
     "related_refs": [
      "bio_genetics_hardy_weinberg",
-     "bio_molecular_central_dogma"
+     "bio_molecular_central_dogma",
+     "qual_risk_alarp"
     ],
     "see_also": [
-     "qual_risk_alarp",
      "rd_falsifiability_logic"
     ],
     "evidence": "unverified"
@@ -10795,9 +10797,7 @@
     ],
     "related_refs": [
      "bio_immunology_antibody_binding",
-     "ds_ttest_confidence_interval"
-    ],
-    "see_also": [
+     "ds_ttest_confidence_interval",
      "qual_six_sigma_dmaic"
     ],
     "evidence": "unverified"
@@ -11026,11 +11026,13 @@
     ],
     "see_also": [
      "ee_power_factor",
-     "qual_fmea_rpn",
-     "qual_risk_alarp",
      "sys_vv_distinction"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "qual_fmea_rpn",
+     "qual_risk_alarp"
+    ]
    }
   ],
   "20.03": [
@@ -12368,10 +12370,12 @@
      "البحث التطبيقي"
     ],
     "see_also": [
-     "econ_feasibility_check",
      "rd_trl_readiness_scale"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "econ_feasibility_check"
+    ]
    }
   ],
   "23.08": [
@@ -12408,11 +12412,11 @@
      "نموذج رياضي"
     ],
     "related_refs": [
-     "rd_phil_scientific_theory"
+     "rd_phil_scientific_theory",
+     "xdisc_monte_carlo"
     ],
     "see_also": [
-     "xdisc_applied_math_core",
-     "xdisc_monte_carlo"
+     "xdisc_applied_math_core"
     ],
     "evidence": "unverified"
    }
@@ -12455,10 +12459,12 @@
     ],
     "see_also": [
      "sys_feedback_io_model",
-     "xdisc_coupled_fields",
-     "xdisc_digital_twin_sync"
+     "xdisc_coupled_fields"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "xdisc_digital_twin_sync"
+    ]
    }
   ],
   "24.01": [
@@ -12589,9 +12595,7 @@
      "معايرة الأجهزة"
     ],
     "related_refs": [
-     "bme_medical_devices_safety"
-    ],
-    "see_also": [
+     "bme_medical_devices_safety",
      "qual_ram_availability"
     ],
     "evidence": "unverified"
@@ -12684,9 +12688,7 @@
     ],
     "related_refs": [
      "gradient_vector",
-     "prob_expectation_variance"
-    ],
-    "see_also": [
+     "prob_expectation_variance",
      "xdisc_monte_carlo"
     ],
     "evidence": "unverified"
@@ -12830,10 +12832,8 @@
      "حساسية"
     ],
     "related_refs": [
+     "econ_npv_roi",
      "gradient_vector"
-    ],
-    "see_also": [
-     "econ_npv_roi"
     ],
     "evidence": "unverified"
    }
@@ -12913,10 +12913,8 @@
      "البحث التطبيقي"
     ],
     "related_refs": [
+     "econ_feasibility_check",
      "rd_meth_applied"
-    ],
-    "see_also": [
-     "econ_feasibility_check"
     ],
     "evidence": "unverified"
    }
@@ -12996,10 +12994,12 @@
      "نموذج أولي"
     ],
     "see_also": [
-     "pm_config_change_control",
-     "xdisc_digital_twin_sync"
+     "pm_config_change_control"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "xdisc_digital_twin_sync"
+    ]
    }
   ],
   "25.05": [
@@ -13037,10 +13037,8 @@
      "قابلية التنفيذ"
     ],
     "related_refs": [
+     "econ_feasibility_check",
      "rd_inn_trl"
-    ],
-    "see_also": [
-     "econ_feasibility_check"
     ],
     "evidence": "unverified"
    }
@@ -13185,10 +13183,12 @@
      "نقل التقنية"
     ],
     "see_also": [
-     "econ_npv_roi",
      "pm_fair_research_data"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "econ_npv_roi"
+    ]
    }
   ],
   "25.09": [
@@ -13271,10 +13271,12 @@
      "نضج التقنية"
     ],
     "see_also": [
-     "econ_feasibility_check",
      "pm_stage_gate_lifecycle"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "econ_feasibility_check"
+    ]
    }
   ],
   "26.01": [
@@ -13666,10 +13668,12 @@
      "سلوك النظام"
     ],
     "see_also": [
-     "qual_ram_availability",
      "xdisc_sense_decide_act"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "qual_ram_availability"
+    ]
    }
   ],
   "26.10": [
@@ -13709,11 +13713,13 @@
      "سلوك ناشئ"
     ],
     "see_also": [
-     "qual_risk_alarp",
-     "xdisc_digital_twin_sync",
      "xdisc_emergence_network"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "qual_risk_alarp",
+     "xdisc_digital_twin_sync"
+    ]
    }
   ],
   "27.01": [
@@ -13833,10 +13839,12 @@
      "تنظيمية"
     ],
     "see_also": [
-     "econ_feasibility_check",
      "pm_iron_triangle"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "econ_feasibility_check"
+    ]
    }
   ],
   "27.04": [
@@ -13968,10 +13976,12 @@
      "مفاضلة"
     ],
     "see_also": [
-     "sys_tradeoff_weighted_matrix",
-     "xdisc_expected_utility"
+     "sys_tradeoff_weighted_matrix"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "xdisc_expected_utility"
+    ]
    }
   ],
   "27.07": [
@@ -14018,10 +14028,12 @@
      "تسلل النطاق"
     ],
     "see_also": [
-     "pm_config_change_control",
-     "qual_risk_alarp"
+     "pm_config_change_control"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "qual_risk_alarp"
+    ]
    }
   ],
   "28.01": [
@@ -14359,10 +14371,12 @@
      "مفاضلة"
     ],
     "see_also": [
-     "sys_tradeoff_weighted_matrix",
-     "xdisc_expected_utility"
+     "sys_tradeoff_weighted_matrix"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "xdisc_expected_utility"
+    ]
    }
   ],
   "29.01": [
@@ -14442,9 +14456,7 @@
      "تكامل شامل"
     ],
     "related_refs": [
-     "bme_digital_health_interoperability"
-    ],
-    "see_also": [
+     "bme_digital_health_interoperability",
      "xdisc_digital_twin_sync"
     ],
     "evidence": "unverified"
@@ -14661,10 +14673,8 @@
      "تسرب ذاكرة"
     ],
     "related_refs": [
+     "qual_ram_availability",
      "sys_behavior"
-    ],
-    "see_also": [
-     "qual_ram_availability"
     ],
     "evidence": "unverified"
    }
@@ -14709,11 +14719,11 @@
      "اختبار الاعتمادية",
      "اعتمادية"
     ],
-    "see_also": [
+    "evidence": "unverified",
+    "related_refs": [
      "qual_fmea_rpn",
      "qual_ram_availability"
-    ],
-    "evidence": "unverified"
+    ]
    }
   ],
   "29.09": [
@@ -15063,10 +15073,8 @@
      "مثلث القيود"
     ],
     "related_refs": [
+     "qual_risk_alarp",
      "req_constraints"
-    ],
-    "see_also": [
-     "qual_risk_alarp"
     ],
     "evidence": "unverified"
    }
@@ -15284,10 +15292,10 @@
      "إدارة التكلفة",
      "القيمة المكتسبة"
     ],
-    "see_also": [
+    "evidence": "unverified",
+    "related_refs": [
      "econ_npv_roi"
-    ],
-    "evidence": "unverified"
+    ]
    }
   ],
   "31.05": [
@@ -15327,9 +15335,7 @@
      "ضمان الجودة"
     ],
     "related_refs": [
-     "int_verification"
-    ],
-    "see_also": [
+     "int_verification",
      "qual_six_sigma_dmaic"
     ],
     "evidence": "unverified"
@@ -15451,12 +15457,12 @@
      "إدارة المخاطر",
      "سجل المخاطر"
     ],
-    "see_also": [
+    "evidence": "unverified",
+    "related_refs": [
      "qual_fmea_rpn",
      "qual_risk_alarp",
      "xdisc_monte_carlo"
-    ],
-    "evidence": "unverified"
+    ]
    }
   ],
   "31.09": [
@@ -15493,10 +15499,10 @@
      "procurement",
      "إدارة المشتريات"
     ],
-    "see_also": [
+    "evidence": "unverified",
+    "related_refs": [
      "econ_npv_roi"
-    ],
-    "evidence": "unverified"
+    ]
    }
   ],
   "31.10": [
@@ -15683,10 +15689,8 @@
      "معدل الصرف"
     ],
     "related_refs": [
+     "econ_npv_roi",
      "pm_area_cost"
-    ],
-    "see_also": [
-     "econ_npv_roi"
     ],
     "evidence": "unverified"
    }
@@ -16078,10 +16082,8 @@
      "التغييرات الهندسية"
     ],
     "related_refs": [
+     "qual_risk_alarp",
      "req_change_management"
-    ],
-    "see_also": [
-     "qual_risk_alarp"
     ],
     "evidence": "unverified"
    }
@@ -16210,9 +16212,7 @@
      "خطة بديلة"
     ],
     "related_refs": [
-     "pm_area_risk"
-    ],
-    "see_also": [
+     "pm_area_risk",
      "qual_fmea_rpn",
      "qual_risk_alarp"
     ],
@@ -16306,11 +16306,11 @@
      "دورة حياة المنتج",
      "صيانة"
     ],
-    "see_also": [
+    "evidence": "unverified",
+    "related_refs": [
      "econ_npv_roi",
      "xdisc_digital_twin_sync"
-    ],
-    "evidence": "unverified"
+    ]
    }
   ],
   "34.01": [
@@ -16608,10 +16608,8 @@
      "إزالة الهدر"
     ],
     "related_refs": [
+     "qual_six_sigma_dmaic",
      "rd_inn_poc"
-    ],
-    "see_also": [
-     "qual_six_sigma_dmaic"
     ],
     "evidence": "unverified"
    }
@@ -17319,10 +17317,10 @@
      "الصيانة التنبؤية",
      "مراقبة الحالة"
     ],
-    "see_also": [
+    "evidence": "unverified",
+    "related_refs": [
      "xdisc_digital_twin_sync"
-    ],
-    "evidence": "unverified"
+    ]
    }
   ],
   "37.01.01": [
@@ -17923,9 +17921,7 @@
      "حساسية"
     ],
     "related_refs": [
-     "pm_area_risk"
-    ],
-    "see_also": [
+     "pm_area_risk",
      "xdisc_monte_carlo"
     ],
     "evidence": "unverified"
@@ -18413,6 +18409,5375 @@
     "related_refs": [
      "qual_risk_alarp",
      "rpm_ethics_compliance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "41.09": [
+   {
+    "id": "xdisc_bayesian_inference",
+    "ar": "دمج المعرفة المسبقة مع الأدلة التجريبية الجديدة حسابياً",
+    "en": "Quantifying Posterior Confidence from New Evidence",
+    "formula": "P(H|E) = [ P(E|H) × P(H) ] / P(E)",
+    "conditions": [
+     "يتجنب مغالطة إهمال المعدل الأساسي (Base-Rate Fallacy) عند تفسير الاختبارات."
+    ],
+    "conditions_en": [
+     "Prevents base-rate neglect in diagnostics, QA, and threat alerts."
+    ],
+    "guide": "شغّل `calc_bayesian_update` لتحديث ثقتك في الفرضية عند وصول كل قياس جديد.",
+    "guide_en": "Run `calc_bayesian_update` after each experiment or sensor reading.",
+    "pitfalls": "البدء باحتمال مسبق متطرف (0.0 أو 1.0) يمنع الدليل الجديد من تصحيح القرار.",
+    "pitfalls_en": "Setting dogmatically absolute priors (0 or 1) that block learning.",
+    "alternatives": [
+     "اختبار النسبة الاحتمالية التسلسلي (SPRT) لاتخاذ القرار بأقل عينات."
+    ],
+    "alternatives_en": [
+     "Sequential Probability Ratio Tests (SPRT) for rapid triage."
+    ],
+    "inputs": {
+     "prior": {
+      "type": "float"
+     },
+     "likelihood_if_true": {
+      "type": "float"
+     },
+     "likelihood_if_false": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "base rate fallacy",
+     "bayesian",
+     "posterior"
+    ],
+    "related_refs": [
+     "or_decision_emv"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "41.10": [
+   {
+    "id": "xdisc_dimensional_analysis",
+    "ar": "التحقق الحتمي من صحة المعادلات الفيزيائية والهندسية عبر تجانس الوحدات",
+    "en": "Automated SI Unit & Exponent Homogeneity Verification",
+    "formula": "[LHS] ≡ [RHS]   in {M, L, T, I, Θ, N, J}",
+    "conditions": [
+     "التجانس البُعدي شرط ضروري (وإن لم يكن كافياً) لصحة أي معادلة علمية."
+    ],
+    "conditions_en": [
+     "Dimensional homogeneity is necessary (though not sufficient) for validity."
+    ],
+    "guide": "شغّل `calc_dimensional_consistency_check` كحارس حتمي قبل تنفيذ أي صيغة هندسية.",
+    "guide_en": "Run `calc_dimensional_consistency_check` before executing derived formulas.",
+    "pitfalls": "جمع أو مقارنة كميات ذات وحدات مختلفة (مثل kW و kWh أو m و ft).",
+    "pitfalls_en": "Mixing SI and imperial units or power (kW) with energy (kWh).",
+    "alternatives": [
+     "الأعداد اللابعدية (مثل Reynolds / Mach / Nusselt) لنقل النتائج بين المقاييس."
+    ],
+    "alternatives_en": [
+     "Buckingham π dimensionless groups for scale-model similarity."
+    ],
+    "inputs": {
+     "lhs_dims": {
+      "type": "dict"
+     },
+     "rhs_dims": {
+      "type": "dict"
+     }
+    },
+    "keywords": [
+     "buckingham pi",
+     "dimensional analysis",
+     "si units",
+     "تحليل بعدي"
+    ],
+    "related_refs": [
+     "ctrl_motor_actuator_sizing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "41.11": [
+   {
+    "id": "xdisc_synthesis_readiness",
+    "ar": "قياس نضج الدليل العلمي عبر تغطية التخصصات وتوثيق المصادر",
+    "en": "Scoring Evidence Grounding & Multi-Domain Coverage",
+    "formula": "Index = 0.4 × (Domains_Covered / Target) + 0.6 × (Verified_Claims / Total)",
+    "conditions": [
+     "لا يُعتمد قرار استراتيجي قبل تحقق تغطية كافية وتوثيق معظم الادعاءات كمياً."
+    ],
+    "conditions_en": [
+     "Gate high-stakes decisions on verified provenance rather than fluency."
+    ],
+    "guide": "شغّل `calc_knowledge_synthesis_score` لتدقيق جاهزية التقرير أو خطة البحث.",
+    "guide_en": "Run `calc_knowledge_synthesis_score` prior to executive sign-off.",
+    "pitfalls": "الاكتفاء بمنظور تخصص واحد وإغفال الأثر الاقتصادي أو الأمني أو البيئي.",
+    "pitfalls_en": "Deep siloed optimization ignoring legal, economic, or safety constraints.",
+    "alternatives": [
+     "مصفوفة الربط العكسي الموحدة (Unified Reverse Index) لكشف التبعيات المخفية."
+    ],
+    "alternatives_en": [
+     "Unified cross-reference graphs linking all 55 taxonomy domains."
+    ],
+    "inputs": {
+     "domains_covered": {
+      "type": "int"
+     },
+     "total_target_domains": {
+      "type": "int"
+     },
+     "verified_claims": {
+      "type": "int"
+     },
+     "total_claims": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "grounding",
+     "knowledge synthesis",
+     "multidisciplinary",
+     "provenance",
+     "تركيب معرفي"
+    ],
+    "related_refs": [
+     "csys_system_of_systems"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "41.12": [
+   {
+    "id": "xdisc_symbolic_dsl_routing",
+    "ar": "ربط النوايا البشرية ثنائية اللغة بمسارات تنفيذية حتمية وقابلة للتحقق",
+    "en": "Deterministic Bilingual Path Execution (TO/AND/IF/AMONG)",
+    "formula": "Intent(AR/EN) → Normalized_AST → Policy_Gate → Deterministic_Executor",
+    "conditions": [
+     "التطبيع اللغوي الموحد يضمن تطابق المسار العربي مع نظيره الإنجليزي تماماً."
+    ],
+    "conditions_en": [
+     "Symmetric normalization ensures Arabic and English routes resolve identically."
+    ],
+    "guide": "افصل تحليل النية (Parsing) عن التنفيذ الحسابي (Execution) لمنع الهلوسة.",
+    "guide_en": "Decouple semantic intent parsing from deterministic tool execution.",
+    "pitfalls": "تمرير تعبيرات منطقية غير موثقة مباشرة إلى مفسرات عامة غير مقيدة.",
+    "pitfalls_en": "Passing unvalidated natural-language expressions into arbitrary evaluators.",
+    "alternatives": [
+     "تمثيل شجري قياسي (AST) قابل للترجمة والتدقيق والضغط الرمزي."
+    ],
+    "alternatives_en": [
+     "Typed AST intermediate representations with explicit exit codes."
+    ],
+    "inputs": {
+     "query": {
+      "type": "str"
+     },
+     "operators": {
+      "type": "list[str]"
+     }
+    },
+    "keywords": [
+     "ast",
+     "bilingual routing",
+     "dsl",
+     "symbolic encoding",
+     "توجيه رمزي"
+    ],
+    "related_refs": [
+     "comm_crc_framing",
+     "swe_solid_clean_arch"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "41.13": [
+   {
+    "id": "xdisc_scientific_reproducibility",
+    "ar": "توثيق الشيفرة والبيانات والبذور العشوائية (Seeds) وأرقام DOI لإتاحة التحقق المستقل",
+    "en": "Open Code, Fixed Seeds, Provenance & DOI Archiving",
+    "formula": "Reproducible = Versioned_Code + Locked_Env + Fixed_Seed + Archived_Data(DOI)",
+    "conditions": [
+     "استخدام مكتبات قياسية دون تبعيات خارجية (Zero-Dependency) يطيل عمر قابلية التشغيل."
+    ],
+    "conditions_en": [
+     "Zero-dependency stdlib implementations stay runnable for decades."
+    ],
+    "guide": "اربط كل نتيجة برقم إصدار، بصمة تحقق (SHA-256)، ومرجع DOI دائم.",
+    "guide_en": "Stamp every published result with version, SHA-256 hash, and DOI.",
+    "pitfalls": "نشر أرقام ورسوم بيانية دون حفظ الشيفرة أو معاملات التجربة الأصلية.",
+    "pitfalls_en": "Publishing benchmark tables without reproducible scripts or seeds.",
+    "alternatives": [
+     "الأرشفة الدائمة في مستودعات علمية (Zenodo) تحت تراخيص واضحة (CC)."
+    ],
+    "alternatives_en": [
+     "Permanent DOI archiving (Zenodo) with explicit CC licensing."
+    ],
+    "inputs": {
+     "artifact_id": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "doi",
+     "open science",
+     "reproducibility",
+     "zenodo",
+     "zero dependency",
+     "إعادة الإنتاج"
+    ],
+    "related_refs": [
+     "ai_prompt_eval_benchmark"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.01": [
+   {
+    "id": "hfe_fitts_law",
+    "ar": "قياس سرعة وسهولة الوصول إلى الأزرار وعناصر التحكم",
+    "en": "Movement Time & Index of Difficulty in UI/Hardware Controls",
+    "formula": "MT = a + b × log2(2D / W)",
+    "conditions": [
+     "العناصر المتكررة أو الحرجة (مثل زر الإيقاف) يجب أن تكون قريبة وكبيرة الحجم."
+    ],
+    "conditions_en": [
+     "Frequent or safety-critical controls must be large and close to resting position."
+    ],
+    "guide": "شغّل `calc_fitts_law_mt` لمقارنة بدائل توزيع الأزرار أو لوحات التحكم.",
+    "guide_en": "Run `calc_fitts_law_mt` to compare control placement layouts.",
+    "pitfalls": "وضع أزرار الإجراءات الخطرة (حذف / إيقاف) ملاصقة لأزرار الاستخدام المتكرر.",
+    "pitfalls_en": "Placing destructive actions adjacent to frequent primary controls.",
+    "alternatives": [
+     "حواف الشاشة (Infinite Edges) لسهولة الوصول بالفأرة."
+    ],
+    "alternatives_en": [
+     "Anchor high-frequency controls to screen edges/corners."
+    ],
+    "inputs": {
+     "distance_d": {
+      "type": "float"
+     },
+     "target_width_w": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "fitts",
+     "ui ergonomics",
+     "سهولة الوصول",
+     "قانون فيتس",
+     "واجهات المستخدم"
+    ],
+    "related_refs": [
+     "arch_detailed_design"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.02": [
+   {
+    "id": "hfe_hick_hyman",
+    "ar": "أثر عدد الخيارات على زمن الاستجابة واتخاذ القرار",
+    "en": "Choice Reaction Time & Progressive Disclosure",
+    "formula": "RT = a + b × log2(n + 1)",
+    "conditions": [
+     "يزداد زمن القرار لوغاريتمياً مع زيادة عدد الخيارات المتاحة في آنٍ واحد."
+    ],
+    "conditions_en": [
+     "Decision time scales logarithmically with simultaneous options."
+    ],
+    "guide": "استخدم `calc_hick_hyman_rt` لتبرير تقليص القوائم أو إخفاء الإعدادات المتقدمة.",
+    "guide_en": "Run `calc_hick_hyman_rt` to justify progressive disclosure in dashboards.",
+    "pitfalls": "حشد عشرات المؤشرات والأزرار في شاشة واحدة لغرفة التحكم.",
+    "pitfalls_en": "Overloading operator consoles with flat, unprioritized option lists.",
+    "alternatives": [
+     "الإفصاح التدريجي (Progressive Disclosure) والأوضاع الافتراضية الذكية."
+    ],
+    "alternatives_en": [
+     "Progressive disclosure paired with safe smart defaults."
+    ],
+    "inputs": {
+     "num_choices": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "cognitive load",
+     "hick",
+     "hyman",
+     "زمن القرار",
+     "هايمان",
+     "هيك"
+    ],
+    "related_refs": [
+     "xdisc_shannon_entropy"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.03": [
+   {
+    "id": "hfe_niosh_lifting",
+    "ar": "حساب حد الوزن الموصى به (RWL) ومؤشر خطر الرفع (LI)",
+    "en": "Manual Material Handling Risk Assessment (RWL / LI)",
+    "formula": "RWL = LC × HM × VM × DM × AM × FM × CM  ;  LI = Load / RWL",
+    "conditions": [
+     "LI <= 1.0 مقبول؛ LI > 3.0 يشكل خطراً مرتفعاً لإصابات العمود الفقري."
+    ],
+    "conditions_en": [
+     "LI <= 1.0 acceptable; LI > 3.0 signals severe musculoskeletal injury risk."
+    ],
+    "guide": "شغّل `calc_niosh_lifting_rwl` لتقييم مهام المناولة اليدوية في المستودعات والمصانع.",
+    "guide_en": "Run `calc_niosh_lifting_rwl` to quantify manual lift stress.",
+    "pitfalls": "تقييم وزن الصندوق فقط وإغفال بُعده الأفقي عن الجسم أو التواء الجذع.",
+    "pitfalls_en": "Evaluating box weight alone while ignoring horizontal reach and twisting.",
+    "alternatives": [
+     "استخدام الرافعات المساعدة أو تقسيم الأحمال."
+    ],
+    "alternatives_en": [
+     "Mechanical lift assists, hoists, or splitting package weights."
+    ],
+    "inputs": {
+     "load_weight_kg": {
+      "type": "float"
+     },
+     "horizontal_cm": {
+      "type": "float"
+     },
+     "vertical_cm": {
+      "type": "float"
+     },
+     "distance_cm": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "ergonomics",
+     "lifting index",
+     "niosh",
+     "rwl",
+     "إصابات الظهر",
+     "رفع يدوي"
+    ],
+    "related_refs": [
+     "safety_hierarchy_controls"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.04": [
+   {
+    "id": "hfe_nasa_tlx",
+    "ar": "قياس العبء الذهني والجسدي والزمني للمشغّل",
+    "en": "Multidimensional Operator Workload Scoring (0–100)",
+    "formula": "Raw_TLX = (Mental + Physical + Temporal + Performance + Effort + Frustration) / 6",
+    "conditions": [
+     "يرتبط ارتفاع TLX فوق 70 بانخفاض الانتباه وتزايد أخطاء التشغيل."
+    ],
+    "conditions_en": [
+     "Scores above 70 strongly correlate with fatigue and human error spikes."
+    ],
+    "guide": "استخدم `calc_nasa_tlx_workload` بعد اختبارات القابلية للاستخدام أو المحاكاة.",
+    "guide_en": "Run `calc_nasa_tlx_workload` after usability or simulator trials.",
+    "pitfalls": "إغفال قياس الإحباط وضغط الوقت والاكتفاء بسرعة الإنجاز الظاهرية.",
+    "pitfalls_en": "Measuring task completion speed alone while ignoring operator stress.",
+    "alternatives": [
+     "دمج القياس الذاتي (TLX) مع مؤشرات موضوعية مثل معدل الأخطاء."
+    ],
+    "alternatives_en": [
+     "Pair subjective TLX ratings with objective error and blink/HR metrics."
+    ],
+    "inputs": {
+     "mental": {
+      "type": "float"
+     },
+     "physical": {
+      "type": "float"
+     },
+     "temporal": {
+      "type": "float"
+     },
+     "performance": {
+      "type": "float"
+     },
+     "effort": {
+      "type": "float"
+     },
+     "frustration": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "cognitive fatigue",
+     "nasa-tlx",
+     "workload",
+     "العبء الذهني",
+     "عبء العمل"
+    ],
+    "related_refs": [
+     "int_validation"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.05": [
+   {
+    "id": "hfe_human_error_pokayoke",
+    "ar": "التصميم المانع للخطأ البشري (Mistake-Proofing)",
+    "en": "Error-Proofing Design & Physical/Digital Interlocks",
+    "formula": "Error_Rate → 0  via  (Shape_Coding | Interlocks | Confirmations)",
+    "conditions": [
+     "تُمنع الأخطاء غير المقصودة (Slips) بتصميم يمنع التركيب أو الإدخال الخاطئ فيزيائياً أو برمجياً."
+    ],
+    "conditions_en": [
+     "Design out slips/lapses with keyed connectors, bounds checks, and interlocks."
+    ],
+    "guide": "أضف تحققاً فورياً من الحدود والوحدات قبل قبول أي أمر تشغيل أو إدخال بيانات.",
+    "guide_en": "Enforce immediate type, unit, and range validation on all operator inputs.",
+    "pitfalls": "الاعتماد على عبارات «انتبه» أو التدريب فقط لمنع أخطاء التركيب المتكررة.",
+    "pitfalls_en": "Relying on warnings or retraining instead of physical/digital interlocks.",
+    "alternatives": [
+     "مبدأ الأتمتة الواقية (Forcing Functions) وإمكانية التراجع (Undo)."
+    ],
+    "alternatives_en": [
+     "Forcing functions, asymmetric connectors, and safe undo buffers."
+    ],
+    "inputs": {
+     "error_type": {
+      "type": "str",
+      "desc": "slip / lapse / mistake"
+     }
+    },
+    "keywords": [
+     "human error",
+     "mistake proofing",
+     "poka-yoke",
+     "أخطاء بشرية",
+     "منع الأخطاء"
+    ],
+    "related_refs": [
+     "qual_rca",
+     "safety_hierarchy_controls"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.06": [
+   {
+    "id": "hfe_anthropometry",
+    "ar": "تصميم محطات العمل لتغطية المئويات البشرية (P5–P95)",
+    "en": "Designing for 5th-to-95th Percentile Human Dimensions",
+    "formula": "Design_Envelope = [P5_Lower_Bound (Reach) , P95_Upper_Bound (Clearance)]",
+    "conditions": [
+     "الخلوص يُصمّم لأكبر مستخدم (P95)، ومدى الوصول يُصمّم لأصغر مستخدم (P5)."
+    ],
+    "conditions_en": [
+     "Design clearances for P95 (largest) and reach distances for P5 (smallest)."
+    ],
+    "guide": "وفّر قابلية التعديل (ارتفاع الكرسي، الشاشة، زاوية اللوحة) بدلاً من مقاس واحد ثابت.",
+    "guide_en": "Prefer adjustable mounts/seating over rigid average-only (P50) builds.",
+    "pitfalls": "التصميم على «المتوسط» (P50) يقصي شريحة كبيرة من المستخدمين في كلا الطرفين.",
+    "pitfalls_en": "The 'myth of the average user' (P50) creates poor fit for most operators.",
+    "alternatives": [
+     "مراعاة فروقات المجتمع المستهدف وجداول القياسات الإقليمية."
+    ],
+    "alternatives_en": [
+     "Use region- and gender-appropriate anthropometric reference tables."
+    ],
+    "inputs": {
+     "percentile_target": {
+      "type": "str",
+      "desc": "P5 / P50 / P95"
+     }
+    },
+    "keywords": [
+     "anthropometry",
+     "workstation",
+     "أنثروبومتريا",
+     "محطات العمل"
+    ],
+    "related_refs": [
+     "req_non_functional"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.07": [
+   {
+    "id": "hfe_alarm_management",
+    "ar": "منع إرهاق الإنذارات وترتيب أولويات التنبيهات (ISA-18.2)",
+    "en": "Alarm Prioritization & Flood Prevention (ISA-18.2)",
+    "formula": "Actionable_Alarm = Real_Abnormality + Clear_Priority + Required_Action",
+    "conditions": [
+     "كل إنذار يجب أن يستدعي إجراءً بشرياً محدداً؛ وإلا فهو ضوضاء معلوماتية."
+    ],
+    "conditions_en": [
+     "Every alarm must demand a timely, defined operator action."
+    ],
+    "guide": "صنّف التنبيهات (حرج / تحذيري / معلوماتي) مع كبت الإنذارات المكررة (Alarm Shelving).",
+    "guide_en": "Tier alerts (critical/warning/info) and suppress chattering duplicates.",
+    "pitfalls": "حدوث «فيضان إنذارات» (Alarm Flood) أثناء الأزمات يشل قدرة المشغّل على الفهم.",
+    "pitfalls_en": "Alarm floods during upsets blind operators to the true root incident.",
+    "alternatives": [
+     "الإنذارات الذكية المبنية على حالة النظام (State-Based Alarming)."
+    ],
+    "alternatives_en": [
+     "State-based alarming suppressing irrelevant alerts during shutdown."
+    ],
+    "inputs": {
+     "alarms_per_hour": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "alarm fatigue",
+     "isa 18.2",
+     "إدارة الإنذارات",
+     "إرهاق الإنذارات"
+    ],
+    "related_refs": [
+     "rel_predictive_maintenance",
+     "safety_emergency_response"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "42.08": [
+   {
+    "id": "hfe_environmental_ergo",
+    "ar": "ضبط الإضاءة والضوضاء والحرارة لتحسين الأداء والسلامة",
+    "en": "Lighting, Acoustics & Thermal Comfort Bounds",
+    "formula": "Optimal_Workspace = Adequate_Lux + Low_dBA + Neutral_Thermal_Zone",
+    "conditions": [
+     "الضوضاء العالية فوق 85 dBA تتطلب حماية سمعية؛ ضعف الإضاءة يرفع أخطاء القراءة."
+    ],
+    "conditions_en": [
+     "Noise >= 85 dBA requires hearing protection; poor lux degrades inspection accuracy."
+    ],
+    "guide": "تحقق من معايير الإضاءة (مثل 300–500 Lux للمكاتب، وأعلى للفحص الدقيق) والتهوية.",
+    "guide_en": "Audit lux levels, glare, ambient dBA, and airflow against task precision.",
+    "pitfalls": "تجاهل الوهج (Glare) على شاشات المراقبة عند توزيع الإضاءة العلوية.",
+    "pitfalls_en": "Overhead glare washing out critical gauges and control displays.",
+    "alternatives": [
+     "إضاءة مهام موضعية قابلة للتعديل (Task Lighting) وعزل صوتي موضعي."
+    ],
+    "alternatives_en": [
+     "Adjustable task lighting paired with localized acoustic damping."
+    ],
+    "inputs": {
+     "lux": {
+      "type": "float"
+     },
+     "noise_dba": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "dba",
+     "environmental ergonomics",
+     "lux",
+     "بيئة العمل",
+     "حرارة",
+     "ضوضاء"
+    ],
+    "related_refs": [
+     "safety_risk_matrix"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.01": [
+   {
+    "id": "scl_eoq",
+    "ar": "موازنة تكلفة إصدار الطلبات مع تكلفة التخزين",
+    "en": "Optimal Order Sizing Balancing Setup vs Holding Cost",
+    "formula": "EOQ = sqrt( (2 × D × S) / H )",
+    "conditions": [
+     "تفترض ثبات الطلب وزمن التوريد وعدم وجود خصومات كميات متغيرة."
+    ],
+    "conditions_en": [
+     "Assumes steady demand, constant lead time, and flat unit purchase cost."
+    ],
+    "guide": "شغّل `calc_eoq` لتحديد حجم الدفعة الأمثل وعدد الطلبات السنوية.",
+    "guide_en": "Run `calc_eoq` to size optimal batch orders and reorder cadence.",
+    "pitfalls": "تطبيق EOQ على مواد سريعة التلف أو ذات طلب موسمي حاد دون تعديل.",
+    "pitfalls_en": "Applying classic EOQ blindly to perishable or highly seasonal SKUs.",
+    "alternatives": [
+     "نموذج الدفعة الإنتاجية الاقتصادية (EPQ) أو MRP للطلب التابع."
+    ],
+    "alternatives_en": [
+     "EPQ for internal manufacturing or MRP for dependent BOM demand."
+    ],
+    "inputs": {
+     "annual_demand": {
+      "type": "float"
+     },
+     "order_cost": {
+      "type": "float"
+     },
+     "holding_cost_per_unit": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "eoq",
+     "holding cost",
+     "order quantity",
+     "الكمية الاقتصادية للطلب",
+     "المخزون"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "rel_spare_parts_rop"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.02": [
+   {
+    "id": "scl_safety_stock_rop",
+    "ar": "التحوط الإحصائي ضد تذبذب الطلب أثناء زمن التوريد",
+    "en": "Statistical Buffer Sizing for Target Service Level",
+    "formula": "SS = z × σ_d × sqrt(L)  ;  ROP = (d_avg × L) + SS",
+    "conditions": [
+     "z = 1.65 لمستوى خدمة 95%، و z = 2.33 لمستوى خدمة 99%."
+    ],
+    "conditions_en": [
+     "Common z-values: 1.65 (95% cycle service), 2.33 (99%)."
+    ],
+    "guide": "شغّل `calc_safety_stock_and_rop` لضبط توازن الوفرة مقابل تكلفة التجميد.",
+    "guide_en": "Run `calc_safety_stock_and_rop` to tune service level vs capital tied up.",
+    "pitfalls": "رفع مستوى الخدمة إلى 99.9% لكل الأصناف يضاعف المخزون الراكد.",
+    "pitfalls_en": "Enforcing 99.9% service levels uniformly across low-priority C-items.",
+    "alternatives": [
+     "استخدام تصنيف ABC-XYZ لتخصيص مخزون الأمان حسب الأهمية والتذبذب."
+    ],
+    "alternatives_en": [
+     "Differentiate safety stock tiers using ABC-XYZ segmentation."
+    ],
+    "inputs": {
+     "avg_daily_demand": {
+      "type": "float"
+     },
+     "std_daily_demand": {
+      "type": "float"
+     },
+     "lead_time_days": {
+      "type": "float"
+     },
+     "z_service_level": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "rop",
+     "safety stock",
+     "service level",
+     "مخزون الأمان",
+     "نقطة إعادة الطلب"
+    ],
+    "related_refs": [
+     "rel_spare_parts_rop"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.03": [
+   {
+    "id": "scl_abc_xyz",
+    "ar": "تصنيف الأصناف حسب القيمة السنوية (ABC) وتقلب الطلب (XYZ)",
+    "en": "Dual Classification by Annual Spend & Demand Variability",
+    "formula": "ABC: Spend_Pareto(80/15/5)  ×  XYZ: CV = σ / μ",
+    "conditions": [
+     "أصناف AX عالية القيمة ومستقرة تُدار بدقة عالية؛ CZ تُبسط إدارتها."
+    ],
+    "conditions_en": [
+     "Focus tight forecasting and replenishment on high-value A/X items."
+    ],
+    "guide": "خصص سياسات المراجعة المستمرة للأصناف A، والطلب الآلي المجمع للأصناف C.",
+    "guide_en": "Apply continuous review to A-items and automated bulk rules to C-items.",
+    "pitfalls": "إغفال القطع الرخيصة (C) الحرجة تشغيلياً والتي يؤدي نفادها لإيقاف خط الإنتاج.",
+    "pitfalls_en": "Ignoring cheap C-class parts that are operationally critical bottlenecks.",
+    "alternatives": [
+     "دمج تصنيف VED (Vital / Essential / Desirable) مع ABC."
+    ],
+    "alternatives_en": [
+     "Overlay VED criticality alongside ABC spend ranking."
+    ],
+    "inputs": {
+     "annual_spend": {
+      "type": "float"
+     },
+     "cv": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "abc",
+     "inventory segmentation",
+     "pareto",
+     "xyz",
+     "تصنيف المخزون"
+    ],
+    "related_refs": [
+     "rel_rcm_strategy"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.04": [
+   {
+    "id": "scl_bullwhip_effect",
+    "ar": "رصد تضخيم تذبذب الطلب عبر مراحل سلسلة الإمداد",
+    "en": "Measuring Upstream Demand Amplification",
+    "formula": "Bullwhip_Ratio = Var(Orders_Upstream) / Var(Demand_Downstream)",
+    "conditions": [
+     "نسبة > 1 تعني تضخيماً للطلب ناتجاً عن تأخر المعلومات أو التجميع بالدفعات."
+    ],
+    "conditions_en": [
+     "Ratios > 1 signal distortion from batching, lag, or forecast overreaction."
+    ],
+    "guide": "شغّل `calc_bullwhip_ratio` ثم شارك بيانات المبيعات الفعلية (POS) لتهدئة السلسلة.",
+    "guide_en": "Run `calc_bullwhip_ratio` and share downstream POS data upstream.",
+    "pitfalls": "تحديث التنبؤات بتفاعلات حادة بعد كل موجة طلب مؤقتة.",
+    "pitfalls_en": "Overreacting to short-term promotional spikes in replenishment orders.",
+    "alternatives": [
+     "نظام المخزون المدار من المورد (VMI) والتخطيط التعاوني (CPFR)."
+    ],
+    "alternatives_en": [
+     "Vendor-Managed Inventory (VMI) and collaborative forecasting (CPFR)."
+    ],
+    "inputs": {
+     "order_variance_upstream": {
+      "type": "float"
+     },
+     "demand_variance_downstream": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "bullwhip effect",
+     "demand amplification",
+     "أثر السوط",
+     "تذبذب الطلب"
+    ],
+    "related_refs": [
+     "xdisc_systems_thinking"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.05": [
+   {
+    "id": "scl_otif_kpi",
+    "ar": "قياس موثوقية التسليم في الموعد وبالكمية الكاملة",
+    "en": "End-to-End Fulfillment Reliability KPI (OTIF%)",
+    "formula": "OTIF(%) = (On_Time_AND_In_Full_Orders / Total_Orders) × 100",
+    "conditions": [
+     "الطلبية لا تُحتسب ناجحة إلا إذا وصلت في الموعد وبنسبة اكتمال 100%."
+    ],
+    "conditions_en": [
+     "Orders pass only when meeting both scheduled window and full quantity."
+    ],
+    "guide": "شغّل `calc_otif_kpi` لتقييم أداء الموردين وشركات الشحن شهرياً.",
+    "guide_en": "Run `calc_otif_kpi` to score carriers and suppliers monthly.",
+    "pitfalls": "احتساب التسليم الجزئي كطلبية ناجحة لإخفاء نقص المخزون.",
+    "pitfalls_en": "Counting split/partial shipments as complete masks fill-rate gaps.",
+    "alternatives": [
+     "مؤشر الطلبية المثالية (Perfect Order Rate) بإضافة دقة الفاتورة والسلامة."
+    ],
+    "alternatives_en": [
+     "Perfect Order Rate adding damage-free and invoice accuracy."
+    ],
+    "inputs": {
+     "on_time_in_full_orders": {
+      "type": "int"
+     },
+     "total_orders": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "fulfillment",
+     "on time in full",
+     "otif",
+     "تسليم في الموعد",
+     "كفاءة الموردين"
+    ],
+    "related_refs": [
+     "pm_area_procurement",
+     "qual_qa_qc"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.06": [
+   {
+    "id": "scl_network_routing",
+    "ar": "تحسين مسارات التوزيع ومواقع المستودعات",
+    "en": "Vehicle Routing & Facility Location Optimization",
+    "formula": "Minimize ∑ (Transport_Cost_ij + Fixed_Hub_Cost_j) subject to Capacity & Windows",
+    "conditions": [
+     "تُوازن الشبكة بين عدد المستودعات وتكلفة النقل وزمن التسليم للعميل."
+    ],
+    "conditions_en": [
+     "Balances hub count, inbound/outbound freight, and customer lead time."
+    ],
+    "guide": "ابدأ بتجميع العملاء جغرافياً (Clustering) قبل تحسين تسلسل التوقفات.",
+    "guide_en": "Cluster delivery zones prior to sequencing individual vehicle routes.",
+    "pitfalls": "إغفال قيود النوافذ الزمنية للمستلمين أو ازدحام الذروة.",
+    "pitfalls_en": "Ignoring receiver dock windows and peak urban traffic constraints.",
+    "alternatives": [
+     "استخدام خوارزميات التوفير (Clarke-Wright) أو البحث المحلي للحالات الكبيرة."
+    ],
+    "alternatives_en": [
+     "Clarke-Wright savings heuristic or simulated annealing for scale."
+    ],
+    "inputs": {
+     "nodes": {
+      "type": "int"
+     },
+     "fleet_capacity": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "network optimization",
+     "routing",
+     "vrp",
+     "مسارات التوزيع",
+     "مستودعات"
+    ],
+    "related_refs": [
+     "xdisc_monte_carlo"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "43.07": [
+   {
+    "id": "scl_supplier_risk",
+    "ar": "إدارة مخاطر الاعتماد على مورد وحيد وبناء المرونة",
+    "en": "Single-Source Mitigation & Supply Chain Resilience",
+    "formula": "Resilience = Multi_Sourcing + Regional_Buffers + Real_Time_Visibility",
+    "conditions": [
+     "المكونات الحرجة تتطلب مورداً بديلاً مؤهلاً مسبقاً قبل حدوث الأزمة."
+    ],
+    "conditions_en": [
+     "Critical components require pre-qualified backup suppliers."
+    ],
+    "guide": "قسّم الحصة (مثل 80/20) للحفاظ على جاهزية المورد الثاني وتقليل زمن الاسترداد.",
+    "guide_en": "Maintain dual-source splits (e.g., 80/20) to keep alternates warm.",
+    "pitfalls": "الاعتماد الكامل على أقل سعر من مورد جغرافي واحد فقط.",
+    "pitfalls_en": "Optimizing strictly for lowest unit price via a single exposed region.",
+    "alternatives": [
+     "القرب الجغرافي (Nearshoring) ومخزون استراتيجي للقطع طويلة التوريد."
+    ],
+    "alternatives_en": [
+     "Nearshoring and strategic buffers for long-lead items."
+    ],
+    "inputs": {
+     "single_source_pct": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "dual sourcing",
+     "resilience",
+     "supplier risk",
+     "مخاطر الموردين",
+     "مورد بديل"
+    ],
+    "related_refs": [
+     "pm_area_procurement",
+     "pm_area_risk"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.01": [
+   {
+    "id": "mfg_takt_time",
+    "ar": "مواءمة إيقاع الإنتاج مع معدل طلب العميل",
+    "en": "Synchronizing Production Pace to Customer Demand",
+    "formula": "Takt_Time = Net_Available_Time / Customer_Demand",
+    "conditions": [
+     "إذا كان زمن الدورة الفعلي أكبر من زمن التكت فلن يلحق الخط بطلب العميل."
+    ],
+    "conditions_en": [
+     "When Cycle Time exceeds Takt Time, the line misses customer demand."
+    ],
+    "guide": "شغّل `calc_takt_time_and_lines` لحساب وتيرة الخط وعدد المحطات المطلوبة.",
+    "guide_en": "Run `calc_takt_time_and_lines` to size required parallel stations.",
+    "pitfalls": "حساب الوقت المتاح دون طرح فترات الاستراحة والصيانة المخططة.",
+    "pitfalls_en": "Using gross shift time instead of net available operating minutes.",
+    "alternatives": [
+     "تحليل مخطط Yamazumi لمقارنة أعباء المشغلين مقابل Takt Time."
+    ],
+    "alternatives_en": [
+     "Yamazumi operator balance charts anchored against Takt Time."
+    ],
+    "inputs": {
+     "net_available_time_min": {
+      "type": "float"
+     },
+     "customer_demand_units": {
+      "type": "float"
+     },
+     "actual_cycle_time_min": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "cycle time",
+     "takt time",
+     "زمن التكت",
+     "وتيرة الإنتاج"
+    ],
+    "related_refs": [
+     "pm_meth_lean"
+    ],
+    "see_also": [
+     "scl_lean_jit_kan"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.02": [
+   {
+    "id": "mfg_line_balancing",
+    "ar": "توزيع المهام بين المحطات لتقليل زمن الانتظار والاختناق",
+    "en": "Balancing Station Workloads & Bottleneck Detection",
+    "formula": "Efficiency(%) = ∑ T_i / (N_Stations × Cycle_Time) × 100",
+    "conditions": [
+     "أبطأ محطة (Bottleneck) تحدد سقف الإنتاجية للخط بأكمله."
+    ],
+    "conditions_en": [
+     "The slowest station strictly governs total line throughput."
+    ],
+    "guide": "شغّل `calc_line_balancing_efficiency` لتحديد المحطة المختنقة وقياس فاقد الموازنة.",
+    "guide_en": "Run `calc_line_balancing_efficiency` to locate the bottleneck station.",
+    "pitfalls": "تحسين سرعة محطة غير مختنقة لا يزيد إجمالي مخرجات الخط أبداً.",
+    "pitfalls_en": "Optimizing non-bottleneck stations yields zero net throughput gain.",
+    "alternatives": [
+     "نظرية القيود (Theory of Constraints - TOC) لمعالجة عنق الزجاجة."
+    ],
+    "alternatives_en": [
+     "Theory of Constraints (Drum-Buffer-Rope) scheduling."
+    ],
+    "inputs": {
+     "station_times_sec": {
+      "type": "list[float]"
+     },
+     "takt_time_sec": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "bottleneck",
+     "line balancing",
+     "عنق الزجاجة",
+     "موازنة الخطوط"
+    ],
+    "related_refs": [
+     "rel_oee_effectiveness"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.03": [
+   {
+    "id": "mfg_rolled_yield",
+    "ar": "حساب احتمالية مرور الوحدة سليمة من جميع المراحل دون إعادة عمل",
+    "en": "First-Pass Cumulative Yield & Hidden Factory Loss",
+    "formula": "RTY = ∏ Y_i  (for i = 1..k steps)",
+    "conditions": [
+     "RTY يكشف «المصنع الخفي» (إعادة العمل المخفية) الذي لا يظهر في الفحص النهائي."
+    ],
+    "conditions_en": [
+     "RTY exposes rework hidden inside intermediate manufacturing steps."
+    ],
+    "guide": "شغّل `calc_first_pass_yield_rty` لحساب الكفاءة التراكمية لخط متعدد المراحل.",
+    "guide_en": "Run `calc_first_pass_yield_rty` to reveal cumulative rework drag.",
+    "pitfalls": "الاكتفاء بالعائد النهائي (Final Yield) بعد إصلاح المعيبات يدوياً.",
+    "pitfalls_en": "Reporting only Final Yield hides costly intermediate scrap and rework.",
+    "alternatives": [
+     "تحليل باريتو للعيوب في كل مرحلة قبل رفع الكفاءة الكلية."
+    ],
+    "alternatives_en": [
+     "Stage-level Pareto defect tracking linked to DMAIC."
+    ],
+    "inputs": {
+     "step_yields": {
+      "type": "list[float]"
+     }
+    },
+    "keywords": [
+     "first pass yield",
+     "hidden factory",
+     "rework",
+     "rty",
+     "العائد التراكمي"
+    ],
+    "related_refs": [
+     "qual_six_sigma_dmaic",
+     "qual_spc_capability"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.04": [
+   {
+    "id": "mfg_smed_changeover",
+    "ar": "تقليص زمن تهيئة وتبديل القوالب والأدوات لأقل من 10 دقائق",
+    "en": "Rapid Changeover Engineering & Setup Reduction",
+    "formula": "Daily_Gain = (T_old - T_new) × Changeovers_Per_Day",
+    "conditions": [
+     "تحويل المهام الداخلية (تتطلب إيقاف الماكينة) إلى مهام خارجية (أثناء التشغيل)."
+    ],
+    "conditions_en": [
+     "Convert internal setup tasks to external tasks performed while running."
+    ],
+    "guide": "شغّل `calc_smed_changeover_gain` لحساب الساعات الإنتاجية المستعادة يومياً.",
+    "guide_en": "Run `calc_smed_changeover_gain` to quantify reclaimed machine hours.",
+    "pitfalls": "شراء ماكينة إضافية باهظة التكلفة بينما المشكلة هي طول زمن التبديل.",
+    "pitfalls_en": "Buying extra CapEx machines instead of cutting excessive setup downtime.",
+    "alternatives": [
+     "تثبيت سريع بدون مفاتيح (Quick-Release Clamps) ومحاذاة معيارية."
+    ],
+    "alternatives_en": [
+     "Standardized jigs, quick-release clamps, and parallel pit-crew setups."
+    ],
+    "inputs": {
+     "old_changeover_min": {
+      "type": "float"
+     },
+     "new_changeover_min": {
+      "type": "float"
+     },
+     "changeovers_per_day": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "changeover",
+     "setup time",
+     "smed",
+     "التبديل السريع",
+     "تهيئة الماكينات"
+    ],
+    "related_refs": [
+     "pm_meth_lean",
+     "rel_oee_effectiveness"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.05": [
+   {
+    "id": "mfg_dfm_dfa",
+    "ar": "تبسيط التصميم وتقليل عدد الأجزاء لخفض تكلفة التصنيع والأخطاء",
+    "en": "Part-Count Reduction & Assembly Simplification",
+    "formula": "Assembly_Cost ↓  when  (Part_Count ↓ ∧ Standard_Fasteners ↑ ∧ Poka-Yoke ↑)",
+    "conditions": [
+     "أكثر من 70% من تكلفة تصنيع المنتج تتحدد أثناء مرحلة التصميم."
+    ],
+    "conditions_en": [
+     "Over 70% of manufacturing cost is locked in during early design."
+    ],
+    "guide": "راجع إمكانية دمج الأجزاء، وتوحيد المقاسات، وتجنب التفاوتات الضيقة غير الضرورية.",
+    "guide_en": "Consolidate parts, standardize fasteners, and relax non-critical tolerances.",
+    "pitfalls": "فرض تفاوتات هندسية فائقة الدقة (Tight Tolerances) ترفع تكلفة التشغيل أضعافاً.",
+    "pitfalls_en": "Over-specifying tight tolerances where functional clearance is wide.",
+    "alternatives": [
+     "مراجعة DFM مبكرة مع مهندسي الإنتاج قبل تجميد التصميم (CDR)."
+    ],
+    "alternatives_en": [
+     "Joint DFM/DFA gate reviews prior to Critical Design Review (CDR)."
+    ],
+    "inputs": {
+     "part_count": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "dfa",
+     "dfm",
+     "tolerances",
+     "التصميم للتجميع",
+     "التصميم للتصنيع"
+    ],
+    "related_refs": [
+     "epm_design_mgmt",
+     "hfe_human_error_pokayoke"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.06": [
+   {
+    "id": "mfg_gdt_tolerancing",
+    "ar": "تحديد المراجع (Datums) والتفاوتات الشكلية لضمان قابلية التبادل",
+    "en": "Functional Datum & Tolerance Stack-Up Control",
+    "formula": "Stack_Up_Worst = ∑ tol_i  |  RSS = sqrt( ∑ tol_i^2 )",
+    "conditions": [
+     "استخدم أسوأ حالة (Worst-Case) للأنظمة الحرجة و RSS للإنتاج الكمي المستقر."
+    ],
+    "conditions_en": [
+     "Use Worst-Case for safety-critical fits and RSS for high-volume assembly."
+    ],
+    "guide": "اربط المراجع الهندسية (Datums) بطريقة تثبيت القطعة الفعلية أثناء التشغيل والفحص.",
+    "guide_en": "Align datum frames directly with functional mating and inspection fixtures.",
+    "pitfalls": "وضع سلاسل أبعاد متراكمة (Chain Dimensioning) تضخم الخطأ التراكمي.",
+    "pitfalls_en": "Chain dimensioning across multiple features instead of datum-based referencing.",
+    "alternatives": [
+     "تحليل مونت كارلو لتجميع التفاوتات غير الخطية."
+    ],
+    "alternatives_en": [
+     "Monte Carlo tolerance stack-up simulation for 3D assemblies."
+    ],
+    "inputs": {
+     "tolerances": {
+      "type": "list[float]"
+     }
+    },
+    "keywords": [
+     "datums",
+     "gd&t",
+     "stack up",
+     "tolerance",
+     "التفاوتات الهندسية"
+    ],
+    "related_refs": [
+     "qual_spc_capability"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.07": [
+   {
+    "id": "mfg_vsm_mapping",
+    "ar": "تصوير تدفق المواد والمعلومات لكشف زمن الانتظار والهدر",
+    "en": "Mapping Value-Added vs Non-Value-Added Lead Time",
+    "formula": "Process_Cycle_Efficiency = Value_Add_Time / Total_Lead_Time",
+    "conditions": [
+     "يميز بوضوح بين زمن التشغيل الفعلي وزمن انتظار المخزون بين المحطات."
+    ],
+    "conditions_en": [
+     "Separates active processing time from queue and WIP waiting time."
+    ],
+    "guide": "ارسم الحالة الحالية أولاً ثم صمّم الحالة المستقبلية بتقليص المخزون الوسطي.",
+    "guide_en": "Map Current State objectively before designing the leaner Future State.",
+    "pitfalls": "رسم الخريطة من غرفة الاجتماعات بدلاً من الملاحظة المباشرة على أرض المصنع (Gemba).",
+    "pitfalls_en": "Drawing VSMs from conference rooms instead of walking the Gemba floor.",
+    "alternatives": [
+     "تتبع مؤشر كفاءة دورة العملية (PCE) شهرياً."
+    ],
+    "alternatives_en": [
+     "Monthly Process Cycle Efficiency (PCE) scorecards."
+    ],
+    "inputs": {
+     "va_time": {
+      "type": "float"
+     },
+     "lead_time": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "gemba",
+     "lead time",
+     "value stream mapping",
+     "vsm",
+     "خريطة تدفق القيمة"
+    ],
+    "related_refs": [
+     "pm_meth_kanban",
+     "pm_meth_lean"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "44.08": [
+   {
+    "id": "mfg_industry4_automation",
+    "ar": "ربط خطوط الإنتاج بالحساسات وأنظمة MES والتوأم الرقمي",
+    "en": "MES, IIoT Telemetry & Adaptive Shop-Floor Automation",
+    "formula": "Smart_Factory = IIoT_Sensors + MES_Execution + Digital_Twin + Closed_Loop_QA",
+    "conditions": [
+     "أتمت العملية بعد تبسيطها وتنظيفها (Automate after you optimize)."
+    ],
+    "conditions_en": [
+     "Stabilize and simplify a process before automating it."
+    ],
+    "guide": "ابدأ بجمع البيانات اللحظية (OEE/Downtime) قبل الاستثمار في روبوتات معقدة.",
+    "guide_en": "Deploy live OEE and downtime telemetry before heavy robotics CapEx.",
+    "pitfalls": "أتمتة عملية فوضوية يؤدي إلى إنتاج العيوب بسرعة أكبر فقط.",
+    "pitfalls_en": "Automating a broken process only produces defects at higher velocity.",
+    "alternatives": [
+     "الأتمتة الذكية التدريجية (Jidoka: إيقاف تلقائي عند اكتشاف عيب)."
+    ],
+    "alternatives_en": [
+     "Lean Jidoka (automation with a human touch and auto-stop on defect)."
+    ],
+    "inputs": {
+     "automation_level": {
+      "type": "str",
+      "desc": "manual / semi / full"
+     }
+    },
+    "keywords": [
+     "iiot",
+     "industry 4.0",
+     "mes",
+     "smart manufacturing",
+     "أتمتة",
+     "الصناعة 4.0"
+    ],
+    "related_refs": [
+     "rel_predictive_maintenance",
+     "xdisc_digital_twin_sync"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.01": [
+   {
+    "id": "energy_efficiency_balance",
+    "ar": "حساب كفاءة التحويل وتحديد الفواقد (η = P_out / P_in)",
+    "en": "Conversion Efficiency & Power Loss Accounting",
+    "formula": "η(%) = (P_out / P_in) × 100  ;  P_loss = P_in - P_out",
+    "conditions": [
+     "في الأنظمة الفيزيائية الحقيقية لا تتجاوز الكفاءة 100% بسبب الفواقد."
+    ],
+    "conditions_en": [
+     "Real physical conversion always satisfies P_out <= P_in (η <= 100%)."
+    ],
+    "guide": "شغّل `calc_efficiency_and_losses` لقياس الكفاءة المتسلسلة (Cascaded Efficiency).",
+    "guide_en": "Run `calc_efficiency_and_losses` to quantify conversion losses.",
+    "pitfalls": "إغفال فواقد النقل أو التبريد أو المحولات عند تقييم أداء المحرك/المولد.",
+    "pitfalls_en": "Omitting transformer, inverter, or wiring losses from end-to-end η.",
+    "alternatives": [
+     "مخطط سانكي (Sankey Diagram) لتتبع تدفق الطاقة والفواقد بصرياً."
+    ],
+    "alternatives_en": [
+     "Sankey energy flow diagrams to pinpoint dominant loss stages."
+    ],
+    "inputs": {
+     "input_power_kw": {
+      "type": "float"
+     },
+     "output_power_kw": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "energy efficiency",
+     "losses",
+     "sankey",
+     "فواقد",
+     "كفاءة الطاقة"
+    ],
+    "related_refs": [
+     "int_performance_testing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.02": [
+   {
+    "id": "energy_power_factor",
+    "ar": "حساب سعة مكثفات تحسين معامل القدرة (kVAR)",
+    "en": "Reactive Power Compensation & Capacitor Bank Sizing",
+    "formula": "Q_c = P × (tan(arccos(PF_1)) - tan(arccos(PF_2)))",
+    "conditions": [
+     "رفع معامل القدرة يقلل التيار الكلي، الفواقد النحاسية (I²R)، وغرامات الكهرباء."
+    ],
+    "conditions_en": [
+     "Raising PF cuts line current, I²R losses, and utility penalties."
+    ],
+    "guide": "شغّل `calc_power_factor_correction` لتحديد سعة لوحة المكثفات المطلوبة.",
+    "guide_en": "Run `calc_power_factor_correction` to size capacitor banks accurately.",
+    "pitfalls": "الإفراط في التعويض (Leading PF) الذي قد يسبب رنيناً أو ارتفاعاً في الجهد.",
+    "pitfalls_en": "Over-correction causing leading PF, harmonic resonance, or overvoltage.",
+    "alternatives": [
+     "لوحات تصحيح آلية (APFC) مع فلاتر توافقية للأحمال غير الخطية."
+    ],
+    "alternatives_en": [
+     "Detuned Automatic Power Factor Correction (APFC) panels."
+    ],
+    "inputs": {
+     "real_power_kw": {
+      "type": "float"
+     },
+     "current_pf": {
+      "type": "float"
+     },
+     "target_pf": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "kvar",
+     "pfc",
+     "power factor",
+     "معامل القدرة",
+     "مكثفات"
+    ],
+    "related_refs": [
+     "econ_payback"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.03": [
+   {
+    "id": "energy_pv_sizing",
+    "ar": "حساب قدرة الألواح الشمسية (kWp) وفق ساعات الذروة الشمسية",
+    "en": "Photovoltaic Array Capacity Estimation (kWp)",
+    "formula": "Array_kWp = Daily_Load_kWh / (Peak_Sun_Hours × Derate_Factor)",
+    "conditions": [
+     "يشمل معامل الفقد (Derate Factor) تأثير الحرارة والغبار وكفاءة العاكس والأسلاك."
+    ],
+    "conditions_en": [
+     "Derate factor accounts for temperature, dust/soiling, wiring, and inverter η."
+    ],
+    "guide": "شغّل `calc_pv_solar_sizing` كخط أساس قبل اختيار العاكس ومنظم الشحن.",
+    "guide_en": "Run `calc_pv_solar_sizing` before finalizing inverter and MPPT sizing.",
+    "pitfalls": "إهمال أثر ارتفاع حرارة الألواح صيفاً أو تراكم الغبار في المناطق الصحراوية.",
+    "pitfalls_en": "Ignoring thermal derating and dust soiling in high-irradiance arid climates.",
+    "alternatives": [
+     "التنظيف الدوري والمحاكاة الساعية (Hourly Irradiance Simulation)."
+    ],
+    "alternatives_en": [
+     "Hourly PVsyst-style weather simulation with scheduled cleaning."
+    ],
+    "inputs": {
+     "daily_load_kwh": {
+      "type": "float"
+     },
+     "peak_sun_hours": {
+      "type": "float"
+     },
+     "system_derate_factor": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "kwp",
+     "peak sun hours",
+     "solar sizing",
+     "ألواح شمسية",
+     "طاقة شمسية"
+    ],
+    "related_refs": [
+     "econ_npv_roi"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.04": [
+   {
+    "id": "energy_payback_co2",
+    "ar": "حساب الوفر المالي وفترة الاسترداد وخفض الانبعاثات الكربونية",
+    "en": "Energy Conservation Financial & Emissions Impact",
+    "formula": "Payback = CapEx / (kWh_Saved × Tariff)  ;  CO2_t = kWh_Saved × EF / 1000",
+    "conditions": [
+     "تُستخدم معاملات الانبعاث المعتمدة للشبكة المحلية عند إعداد تقارير الاستدامة."
+    ],
+    "conditions_en": [
+     "Use official regional grid emission factors for carbon accounting."
+    ],
+    "guide": "شغّل `calc_energy_payback_and_co2` لترتيب مشاريع كفاءة الطاقة حسب سرعة الاسترداد.",
+    "guide_en": "Run `calc_energy_payback_and_co2` to prioritize retrofit projects.",
+    "pitfalls": "استخدام تعرفة ثابتة دون مراعاة شرائح الاستهلاك أو أحمال الذروة.",
+    "pitfalls_en": "Ignoring tiered tariffs and peak demand charges in savings models.",
+    "alternatives": [
+     "التقييم الكامل عبر NPV و LCOE لمشاريع التوليد طويلة الأجل."
+    ],
+    "alternatives_en": [
+     "Pair payback with NPV and LCOE for multi-decade energy assets."
+    ],
+    "inputs": {
+     "annual_energy_saved_kwh": {
+      "type": "float"
+     },
+     "tariff_per_kwh": {
+      "type": "float"
+     },
+     "capex": {
+      "type": "float"
+     },
+     "emission_factor_kg_per_kwh": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "carbon footprint",
+     "co2",
+     "payback",
+     "انبعاثات",
+     "ترشيد الطاقة"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "econ_payback"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.05": [
+   {
+    "id": "energy_audit_iso50002",
+    "ar": "مستويات تدقيق الطاقة (مبدئي، تفصيلي، استثماري)",
+    "en": "Walk-Through, Detailed & Investment-Grade Energy Audits",
+    "formula": "Audit_Flow: Baseline_Load → Disaggregate_End_Use → Identify_ECMs → Prioritize_ROI",
+    "conditions": [
+     "لا يمكن إدارة استهلاك لا يُقاس؛ ابدأ بتفكيك الأحمال حسب النظام (HVAC، إضاءة، محركات)."
+    ],
+    "conditions_en": [
+     "Disaggregate metering across HVAC, lighting, motors, and process loads."
+    ],
+    "guide": "حدّد أكبر 3 مستهلكين للطاقة (Pareto) ثم اقترح إجراءات سريعة (No-Cost / Low-Cost) أولاً.",
+    "guide_en": "Target top energy consumers first starting with no-cost/low-cost ECMs.",
+    "pitfalls": "شراء معدات جديدة باهظة قبل إغلاق التسربات وإطفاء الأحمال الخاملة.",
+    "pitfalls_en": "Jumping to expensive retrofits before fixing leaks and idle schedules.",
+    "alternatives": [
+     "نظام إدارة الطاقة (EnMS) وفق معيار ISO 50001."
+    ],
+    "alternatives_en": [
+     "Continuous ISO 50001 Energy Management Systems (EnMS)."
+    ],
+    "inputs": {
+     "audit_level": {
+      "type": "str",
+      "desc": "Level 1 / 2 / 3"
+     }
+    },
+    "keywords": [
+     "ashrae",
+     "ecm",
+     "energy audit",
+     "iso 50002",
+     "تدقيق الطاقة"
+    ],
+    "related_refs": [
+     "qual_qms_iso9001"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.06": [
+   {
+    "id": "energy_storage_bess",
+    "ar": "تحجيم البطاريات مع مراعاة عمق التفريغ (DoD) وكفاءة الدورة",
+    "en": "Storage Capacity Sizing with DoD & Round-Trip Efficiency",
+    "formula": "Battery_kWh = (Required_Load_kWh) / (DoD × η_round_trip)",
+    "conditions": [
+     "تجنب التفريغ العميق الكامل لإطالة العمر التشغيلي (Cycle Life) للبطارية."
+    ],
+    "conditions_en": [
+     "Respect recommended DoD limits to preserve cycle life and safety."
+    ],
+    "guide": "تحقق من نظام إدارة البطارية (BMS) والحماية الحرارية عند تصميم أي بنك بطاريات.",
+    "guide_en": "Verify BMS protections, thermal limits, and C-rate margins.",
+    "pitfalls": "تحجيم البطارية على السعة الاسمية دون خصم DoD أو التدهور السنوي.",
+    "pitfalls_en": "Sizing against nameplate kWh while ignoring DoD and end-of-life fade.",
+    "alternatives": [
+     "التخزين الهجين (بطاريات + حمل حراري/تبريد مسبق)."
+    ],
+    "alternatives_en": [
+     "Hybrid storage coupling batteries with thermal pre-cooling."
+    ],
+    "inputs": {
+     "load_kwh": {
+      "type": "float"
+     },
+     "dod": {
+      "type": "float"
+     },
+     "round_trip_eff": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "bess",
+     "bms",
+     "energy storage",
+     "بطاريات",
+     "تخزين الطاقة"
+    ],
+    "related_refs": [
+     "safety_hierarchy_controls"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.07": [
+   {
+    "id": "energy_motor_vfd",
+    "ar": "قانون التقارب للمضخات والمراوح (Affinity Law: P ∝ N³)",
+    "en": "VFD Affinity Laws & Variable-Torque Energy Savings",
+    "formula": "P_2 / P_1 = (N_2 / N_1)^3",
+    "conditions": [
+     "خفض سرعة مروحة أو مضخة بنسبة 20% يخفض استهلاك الطاقة بنحو 49% تقريباً."
+    ],
+    "conditions_en": [
+     "Reducing fan/pump speed by 20% cuts shaft power demand by ~49%."
+    ],
+    "guide": "استبدل التحكم بالخانق الميكانيكي (Throttling) بمحول تردد VFD في الأحمال المتغيرة.",
+    "guide_en": "Replace throttling valves/dampers with VFDs on variable-torque loads.",
+    "pitfalls": "تركيب VFD على حمل ثابت السرعة يضيف فقداً دون توفير طاقة يُذكر.",
+    "pitfalls_en": "Adding VFDs to constant-speed full-load machines adds losses with no ROI.",
+    "alternatives": [
+     "استخدام محركات عالية الكفاءة (IE3 / IE4) مع صيانة المحاذاة."
+    ],
+    "alternatives_en": [
+     "Upgrade failed motors to IE3/IE4 high-efficiency frames."
+    ],
+    "inputs": {
+     "speed_ratio": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "affinity law",
+     "vfd",
+     "محول تردد",
+     "مراوح",
+     "مضخات"
+    ],
+    "related_refs": [
+     "rel_preventive_maintenance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "45.08": [
+   {
+    "id": "energy_lcoe_metric",
+    "ar": "مقارنة تكلفة توليد الكيلوواط ساعة عبر عمر المشروع",
+    "en": "Lifecycle Cost Comparison per Generated kWh (LCOE)",
+    "formula": "LCOE = PV(CapEx + ∑ OpEx_t) / PV(∑ Energy_Generated_kWh_t)",
+    "conditions": [
+     "يسمح بالمقارنة العادلة بين الطاقة الشمسية، الديزل، والشبكة الكهربائية."
+    ],
+    "conditions_en": [
+     "Enables apples-to-apples comparison across solar, grid, and diesel."
+    ],
+    "guide": "اربط LCOE بمعامل الإتاحة (Capacity Factor) ومعدل تدهور الأداء السنوي.",
+    "guide_en": "Include realistic capacity factors and annual degradation rates in LCOE.",
+    "pitfalls": "مقارنة سعر توليد متقطع (PV) بسعر طاقة مستقرة (Dispatchable) دون احتساب التخزين.",
+    "pitfalls_en": "Comparing intermittent generation LCOE directly to firm power without storage.",
+    "alternatives": [
+     "مؤشر LCOS (التكلفة المستوية للتخزين) لتقييم مشاريع البطاريات."
+    ],
+    "alternatives_en": [
+     "Pair LCOE with LCOS for hybrid solar-plus-storage projects."
+    ],
+    "inputs": {
+     "pv_costs": {
+      "type": "float"
+     },
+     "pv_kwh": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "lcoe",
+     "levelized cost",
+     "التكلفة المستوية للطاقة",
+     "توليد الكهرباء"
+    ],
+    "related_refs": [
+     "econ_eac_lifecycle",
+     "econ_npv_roi"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.01": [
+   {
+    "id": "env_carbon_footprint",
+    "ar": "حساب انبعاثات النطاقات الثلاثة (مباشر، كهرباء، سلسلة قيمة)",
+    "en": "Greenhouse Gas Accounting Across Scopes 1, 2 & 3",
+    "formula": "Total_tCO2e = (Scope1_kg + (kWh × EF_grid) + Scope3_kg) / 1000",
+    "conditions": [
+     "النطاق 1 وقود مباشر، النطاق 2 كهرباء مشتراة، النطاق 3 موردون ونقل واستخدام."
+    ],
+    "conditions_en": [
+     "Scope 1 direct fuel, Scope 2 purchased power, Scope 3 value chain."
+    ],
+    "guide": "شغّل `calc_carbon_footprint` لتحديد النطاق الأكبر تأثيراً قبل رسم خطة الخفض.",
+    "guide_en": "Run `calc_carbon_footprint` to locate the dominant emission scope.",
+    "pitfalls": "الاكتفاء بالإبلاغ عن النطاقين 1 و2 وإغفال النطاق 3 الذي يمثل عادة الجزء الأكبر.",
+    "pitfalls_en": "Reporting only Scopes 1–2 while ignoring upstream/downstream Scope 3.",
+    "alternatives": [
+     "معيار GHG Protocol و ISO 14064 للتحقق المستقل من الانبعاثات."
+    ],
+    "alternatives_en": [
+     "GHG Protocol Corporate Standard and ISO 14064 verification."
+    ],
+    "inputs": {
+     "scope1_kg_co2e": {
+      "type": "float"
+     },
+     "scope2_kwh": {
+      "type": "float"
+     },
+     "grid_emission_factor_kg_per_kwh": {
+      "type": "float"
+     },
+     "scope3_kg_co2e": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "carbon",
+     "ghg",
+     "scope 1",
+     "scope 2",
+     "scope 3",
+     "البصمة الكربونية",
+     "انبعاثات"
+    ],
+    "related_refs": [
+     "energy_payback_co2",
+     "scl_network_routing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.02": [
+   {
+    "id": "env_water_recycle",
+    "ar": "قياس نسبة إعادة استخدام المياه وتقليل السحب من المصادر العذبة",
+    "en": "Water Reuse Ratio & Freshwater Conservation",
+    "formula": "Recycle_Ratio(%) = (Reclaimed_Water_m3 / Total_Demand_m3) × 100",
+    "conditions": [
+     "يجب أن تتطابق جودة المياه المعالجة مع الغرض المستخدم (تبريد، ري، غسيل صناعي)."
+    ],
+    "conditions_en": [
+     "Match reclaimed water treatment grade strictly to end-use standards."
+    ],
+    "guide": "شغّل `calc_water_recycle_ratio` لتتبع وفر المياه العذبة في المنشآت.",
+    "guide_en": "Run `calc_water_recycle_ratio` to benchmark water stewardship.",
+    "pitfalls": "إعادة استخدام مياه غير معالجة بشكل كافٍ يسبب تآكل أو تكلس الأنابيب.",
+    "pitfalls_en": "Under-treated recycle loops cause scaling, biofouling, and corrosion.",
+    "alternatives": [
+     "أنظمة التصريف الصفري للسوائل (Zero Liquid Discharge - ZLD)."
+    ],
+    "alternatives_en": [
+     "Zero Liquid Discharge (ZLD) in water-stressed industrial zones."
+    ],
+    "inputs": {
+     "reclaimed_water_m3": {
+      "type": "float"
+     },
+     "total_water_demand_m3": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "reclaimed water",
+     "water recycling",
+     "zld",
+     "المياه العذبة",
+     "تدوير المياه"
+    ],
+    "related_refs": [
+     "safety_hazard_id_hazop"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.03": [
+   {
+    "id": "env_bod_removal",
+    "ar": "تقييم كفاءة إزالة الملوثات العضوية (BOD5)",
+    "en": "Biological Oxygen Demand (BOD5) Removal Efficiency",
+    "formula": "Efficiency(%) = ((BOD_in - BOD_out) / BOD_in) × 100",
+    "conditions": [
+     "تُقارن القيمة الخارجة (Effluent) بالحدود النظامية المحلية للتصريف أو الري."
+    ],
+    "conditions_en": [
+     "Compare effluent BOD5 against local secondary discharge permits."
+    ],
+    "guide": "شغّل `calc_bod_removal_efficiency` لمراقبة أداء المعالجة البيولوجية.",
+    "guide_en": "Run `calc_bod_removal_efficiency` to verify treatment compliance.",
+    "pitfalls": "قياس BOD5 وحده دون مراقبة COD و TSS والأمونيا.",
+    "pitfalls_en": "Monitoring BOD5 alone without COD, TSS, and nutrient limits.",
+    "alternatives": [
+     "المفاعلات الغشائية الحيوية (MBR) للحصول على جودة عالية قابلة للري."
+    ],
+    "alternatives_en": [
+     "Membrane Bioreactors (MBR) for compact, high-clarity reuse."
+    ],
+    "inputs": {
+     "influent_bod_mg_l": {
+      "type": "float"
+     },
+     "effluent_bod_mg_l": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "bod",
+     "effluent",
+     "wastewater",
+     "معالجة المياه",
+     "مياه عادمة"
+    ],
+    "related_refs": [
+     "qual_spc_capability"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.04": [
+   {
+    "id": "env_waste_diversion",
+    "ar": "قياس نسبة النفايات المعاد تدويرها أو تحويلها لسماد",
+    "en": "Landfill Diversion Rate & Waste Hierarchy",
+    "formula": "Diversion(%) = ((Recycled + Composted) / Total_Waste) × 100",
+    "conditions": [
+     "الترتيب الأفضل: منع التولد ← إعادة الاستخدام ← التدوير ← الاسترداد ← المكب."
+    ],
+    "conditions_en": [
+     "Prefer Prevention > Reuse > Recycling > Recovery > Landfill."
+    ],
+    "guide": "شغّل `calc_waste_diversion_rate` لتقييم نضج الاقتصاد الدائري في الموقع.",
+    "guide_en": "Run `calc_waste_diversion_rate` to track zero-waste-to-landfill goals.",
+    "pitfalls": "خلط النفايات القابلة للتدوير بالملوثة يخفض قيمتها ويرسلها إلى المكب.",
+    "pitfalls_en": "Poor source segregation contaminates recyclables into landfill loads.",
+    "alternatives": [
+     "الفرز من المصدر (Source Segregation) وتقليل التغليف من الموردين."
+    ],
+    "alternatives_en": [
+     "Source segregation paired with supplier take-back packaging."
+    ],
+    "inputs": {
+     "recycled_tons": {
+      "type": "float"
+     },
+     "composted_tons": {
+      "type": "float"
+     },
+     "landfilled_tons": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "landfill",
+     "recycling",
+     "waste diversion",
+     "اقتصاد دائري",
+     "تحويل النفايات",
+     "تدوير"
+    ],
+    "related_refs": [
+     "scl_supplier_risk"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.05": [
+   {
+    "id": "env_lca_iso14040",
+    "ar": "تحليل الأثر البيئي من المهد إلى اللحد (Cradle-to-Grave)",
+    "en": "Cradle-to-Grave Environmental Impact Assessment",
+    "formula": "LCA: Goal_Scope → Inventory(LCI) → Impact(LCIA) → Interpretation",
+    "conditions": [
+     "يجب تحديد الوحدة الوظيفية (Functional Unit) بدقة لمقارنة منتجين بشكل عادل."
+    ],
+    "conditions_en": [
+     "Define an identical functional unit before comparing product designs."
+    ],
+    "guide": "قارن البدائل في مراحل المواد الخام والتصنيع والنقل والاستخدام ونهاية العمر.",
+    "guide_en": "Evaluate hotspots across extraction, production, use, and end-of-life.",
+    "pitfalls": "نقل العبء البيئي من مرحلة إلى أخرى (Burden Shifting) دون تحسين كلي.",
+    "pitfalls_en": "Shifting impact from manufacturing emissions to disposal toxicity.",
+    "alternatives": [
+     "إعلانات المنتجات البيئية (EPDs) لشفافية الأثر في المشاريع."
+    ],
+    "alternatives_en": [
+     "Environmental Product Declarations (EPDs) for procurement."
+    ],
+    "inputs": {
+     "boundary": {
+      "type": "str",
+      "desc": "cradle-to-gate / cradle-to-grave"
+     }
+    },
+    "keywords": [
+     "cradle to grave",
+     "epd",
+     "iso 14040",
+     "lca"
+    ],
+    "related_refs": [
+     "epm_plm",
+     "mfg_dfm_dfa"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.06": [
+   {
+    "id": "env_eia_process",
+    "ar": "تحديد وتخفيف الآثار البيئية للمشاريع قبل التنفيذ",
+    "en": "Pre-Construction Environmental Impact & Mitigation",
+    "formula": "EIA: Screening → Scoping → Baseline → Impact_Prediction → EMP",
+    "conditions": [
+     "تنتهي الدراسة بخطة إدارة بيئية (EMP) ملزمة أثناء الإنشاء والتشغيل."
+    ],
+    "conditions_en": [
+     "Must deliver an enforceable Environmental Management Plan (EMP)."
+    ],
+    "guide": "وثّق خط الأساس البيئي (الهواء، الضوضاء، التربة، المياه الجوفية) قبل بدء الموقع.",
+    "guide_en": "Establish baseline air, noise, soil, and groundwater metrics pre-build.",
+    "pitfalls": "إعداد تقرير EIA بعد بدء أعمال الحفر والبناء مما يعرض المشروع لغرامات.",
+    "pitfalls_en": "Delaying EIA until after mobilization risks stop-work penalties.",
+    "alternatives": [
+     "التقييم البيئي الاستراتيجي (SEA) للخطط والسياسات الكبرى."
+    ],
+    "alternatives_en": [
+     "Strategic Environmental Assessment (SEA) for regional masterplans."
+    ],
+    "inputs": {
+     "project_scale": {
+      "type": "str",
+      "desc": "small / medium / major"
+     }
+    },
+    "keywords": [
+     "eia",
+     "emp",
+     "environmental impact",
+     "الأثر البيئي",
+     "تراخيص بيئية"
+    ],
+    "related_refs": [
+     "pm_area_stakeholders",
+     "rpm_ethics_compliance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.07": [
+   {
+    "id": "env_air_quality",
+    "ar": "مراقبة الجسيمات الدقيقة (PM2.5/PM10) والغازات الصناعية",
+    "en": "Particulate Matter, NOx/SOx & Dispersion Controls",
+    "formula": "Compliance ⇔ Measured_Concentration <= Regulatory_Limit (mg/Nm³)",
+    "conditions": [
+     "تُعالج الانبعاثات عند المصدر (فلاتر قماشية، غسالات غاز، احتراق منخفض NOx)."
+    ],
+    "conditions_en": [
+     "Capture emissions at source via baghouses, scrubbers, or low-NOx burners."
+    ],
+    "guide": "راقب كفاءة الفلاتر وفرق الضغط (Differential Pressure) للكشف المبكر عن التسرب.",
+    "guide_en": "Track scrubber pH and baghouse ΔP continuously for early bypass detection.",
+    "pitfalls": "الاعتماد على ارتفاع المدخنة لتشتيت الملوثات بدلاً من معالجتها فعلياً.",
+    "pitfalls_en": "Relying on stack dilution instead of actual source abatement.",
+    "alternatives": [
+     "أنظمة المراقبة المستمرة للانبعاثات (CEMS)."
+    ],
+    "alternatives_en": [
+     "Continuous Emission Monitoring Systems (CEMS) for live compliance."
+    ],
+    "inputs": {
+     "pollutant": {
+      "type": "str",
+      "desc": "PM2.5 / PM10 / NOx / SO2 / VOC"
+     }
+    },
+    "keywords": [
+     "air quality",
+     "cems",
+     "nox",
+     "pm10",
+     "pm2.5",
+     "جودة الهواء"
+    ],
+    "related_refs": [
+     "hfe_environmental_ergo"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "46.08": [
+   {
+    "id": "env_iso14001_ems",
+    "ar": "حوكمة الأداء البيئي والتحسين المستمر (PDCA)",
+    "en": "ISO 14001 PDCA Environmental Governance",
+    "formula": "EMS_Cycle = Plan(Aspects/Legal) → Do → Check(Audit/KPI) → Act(CAPA)",
+    "conditions": [
+     "يشترط حصر الجوانب البيئية الهامة والالتزام الكامل بالتشريعات المحلية."
+    ],
+    "conditions_en": [
+     "Requires mapping significant aspects and legal compliance obligations."
+    ],
+    "guide": "اربط سجل الالتزامات القانونية البيئية بمراجعات دورية وتدقيق داخلي سنوي.",
+    "guide_en": "Tie legal registers to quarterly KPI reviews and annual internal audits.",
+    "pitfalls": "التعامل مع ISO 14001 كملفات ورقية للعرض فقط دون تغيير في التشغيل.",
+    "pitfalls_en": "Treating ISO 14001 as paper documentation disconnected from operations.",
+    "alternatives": [
+     "الدمج مع ISO 9001 و ISO 45001 في نظام إدارة متكامل (IMS)."
+    ],
+    "alternatives_en": [
+     "Integrated Management System (IMS) merging 9001, 14001, and 45001."
+    ],
+    "inputs": {
+     "audit_status": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "ems",
+     "iso 14001",
+     "pdca",
+     "استدامة",
+     "الإدارة البيئية"
+    ],
+    "related_refs": [
+     "qual_qms_iso9001",
+     "safety_trir_kpi"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.01": [
+   {
+    "id": "mat_stress_strain_fos",
+    "ar": "التحقق من بقاء المادة ضمن المنطقة المرنة وحساب FoS",
+    "en": "Elastic Stress, Hooke's Law & Yield Factor of Safety",
+    "formula": "σ = F / A  ;  ε = σ / E  ;  FoS = σ_yield / σ",
+    "conditions": [
+     "التصميم الآمن يتطلب FoS > 1.0 (غالباً 1.5 إلى 3.0 حسب حرج التطبيق)."
+    ],
+    "conditions_en": [
+     "Safe structural design requires FoS >= 1.5–3.0 based on criticality."
+    ],
+    "guide": "شغّل `calc_stress_strain_safety` للتحقق المبدئي من تحمل المقطع العرضي.",
+    "guide_en": "Run `calc_stress_strain_safety` for initial cross-section verification.",
+    "pitfalls": "استخدام مقاومة الشد القصوى (UTS) بدلاً من إجهاد الخضوع (Yield) للمعادن المطيلة.",
+    "pitfalls_en": "Designing ductile metals against UTS rather than yield strength σ_y.",
+    "alternatives": [
+     "تحليل العناصر المحدودة (FEA) للأشكال المعقدة وتركز الإجهادات."
+    ],
+    "alternatives_en": [
+     "Finite Element Analysis (FEA) for stress concentrations and notches."
+    ],
+    "inputs": {
+     "applied_force_n": {
+      "type": "float"
+     },
+     "cross_section_area_mm2": {
+      "type": "float"
+     },
+     "yield_strength_mpa": {
+      "type": "float"
+     },
+     "youngs_modulus_gpa": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "fos",
+     "strain",
+     "stress",
+     "yield",
+     "إجهاد",
+     "انفعال",
+     "معامل الأمان"
+    ],
+    "related_refs": [
+     "mfg_dfm_dfa",
+     "safety_hierarchy_controls"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.02": [
+   {
+    "id": "mat_ashby_selection",
+    "ar": "المفاضلة بين المعادن والمركبات لتقليل الوزن مع الحفاظ على المتانة",
+    "en": "Material Performance Indices (E/ρ, √E/ρ, σ_y/ρ)",
+    "formula": "Tension: E/ρ  |  Beam Bending: E^(1/2)/ρ  |  Strength: σ_y/ρ",
+    "conditions": [
+     "كل حالة تحميل (شد، انحناء، التواء) لها مؤشر أداء (Ashby Index) مختلف."
+    ],
+    "conditions_en": [
+     "Selection index depends on loading mode (tension, bending, or buckling)."
+    ],
+    "guide": "شغّل `calc_ashby_material_index` لترتيب البدائل قبل دراسة التكلفة والتصنيع.",
+    "guide_en": "Run `calc_ashby_material_index` to rank candidate materials objectively.",
+    "pitfalls": "اختيار المادة الأقوى فقط دون النظر للكثافة أو القابلية للتشكيل والتكلفة.",
+    "pitfalls_en": "Picking the highest absolute strength material without density/cost screening.",
+    "alternatives": [
+     "مخططات آشبي (Ashby Charts) لمقارنة عدة خصائص في آنٍ واحد."
+    ],
+    "alternatives_en": [
+     "Multi-objective Ashby charts balancing mass, cost, and CO2 footprint."
+    ],
+    "inputs": {
+     "property_val": {
+      "type": "float"
+     },
+     "density_kg_m3": {
+      "type": "float"
+     },
+     "mode": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "ashby",
+     "lightweight",
+     "specific stiffness",
+     "آشبي",
+     "اختيار المواد"
+    ],
+    "related_refs": [
+     "econ_eac_lifecycle",
+     "env_lca_iso14040"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.03": [
+   {
+    "id": "mat_fatigue_basquin",
+    "ar": "تقدير عدد دورات التحميل حتى الكسر بالكلال",
+    "en": "High-Cycle Fatigue Life Estimation",
+    "formula": "σ_a = A × N^b  ⇒  N = (σ_a / A)^(1 / b)",
+    "conditions": [
+     "معظم الأعطال الميكانيكية في الأجزاء الدوارة تحدث بسبب الكلال لا التحميل الساكن."
+    ],
+    "conditions_en": [
+     "Most rotating-shaft failures stem from fatigue well below yield stress."
+    ],
+    "guide": "شغّل `calc_fatigue_basquin_life` لتقدير عمر الدورات تحت أحمال متكررة.",
+    "guide_en": "Run `calc_fatigue_basquin_life` to estimate cyclic durability.",
+    "pitfalls": "إغفال أثر الزوايا الحادة وخشونة السطح في خفض حد الكلال.",
+    "pitfalls_en": "Ignoring surface roughness, corrosion pits, and sharp fillet notches.",
+    "alternatives": [
+     "قاعدة بالْمغرين-ماينر (Miner's Rule) للأحمال المتغيرة."
+    ],
+    "alternatives_en": [
+     "Palmgren-Miner cumulative damage rule for variable-amplitude loads."
+    ],
+    "inputs": {
+     "stress_amplitude_mpa": {
+      "type": "float"
+     },
+     "strength_coeff_a": {
+      "type": "float"
+     },
+     "exponent_b": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "basquin",
+     "cyclic failure",
+     "s-n curve",
+     "كلال"
+    ],
+    "related_refs": [
+     "rel_weibull_analysis"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.04": [
+   {
+    "id": "mat_thermal_expansion",
+    "ar": "حساب تغير الأبعاد والإجهادات الحرارية نتيجة تغير درجة الحرارة",
+    "en": "Thermal Growth & Clearance Allowance (ΔL = α L0 ΔT)",
+    "formula": "ΔL = α × L_0 × ΔT",
+    "conditions": [
+     "تقييد التمدد الحراري يحوّل التمدد إلى إجهاد انضغاطي عالٍ جداً."
+    ],
+    "conditions_en": [
+     "Restraining thermal growth converts ΔL directly into high thermal stress."
+    ],
+    "guide": "شغّل `calc_thermal_expansion` لحساب فواصل التمدد والخلوصات المطلوبة.",
+    "guide_en": "Run `calc_thermal_expansion` to size expansion joints and fits.",
+    "pitfalls": "تثبيت مادتين مختلفتي معامل التمدد (مثل الألمنيوم والفولاذ) بشكل صلب دون خلوص.",
+    "pitfalls_en": "Rigidly bolting dissimilar CTE materials across wide thermal swings.",
+    "alternatives": [
+     "حلقات التمدد (Expansion Loops) ومسامير التوجيه المنزلقة."
+    ],
+    "alternatives_en": [
+     "Slotted mounting holes and thermal expansion loops."
+    ],
+    "inputs": {
+     "initial_length_m": {
+      "type": "float"
+     },
+     "alpha_per_c": {
+      "type": "float"
+     },
+     "delta_temp_c": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "cte",
+     "delta l",
+     "thermal expansion",
+     "التمدد الحراري"
+    ],
+    "related_refs": [
+     "mfg_gdt_tolerancing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.05": [
+   {
+    "id": "mat_corrosion_protection",
+    "ar": "منع التآكل الجلفاني والجوي عبر الطلاء والحماية الكاثودية",
+    "en": "Galvanic Mitigation, Barrier Coatings & Cathodic Protection",
+    "formula": "Corrosion_Defense = Material_Selection + Barrier_Coating + Cathodic_Protection",
+    "conditions": [
+     "تجنب التلامس المباشر بين معادن متباعدة في السلسلة الجلفانية بوجود رطوبة."
+    ],
+    "conditions_en": [
+     "Isolate dissimilar metals in conductive electrolytes to stop galvanic attack."
+    ],
+    "guide": "اختر طبقة الطلاء أو الجلفنة أو الأنودات المضحية بناءً على شدة البيئة.",
+    "guide_en": "Select zinc plating, anodizing, epoxy barriers, or sacrificial anodes.",
+    "pitfalls": "استخدام مسامير من الفولاذ المقاوم للصدأ مع صفائح ألمنيوم رقيقة في بيئة بحرية دون عزل.",
+    "pitfalls_en": "Pairing small anodized areas with noble fasteners causing pitting corrosion.",
+    "alternatives": [
+     "المثبطات الكيميائية (Corrosion Inhibitors) في الأنظمة المغلقة."
+    ],
+    "alternatives_en": [
+     "Closed-loop corrosion inhibitors paired with dry-air dehumidification."
+    ],
+    "inputs": {
+     "environment": {
+      "type": "str",
+      "desc": "marine / desert / chemical / indoor"
+     }
+    },
+    "keywords": [
+     "cathodic protection",
+     "corrosion",
+     "تآكل",
+     "جلفنة",
+     "صدأ",
+     "طلاء"
+    ],
+    "related_refs": [
+     "rel_preventive_maintenance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.06": [
+   {
+    "id": "mat_heat_treatment",
+    "ar": "ضبط الصلادة والمتانة عبر التخمير والتقسية والمراجعة",
+    "en": "Annealing, Quenching & Tempering Optimization",
+    "formula": "Properties = f(Alloy_Composition, Thermal_Cycle, Cooling_Rate)",
+    "conditions": [
+     "التقسية السريعة ترفع الصلادة ولكنها تزيد الهشاشة، لذا تلزم المراجعة (Tempering)."
+    ],
+    "conditions_en": [
+     "Quenching boosts hardness but introduces brittleness; always follow with tempering."
+    ],
+    "guide": "وازِن بين الصلادة السطحية ومقاومة الصدمة (Toughness) حسب وظيفة القطعة.",
+    "guide_en": "Balance hardness against fracture toughness for impact-loaded parts.",
+    "pitfalls": "التشغيل الميكانيكي المعقد بعد التقسية الكاملة بدلاً من قبلها.",
+    "pitfalls_en": "Heavy machining after full hardening increases tool wear and crack risk.",
+    "alternatives": [
+     "التقسية السطحية (Carburizing / Nitriding) لإبقاء القلب متيناً والسطح صلباً."
+    ],
+    "alternatives_en": [
+     "Case hardening (carburizing/nitriding) for wear surface + tough core."
+    ],
+    "inputs": {
+     "process": {
+      "type": "str",
+      "desc": "annealing / normalizing / quenching / tempering"
+     }
+    },
+    "keywords": [
+     "annealing",
+     "heat treatment",
+     "tempering",
+     "تخمير",
+     "تقسية",
+     "معالجة حرارية"
+    ],
+    "related_refs": [
+     "mfg_dfm_dfa"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.07": [
+   {
+    "id": "mat_composites_anisotropy",
+    "ar": "استغلال ألياف الكربون والزجاج في الاتجاهات الحرجة للحمل",
+    "en": "Fiber-Reinforced Composites & Laminate Orientation",
+    "formula": "E_composite = V_f × E_f + (1 - V_f) × E_m  (Rule of Mixtures)",
+    "conditions": [
+     "المواد المركبة متباينة الخواص (Anisotropic)؛ قوتها تتركز في اتجاه الألياف."
+    ],
+    "conditions_en": [
+     "Composites are anisotropic — layup orientation dictates strength."
+    ],
+    "guide": "وجّه طبقات الألياف (0° / ±45° / 90°) لمطابقة محاور الشد والقص الفعلية.",
+    "guide_en": "Tailor ply angles (0°/±45°/90°) directly to primary load paths.",
+    "pitfalls": "معاملة ألواح ألياف الكربون كالمعادن المتماثلة (Isotropic) في حسابات الثقب والتثبيت.",
+    "pitfalls_en": "Assuming isotropic bearing behavior around drilled composite bolt holes.",
+    "alternatives": [
+     "الاختبار غير الإتلافي بالموجات فوق الصوتية لكشف الانفصال الطبقي (Delamination)."
+    ],
+    "alternatives_en": [
+     "Ultrasonic C-scan NDT for hidden impact delamination."
+    ],
+    "inputs": {
+     "fiber_fraction": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "anisotropic",
+     "composites",
+     "delamination",
+     "ألياف الكربون",
+     "مواد مركبة"
+    ],
+    "related_refs": [
+     "int_verification"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "47.08": [
+   {
+    "id": "mat_ndt_inspection",
+    "ar": "كشف الشقوق الداخلية والسطحية دون إتلاف القطعة",
+    "en": "UT, RT, MT, PT & Eddy-Current Flaw Detection",
+    "formula": "Defect_Detection: Surface(PT/MT)  |  Internal(UT/RT)  |  Conductive(ECT)",
+    "conditions": [
+     "يُختار أسلوب NDT بناءً على نوع المادة وموقع العيب المتوقع (سطحي أم داخلي)."
+    ],
+    "conditions_en": [
+     "Match NDT method to alloy magnetism, geometry, and flaw depth."
+    ],
+    "guide": "اربط نتائج NDT بمعايير القبول/الرفض القياسية (مثل ASME / ISO).",
+    "guide_en": "Evaluate indications strictly against ASME/ISO acceptance criteria.",
+    "pitfalls": "استخدام الفحص المغناطيسي (MT) على مواد غير مغناطيسية مثل الألمنيوم أو الأوستنيتي.",
+    "pitfalls_en": "Attempting magnetic particle testing (MT) on non-ferromagnetic alloys.",
+    "alternatives": [
+     "الجمع بين طريقتين (UT + PT) للحامات عالية الخطورة."
+    ],
+    "alternatives_en": [
+     "Combine surface PT/MT with volumetric UT/RT on critical welds."
+    ],
+    "inputs": {
+     "method": {
+      "type": "str",
+      "desc": "UT / RT / MT / PT / ECT"
+     }
+    },
+    "keywords": [
+     "ndt",
+     "ultrasonic",
+     "اختبار غير إتلافي",
+     "فحص لحامات",
+     "موجات فوق صوتية"
+    ],
+    "related_refs": [
+     "qual_qa_qc",
+     "rel_predictive_maintenance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.01": [
+   {
+    "id": "ctrl_pid_control",
+    "ar": "حساب خرج التحكم الرقمي PID مع منع تشبّع التكامل",
+    "en": "Discrete PID Loop Execution with Integral Anti-Windup",
+    "formula": "u(t) = K_p e(t) + K_i ∫ e(t)dt + K_d (de/dt)",
+    "conditions": [
+     "أضف تقييد Anti-Windup دائماً عندما يكون للمشغّل حد أقصى للجهد أو السرعة."
+    ],
+    "conditions_en": [
+     "Always enable anti-windup clamping when actuators saturate."
+    ],
+    "guide": "شغّل `calc_pid_step` لمحاكاة حلقة التحكم الرقمية خطوة بخطوة.",
+    "guide_en": "Run `calc_pid_step` to evaluate discrete loop control outputs.",
+    "pitfalls": "استخدام الحد التفاضلي (Kd) على إشارة حساس مشوشة دون مرشح تمرير منخفض.",
+    "pitfalls_en": "Applying raw derivative (Kd) directly to noisy sensor measurements.",
+    "alternatives": [
+     "التحكم التنبؤي بالنموذج (MPC) للأنظمة متعددة المتغيرات والقيود."
+    ],
+    "alternatives_en": [
+     "Model Predictive Control (MPC) for multivariable constrained plants."
+    ],
+    "inputs": {
+     "setpoint": {
+      "type": "float"
+     },
+     "measured": {
+      "type": "float"
+     },
+     "kp": {
+      "type": "float"
+     },
+     "ki": {
+      "type": "float"
+     },
+     "kd": {
+      "type": "float"
+     },
+     "dt": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "anti-windup",
+     "control loop",
+     "ki",
+     "kp",
+     "pid",
+     "تحكم"
+    ],
+    "related_refs": [
+     "mfg_industry4_automation"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.02": [
+   {
+    "id": "ctrl_second_order_dynamics",
+    "ar": "تحليل التخميد (ζ)، نسبة التجاوز (Overshoot)، وزمن الاستقرار",
+    "en": "Damping Ratio (ζ), Overshoot & Settling Time",
+    "formula": "%OS = exp(-πζ / sqrt(1 - ζ²)) × 100  ;  T_s(2%) ≈ 4 / (ζ ω_n)",
+    "conditions": [
+     "قيمة التخميد المثلى لمعظم التطبيقات العملية تتراوح بين ζ = 0.6 و 0.8."
+    ],
+    "conditions_en": [
+     "Practical optimal damping commonly targets ζ ≈ 0.6–0.8."
+    ],
+    "guide": "شغّل `calc_second_order_response` لمقارنة سرعة الاستجابة مقابل التجاوز.",
+    "guide_en": "Run `calc_second_order_response` to balance rise time vs overshoot.",
+    "pitfalls": "خفض ζ لرفع سرعة الاستجابة يسبب تذبذباً وتلفاً ميكانيكياً للمحرك.",
+    "pitfalls_en": "Underdamping for faster rise times causes severe overshoot and wear.",
+    "alternatives": [
+     "التشكيل المرجعي للمدخلات (Input Shaping) لخفض الاهتزازات."
+    ],
+    "alternatives_en": [
+     "Input shaping filters to suppress residual arm vibration."
+    ],
+    "inputs": {
+     "zeta": {
+      "type": "float"
+     },
+     "wn_rad_s": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "overshoot",
+     "second order",
+     "settling time",
+     "zeta",
+     "تخميد"
+    ],
+    "related_refs": [
+     "mat_fatigue_basquin"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.03": [
+   {
+    "id": "ctrl_robot_fk_2dof",
+    "ar": "حساب موضع نهاية الذراع الروبوتي (x, y) بدلالة زوايا المفاصل",
+    "en": "Planar Manipulator End-Effector Pose Calculation",
+    "formula": "x = L1 cos(θ1) + L2 cos(θ1+θ2)  ;  y = L1 sin(θ1) + L2 sin(θ1+θ2)",
+    "conditions": [
+     "تُحسب الزوايا بالتقدير الدائري (Radians) داخلياً؛ أقصى وصول هو L1 + L2."
+    ],
+    "conditions_en": [
+     "Angles convert to radians internally; workspace radius bounds to L1+L2."
+    ],
+    "guide": "شغّل `calc_2dof_forward_kinematics` للتحقق من مساحة العمل والوصول.",
+    "guide_en": "Run `calc_2dof_forward_kinematics` to validate reach envelopes.",
+    "pitfalls": "إغفال نقاط التفرد الهندسي (Singularities) عند فرد الذراع بالكامل (θ2 = 0°).",
+    "pitfalls_en": "Ignoring kinematic singularities at full extension (θ2 = 0° or 180°).",
+    "alternatives": [
+     "معاملات دينافيت-هارتنبرغ (DH Parameters) للأذرع ثلاثية الأبعاد."
+    ],
+    "alternatives_en": [
+     "Denavit-Hartenberg (DH) matrices for 6-DOF industrial arms."
+    ],
+    "inputs": {
+     "l1": {
+      "type": "float"
+     },
+     "l2": {
+      "type": "float"
+     },
+     "theta1_deg": {
+      "type": "float"
+     },
+     "theta2_deg": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "2dof",
+     "forward kinematics",
+     "ذراع آلي",
+     "روبوت",
+     "كينماتيكا"
+    ],
+    "related_refs": [
+     "arch_detailed_design"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.04": [
+   {
+    "id": "ctrl_motor_actuator_sizing",
+    "ar": "حساب القدرة الميكانيكية والكهربائية من العزم والسرعة (P = τ ω)",
+    "en": "Torque-Speed Power Conversion & Efficiency Sizing",
+    "formula": "P_mech = τ × ω  ;  ω = 2πN / 60  ;  P_elec = P_mech / η",
+    "conditions": [
+     "أضف هامش أمان للقدرة (20–30%) لتغطية عزم البدء والتسارع."
+    ],
+    "conditions_en": [
+     "Add 20–30% headroom for startup acceleration and peak inertia torque."
+    ],
+    "guide": "شغّل `calc_dc_motor_power_torque` لاختيار المحرك وعلبة التروس ومصدر التغذية.",
+    "guide_en": "Run `calc_dc_motor_power_torque` to size motors, drivers, and supplies.",
+    "pitfalls": "اختيار المحرك بناءً على العزم المستمر وإهمال عزم التسارع اللحظي.",
+    "pitfalls_en": "Sizing strictly on steady-state torque while ignoring peak acceleration.",
+    "alternatives": [
+     "استخدام علب تروس كوكبية لمواءمة القصور الذاتي (Inertia Matching)."
+    ],
+    "alternatives_en": [
+     "Planetary gearboxes to optimize torque multiplication and inertia match."
+    ],
+    "inputs": {
+     "torque_nm": {
+      "type": "float"
+     },
+     "speed_rpm": {
+      "type": "float"
+     },
+     "efficiency": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "motor sizing",
+     "rpm",
+     "سيرفو",
+     "عزم",
+     "مشغلات"
+    ],
+    "related_refs": [
+     "energy_efficiency_balance",
+     "energy_motor_vfd"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.05": [
+   {
+    "id": "ctrl_kalman_sensor_fusion",
+    "ar": "تقدير الحالة المثلى عبر دمج قراءات الحساسات المشوشة بالنموذج",
+    "en": "Optimal State Estimation Under Measurement Noise",
+    "formula": "x̂_k = x̂_k⁻ + K_k (z_k - H x̂_k⁻)",
+    "conditions": [
+     "يعمل كالمان القياسي على الأنظمة الخطية والضوضاء الغاوسية."
+    ],
+    "conditions_en": [
+     "Standard Kalman assumes linear dynamics and Gaussian zero-mean noise."
+    ],
+    "guide": "استخدم مرشح كالمان الموسع (EKF) أو التكاملي (Complementary) لدمج IMU و GPS.",
+    "guide_en": "Use EKF or complementary filters to fuse IMU, encoders, and GPS.",
+    "pitfalls": "ضبط مصفوفة ضوضاء القياس (R) بشكل خاطئ يجعل المرشح بطيئاً أو متوتراً.",
+    "pitfalls_en": "Poorly tuned Q/R covariances yield sluggish lag or noisy jitter.",
+    "alternatives": [
+     "مرشح الجسيمات (Particle Filter) للأنظمة شديدة اللاخطية."
+    ],
+    "alternatives_en": [
+     "Unscented Kalman (UKF) or particle filters for severe nonlinearity."
+    ],
+    "inputs": {
+     "sensors": {
+      "type": "list[str]"
+     }
+    },
+    "keywords": [
+     "imu",
+     "kalman filter",
+     "sensor fusion",
+     "دمج الحساسات",
+     "كالمان"
+    ],
+    "related_refs": [
+     "xdisc_digital_twin_sync"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.06": [
+   {
+    "id": "ctrl_plc_scada_rtos",
+    "ar": "ضمان زمن المسح الحتمي (Deterministic Scan Cycle)",
+    "en": "Deterministic Control Loops & Watchdog Safety",
+    "formula": "Stability ⇔ Total_Scan_Time << Dominant_Plant_Time_Constant",
+    "conditions": [
+     "حلقات الأمان والإغلاق الطارئ تتطلب مؤقت حراسة (Watchdog Timer) عتادي."
+    ],
+    "conditions_en": [
+     "Safety-critical loops require hardware watchdogs and fail-safe states."
+    ],
+    "guide": "افصل مهام التحكم الحرج بالزمن عن واجهة العرض والاتصالات غير الحتمية.",
+    "guide_en": "Isolate hard real-time control threads from UI/network polling.",
+    "pitfalls": "تنفيذ استعلامات شبكة أو كتابة ملفات ثقيلة داخل دورة التحكم السريعة.",
+    "pitfalls_en": "Blocking I/O inside fast control interrupts causing timing jitter.",
+    "alternatives": [
+     "بنية معالجين (MCU للتحكم الحقيقي + SBC للذكاء والاتصال)."
+    ],
+    "alternatives_en": [
+     "Dual-processor split: deterministic MCU paired with Linux/SBC host."
+    ],
+    "inputs": {
+     "scan_time_ms": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "plc",
+     "real time",
+     "rtos",
+     "scada",
+     "watchdog",
+     "زمن حقيقي"
+    ],
+    "related_refs": [
+     "safety_sil_iec61508"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.07": [
+   {
+    "id": "ctrl_embedded_comm_buses",
+    "ar": "اختيار ناقل البيانات المناسب للمسافة والسرعة ومناعة الضوضاء",
+    "en": "Fieldbus & Embedded Bus Selection Matrix",
+    "formula": "Selection = f(Distance, Baud_Rate, EMI_Immunity, Multi_Node_Count)",
+    "conditions": [
+     "I2C/SPI للمسافات القصيرة داخل اللوحة؛ CAN/RS-485 للبيئات الصناعية والطويلة."
+    ],
+    "conditions_en": [
+     "Use I2C/SPI on-board; CAN/RS-485/EtherCAT for noisy field runs."
+    ],
+    "guide": "أضف مقاومات الإنهاء (Termination Resistors) وتحقق من CRC لكل إطار بيانات.",
+    "guide_en": "Always install termination resistors and enforce CRC frame checks.",
+    "pitfalls": "استخدام I2C غير محمي لمسافة عدة أمتار بجوار محركات كهربائية.",
+    "pitfalls_en": "Running unshielded single-ended I2C lines alongside high-EMI motors.",
+    "alternatives": [
+     "الاستشعار التفاضلي (Differential Signaling) مع عزل جلفاني."
+    ],
+    "alternatives_en": [
+     "Isolated differential pairs (CAN FD / RS-485 Modbus RTU)."
+    ],
+    "inputs": {
+     "bus": {
+      "type": "str",
+      "desc": "CAN / RS485 / Modbus / SPI / I2C"
+     }
+    },
+    "keywords": [
+     "can bus",
+     "embedded protocols",
+     "modbus",
+     "rs485",
+     "spi"
+    ],
+    "see_also": [
+     "int_interface_management"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "48.08": [
+   {
+    "id": "ctrl_cobot_safety_iso15066",
+    "ar": "تحديد حدود القوة والسرعة عند عمل الروبوت بجوار الإنسان",
+    "en": "Speed, Separation & Power-Force Limiting Controls",
+    "formula": "Safe_Cobot = Speed_Separation_Monitoring + Force_Torque_Limiting",
+    "conditions": [
+     "تُفحص القوة الديناميكية والضغط الساكن لمنع إصابة العامل عند أي تلامس."
+    ],
+    "conditions_en": [
+     "Validate transient contact forces and pinch-point pressures."
+    ],
+    "guide": "صمّم أطراف القبض (Grippers) بحواف مدورة وخفض السرعة في مناطق التقارب.",
+    "guide_en": "Round gripper edges and enforce radar/lidar speed-slowdown zones.",
+    "pitfalls": "اعتبار الروبوت التعاوني آمناً تلقائياً حتى لو حمل أداة حادة أو ساخنة.",
+    "pitfalls_en": "Assuming a cobot arm is safe while carrying sharp or heavy payloads.",
+    "alternatives": [
+     "حواجز ضوئية (Light Curtains) ومناطق أمان متدرجة."
+    ],
+    "alternatives_en": [
+     "Tiered laser area scanners and light curtains."
+    ],
+    "inputs": {
+     "collab_mode": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "cobot",
+     "iso 15066",
+     "روبوت تعاوني",
+     "سلامة الروبوتات"
+    ],
+    "related_refs": [
+     "hfe_human_error_pokayoke",
+     "safety_risk_matrix"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.01": [
+   {
+    "id": "comm_shannon_capacity",
+    "ar": "حساب الحد النظري الأقصى لمعدل نقل البيانات (C = B log2(1+SNR))",
+    "en": "Theoretical Maximum Throughput from Bandwidth & SNR",
+    "formula": "C = B × log2(1 + SNR_linear)  [bps]",
+    "conditions": [
+     "يمثل السقف الأعلى المطلق لنقل البيانات دون أخطاء في وجود ضوضاء بيضاء."
+    ],
+    "conditions_en": [
+     "Sets the strict upper bound for error-free rate over AWGN channels."
+    ],
+    "guide": "شغّل `calc_shannon_hartley_capacity` لتقييم كفاءة الطيف الترددي (bps/Hz).",
+    "guide_en": "Run `calc_shannon_hartley_capacity` to benchmark spectral efficiency.",
+    "pitfalls": "التعويض بقيمة SNR بالديسيبل مباشرة داخل اللوغاريتم دون تحويلها لقيمة خطية.",
+    "pitfalls_en": "Plugging dB SNR straight into log2(1+SNR) instead of linear ratio.",
+    "alternatives": [
+     "تقنيات MIMO و OFDM لمضاعفة السعة العملية في القنوات اللاسلكية."
+    ],
+    "alternatives_en": [
+     "MIMO spatial multiplexing and OFDM for multipath efficiency."
+    ],
+    "inputs": {
+     "bandwidth_hz": {
+      "type": "float"
+     },
+     "snr_db": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "shannon capacity",
+     "snr",
+     "سعة القناة"
+    ],
+    "related_refs": [
+     "xdisc_shannon_entropy"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.02": [
+   {
+    "id": "comm_fspl_loss",
+    "ar": "حساب توهين الإشارة اللاسلكية بدلالة المسافة والتردد",
+    "en": "Line-of-Sight Attenuation vs Distance & Frequency",
+    "formula": "FSPL(dB) = 20 log10(d_km) + 20 log10(f_MHz) + 32.44",
+    "conditions": [
+     "تُفترض رؤية مباشرة (Line-of-Sight) دون عوائق أو انعكاسات."
+    ],
+    "conditions_en": [
+     "Assumes unobstructed Line-of-Sight (LOS) propagation."
+    ],
+    "guide": "شغّل `calc_free_space_path_loss` كخط أساس قبل إضافة خسائر المطر والعوائق.",
+    "guide_en": "Run `calc_free_space_path_loss` as baseline before fade/obstacle losses.",
+    "pitfalls": "إغفال خلوص منطقة فرينل (Fresnel Zone) حول مسار الاتصال المباشر.",
+    "pitfalls_en": "Ignoring first Fresnel zone clearance on microwave LOS hops.",
+    "alternatives": [
+     "نماذج Okumura-Hata للبيئات الحضرية والضواحي."
+    ],
+    "alternatives_en": [
+     "Okumura-Hata or COST-231 models for cluttered urban links."
+    ],
+    "inputs": {
+     "distance_km": {
+      "type": "float"
+     },
+     "frequency_mhz": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "fspl",
+     "path loss",
+     "wireless",
+     "توهين",
+     "فقد المسار"
+    ],
+    "see_also": [
+     "int_interface_management"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.03": [
+   {
+    "id": "comm_link_budget",
+    "ar": "حساب القدرة المستلمة وهامش التلاشي (Fade Margin)",
+    "en": "End-to-End RF Gain/Loss & Fade Margin Analysis",
+    "formula": "P_rx(dBm) = P_tx + G_tx + G_rx - FSPL - Losses  ;  Margin = P_rx - S_rx",
+    "conditions": [
+     "يُفضّل هامش تلاشي >= 10 dB لضمان استقرار الوصلة أثناء تقلبات الطقس."
+    ],
+    "conditions_en": [
+     "Target >= 10 dB fade margin for reliable operation during fading."
+    ],
+    "guide": "شغّل `calc_link_budget` للتحقق من نجاح الاتصال قبل نشر الهوائيات.",
+    "guide_en": "Run `calc_link_budget` to verify link closure prior to field deployment.",
+    "pitfalls": "نسيان فواقد الكابلات والموصلات (Coax/Connector Losses) عند الترددات العالية.",
+    "pitfalls_en": "Forgetting coaxial feeder and connector insertion losses at GHz bands.",
+    "alternatives": [
+     "تكرار المسار أو استخدام هوائيات توجيهية عالية الكسب."
+    ],
+    "alternatives_en": [
+     "Diversity reception or higher-gain directional antennas."
+    ],
+    "inputs": {
+     "tx_power_dbm": {
+      "type": "float"
+     },
+     "tx_gain_dbi": {
+      "type": "float"
+     },
+     "rx_gain_dbi": {
+      "type": "float"
+     },
+     "path_loss_db": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "dbm",
+     "fade margin",
+     "link budget",
+     "ميزانية الوصلة",
+     "هامش التلاشي"
+    ],
+    "related_refs": [
+     "rel_series_parallel"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.04": [
+   {
+    "id": "comm_crc_framing",
+    "ar": "بناء الإطارات وحساب باقي القسمة الدورية (CRC) لكشف الأخطاء",
+    "en": "Binary CRC Remainder & Frame Integrity Verification",
+    "formula": "Frame = Data || Remainder( (Data << (k-1)) mod_2 Generator )",
+    "conditions": [
+     "تُستخدم مع عمليات التأطير (Byte/Bit Stuffing) لضمان تمييز بداية ونهاية الإطار."
+    ],
+    "conditions_en": [
+     "Pair CRC with unambiguous framing delimiters and byte/bit stuffing."
+    ],
+    "guide": "شغّل `calc_crc_check` لتوليد أو التحقق من باقي CRC على مستوى البتات.",
+    "guide_en": "Run `calc_crc_check` to validate frame error-detection polynomials.",
+    "pitfalls": "استخدام جمع تحقق بسيط (Checksum) يعجز عن كشف أخطاء الرشقات المتتالية (Burst Errors).",
+    "pitfalls_en": "Relying on simple parity/sum checks vulnerable to burst bit errors.",
+    "alternatives": [
+     "أكواد تصحيح الأخطاء الأمامية (FEC مثل Reed-Solomon أو LDPC) للروابط الضعيفة."
+    ],
+    "alternatives_en": [
+     "Forward Error Correction (Reed-Solomon / LDPC) when ARQ lags."
+    ],
+    "inputs": {
+     "data_bits": {
+      "type": "str"
+     },
+     "generator_bits": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "crc",
+     "data link",
+     "error detection",
+     "تأطير البيانات"
+    ],
+    "related_refs": [
+     "ctrl_embedded_comm_buses"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.05": [
+   {
+    "id": "comm_nyquist_sampling",
+    "ar": "تحديد أقل تردد أخذ عينات لمنع تداخل الترددات (Aliasing)",
+    "en": "Preventing Aliasing via Minimum Sampling Rate",
+    "formula": "f_s >= 2 × f_max  (Nyquist Rate)",
+    "conditions": [
+     "يجب تمرير الإشارة عبر مرشح منع التداخل (Anti-Aliasing Filter) قبل ADC."
+    ],
+    "conditions_en": [
+     "Always precede ADCs with an analog anti-aliasing low-pass filter."
+    ],
+    "guide": "استخدم معدل أخذ عينات عملي (مثل 2.5x إلى 10x من أعلى تردد) لمرونة الفلترة.",
+    "guide_en": "Oversample at 2.5x–10x f_max for gentler anti-aliasing filter roll-off.",
+    "pitfalls": "تجاهل التوافقيات العالية فوق f_max يؤدي لتشوه دائم لا يمكن إصلاحه برمجياً.",
+    "pitfalls_en": "Aliased high-frequency noise folds permanently into the baseband signal.",
+    "alternatives": [
+     "أخذ العينات الزائد (Oversampling) لرفع الدقة الفعالة (ENOB)."
+    ],
+    "alternatives_en": [
+     "Delta-sigma oversampling to trade speed for effective bit depth."
+    ],
+    "inputs": {
+     "f_max_hz": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "adc",
+     "aliasing",
+     "nyquist",
+     "sampling rate",
+     "أخذ العينات",
+     "نايكوست"
+    ],
+    "related_refs": [
+     "ctrl_plc_scada_rtos"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.06": [
+   {
+    "id": "comm_fft_spectral",
+    "ar": "تحويل الإشارة من المجال الزمني إلى الترددي لكشف الاهتزازات والتشويش",
+    "en": "Fast Fourier Transform & Spectral Leakage Control",
+    "formula": "Δf = f_s / N  (Frequency Bin Resolution)",
+    "conditions": [
+     "استخدام دالة نافذة (Hann / Hamming) يقلل التسرب الطيفي (Spectral Leakage)."
+    ],
+    "conditions_en": [
+     "Apply Hann/Hamming windows to suppress finite-length spectral leakage."
+    ],
+    "guide": "ارفع عدد العينات N إذا كنت بحاجة إلى دقة ترددية أعلى (Δf أصغر).",
+    "guide_en": "Increase capture length N (not just zero-padding) to resolve close tones.",
+    "pitfalls": "الخلط بين إضافة الأصفار (Zero-Padding) وبين رفع الدقة الترددية الفعلية.",
+    "pitfalls_en": "Mistaking zero-padding interpolation for true frequency resolution.",
+    "alternatives": [
+     "تحويل المويجات (Wavelet Transform) للإشارات غير المستقرة زمنياً."
+    ],
+    "alternatives_en": [
+     "STFT or Wavelet transforms for transient non-stationary signals."
+    ],
+    "inputs": {
+     "sample_rate_hz": {
+      "type": "float"
+     },
+     "n_samples": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "fft",
+     "spectral analysis",
+     "windowing",
+     "تحليل طيفي",
+     "تحويل فورييه"
+    ],
+    "related_refs": [
+     "rel_predictive_maintenance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.07": [
+   {
+    "id": "comm_tcp_udp_routing",
+    "ar": "المفاضلة بين الموثوقية (TCP) وزمن الاستجابة المنخفض (UDP)",
+    "en": "Reliable Ordered Streams vs Low-Latency Datagrams",
+    "formula": "Throughput_TCP ≈ (MSS / RTT) × (1 / sqrt(Loss_Rate))  (Mathis)",
+    "conditions": [
+     "TCP للملفات والبيانات الحرجة؛ UDP للبث الحي والتحكم اللحظي السريع."
+    ],
+    "conditions_en": [
+     "TCP for integrity-critical data; UDP/QUIC for real-time telemetry/media."
+    ],
+    "guide": "راقب زمن الذهاب والإياب (RTT) ومعدل فقدان الحزم عند تصميم الأنظمة الموزعة.",
+    "guide_en": "Profile RTT and packet loss before sizing buffers or retry timeouts.",
+    "pitfalls": "إعادة الإرسال المتكررة في TCP داخل حلقات التحكم الفوري تسبب تأخراً خطيراً.",
+    "pitfalls_en": "Head-of-line blocking in TCP stalls real-time control and voice loops.",
+    "alternatives": [
+     "بروتوكول QUIC (فوق UDP) للجمع بين السرعة والموثوقية والتشفير."
+    ],
+    "alternatives_en": [
+     "QUIC to eliminate head-of-line blocking with built-in TLS 1.3."
+    ],
+    "inputs": {
+     "protocol": {
+      "type": "str",
+      "desc": "TCP / UDP / QUIC"
+     }
+    },
+    "keywords": [
+     "quic",
+     "rtt",
+     "tcp",
+     "udp",
+     "زمن الاستجابة"
+    ],
+    "related_refs": [
+     "arch_systems_architecture"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "49.08": [
+   {
+    "id": "comm_network_security_tls",
+    "ar": "تأمين القنوات عبر TLS 1.3 والمصادقة المتبادلة (mTLS)",
+    "en": "Encrypted Channels, Mutual TLS & Replay Protection",
+    "formula": "Secure_Channel = Confidentiality(AEAD) + Integrity(MAC) + Auth(PKI/mTLS)",
+    "conditions": [
+     "افترض أن أي شبكة وسيطة غير موثوقة وطبّق التشفير من طرف لطرف."
+    ],
+    "conditions_en": [
+     "Adopt zero-trust: encrypt and authenticate every hop end-to-end."
+    ],
+    "guide": "أضف أرقام تسلسل وطوابع زمنية لمنع هجمات إعادة الإرسال (Replay Attacks).",
+    "guide_en": "Include nonces/timestamps to prevent packet replay and spoofing.",
+    "pitfalls": "إبقاء بيانات الحساسات أو أوامر التحكم كنص واضح (Plaintext) داخل الشبكة المحلية.",
+    "pitfalls_en": "Transmitting plaintext industrial commands inside shared VLANs.",
+    "alternatives": [
+     "تجزئة الشبكات (Network Segmentation / VLAN) مع جدران حماية."
+    ],
+    "alternatives_en": [
+     "VLAN micro-segmentation paired with mTLS service meshes."
+    ],
+    "inputs": {
+     "threat_level": {
+      "type": "str",
+      "desc": "internal / internet / critical"
+     }
+    },
+    "keywords": [
+     "mtls",
+     "replay attack",
+     "tls",
+     "zero trust",
+     "أمن الشبكات"
+    ],
+    "related_refs": [
+     "xdisc_ethical_tech_governance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.01": [
+   {
+    "id": "data_storage_sizing",
+    "ar": "تقدير سعة قواعد البيانات مع الضغط والفهارس والنسخ المتماثل",
+    "en": "Capacity Planning with Compression, Indexes & Replication",
+    "formula": "Total = (Rows × Row_Bytes / CR) × (1 + Index_Overhead) × RF",
+    "conditions": [
+     "الصيغ العمودية (Parquet/ORC) تحقق ضغطاً أعلى بكثير من الصفية في التحليلات."
+    ],
+    "conditions_en": [
+     "Columnar formats (Parquet/ORC) achieve far higher ratios on analytic scans."
+    ],
+    "guide": "شغّل `calc_storage_and_compression` لتقدير سعة الأقراص والتكلفة السحابية.",
+    "guide_en": "Run `calc_storage_and_compression` before provisioning cluster storage.",
+    "pitfalls": "حساب حجم البيانات الخام فقط وإغفال النسخ المتماثل (RF=3) ومخلفات السجلات (WAL).",
+    "pitfalls_en": "Sizing against raw payload only while omitting RF=3 and WAL retention.",
+    "alternatives": [
+     "التخزين المتدرج (Hot / Warm / Cold Tiering) لخفض التكلفة."
+    ],
+    "alternatives_en": [
+     "Hot/warm/cold storage tiering with automated lifecycle policies."
+    ],
+    "inputs": {
+     "row_count": {
+      "type": "int"
+     },
+     "avg_row_bytes": {
+      "type": "float"
+     },
+     "compression_ratio": {
+      "type": "float"
+     },
+     "replication_factor": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "parquet",
+     "storage sizing",
+     "ضغط البيانات"
+    ],
+    "related_refs": [
+     "econ_eac_lifecycle"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.02": [
+   {
+    "id": "data_btree_indexing",
+    "ar": "حساب عمق الفهرس وتكلفة البحث مقابل سرعة الكتابة",
+    "en": "B-Tree Depth & Read/Write Amplification Trade-Offs",
+    "formula": "Height ≈ ceil(log_B(N))",
+    "conditions": [
+     "B-Tree ممتاز للقراءات العشوائية السريعة؛ LSM-Tree ممتاز للكتابات الكثيفة."
+    ],
+    "conditions_en": [
+     "Prefer B-Trees for read-heavy OLTP; LSM-Trees for write-heavy ingestion."
+    ],
+    "guide": "شغّل `calc_btree_lookup_io` لتقدير عدد قراءات الصفحات لكل استعلام.",
+    "guide_en": "Run `calc_btree_lookup_io` to estimate worst-case page reads.",
+    "pitfalls": "إنشاء فهارس على كل الأعمدة يبطئ عمليات الإدخال والتحديث (Write Amplification).",
+    "pitfalls_en": "Over-indexing tables severely degrades insert/update throughput.",
+    "alternatives": [
+     "الفهارس المتعلمة (Learned Indexes / APEX) لتسريع الذاكرة المستدامة."
+    ],
+    "alternatives_en": [
+     "Covering indexes, Bloom filters, or learned index structures."
+    ],
+    "inputs": {
+     "total_keys": {
+      "type": "int"
+     },
+     "fanout_b": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "b-tree",
+     "learned index",
+     "lsm",
+     "page reads"
+    ],
+    "related_refs": [
+     "arch_detailed_design"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.03": [
+   {
+    "id": "data_little_law_queue",
+    "ar": "تحجيم تجمعات الاتصالات والطوابير (L = λ × W)",
+    "en": "Concurrency & Pool Sizing via Little's Law",
+    "formula": "L = λ × W  (Concurrent = Throughput_rps × Latency_sec)",
+    "conditions": [
+     "زيادة عدد الاتصالات دون رفع قدرة القاعدة يفاقم التنافس وزمن الانتظار."
+    ],
+    "conditions_en": [
+     "Oversized connection pools cause lock contention and tail-latency spikes."
+    ],
+    "guide": "شغّل `calc_little_law_concurrency` لتقدير الحجم الأمثل لـ Connection Pool.",
+    "guide_en": "Run `calc_little_law_concurrency` to right-size worker and DB pools.",
+    "pitfalls": "استخدام المتوسط (Average Latency) فقط دون مراقبة P95 و P99.",
+    "pitfalls_en": "Sizing strictly on mean latency hides severe P99 queuing bursts.",
+    "alternatives": [
+     "آليات الضغط الخلفي (Backpressure) وحدود المعدل (Rate Limiting)."
+    ],
+    "alternatives_en": [
+     "Enforce bounded queues with explicit backpressure and shedding."
+    ],
+    "inputs": {
+     "throughput_rps": {
+      "type": "float"
+     },
+     "avg_latency_ms": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "concurrency",
+     "connection pool",
+     "little's law",
+     "قانون ليتل"
+    ],
+    "related_refs": [
+     "int_performance_testing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.04": [
+   {
+    "id": "data_quorum_consistency",
+    "ar": "تحقيق الاتساق القوي في قواعد البيانات الموزعة (W + R > N)",
+    "en": "Dynamo-Style Quorum Overlap & Fault Tolerance",
+    "formula": "Strong_Consistency ⇔ W + R > N",
+    "conditions": [
+     "عند تحقق W + R > N تتقاطع مجموعة القراءة مع أحدث مجموعة كتابة حتماً."
+    ],
+    "conditions_en": [
+     "Overlapping read/write quorums guarantee reading at least one latest copy."
+    ],
+    "guide": "شغّل `calc_quorum_consistency` لاختبار توازن الأداء مقابل الاتساق وتحمل الأعطال.",
+    "guide_en": "Run `calc_quorum_consistency` to trade latency for consistency guarantees.",
+    "pitfalls": "افتراض أن W + R > N يغني عن الطوابع الزمنية أو حل تعارض الكتابات المتزامنة.",
+    "pitfalls_en": "Assuming quorum overlap alone prevents concurrent write conflicts.",
+    "alternatives": [
+     "بروتوكولات الإجماع (Raft / Paxos) للبيانات شديدة الحرج."
+    ],
+    "alternatives_en": [
+     "Raft or Paxos consensus for strict linearizable metadata stores."
+    ],
+    "inputs": {
+     "replicas_n": {
+      "type": "int"
+     },
+     "write_quorum_w": {
+      "type": "int"
+     },
+     "read_quorum_r": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "eventual consistency",
+     "quorum",
+     "raft",
+     "اتساق موزع"
+    ],
+    "related_refs": [
+     "rel_series_parallel"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.05": [
+   {
+    "id": "data_cap_theorem",
+    "ar": "المفاضلة بين الاتساق والتوافرية وزمن الاستجابة عند انقسام الشبكة",
+    "en": "Consistency, Availability, Partition Tolerance & Latency Trade-Offs",
+    "formula": "Partition: choose (C vs A)  ;  Normal: choose (Latency vs Consistency)",
+    "conditions": [
+     "في الشبكات الموزعة الحقيقية، انقسام الشبكة (P) حتمي ولا يمكن إلغاؤه."
+    ],
+    "conditions_en": [
+     "Network partitions (P) always happen; design explicitly for CP or AP."
+    ],
+    "guide": "اختر CP للمعاملات المالية والمخزون، و AP للسجلات والقياسات عالية التوافرية.",
+    "guide_en": "Pick CP for financial ledgers; pick AP for telemetry and caches.",
+    "pitfalls": "ادعاء بناء نظام موزع يحقق C و A و P معاً بالكامل.",
+    "pitfalls_en": "Claiming full linearizability and 100% availability during network splits.",
+    "alternatives": [
+     "تقسيم النظام إلى خدمات CP للكتابة الحرجة و AP للقراءة المخبأة."
+    ],
+    "alternatives_en": [
+     "Hybrid architecture isolating CP ledgers from AP read replicas."
+    ],
+    "inputs": {
+     "priority": {
+      "type": "str",
+      "desc": "CP / AP"
+     }
+    },
+    "keywords": [
+     "cap theorem",
+     "distributed systems",
+     "pacelc",
+     "اتساق",
+     "توافرية"
+    ],
+    "related_refs": [
+     "arch_tradeoff_analysis"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.06": [
+   {
+    "id": "data_acid_normalization",
+    "ar": "ضمان سلامة المعاملات ومنع تكرار البيانات (1NF–3NF)",
+    "en": "ACID Guarantees & Relational Normalization (1NF–3NF)",
+    "formula": "ACID = Atomicity + Consistency + Isolation + Durability",
+    "conditions": [
+     "التطبيع (3NF) يقلل شذوذ التحديث؛ إلغاء التطبيع (Denormalization) يسرّع القراءة التحليلية."
+    ],
+    "conditions_en": [
+     "Normalize (3NF) for OLTP integrity; denormalize selectively for OLAP reads."
+    ],
+    "guide": "استخدم أقل مستوى عزل (Isolation) يحقق السلامة المطلوبة لتفادي الأقفال المتبادلة.",
+    "guide_en": "Choose the weakest safe isolation level to minimize deadlocks.",
+    "pitfalls": "ترك المعاملات مفتوحة أثناء انتظار استدعاء شبكة خارجي (HTTP/API).",
+    "pitfalls_en": "Holding DB transactions open while awaiting external HTTP calls.",
+    "alternatives": [
+     "نمط Saga للمعاملات الموزعة عبر خدمات مستقلة."
+    ],
+    "alternatives_en": [
+     "Saga orchestration/choreography for cross-service transactions."
+    ],
+    "inputs": {
+     "isolation_level": {
+      "type": "str",
+      "desc": "Read Committed / Repeatable Read / Serializable"
+     }
+    },
+    "keywords": [
+     "3nf",
+     "acid",
+     "rdbms",
+     "transactions"
+    ],
+    "related_refs": [
+     "qual_qa_qc"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.07": [
+   {
+    "id": "data_etl_elt_lineage",
+    "ar": "بناء أنابيب بيانات قابلة لإعادة التشغيل (Idempotent) وموثّقة المصدر",
+    "en": "Idempotent Pipelines, Schema Contracts & Lineage",
+    "formula": "Reliable_Pipeline = Idempotency + Schema_Validation + Observability + Lineage",
+    "conditions": [
+     "إعادة تشغيل نفس الدفعة (Backfill/Retry) يجب ألا تُنتج صفوفاً مكررة."
+    ],
+    "conditions_en": [
+     "Re-running any batch window must yield identical deduplicated state."
+    ],
+    "guide": "أضف فحوصات جودة البيانات (Nulls, Range, Uniqueness) عند كل بوابة تحميل.",
+    "guide_en": "Enforce automated data quality gates prior to gold-layer promotion.",
+    "pitfalls": "تغيير مخطط البيانات في المصدر بصمت (Schema Drift) دون تنبيه.",
+    "pitfalls_en": "Silent upstream schema changes breaking downstream BI dashboards.",
+    "alternatives": [
+     "بنية Medallion (Bronze → Silver → Gold) في مستودعات البيانات."
+    ],
+    "alternatives_en": [
+     "Medallion architecture (Bronze raw, Silver clean, Gold curated)."
+    ],
+    "inputs": {
+     "mode": {
+      "type": "str",
+      "desc": "batch / streaming"
+     }
+    },
+    "keywords": [
+     "data lineage",
+     "elt",
+     "etl",
+     "idempotency",
+     "medallion",
+     "خطوط البيانات"
+    ],
+    "related_refs": [
+     "req_traceability"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "50.08": [
+   {
+    "id": "data_sharding_partitioning",
+    "ar": "توزيع الجداول الضخمة عبر عقد متعددة دون خلق نقاط ساخنة",
+    "en": "Consistent Hashing & Hot-Partition Mitigation",
+    "formula": "Shard_ID = Hash(Partition_Key) mod Ring_Slots",
+    "conditions": [
+     "اختر مفتاح تجزئة عالي التنوع (High Cardinality) لتجنب تركّز الحمل (Hot Shard)."
+    ],
+    "conditions_en": [
+     "Select high-cardinality keys to prevent hot-spot skew across nodes."
+    ],
+    "guide": "استخدم التجزئة المتسقة (Consistent Hashing) لتقليل حركة البيانات عند إضافة عقدة.",
+    "guide_en": "Use consistent hashing to minimize rebalancing when scaling out.",
+    "pitfalls": "التقسيم المبكر (Premature Sharding) قبل استنفاد الفهرسة والتحسين العمودي.",
+    "pitfalls_en": "Prematurely sharding before exhausting indexing and read replicas.",
+    "alternatives": [
+     "التقسيم الزمني (Time-Range Partitioning) للبيانات التاريخية والسجلات."
+    ],
+    "alternatives_en": [
+     "Time-based table partitioning for logs and time-series retention."
+    ],
+    "inputs": {
+     "partition_key": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "consistent hashing",
+     "hot shard",
+     "sharding"
+    ],
+    "related_refs": [
+     "comm_tcp_udp_routing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.01": [
+   {
+    "id": "swe_amdahl_law",
+    "ar": "تحديد الحد الأقصى لتسريع الأنظمة عند زيادة المعالجات أو الخيوط",
+    "en": "Parallel Speedup Limit from Serial Bottlenecks",
+    "formula": "S(N) = 1 / ( (1 - P) + (P / N) )",
+    "conditions": [
+     "الجزء التسلسلي (1 - P) يفرض سقفاً صارماً مهما زاد عدد الخوادم أو الأنوية."
+    ],
+    "conditions_en": [
+     "Serial fraction (1 - P) strictly caps scaling regardless of core count."
+    ],
+    "guide": "شغّل `calc_amdahl_speedup` قبل شراء خوادم إضافية؛ قلّل الجزء التسلسلي أولاً.",
+    "guide_en": "Run `calc_amdahl_speedup` before scaling hardware horizontally.",
+    "pitfalls": "افتراض تسريع خطي (Linear Scaling) مع تجاهل أقفال قاعدة البيانات أو I/O.",
+    "pitfalls_en": "Assuming linear scaling while ignoring shared locks or global state.",
+    "alternatives": [
+     "قانون غوستافسون (Gustafson's Law) عندما يكبر حجم المشكلة مع الموارد."
+    ],
+    "alternatives_en": [
+     "Gustafson's Law for scaled-up batch workloads."
+    ],
+    "inputs": {
+     "parallel_fraction": {
+      "type": "float"
+     },
+     "num_processors": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "amdahl",
+     "parallel scaling",
+     "أمدال"
+    ],
+    "related_refs": [
+     "data_little_law_queue"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.02": [
+   {
+    "id": "swe_slo_error_budget",
+    "ar": "تحويل نسبة التوافرية المستهدفة إلى دقائق توقف مسموحة شهرياً",
+    "en": "Error Budget Accounting & Release Governance",
+    "formula": "Error_Budget = Window_Minutes × (1 - SLO)",
+    "conditions": [
+     "عند استنفاد ميزانية الأخطاء تُجمّد الميزات الجديدة لصالح الاستقرار والموثوقية."
+    ],
+    "conditions_en": [
+     "Exhausted error budgets shift priority from feature releases to reliability."
+    ],
+    "guide": "شغّل `calc_slo_error_budget` لتوضيح تكلفة «التسعات الإضافية» (99.9% vs 99.99%).",
+    "guide_en": "Run `calc_slo_error_budget` to anchor realistic uptime agreements.",
+    "pitfalls": "طلب 99.999% دون ميزانية بنية تحتية أو تكرار جغرافي يبررها.",
+    "pitfalls_en": "Demanding five-nines SLOs without matching multi-region investment.",
+    "alternatives": [
+     "المراقبة بمؤشرات الحرق (Burn Rate Alerts) بدلاً من التنبيه العشوائي."
+    ],
+    "alternatives_en": [
+     "Multi-window burn-rate alerts tied directly to remaining budget."
+    ],
+    "inputs": {
+     "slo_availability_pct": {
+      "type": "float"
+     },
+     "window_days": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "error budget",
+     "sli",
+     "slo",
+     "توافرية",
+     "ميزانية الأخطاء"
+    ],
+    "related_refs": [
+     "qual_ram_availability",
+     "rel_series_parallel"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.03": [
+   {
+    "id": "swe_cyclomatic_complexity",
+    "ar": "قياس عدد المسارات المستقلة في الكود لتحديد الحد الأدنى لاختبارات الوحدة",
+    "en": "Control-Flow Complexity (M = E - N + 2P)",
+    "formula": "M = E - N + 2P",
+    "conditions": [
+     "الدوال ذات التعقيد <= 10 سهلة القراءة والاختبار؛ > 20 تحتاج إعادة هيكلة."
+    ],
+    "conditions_en": [
+     "Keep functions <= 10; refactor aggressively above 20."
+    ],
+    "guide": "شغّل `calc_cyclomatic_complexity` لتقييم أولوية إعادة الهيكلة (Refactoring).",
+    "guide_en": "Run `calc_cyclomatic_complexity` to prioritize refactoring hotspots.",
+    "pitfalls": "تكديس شروط `if/else` متداخلة داخل دالة واحدة طويلة.",
+    "pitfalls_en": "Deeply nested branching inside monolithic handler functions.",
+    "alternatives": [
+     "العودة المبكرة (Early Returns) وتفكيك المهام إلى دوال صغيرة متماسكة."
+    ],
+    "alternatives_en": [
+     "Guard clauses, early returns, and strategy dispatch tables."
+    ],
+    "inputs": {
+     "edges_e": {
+      "type": "int"
+     },
+     "nodes_n": {
+      "type": "int"
+     },
+     "connected_components_p": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "cyclomatic complexity",
+     "mccabe",
+     "refactoring",
+     "التعقيد الدوري"
+    ],
+    "related_refs": [
+     "int_verification"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.04": [
+   {
+    "id": "swe_tail_latency_pct",
+    "ar": "كشف التأخير الخفي الذي تخفيه المتوسطات الحسابية",
+    "en": "Percentile Latency Profiling for Distributed APIs",
+    "formula": "Tail_Latency = Sorted_Samples[ceil(p/100 × N) - 1]",
+    "conditions": [
+     "في الخدمات المتسلسلة (Fan-out)، يتضخم أثر P99 على تجربة المستخدم النهائي."
+    ],
+    "conditions_en": [
+     "In fan-out architectures, single-service P99 dominates total request latency."
+    ],
+    "guide": "شغّل `calc_percentile_latency` لتقييم جودة الخدمة الحقيقية بدلاً من المتوسط.",
+    "guide_en": "Run `calc_percentile_latency` instead of trusting arithmetic averages.",
+    "pitfalls": "جمع المتوسطات عبر خدمات متعددة يعطي انطباعاً زائفاً بالسرعة.",
+    "pitfalls_en": "Averaging percentiles across nodes produces statistically invalid KPIs.",
+    "alternatives": [
+     "الطلبات الموازية الاحتياطية (Hedged Requests) لقص ذيل التأخير."
+    ],
+    "alternatives_en": [
+     "Hedged requests and aggressive timeouts with graceful fallbacks."
+    ],
+    "inputs": {
+     "latencies_ms": {
+      "type": "list[float]"
+     }
+    },
+    "keywords": [
+     "percentiles",
+     "tail latency",
+     "زمن الاستجابة"
+    ],
+    "related_refs": [
+     "comm_tcp_udp_routing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.05": [
+   {
+    "id": "swe_solid_clean_arch",
+    "ar": "عزل منطق العمل عن التبعيات الخارجية وقواعد البيانات",
+    "en": "Decoupling Core Domain Logic from Infrastructure",
+    "formula": "Dependency_Rule: Outer(UI/DB/API) → Inner(Domain/Use_Cases)",
+    "conditions": [
+     "كلما قلّت التبعيات الخارجية في النواة، زادت قابلية الاختبار وإعادة الاستخدام."
+    ],
+    "conditions_en": [
+     "Zero-dependency domain cores remain testable and portable across stacks."
+    ],
+    "guide": "استخدم الواجهات (Protocols/Interfaces) لفصل النواة عن أطر العمل المتغيرة.",
+    "guide_en": "Invert dependencies so frameworks plug into the core, not vice versa.",
+    "pitfalls": "الإفراط في التجريد (Over-engineering) لمشاريع صغيرة لا تحتاج طبقات معقدة.",
+    "pitfalls_en": "Over-abstracting trivial CRUD scripts into deep interface hierarchies.",
+    "alternatives": [
+     "المعمارية السداسية (Ports & Adapters / Hexagonal Architecture)."
+    ],
+    "alternatives_en": [
+     "Hexagonal (Ports & Adapters) architecture for modular services."
+    ],
+    "inputs": {
+     "layer": {
+      "type": "str",
+      "desc": "domain / application / adapter"
+     }
+    },
+    "keywords": [
+     "clean architecture",
+     "solid",
+     "zero dependency",
+     "معمارية نظيفة"
+    ],
+    "related_refs": [
+     "arch_detailed_design",
+     "arch_systems_architecture"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.06": [
+   {
+    "id": "swe_caching_strategies",
+    "ar": "تسريع القراءة وتخفيف الضغط مع إدارة إبطال البيانات (Invalidation)",
+    "en": "Cache-Aside, Write-Through & TTL Eviction Patterns",
+    "formula": "Avg_Latency = (Hit_Rate × T_cache) + ((1 - Hit_Rate) × T_origin)",
+    "conditions": [
+     "حدد دائماً زمن انتهاء صلاحية (TTL) لتفادي بقاء بيانات قديمة للأبد."
+    ],
+    "conditions_en": [
+     "Always bound entries with explicit TTL and bounded memory eviction (LRU)."
+    ],
+    "guide": "احمِ قاعدة البيانات من انهيار الذاكرة المؤقتة عبر (Jitter + Singleflight).",
+    "guide_en": "Prevent cache stampedes with randomized TTL jitter and request coalescing.",
+    "pitfalls": "التخزين المؤقت دون استراتيجية إبطال واضحة ينتج بيانات متناقضة.",
+    "pitfalls_en": "Stale cache reads serving outdated security or pricing state.",
+    "alternatives": [
+     "الترطيب المسبق للمفاتيح الساخنة (Pre-warming) عند إعادة التشغيل."
+    ],
+    "alternatives_en": [
+     "Layered L1 in-process + L2 distributed cache topologies."
+    ],
+    "inputs": {
+     "pattern": {
+      "type": "str",
+      "desc": "cache-aside / write-through / write-back"
+     }
+    },
+    "keywords": [
+     "cache stampede",
+     "caching",
+     "lru",
+     "ttl",
+     "تخزين مؤقت"
+    ],
+    "related_refs": [
+     "data_storage_sizing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.07": [
+   {
+    "id": "swe_cicd_blue_green",
+    "ar": "خفض مخاطر النشر عبر الإطلاق التدريجي والرجوع الفوري",
+    "en": "Zero-Downtime Releases & Automated Rollbacks",
+    "formula": "Safe_Release = Automated_Tests + Canary(5%→25%→100%) + Instant_Rollback",
+    "conditions": [
+     "كل تغيير في مخطط قاعدة البيانات يجب أن يكون متوافقاً عكسياً مع الإصدار السابق."
+    ],
+    "conditions_en": [
+     "Database migrations must be backward-compatible (Expand-Contract)."
+    ],
+    "guide": "اربط خط النشر ببوابات تحقق آلية لمعدل الأخطاء و P95 قبل تعميم النسخة.",
+    "guide_en": "Gate canary promotion on automated error-rate and latency health checks.",
+    "pitfalls": "النشر اليدوي المباشر دون نسخة احتياطية سريعة أو اختبار رجوع (Rollback).",
+    "pitfalls_en": "Deploying breaking schema changes without tested rollback scripts.",
+    "alternatives": [
+     "مفاتيح الميزات (Feature Flags) لفصل النشر التقني عن الإطلاق التجاري."
+    ],
+    "alternatives_en": [
+     "Feature flags decoupling code deployment from user rollout."
+    ],
+    "inputs": {
+     "strategy": {
+      "type": "str",
+      "desc": "rolling / blue-green / canary"
+     }
+    },
+    "keywords": [
+     "blue-green",
+     "canary",
+     "ci/cd",
+     "feature flags",
+     "rollback"
+    ],
+    "related_refs": [
+     "int_system_integration"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "51.08": [
+   {
+    "id": "swe_observability_otel",
+    "ar": "كشف الأعطال الجذرية بسرعة عبر الركائز الثلاث للمراقبة",
+    "en": "Structured Logs, Metrics & Distributed Tracing",
+    "formula": "Observability = Structured_Logs + Time_Series_Metrics + Distributed_Traces",
+    "conditions": [
+     "اربط جميع السجلات والتتبعات بمعرف طلب موحد (`trace_id` / `correlation_id`)."
+    ],
+    "conditions_en": [
+     "Propagate a unified correlation/trace ID across every service hop."
+    ],
+    "guide": "تجنب تسجيل البيانات الحساسة أو المفاتيح السرية في السجلات (Logs) مطلقاً.",
+    "guide_en": "Scrub PII and secrets before emitting structured JSON logs.",
+    "pitfalls": "تضخم تكلفة التخزين بسبب تسجيل معلومات منخفضة القيمة في بيئة الإنتاج.",
+    "pitfalls_en": "Unbounded high-cardinality metric labels blowing up monitoring costs.",
+    "alternatives": [
+     "معيار OpenTelemetry لتجنب الارتباط بمزود مراقبة واحد."
+    ],
+    "alternatives_en": [
+     "OpenTelemetry (OTel) vendor-neutral instrumentation."
+    ],
+    "inputs": {
+     "pillar": {
+      "type": "str",
+      "desc": "logs / metrics / traces"
+     }
+    },
+    "keywords": [
+     "logs",
+     "metrics",
+     "observability",
+     "opentelemetry",
+     "traces",
+     "مراقبة"
+    ],
+    "related_refs": [
+     "qual_rca"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.01": [
+   {
+    "id": "ai_eval_confusion_matrix",
+    "ar": "قياس جودة النموذج في البيانات المتوازنة وغير المتوازنة",
+    "en": "Imbalanced Classification Evaluation & MCC",
+    "formula": "F1 = 2PR / (P+R)  ;  MCC = (TP·TN - FP·FN) / √((TP+FP)(TP+FN)(TN+FP)(TN+FN))",
+    "conditions": [
+     "لا تعتمد على الدقة الكلية (Accuracy) وحدها عند عدم توازن الفئات."
+    ],
+    "conditions_en": [
+     "Never rely on Accuracy alone for skewed or rare-class datasets."
+    ],
+    "guide": "شغّل `calc_classification_metrics` للحصول على F1 و MCC كمعيارين أكثر عدلاً.",
+    "guide_en": "Run `calc_classification_metrics` to report F1 and MCC honestly.",
+    "pitfalls": "اختيار نموذج يحصل على Accuracy 99% لأنه يتنبأ بالفئة الأكبر فقط دائماً.",
+    "pitfalls_en": "Deploying a trivial majority-class predictor scoring 99% accuracy.",
+    "alternatives": [
+     "منحنى Precision-Recall (PR-AUC) لتقييم نماذج كشف الاحتيال والأعطال."
+    ],
+    "alternatives_en": [
+     "PR-AUC curves instead of ROC-AUC for severe class imbalance."
+    ],
+    "inputs": {
+     "tp": {
+      "type": "int"
+     },
+     "fp": {
+      "type": "int"
+     },
+     "tn": {
+      "type": "int"
+     },
+     "fn": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "confusion matrix",
+     "mcc",
+     "تقييم النماذج"
+    ],
+    "related_refs": [
+     "qual_spc_capability"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.02": [
+   {
+    "id": "ai_llm_cost_latency",
+    "ar": "حساب تكلفة الرموز (Tokens) وزمن التوليد الكلي (TTFT + TPS)",
+    "en": "Inference Token Cost & End-to-End Latency Estimation",
+    "formula": "Cost = (In/1M)×P_in + (Out/1M)×P_out  ;  Latency = TTFT + (Out / TPS)",
+    "conditions": [
+     "رموز الخرج (Output Tokens) غالباً أغلى وتستهلك معظم زمن الاستجابة الفعلي."
+    ],
+    "conditions_en": [
+     "Output tokens drive both marginal cost and total generation time."
+    ],
+    "guide": "شغّل `calc_llm_token_cost_latency` لمقارنة التوجيه إلى نموذج محلي صغير مقابل سحابي.",
+    "guide_en": "Run `calc_llm_token_cost_latency` to optimize model-routing budgets.",
+    "pitfalls": "إرسال كامل تاريخ المحادثة أو مستندات غير ذات صلة في كل استدعاء.",
+    "pitfalls_en": "Sending unpruned chat histories or bloated context windows every turn.",
+    "alternatives": [
+     "التوجيه الحتمي المسبق (Deterministic Routing) إلى قواعد محلية أو نماذج مصنّفة."
+    ],
+    "alternatives_en": [
+     "Cascade routing: deterministic rules → small local model → frontier LLM."
+    ],
+    "inputs": {
+     "input_tokens": {
+      "type": "int"
+     },
+     "output_tokens": {
+      "type": "int"
+     },
+     "price_per_1m_input": {
+      "type": "float"
+     },
+     "price_per_1m_output": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "cost",
+     "inference latency",
+     "llm",
+     "tokens",
+     "ttft",
+     "تكلفة النماذج"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "swe_caching_strategies"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.03": [
+   {
+    "id": "ai_rag_cosine_sim",
+    "ar": "حساب التشابه الدلالي بين الاستعلام والمقاطع المعرفية المسترجعة",
+    "en": "Vector Retrieval Scoring via Cosine Similarity",
+    "formula": "cos(θ) = (A · B) / (||A|| × ||B||)",
+    "conditions": [
+     "يُنصح بدمج البحث الدلالي (Dense) مع البحث بالكلمات المفتاحية (BM25) في أنظمة الإنتاج."
+    ],
+    "conditions_en": [
+     "Combine dense vector search with lexical BM25 hybrid retrieval."
+    ],
+    "guide": "شغّل `calc_rag_cosine_similarity` لترتيب المقاطع (Top-K) قبل حقنها في السياق.",
+    "guide_en": "Run `calc_rag_cosine_similarity` to rank candidate context chunks.",
+    "pitfalls": "تقسيم المستندات عشوائياً (Fixed Chunking) مما يقطع القواعد والمعادلات في المنتصف.",
+    "pitfalls_en": "Arbitrary fixed-size chunking slicing formulas and clauses mid-sentence.",
+    "alternatives": [
+     "إعادة الترتيب (Cross-Encoder Reranking) مع عتبة رفض للمقاطع الضعيفة."
+    ],
+    "alternatives_en": [
+     "Two-stage hybrid retrieval + reranking with strict citation grounding."
+    ],
+    "inputs": {
+     "vec_a": {
+      "type": "list[float]"
+     },
+     "vec_b": {
+      "type": "list[float]"
+     }
+    },
+    "keywords": [
+     "cosine similarity",
+     "embeddings",
+     "hybrid search",
+     "rag",
+     "تشابه جيب التمام"
+    ],
+    "related_refs": [
+     "data_btree_indexing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.04": [
+   {
+    "id": "ai_softmax_temperature",
+    "ar": "ضبط درجة الحتمية مقابل التنوع في مخرجات النماذج الاحتمالية",
+    "en": "Controlling Prediction Sharpness via Temperature Scaling",
+    "formula": "P_i = exp(z_i / T) / ∑ exp(z_j / T)",
+    "conditions": [
+     "الحرارة المنخفضة (T → 0) تناسب التوجيه والحساب؛ المرتفعة تناسب العصف الإبداعي."
+    ],
+    "conditions_en": [
+     "Low T sharpens deterministic routing; higher T increases diversity."
+    ],
+    "guide": "شغّل `calc_softmax_temperature` لحساب التوزيع الاحتمالي وإنتروبيا عدم اليقين.",
+    "guide_en": "Run `calc_softmax_temperature` to inspect calibrated confidence entropy.",
+    "pitfalls": "تفسير قيمة Softmax الخام على أنها ثقة حقيقية مُعايَرة (Calibrated Confidence).",
+    "pitfalls_en": "Treating uncalibrated raw softmax outputs as true error probabilities.",
+    "alternatives": [
+     "المعايرة اللاحقة (Temperature Scaling / Platt Scaling) على مجموعة تحقق."
+    ],
+    "alternatives_en": [
+     "Post-hoc temperature scaling fitted on a held-out validation set."
+    ],
+    "inputs": {
+     "logits": {
+      "type": "list[float]"
+     },
+     "temperature": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "entropy",
+     "logits",
+     "softmax",
+     "temperature",
+     "حرارة النموذج"
+    ],
+    "related_refs": [
+     "xdisc_shannon_entropy"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.05": [
+   {
+    "id": "ai_deterministic_governance",
+    "ar": "فصل اتخاذ القرار الحساس والصلاحيات عن التوليد الاحتمالي",
+    "en": "Deterministic Guardrails, Refusal Codes & Provenance",
+    "formula": "Safe_Agent = Policy_Gate(Deterministic) → LLM_Reasoning → Verifier_Audit",
+    "conditions": [
+     "العمليات الحساسة (الحذف، التعديل المالي، الصلاحيات) يجب أن تمر عبر بوابة حتمية قابلة للتدقيق."
+    ],
+    "conditions_en": [
+     "Route high-stakes actions through auditable deterministic policy gates."
+    ],
+    "guide": "سجّل مصدر كل قرار (Provenance) وارجع رمز رفض صريحاً عند مخالفة القواعد.",
+    "guide_en": "Attach provenance cards and return explicit refusal codes on violations.",
+    "pitfalls": "الاعتماد على نص الموجه (System Prompt) وحده كحاجز أمني ضد حقن الأوامر.",
+    "pitfalls_en": "Relying purely on system prompts to prevent prompt-injection bypasses.",
+    "alternatives": [
+     "التنفيذ المرحلي (Staged Edits) مع موافقة بشرية صريحة (HITL)."
+    ],
+    "alternatives_en": [
+     "Staged-edit dry runs requiring explicit human-in-the-loop sign-off."
+    ],
+    "inputs": {
+     "policy_action": {
+      "type": "str",
+      "desc": "allow / stage / refuse"
+     }
+    },
+    "keywords": [
+     "deterministic",
+     "prompt injection",
+     "provenance",
+     "حوكمة"
+    ],
+    "related_refs": [
+     "rpm_ethics_compliance",
+     "safety_hierarchy_controls"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.06": [
+   {
+    "id": "ai_bias_drift_monitoring",
+    "ar": "كشف تدهور أداء النموذج في الإنتاج عند تغير توزيع البيانات",
+    "en": "Detecting Covariate Shift & Concept Drift in Production",
+    "formula": "PSI = ∑ (Actual_% - Expected_%) × ln(Actual_% / Expected_%)",
+    "conditions": [
+     "قيمة PSI < 0.1 مستقرة، 0.1–0.25 تحذير، > 0.25 انزياح جوهري يستدعي إعادة التدريب."
+    ],
+    "conditions_en": [
+     "PSI < 0.1 stable; 0.1–0.25 moderate drift; > 0.25 retrain trigger."
+    ],
+    "guide": "راقب توزيع المدخلات أسبوعياً واربطه بسلسلة تراجع تلقائية عند تدهور F1.",
+    "guide_en": "Track live feature PSI alongside rolling ground-truth performance.",
+    "pitfalls": "نشر نموذج «اضبطه وانسَه» دون مراقبة جودة المخرجات الفعلية.",
+    "pitfalls_en": "Set-and-forget ML deployments silently degrading as populations shift.",
+    "alternatives": [
+     "اختبار Kolmogorov-Smirnov (KS) وتدقيق الإنصاف عبر المجموعات الفرعية."
+    ],
+    "alternatives_en": [
+     "KS-tests paired with subgroup fairness parity audits."
+    ],
+    "inputs": {
+     "psi_score": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "fairness",
+     "psi",
+     "انزياح البيانات"
+    ],
+    "related_refs": [
+     "qual_spc_capability",
+     "swe_observability_otel"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.07": [
+   {
+    "id": "ai_prompt_eval_benchmark",
+    "ar": "بناء مجموعة أسئلة مرجعية ثابتة لمقارنة النماذج والتحديثات موضوعياً",
+    "en": "Golden Evaluation Sets & Regression Testing",
+    "formula": "Eval_Score = Pass_Rate(Golden_Set)  subject to  Latency & Cost Constraints",
+    "conditions": [
+     "يجب أن تغطي المجموعة المرجعية الحالات الطبيعية، الحدية، ومحاولات التجاوز."
+    ],
+    "conditions_en": [
+     "Cover nominal, edge-case, adversarial, and refusal scenarios."
+    ],
+    "guide": "أعد تشغيل الاختبار المرجعي تلقائياً عند تغيير أي نموذج أو موجه أو أداة.",
+    "guide_en": "Gate every prompt, tool, or model swap on automated golden-set evals.",
+    "pitfalls": "الاعتماد على «اختبار الانطباع الشخصي» (Vibe Check) لبضع أمثلة فقط.",
+    "pitfalls_en": "Shipping model changes based on informal vibe checks over 3 examples.",
+    "alternatives": [
+     "الجمع بين الفحص البرمجي الحتمي وتقييم النموذج الحَكَم (LLM-as-a-Judge)."
+    ],
+    "alternatives_en": [
+     "Pair deterministic unit assertions with calibrated judge scoring."
+    ],
+    "inputs": {
+     "benchmark_size": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "benchmark",
+     "evals",
+     "golden set",
+     "اختبار مرجعي",
+     "تقييم النماذج"
+    ],
+    "related_refs": [
+     "int_verification"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "52.08": [
+   {
+    "id": "ai_model_quantization_local",
+    "ar": "خفض استهلاك الذاكرة (FP16 → INT8 / Q4) لتشغيل النماذج محلياً دون اتصال",
+    "en": "Weight Quantization Trade-Offs (VRAM vs Perplexity)",
+    "formula": "VRAM_GB ≈ (Params_B × Bits_per_Weight) / 8 + KV_Cache_Overhead",
+    "conditions": [
+     "تكميم 4-بت (Q4) يخفض الذاكرة ~4x مع فقدان طفيف جداً في جودة التوليد."
+    ],
+    "conditions_en": [
+     "4-bit quantization cuts VRAM ~4x with minimal accuracy degradation."
+    ],
+    "guide": "احسب حجم KV Cache لطول السياق المطلوب قبل اعتماد النموذج على جهاز المستخدم.",
+    "guide_en": "Budget KV-cache memory for target context length alongside weights.",
+    "pitfalls": "تجاهل ذاكرة السياق (KV Cache) عند تشغيل محادثات طويلة أو مستندات ضخمة.",
+    "pitfalls_en": "Sizing VRAM strictly for model weights while ignoring long-context KV cache.",
+    "alternatives": [
+     "النماذج الصغيرة المتخصصة (SLMs) لتقليل الزمن والتكلفة على الحافة."
+    ],
+    "alternatives_en": [
+     "Task-specialized SLMs paired with deterministic tool calling."
+    ],
+    "inputs": {
+     "params_b": {
+      "type": "float"
+     },
+     "bits": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "kv cache",
+     "local llm",
+     "quantization",
+     "vram",
+     "تكميم"
+    ],
+    "related_refs": [
+     "swe_amdahl_law"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.01": [
+   {
+    "id": "sec_password_entropy",
+    "ar": "حساب قوة كلمة المرور (H = L × log2(R)) والزمن المتوقع لكسرها",
+    "en": "Brute-Force Entropy Bits & Multi-Factor Authentication",
+    "formula": "H = L × log2(R)  ;  T_avg = 2^(H - 1) / Guesses_Per_Sec",
+    "conditions": [
+     "كلمات المرور الطويلة مع المصادقة المتعددة (MFA) أجدى من التعقيد العشوائي القصير."
+    ],
+    "conditions_en": [
+     "Length + MFA + rate limiting beats short complex character rules."
+    ],
+    "guide": "شغّل `calc_password_entropy` لتقييم قوة المفاتيح والرموز العشوائية.",
+    "guide_en": "Run `calc_password_entropy` to evaluate credential and API-token entropy.",
+    "pitfalls": "تخزين كلمات المرور بخوارزميات سريعة مثل MD5/SHA-256 بدلاً من Argon2id أو bcrypt.",
+    "pitfalls_en": "Hashing passwords with raw SHA-256/MD5 instead of Argon2id/scrypt/bcrypt.",
+    "alternatives": [
+     "مفاتيح المرور (Passkeys / FIDO2 / WebAuthn) المقاومة للتصيد."
+    ],
+    "alternatives_en": [
+     "Phishing-resistant Passkeys (FIDO2 / WebAuthn)."
+    ],
+    "inputs": {
+     "length": {
+      "type": "int"
+     },
+     "charset_size": {
+      "type": "int"
+     },
+     "guesses_per_sec": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "argon2",
+     "mfa",
+     "passkey",
+     "password entropy",
+     "إنتروبيا",
+     "كلمة المرور"
+    ],
+    "related_refs": [
+     "xdisc_shannon_entropy"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.02": [
+   {
+    "id": "sec_quantitative_ale",
+    "ar": "حساب الخسارة السنوية المتوقعة ومقارنتها بتكلفة إجراء الحماية",
+    "en": "SLE, ARO & ALE Cost-Benefit Justification",
+    "formula": "SLE = Asset_Value × EF  ;  ALE = SLE × ARO",
+    "conditions": [
+     "يُبرّر إجراء الحماية اقتصادياً عندما تكون تكلفته السنوية أقل من الخسارة المتوقعة."
+    ],
+    "conditions_en": [
+     "Mitigation is economically sound when Annual Cost < ALE reduction."
+    ],
+    "guide": "شغّل `calc_cyber_risk_ale` لدعم قرارات ميزانية الأمن أمام الإدارة.",
+    "guide_en": "Run `calc_cyber_risk_ale` to quantify security ROI for leadership.",
+    "pitfalls": "شراء أدوات أمنية مرتفعة التكلفة دون ربطها بقيمة الأصل الفعلي.",
+    "pitfalls_en": "Over-spending on controls protecting low-impact assets.",
+    "alternatives": [
+     "نموذج FAIR لتحليل المخاطر السيبرانية بالمحاكاة الاحتمالية."
+    ],
+    "alternatives_en": [
+     "FAIR quantitative risk modeling with Monte Carlo distributions."
+    ],
+    "inputs": {
+     "asset_value": {
+      "type": "float"
+     },
+     "exposure_factor": {
+      "type": "float"
+     },
+     "annual_rate_of_occurrence": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "ale",
+     "aro",
+     "cyber risk",
+     "rosi",
+     "sle",
+     "مخاطر سيبرانية"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "safety_risk_matrix"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.03": [
+   {
+    "id": "sec_cvss_triage",
+    "ar": "ترتيب أولوية إغلاق الثغرات وفق درجة الخطورة CVSS واتفاقية SLA",
+    "en": "Severity Classification & Patching SLA Windows",
+    "formula": "Bands: Low(0.1–3.9) | Medium(4.0–6.9) | High(7.0–8.9) | Critical(9.0–10.0)",
+    "conditions": [
+     "ادمج درجة CVSS مع قابلية الاستغلال الفعلي (EPSS/KEV) لتجنب إرهاق التنبيهات."
+    ],
+    "conditions_en": [
+     "Combine CVSS with active exploitation intel (EPSS / CISA KEV)."
+    ],
+    "guide": "شغّل `calc_cvss_severity_band` لتحديد زمن الاستجابة المطلوب للترقيع.",
+    "guide_en": "Run `calc_cvss_severity_band` to assign remediation SLA targets.",
+    "pitfalls": "ترقيع ثغرة داخلية معزولة قبل ثغرة متوسطة متاحة للإنترنت العام ومستغلة فعلياً.",
+    "pitfalls_en": "Patching isolated high-CVSS flaws ahead of exposed exploited assets.",
+    "alternatives": [
+     "قائمة الكشف البرمجي للتبعيات (SBOM) مع الفحص الآلي في CI/CD."
+    ],
+    "alternatives_en": [
+     "Automated SBOM generation paired with CI/CD dependency scanning."
+    ],
+    "inputs": {
+     "base_score": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "cvss",
+     "patch sla",
+     "sbom",
+     "vulnerability",
+     "ثغرات",
+     "فرز الثغرات"
+    ],
+    "related_refs": [
+     "swe_cicd_blue_green"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.04": [
+   {
+    "id": "sec_rsa_key_strength",
+    "ar": "مطابقة طول مفتاح RSA مع القوة المكافئة للتشفير المتماثل",
+    "en": "NIST-Aligned RSA Key Size Equivalency",
+    "formula": "RSA-2048 ≈ 112-bit sym  |  RSA-3072 ≈ 128-bit sym  |  ECC-256 ≈ 128-bit sym",
+    "conditions": [
+     "لا تستخدم RSA-1024 أو أضعف؛ يُفضّل ECC (Ed25519 / P-256) للأداء العالي."
+    ],
+    "conditions_en": [
+     "Retire RSA-1024; favor ECC (Ed25519/X25519) for compact speed."
+    ],
+    "guide": "شغّل `calc_rsa_key_strength_approx` لمراجعة سياسة أطوال المفاتيح والتوقيعات.",
+    "guide_en": "Run `calc_rsa_key_strength_approx` during cryptographic policy reviews.",
+    "pitfalls": "تخزين المفاتيح الخاصة داخل مستودع الكود (Git) أو ملفات الإعداد النصية.",
+    "pitfalls_en": "Hardcoding private keys or API secrets inside source repositories.",
+    "alternatives": [
+     "التشفير المقاوم للحوسبة الكمية (PQC مثل ML-KEM / ML-DSA) للبيانات طويلة الأجل."
+    ],
+    "alternatives_en": [
+     "Post-quantum cryptography (ML-KEM / ML-DSA) for long-horizon secrets."
+    ],
+    "inputs": {
+     "bits": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "ecc",
+     "key size",
+     "pqc"
+    ],
+    "related_refs": [
+     "comm_network_security_tls"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.05": [
+   {
+    "id": "sec_least_privilege_rbac",
+    "ar": "منح المستخدم أو الوكيل أقل صلاحية لازمة لإنجاز مهمته فقط",
+    "en": "Least Privilege Access Control & Separation of Duties",
+    "formula": "Effective_Access = Min_Required_Scope(Role, Resource, Action, Time)",
+    "conditions": [
+     "الرفض الافتراضي (Default Deny) هو القاعدة الأساسية لأي نظام صلاحيات."
+    ],
+    "conditions_en": [
+     "Enforce Default-Deny and explicit time-bound elevation (JIT)."
+    ],
+    "guide": "افصل بين صلاحية التعديل وصلاحية الموافقة (Separation of Duties) للعمليات الحرجة.",
+    "guide_en": "Split creator and approver permissions for high-impact changes.",
+    "pitfalls": "إعطاء حسابات الخدمة أو وكلاء الذكاء الاصطناعي صلاحية مدير نظام (`admin/*`).",
+    "pitfalls_en": "Granting wildcard admin tokens to automated scripts or AI agents.",
+    "alternatives": [
+     "الصلاحيات المؤقتة عند الحاجة (Just-In-Time Access)."
+    ],
+    "alternatives_en": [
+     "Short-lived Just-In-Time (JIT) scoped credentials."
+    ],
+    "inputs": {
+     "model": {
+      "type": "str",
+      "desc": "RBAC / ABAC / JIT"
+     }
+    },
+    "keywords": [
+     "abac",
+     "default deny",
+     "least privilege",
+     "rbac",
+     "أقل صلاحية"
+    ],
+    "related_refs": [
+     "ai_deterministic_governance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.06": [
+   {
+    "id": "sec_threat_modeling_stride",
+    "ar": "تحليل سطح الهجوم قبل كتابة الكود عبر فئات STRIDE الست",
+    "en": "Systematic Design-Phase Threat Enumeration",
+    "formula": "STRIDE = Spoofing + Tampering + Repudiation + InfoDisclosure + DoS + Elevation",
+    "conditions": [
+     "كل حد ثقة (Trust Boundary) في مخطط النظام يحتاج تدقيقاً ضد الفئات الست."
+    ],
+    "conditions_en": [
+     "Audit every trust boundary crossing in the data-flow diagram (DFD)."
+    ],
+    "guide": "حدّد الضابط الوقائي المقابل لكل تهديد (مصادقة، توقيع، سجل تدقيق، تشفير، تحديد معدل).",
+    "guide_en": "Map each threat class directly to an enforceable architectural control.",
+    "pitfalls": "إجراء نمذجة التهديدات بعد الإطلاق بدلاً من مرحلة التصميم المعماري.",
+    "pitfalls_en": "Running threat modeling only after penetration tests fail in production.",
+    "alternatives": [
+     "شجرة الهجوم (Attack Trees) لتحليل المسارات المعقدة ضد الأصول الحرجة."
+    ],
+    "alternatives_en": [
+     "Attack Trees to quantify multi-step adversary paths."
+    ],
+    "inputs": {
+     "component": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "stride",
+     "threat modeling",
+     "trust boundary",
+     "نمذجة التهديدات"
+    ],
+    "related_refs": [
+     "arch_systems_architecture"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.07": [
+   {
+    "id": "sec_owasp_input_sanitization",
+    "ar": "منع الحقن (SQL/Command/Prompt Injection) عبر الفصل الصارم للمدخلات",
+    "en": "Parameterized Queries & Strict Allowlist Validation",
+    "formula": "Safe_Input = Strict_Allowlist_Validation + Parameterized_Execution + Output_Encoding",
+    "conditions": [
+     "استخدم الاستعلامات المعلّمة (Parameterized Queries) دائماً بدلاً من دمج النصوص."
+    ],
+    "conditions_en": [
+     "Always parameterize SQL/shell calls; never concatenate raw input."
+    ],
+    "guide": "لا تمرر مخرجات النماذج اللغوية مباشرة إلى `eval` أو سطر الأوامر دون تحقق حتمي.",
+    "guide_en": "Treat both user input and LLM output as untrusted data boundaries.",
+    "pitfalls": "الاعتماد على القائمة السوداء (Blocklist) لكلمات ممنوعة يسهل الالتفاف عليها.",
+    "pitfalls_en": "Relying on fragile regex blocklists instead of strict allowlists.",
+    "alternatives": [
+     "تشغيل الكود غير الموثوق داخل بيئة معزولة (Sandbox / Container)."
+    ],
+    "alternatives_en": [
+     "Isolate risky execution inside minimal capability-dropped sandboxes."
+    ],
+    "inputs": {
+     "surface": {
+      "type": "str",
+      "desc": "web / api / cli / llm"
+     }
+    },
+    "keywords": [
+     "allowlist",
+     "owasp",
+     "prompt injection",
+     "sql injection",
+     "xss"
+    ],
+    "related_refs": [
+     "data_acid_normalization"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "53.08": [
+   {
+    "id": "sec_incident_response_cycle",
+    "ar": "إدارة الحوادث الأمنية من الاكتشاف إلى الاحتواء والتعافي",
+    "en": "Prepare, Detect, Contain, Eradicate, Recover & Lessons",
+    "formula": "IR = Preparation → Detection → Containment → Eradication → Recovery → PostMortem",
+    "conditions": [
+     "أولوية الحادث الحرج هي الاحتواء وحفظ الأدلة الجنائية قبل إعادة التشغيل."
+    ],
+    "conditions_en": [
+     "Preserve forensic evidence and contain blast radius before wiping hosts."
+    ],
+    "guide": "اختبر خطط الاستعادة من النسخ الاحتياطية المعزولة (Immutable Backups) دورياً.",
+    "guide_en": "Drill restoration from offline immutable backups to verify RTO/RPO.",
+    "pitfalls": "الاحتفاظ بالنسخ الاحتياطية متصلة بنفس بيانات دخول الإنتاج (عرضة لفيروسات الفدية).",
+    "pitfalls_en": "Leaving backups writable with the same domain credentials as production.",
+    "alternatives": [
+     "قاعدة النسخ الاحتياطي 3-2-1-1-0 (تشمل نسخة غير قابلة للتعديل)."
+    ],
+    "alternatives_en": [
+     "3-2-1-1-0 backup rule with immutable/air-gapped copies."
+    ],
+    "inputs": {
+     "phase": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "backup",
+     "incident response",
+     "ransomware",
+     "rpo",
+     "rto",
+     "استجابة للحوادث"
+    ],
+    "related_refs": [
+     "rel_preventive_maintenance",
+     "swe_observability_otel"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.01": [
+   {
+    "id": "or_eoq_inventory",
+    "ar": "الموازنة المثلى بين تكلفة إصدار الطلبات وتكلفة الاحتفاظ بالمخزون",
+    "en": "Optimal Order Size Balancing Ordering vs Holding Cost",
+    "formula": "EOQ = sqrt(2DS / H)",
+    "conditions": [
+     "يفترض طلباً سنوياً ثابتاً وزمن توريد محدداً دون خصومات كمية."
+    ],
+    "conditions_en": [
+     "Assumes steady demand rate, constant lead time, and no stockouts."
+    ],
+    "guide": "شغّل `calc_eoq_inventory` لتحديد حجم الطلب الأمثل وتكراره.",
+    "guide_en": "Run `calc_eoq_inventory` to optimize order batch sizing.",
+    "pitfalls": "إغفال تكلفة رأس المال وتلف المخزون عند حساب تكلفة الاحتفاظ (H).",
+    "pitfalls_en": "Understating holding cost H by omitting capital and obsolescence costs.",
+    "alternatives": [
+     "نموذج البائع المتجول للصحف (Newsvendor) للطلب العشوائي قصير العمر."
+    ],
+    "alternatives_en": [
+     "Newsvendor model for perishable or single-season uncertain demand."
+    ],
+    "inputs": {
+     "annual_demand_d": {
+      "type": "float"
+     },
+     "order_cost_s": {
+      "type": "float"
+     },
+     "holding_cost_h": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "eoq",
+     "inventory optimization",
+     "كمية الطلب الاقتصادية",
+     "مخزون"
+    ],
+    "see_also": [
+     "scl_inventory_eoq_rop"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.02": [
+   {
+    "id": "or_queueing_mm1",
+    "ar": "تحليل زمن الانتظار وطول الطابور وتفادي التشبع",
+    "en": "Steady-State Queue Length & Wait-Time Modeling",
+    "formula": "ρ = λ/μ  ;  L = ρ/(1-ρ)  ;  W = 1/(μ-λ)  (for ρ < 1)",
+    "conditions": [
+     "كلما اقترب معدل الإشغال (ρ) من 1.0 يتضخم زمن الانتظار بشكل أسي."
+    ],
+    "conditions_en": [
+     "Wait times explode nonlinearly as server utilization ρ approaches 1.0."
+    ],
+    "guide": "شغّل `calc_mm1_queue_metrics` للتحقق من استقرار السعة قبل وقت الذروة.",
+    "guide_en": "Run `calc_mm1_queue_metrics` to keep utilization in a safe band (<= 0.8).",
+    "pitfalls": "استهداف إشغال 98% ظناً أنه أعلى كفاءة، مما يؤدي لانهيار زمن الاستجابة.",
+    "pitfalls_en": "Targeting 95–99% utilization destroys latency under bursty arrivals.",
+    "alternatives": [
+     "نموذج M/M/c عند وجود عدة خوادم أو شبابيك خدمة متوازية."
+    ],
+    "alternatives_en": [
+     "Multi-server M/M/c (Erlang-C) models for pooled staffing/servers."
+    ],
+    "inputs": {
+     "arrival_rate_lambda": {
+      "type": "float"
+     },
+     "service_rate_mu": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "erlang",
+     "queueing theory",
+     "utilization",
+     "طوابير"
+    ],
+    "related_refs": [
+     "data_little_law_queue",
+     "swe_tail_latency_pct"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.03": [
+   {
+    "id": "or_mcda_wsm",
+    "ar": "ترتيب البدائل الهندسية والإدارية وفق أوزان معايير موحدة",
+    "en": "Weighted Sum Scoring & Alternative Ranking",
+    "formula": "Score(A_i) = ∑ (w_j × s_ij)   where ∑ w_j = 1",
+    "conditions": [
+     "يجب توحيد مقياس الدرجات (مثل 0–10) لكل معيار قبل الضرب في الوزن."
+    ],
+    "conditions_en": [
+     "Normalize every criterion onto a common scale before weighting."
+    ],
+    "guide": "شغّل `calc_weighted_decision_matrix` مع اختبار الحساسية بتغيير الأوزان.",
+    "guide_en": "Run `calc_weighted_decision_matrix` and verify rank stability.",
+    "pitfalls": "إعطاء درجات متقاربة ومبالغ فيها لجميع البدائل دون معايير فاصلة.",
+    "pitfalls_en": "Manipulating weights post-hoc to justify a pre-chosen favorite.",
+    "alternatives": [
+     "طريقة AHP (التحليل الهرمي) لاستخراج الأوزان من المقارنات الثنائية."
+    ],
+    "alternatives_en": [
+     "Analytic Hierarchy Process (AHP) for pairwise weight consistency."
+    ],
+    "inputs": {
+     "options": {
+      "type": "dict"
+     },
+     "weights": {
+      "type": "list[float]"
+     }
+    },
+    "keywords": [
+     "ahp",
+     "decision matrix",
+     "mcda",
+     "wsm",
+     "مصفوفة القرار"
+    ],
+    "related_refs": [
+     "arch_tradeoff_analysis"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.04": [
+   {
+    "id": "or_decision_emv",
+    "ar": "تقييم القرارات تحت عدم اليقين بدمج القيمة والاحتمالية والتباين",
+    "en": "Risk-Weighted Payoff & Variance Evaluation",
+    "formula": "EMV = ∑ (Value_i × Prob_i)   ;   ∑ Prob_i = 1",
+    "conditions": [
+     "قارن EMV دائماً مع الانحراف المعياري وأسوأ سيناريو (Downside Risk)."
+    ],
+    "conditions_en": [
+     "Always inspect variance and worst-case loss alongside raw EMV."
+    ],
+    "guide": "شغّل `calc_expected_monetary_value` لمقارنة الفرص الاستثمارية والمخاطر.",
+    "guide_en": "Run `calc_expected_monetary_value` to evaluate uncertain alternatives.",
+    "pitfalls": "اختيار خيار ذي EMV أعلى قليلاً لكنه يحمل خسارة كارثية غير قابلة للتحمل.",
+    "pitfalls_en": "Ignoring catastrophic tail loss when chasing a marginally higher EMV.",
+    "alternatives": [
+     "قيمة المعلومات الكاملة (EVPI) لمعرفة كم يستحق إنفاقه على البحث."
+    ],
+    "alternatives_en": [
+     "Expected Value of Perfect Information (EVPI) for study budgeting."
+    ],
+    "inputs": {
+     "outcomes_and_probs": {
+      "type": "list[dict]"
+     }
+    },
+    "keywords": [
+     "decision tree",
+     "emv",
+     "uncertainty",
+     "القيمة المتوقعة",
+     "شجرة القرار"
+    ],
+    "related_refs": [
+     "econ_npv_roi"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.05": [
+   {
+    "id": "or_linear_programming",
+    "ar": "تعظيم الربح أو تقليص التكلفة ضمن قيود خطية للموارد",
+    "en": "Constrained Resource Allocation (Simplex / Interior Point)",
+    "formula": "max c^T x   subject to   A x <= b , x >= 0",
+    "conditions": [
+     "الحل الأمثل يقع دائماً عند أحد رؤوس المنطقة الممكنة (Feasible Polytope)."
+    ],
+    "conditions_en": [
+     "Optimal LP solutions always reside at vertices of the feasible region."
+    ],
+    "guide": "استخرج أسعار الظل (Shadow Prices) لتحديد أي قيد يرفع الربح أكثر عند توسيعه.",
+    "guide_en": "Inspect dual shadow prices to find the highest-value constraint to relax.",
+    "pitfalls": "استخدام البرمجة الخطية لقرارات تتطلب أعداداً صحيحة دون تفعيل قيد Integer (MILP).",
+    "pitfalls_en": "Rounding continuous LP outputs blindly instead of solving true MILP.",
+    "alternatives": [
+     "الاستدلالات الموجهة (Metaheuristics) للمسائل الضخمة غير الخطية."
+    ],
+    "alternatives_en": [
+     "Simulated annealing, genetic algorithms, or tabu search for NP-hard routing."
+    ],
+    "inputs": {
+     "objective": {
+      "type": "str"
+     },
+     "constraints": {
+      "type": "list[str]"
+     }
+    },
+    "keywords": [
+     "linear programming",
+     "milp",
+     "optimization",
+     "simplex",
+     "برمجة خطية"
+    ],
+    "related_refs": [
+     "mfg_line_balancing"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.06": [
+   {
+    "id": "or_monte_carlo_sim",
+    "ar": "توليد آلاف السيناريوهات العشوائية لتقدير احتمالية النجاح (P80 / P90)",
+    "en": "Stochastic Risk Distribution & Percentile Forecasting",
+    "formula": "P(X <= Target) ≈ (Count(Run_i <= Target)) / N_Runs",
+    "conditions": [
+     "تتفوق على التقديرات النقطية المفردة عند وجود عدة متغيرات مترابطة وعشوائية."
+    ],
+    "conditions_en": [
+     "Captures joint schedule/cost tail risk missed by single-point averages."
+    ],
+    "guide": "استخدم توزيعاً ثلاثياً (متفائل / أرجح / متشائم) وراعِ الارتباط بين المتغيرات.",
+    "guide_en": "Model correlated triangular/PERT inputs across 10,000+ iterations.",
+    "pitfalls": "افتراض استقلالية جميع المخاطر بينما قد يرتفع السعر ويتأخر المورد معاً.",
+    "pitfalls_en": "Assuming zero correlation between cost overruns and schedule delays.",
+    "alternatives": [
+     "أخذ العينات اللاتينية الفائقة (LHS) لتسريع التقارب الإحصائي."
+    ],
+    "alternatives_en": [
+     "Latin Hypercube Sampling (LHS) for faster variance convergence."
+    ],
+    "inputs": {
+     "iterations": {
+      "type": "int"
+     }
+    },
+    "keywords": [
+     "monte carlo",
+     "risk simulation",
+     "مونت كارلو"
+    ],
+    "related_refs": [
+     "pm_area_risk",
+     "pm_area_schedule"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.07": [
+   {
+    "id": "or_pareto_multiobj",
+    "ar": "إيجاد الحلول غير المسيطر عليها عند تعارض الأهداف (مثل التكلفة مقابل السرعة)",
+    "en": "Non-Dominated Frontiers for Conflicting Objectives",
+    "formula": "A dominates B ⇔ ∀k: f_k(A) <= f_k(B) ∧ ∃j: f_j(A) < f_j(B)",
+    "conditions": [
+     "لا يوجد «حل وحيد أفضل» عند تعارض الأهداف، بل جبهة باريتو للمفاضلة الواعية."
+    ],
+    "conditions_en": [
+     "Eliminate dominated designs first, then pick along the Pareto frontier."
+    ],
+    "guide": "استبعد أي بديل أسوأ في جميع المعايير قبل عرض الخيارات النهائية لصاحب القرار.",
+    "guide_en": "Prune strictly dominated options before presenting trade-offs.",
+    "pitfalls": "دمج وحدات غير متجانسة مباشرة دون تطبيع أو قيود مقبولة.",
+    "pitfalls_en": "Arbitrarily summing incompatible objective units without scaling.",
+    "alternatives": [
+     "طريقة ε-Constraint لتوليد نقاط موزعة بانتظام على جبهة باريتو."
+    ],
+    "alternatives_en": [
+     "NSGA-II evolutionary search or ε-constraint sweeps."
+    ],
+    "inputs": {
+     "objectives": {
+      "type": "list[str]"
+     }
+    },
+    "keywords": [
+     "dominated",
+     "multi-objective",
+     "pareto front",
+     "أمثلية",
+     "باريتو"
+    ],
+    "related_refs": [
+     "arch_tradeoff_analysis"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "54.08": [
+   {
+    "id": "or_sensitivity_analysis",
+    "ar": "معرفة أي افتراض يؤثر بأكبر قدر على النتيجة النهائية للقرار",
+    "en": "Identifying High-Leverage Assumptions & Break-Even Shifts",
+    "formula": "Sensitivity_Index = (ΔOutput / Output_0) / (ΔInput / Input_0)",
+    "conditions": [
+     "ركّز جهد جمع البيانات والتحقق على المتغيرات الأعلى حساسية (قمة مخطط Tornado)."
+    ],
+    "conditions_en": [
+     "Focus research effort strictly on the widest Tornado-chart drivers."
+    ],
+    "guide": "اختبر تغير المدخلات ±20% للتأكد من ثبات القرار الأمثل (Robustness).",
+    "guide_en": "Sweep key inputs ±20% to check whether the winning choice flips.",
+    "pitfalls": "إضاعة الوقت في تدقيق افتراض ثانوي لا يغير النتيجة ولو تضاعف.",
+    "pitfalls_en": "Over-researching low-sensitivity inputs that never alter the decision.",
+    "alternatives": [
+     "تحليل السيناريوهات (Base / Upside / Downside Cases)."
+    ],
+    "alternatives_en": [
+     "Three-scenario stress testing (Base, Upside, Downside)."
+    ],
+    "inputs": {
+     "parameter": {
+      "type": "str"
+     },
+     "swing_pct": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "robustness",
+     "tornado chart",
+     "تحليل الحساسية"
+    ],
+    "see_also": [
+     "econ_breakeven"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.01": [
+   {
+    "id": "csys_coupling_density",
+    "ar": "قياس شدة ترابط المكونات لتجنب الأعطال المتسلسلة (Cascading Failures)",
+    "en": "Coupling Density & Cascading-Failure Exposure",
+    "formula": "Density = E / (N × (N - 1))  [Directed]",
+    "conditions": [
+     "كلما اقتربت الكثافة من 1.0 تحوّل الخطأ الصغير في عقدة إلى انهيار شامل."
+    ],
+    "conditions_en": [
+     "Dense cyclic coupling amplifies local faults into systemic cascades."
+    ],
+    "guide": "شغّل `calc_network_coupling_density` لتقييم مرونة المعمارية قبل التوسع.",
+    "guide_en": "Run `calc_network_coupling_density` to detect overly tangled modules.",
+    "pitfalls": "ربط كل وحدة فرعية بأخرى مباشرة دون طبقة وسيطة أو حدود عزل (Bulkheads).",
+    "pitfalls_en": "Allowing direct cross-module calls instead of isolated bulkhead facades.",
+    "alternatives": [
+     "التفكيك إلى وحدات مستقلة ذات واجهات محدودة (Low Coupling, High Cohesion)."
+    ],
+    "alternatives_en": [
+     "Domain-bounded facades enforcing acyclic dependency graphs."
+    ],
+    "inputs": {
+     "nodes_n": {
+      "type": "int"
+     },
+     "edges_e": {
+      "type": "int"
+     },
+     "directed": {
+      "type": "bool"
+     }
+    },
+    "keywords": [
+     "cascading failure",
+     "coupling density",
+     "modularity",
+     "ترابط"
+    ],
+    "related_refs": [
+     "arch_systems_architecture"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.02": [
+   {
+    "id": "csys_digital_twin_drift",
+    "ar": "قياس دقة التوأم الرقمي ومقارنة تنبؤاته بقياسات الأصل الحقيقي",
+    "en": "RMSE/MAE Residual Monitoring Between Twin & Asset",
+    "formula": "RMSE = sqrt( (1/n) ∑ (y_obs - y_twin)^2 )",
+    "conditions": [
+     "يتطلب التوأم الرقمي تغذية راجعة ثنائية الاتجاه لتحديث المعاملات مع تقادم الأصل."
+    ],
+    "conditions_en": [
+     "Digital twins drift as physical assets wear; enforce closed-loop updates."
+    ],
+    "guide": "شغّل `calc_digital_twin_drift` لإطلاق تنبيه إعادة المعايرة عند تجاوز العتبة.",
+    "guide_en": "Run `calc_digital_twin_drift` to trigger automated model recalibration.",
+    "pitfalls": "الخلط بين نموذج CAD ثلاثي الأبعاد ثابت وبين توأم رقمي حي متزامن.",
+    "pitfalls_en": "Calling a static 3D CAD viewer a Digital Twin without live telemetry.",
+    "alternatives": [
+     "نماذج هجينة (Physics-Informed ML) توازن بين الفيزياء والبيانات الحية."
+    ],
+    "alternatives_en": [
+     "Hybrid physics-informed surrogate models for real-time speed."
+    ],
+    "inputs": {
+     "observed_values": {
+      "type": "list[float]"
+     },
+     "twin_predicted_values": {
+      "type": "list[float]"
+     }
+    },
+    "keywords": [
+     "calibration",
+     "digital twin",
+     "rmse",
+     "sync drift",
+     "توأم رقمي"
+    ],
+    "related_refs": [
+     "ai_bias_drift_monitoring",
+     "xdisc_digital_twin_sync"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.03": [
+   {
+    "id": "csys_interface_scaling",
+    "ar": "حساب تكلفة التكامل المتسارعة عند إضافة أنظمة فرعية جديدة",
+    "en": "Quadratic Integration Overhead (N(N-1)/2)",
+    "formula": "Interfaces = N × (N - 1) / 2",
+    "conditions": [
+     "مضاعفة عدد الأنظمة الفرعية يضاعف عدد الواجهات الثنائية أربع مرات تقريباً."
+    ],
+    "conditions_en": [
+     "Doubling connected subsystems roughly quadruples point-to-point links."
+    ],
+    "guide": "شغّل `calc_metcalfe_interface_cost` لتبرير اعتماد ناقل رسائل موحد (Event Bus).",
+    "guide_en": "Run `calc_metcalfe_interface_cost` to justify hub-and-spoke buses.",
+    "pitfalls": "الربط النقطي المباشر (Point-to-Point) بدلاً من العقود القياسية الموحدة.",
+    "pitfalls_en": "Building brittle point-to-point glue scripts across every subsystem pair.",
+    "alternatives": [
+     "معمارية المحور والأشعة (Hub-and-Spoke) لتقليص التعقيد من O(N²) إلى O(N)."
+    ],
+    "alternatives_en": [
+     "Standardized message bus / API gateway reducing wiring to O(N)."
+    ],
+    "inputs": {
+     "num_subsystems": {
+      "type": "int"
+     },
+     "avg_interface_cost": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "integration cost",
+     "interface scaling",
+     "metcalfe",
+     "واجهات"
+    ],
+    "see_also": [
+     "int_interface_management"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.04": [
+   {
+    "id": "csys_resilience_index",
+    "ar": "قياس قدرة النظام على امتصاص الصدمات والعودة السريعة للأداء",
+    "en": "Absorptive Capacity & Recovery-Time Resilience Index",
+    "formula": "Resilience = 0.5 × (P_min / P_base) + 0.5 × min(1, T_target / T_recover)",
+    "conditions": [
+     "تختلف المرونة (Resilience) عن المتانة (Robustness) في قدرتها على التكيف والتعافي."
+    ],
+    "conditions_en": [
+     "Robustness resists disruption; resilience absorbs, adapts, and recovers."
+    ],
+    "guide": "شغّل `calc_system_resilience_ratio` لمقارنة خطط الاستمرارية والتكرار.",
+    "guide_en": "Run `calc_system_resilience_ratio` to score continuity investments.",
+    "pitfalls": "إغفال اختبار سيناريوهات الانهيار الحقيقي (Chaos Engineering / Game Days).",
+    "pitfalls_en": "Unverified failover plans that fail under real stress conditions.",
+    "alternatives": [
+     "التدهور التدريجي الآمن (Graceful Degradation) بدلاً من التوقف الكلي."
+    ],
+    "alternatives_en": [
+     "Graceful degradation preserving core safety functions under shock."
+    ],
+    "inputs": {
+     "baseline_perf": {
+      "type": "float"
+     },
+     "min_perf_during_shock": {
+      "type": "float"
+     },
+     "recovery_time_hours": {
+      "type": "float"
+     },
+     "target_recovery_hours": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "chaos",
+     "graceful degradation",
+     "recovery",
+     "resilience",
+     "مرونة النظام"
+    ],
+    "related_refs": [
+     "rel_series_parallel",
+     "sec_incident_response_cycle"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.05": [
+   {
+    "id": "csys_feedback_loops",
+    "ar": "تمييز حلقات التعزيز (Reinforcing) عن حلقات التوازن (Balancing)",
+    "en": "Causal Loop Diagrams, Delays & Oscillation Control",
+    "formula": "System_Behavior = f(Stocks, Flows, Feedback_Loops, Time_Delays)",
+    "conditions": [
+     "وجود تأخير زمني (Delay) داخل حلقة توازن يسبب تذبذباً وتجاوزاً حاداً."
+    ],
+    "conditions_en": [
+     "Long feedback delays inside balancing loops trigger boom-bust oscillations."
+    ],
+    "guide": "ارسم حلقات السبب والنتيجة (CLD) لتفادي الحلول السريعة ذات الآثار العكسية.",
+    "guide_en": "Map Causal Loop Diagrams to spot unintended second-order side effects.",
+    "pitfalls": "علاج العرض الظاهري بسرعة مما يفاقم المشكلة الجذرية لاحقاً (Fixes that Fail).",
+    "pitfalls_en": "Applying quick symptom patches that worsen underlying system stocks.",
+    "alternatives": [
+     "إبطاء معدل التدخل أو تقليص زمن قياس التغذية الراجعة."
+    ],
+    "alternatives_en": [
+     "Shorten telemetry lag and dampen reactive policy adjustments."
+    ],
+    "inputs": {
+     "loop_type": {
+      "type": "str",
+      "desc": "reinforcing / balancing"
+     }
+    },
+    "keywords": [
+     "causal loop",
+     "feedback loops",
+     "system dynamics",
+     "تغذية راجعة"
+    ],
+    "related_refs": [
+     "ctrl_second_order_dynamics"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.06": [
+   {
+    "id": "csys_emergence_safety",
+    "ar": "إدارة السلوكيات غير المتوقعة الناتجة عن تفاعل مكونات سليمة منفردة",
+    "en": "Controlling Emergent Interactions & STAMP Safety",
+    "formula": "System_Behavior ≠ ∑ (Component_Behavior_i)",
+    "conditions": [
+     "قد يكون كل مكوّن سليماً بمفرده ومع ذلك يفشل النظام الكلي بسبب التفاعل."
+    ],
+    "conditions_en": [
+     "Individually defect-free components can still combine into unsafe states."
+    ],
+    "guide": "اختبر السيناريوهات المتقاطعة (Cross-Boundary Interactions) لا الوحدات المعزولة فقط.",
+    "guide_en": "Run end-to-end adversarial scenario tests across interacting agents.",
+    "pitfalls": "الاعتماد على اختبارات الوحدة فقط دون اختبارات تكامل على مستوى النظام الكلي.",
+    "pitfalls_en": "Assuming passing unit tests guarantees safe emergent system behavior.",
+    "alternatives": [
+     "إطار STAMP/STPA لتحليل أمان الأنظمة الاجتماعية-التقنية المعقدة."
+    ],
+    "alternatives_en": [
+     "STPA hazard analysis focusing on unsafe control actions."
+    ],
+    "inputs": {
+     "interaction_scope": {
+      "type": "str"
+     }
+    },
+    "keywords": [
+     "complex interactions",
+     "emergence",
+     "stamp",
+     "stpa",
+     "سلوك ناشئ"
+    ],
+    "related_refs": [
+     "safety_hazard_id_hazop"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.07": [
+   {
+    "id": "csys_system_of_systems",
+    "ar": "تنسيق أنظمة مستقلة تشغيلياً وإدارياً لتحقيق هدف استراتيجي مشترك",
+    "en": "Autonomy, Belonging & Interoperability in SoS",
+    "formula": "SoS = Operational_Independence + Managerial_Independence + Emergent_Value",
+    "conditions": [
+     "التوحيد يتم على مستوى البروتوكولات والبيانات المشتركة لا بإلغاء استقلالية الأنظمة."
+    ],
+    "conditions_en": [
+     "Standardize boundary contracts while preserving constituent autonomy."
+    ],
+    "guide": "وثّق ملكية كل واجهة وتأثير أي تحديث محلي على الشركاء الآخرين.",
+    "guide_en": "Maintain explicit cross-system contract versioning and deprecation SLAs.",
+    "pitfalls": "تحديث نظام فرعي مستقل بشكل يكسر التوافق مع بقية الأنظمة في المنظومة.",
+    "pitfalls_en": "Breaking-change deployments shipped without SoS stakeholder coordination.",
+    "alternatives": [
+     "بوابات توافق إصدارات (Contract Testing) قبل كل إطلاق."
+    ],
+    "alternatives_en": [
+     "Consumer-driven contract testing across constituent teams."
+    ],
+    "inputs": {
+     "sos_type": {
+      "type": "str",
+      "desc": "directed / acknowledged / collaborative / virtual"
+     }
+    },
+    "keywords": [
+     "interoperability",
+     "sos",
+     "system of systems",
+     "أنظمة الأنظمة"
+    ],
+    "related_refs": [
+     "pm_area_stakeholders"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "55.08": [
+   {
+    "id": "csys_conway_law_org",
+    "ar": "مواءمة هيكل الفريق والتواصل مع البنية المعمارية المطلوبة للنظام",
+    "en": "Aligning Team Topologies to Target Architecture",
+    "formula": "Architecture_Output ≈ Communication_Graph(Organization)",
+    "conditions": [
+     "المناورة العكسية لكونواي: صمّم حدود الفرق لتطابق الحدود المعمارية المستهدفة."
+    ],
+    "conditions_en": [
+     "Inverse Conway Maneuver: organize teams around desired domain seams."
+    ],
+    "guide": "أزل التبعيات اليومية بين الفرق المستقلة عبر واجهات API ومنصات داخلية واضحة.",
+    "guide_en": "Minimize cross-team sync dependencies through self-service platforms.",
+    "pitfalls": "بناء معمارية خدمات مصغرة بينما هيكل الفريق مركزي ومتشابك.",
+    "pitfalls_en": "Attempting microservices with siloed database/QA/release gatekeeper teams.",
+    "alternatives": [
+     "نموذج Team Topologies لتقليل العبء المعرفي على المطورين."
+    ],
+    "alternatives_en": [
+     "Team Topologies patterns bounding cognitive load per squad."
+    ],
+    "inputs": {
+     "team_mode": {
+      "type": "str",
+      "desc": "stream-aligned / platform / enabling"
+     }
+    },
+    "keywords": [
+     "conway's law",
+     "socio-technical",
+     "team topologies",
+     "قانون كونواي"
+    ],
+    "related_refs": [
+     "swe_solid_clean_arch"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.01": [
+   {
+    "id": "sust_carbon_footprint",
+    "ar": "تقدير الانبعاثات المباشرة، الكهرباء المشتراة، وسلسلة القيمة (tCO2e)",
+    "en": "Direct, Electricity & Value-Chain CO2e Footprint",
+    "formula": "CO2e = ∑ (Activity_Data_i × Emission_Factor_i)",
+    "conditions": [
+     "يمثل النطاق الثالث (Scope 3) غالباً الجزء الأكبر من بصمة الشركات التقنية والصناعية."
+    ],
+    "conditions_en": [
+     "Scope 3 supply-chain and use-phase emissions frequently dominate totals."
+    ],
+    "guide": "شغّل `calc_carbon_footprint_co2e` مع استخدام معاملات انبعاث محلية دقيقة.",
+    "guide_en": "Run `calc_carbon_footprint_co2e` with region-specific grid emission factors.",
+    "pitfalls": "استخدام معامل انبعاث عالمي عام بدلاً من معامل شبكة الكهرباء المحلية الفعلية.",
+    "pitfalls_en": "Applying outdated global averages instead of local grid factors.",
+    "alternatives": [
+     "عقود شراء الطاقة المتجددة (PPA) وخفض الاستهلاك من المصدر أولاً."
+    ],
+    "alternatives_en": [
+     "Energy efficiency first, then renewable PPAs before carbon offsets."
+    ],
+    "inputs": {
+     "electricity_kwh": {
+      "type": "float"
+     },
+     "grid_ef_kg_per_kwh": {
+      "type": "float"
+     },
+     "fuel_liters": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "carbon footprint",
+     "co2e",
+     "scope 1",
+     "scope 2",
+     "scope 3",
+     "بصمة كربونية"
+    ],
+    "related_refs": [
+     "energy_efficiency_balance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.02": [
+   {
+    "id": "sust_eroi_epbt",
+    "ar": "تقييم صافي الطاقة المكتسبة مقارنة بالطاقة المجسدة في التصنيع والصيانة",
+    "en": "Net Energy Gain vs Embodied Manufacturing Energy",
+    "formula": "EROI = E_out_life / (E_embodied + E_OM_life)  ;  EPBT = E_embodied / E_net_yr",
+    "conditions": [
+     "يجب أن يكون EROI > 1.0 ليكون النظام منتجاً صافياً للطاقة، والأفضل > 5."
+    ],
+    "conditions_en": [
+     "Systems must achieve EROI > 1.0 to be net energy positive."
+    ],
+    "guide": "شغّل `calc_eroi_energy_payback` لمقارنة تقنيات الطاقة المتجددة والتخزين.",
+    "guide_en": "Run `calc_eroi_energy_payback` to compare solar, wind, and storage tech.",
+    "pitfalls": "إغفال الطاقة المجسدة في البطاريات وأعمال الصيانة والنقل.",
+    "pitfalls_en": "Ignoring embodied energy of storage batteries and inverter replacements.",
+    "alternatives": [
+     "إطالة العمر التشغيلي وتسهيل الصيانة لرفع EROI الكلي."
+    ],
+    "alternatives_en": [
+     "Extending asset lifetime boosts lifetime EROI proportionally."
+    ],
+    "inputs": {
+     "annual_energy_output_kwh": {
+      "type": "float"
+     },
+     "lifespan_years": {
+      "type": "float"
+     },
+     "embodied_energy_kwh": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "embodied energy",
+     "energy payback",
+     "epbt",
+     "eroi",
+     "استرداد الطاقة"
+    ],
+    "related_refs": [
+     "energy_efficiency_balance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.03": [
+   {
+    "id": "sust_material_circularity",
+    "ar": "قياس مدى ابتعاد المنتج عن النموذج الخطي (استخراج ← تصنيع ← رمي)",
+    "en": "Quantifying Circularity vs Linear Take-Make-Waste Flows",
+    "formula": "LFI = (V + W) / (2M)  ;  MCI ≈ 1 - LFI × (0.9 / Utility)",
+    "conditions": [
+     "قيمة MCI = 1.0 تعني دورة مغلقة مثالية دون خام بكر أو نفايات."
+    ],
+    "conditions_en": [
+     "MCI approaches 1.0 for fully closed-loop recycled and reusable products."
+    ],
+    "guide": "شغّل `calc_material_circularity_index` لتقييم بدائل التصميم والمواد.",
+    "guide_en": "Run `calc_material_circularity_index` to benchmark eco-design iterations.",
+    "pitfalls": "ادعاء «القابلية لإعادة التدوير» نظرياً دون توفر سلسلة استرداد فعلية.",
+    "pitfalls_en": "Claiming theoretical recyclability where zero recovery infrastructure exists.",
+    "alternatives": [
+     "التصميم للتفكيك (Design for Disassembly) ونماذج المنتج كخدمة (PaaS)."
+    ],
+    "alternatives_en": [
+     "Modular design-for-disassembly and refurbishment business models."
+    ],
+    "inputs": {
+     "total_mass_kg": {
+      "type": "float"
+     },
+     "recycled_input_mass_kg": {
+      "type": "float"
+     },
+     "reused_or_recycled_end_of_life_kg": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "circular economy",
+     "design for disassembly",
+     "mci",
+     "recycling",
+     "اقتصاد دائري"
+    ],
+    "see_also": [
+     "mat_selection_ashby",
+     "mfg_waste_lean"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.04": [
+   {
+    "id": "sust_water_intensity",
+    "ar": "حساب السحب الصافي للمياه العذبة لكل وحدة إنتاج ونسبة التدوير",
+    "en": "Net Freshwater Withdrawal per Unit Output",
+    "formula": "Water_Intensity = (Total_Water - Recycled_Water) / Output_Units",
+    "conditions": [
+     "تزداد أهمية المؤشر في المناطق الجافة وشبه الجافة (Water-Stressed Regions)."
+    ],
+    "conditions_en": [
+     "Critical KPI for facilities operating in arid water-stressed basins."
+    ],
+    "guide": "شغّل `calc_water_intensity_ratio` لمراقبة كفاءة أنظمة التبريد والغسيل.",
+    "guide_en": "Run `calc_water_intensity_ratio` to optimize cooling and process loops.",
+    "pitfalls": "الإفراط في استخدام المياه الصالحة للشرب لأغراض تبريد صناعية لا تتطلبها.",
+    "pitfalls_en": "Using potable municipal water for open-loop industrial cooling.",
+    "alternatives": [
+     "التبريد الجاف (Dry Cooling) ومحطات معالجة وإعادة استخدام المياه الرمادية."
+    ],
+    "alternatives_en": [
+     "Dry air-cooling coils and zero-liquid-discharge (ZLD) treatment."
+    ],
+    "inputs": {
+     "total_water_m3": {
+      "type": "float"
+     },
+     "recycled_water_m3": {
+      "type": "float"
+     },
+     "production_units": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "cooling",
+     "water intensity",
+     "zld",
+     "إعادة تدوير المياه",
+     "مياه"
+    ],
+    "related_refs": [
+     "econ_eac_lifecycle"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.05": [
+   {
+    "id": "sust_lca_iso14040",
+    "ar": "تقييم الأثر البيئي من المهد إلى اللحد (Cradle-to-Grave)",
+    "en": "Goal, Scope, Inventory (LCI), Impact (LCIA) & Interpretation",
+    "formula": "LCA_Phases = Goal_Scope → Inventory(LCI) → Impact(LCIA) → Interpretation",
+    "conditions": [
+     "المقارنة العادلة بين منتجين تتطلب نفس الوحدة الوظيفية (Functional Unit)."
+    ],
+    "conditions_en": [
+     "Always normalize comparisons to an identical Functional Unit."
+    ],
+    "guide": "حدد حدود النظام بوضوح لتجنب «نقل العبء البيئي» من مرحلة لأخرى.",
+    "guide_en": "Define system boundaries explicitly to prevent burden shifting.",
+    "pitfalls": "الاكتفاء بمرحلة التصنيع وإغفال أثر الاستخدام ونهاية العمر.",
+    "pitfalls_en": "Comparing products on weight instead of delivered lifetime function.",
+    "alternatives": [
+     "إعلانات المنتجات البيئية المعتمدة (EPD) لتسهيل المقارنة."
+    ],
+    "alternatives_en": [
+     "Verified Environmental Product Declarations (EPDs)."
+    ],
+    "inputs": {
+     "boundary": {
+      "type": "str",
+      "desc": "cradle-to-gate / cradle-to-grave / cradle-to-cradle"
+     }
+    },
+    "keywords": [
+     "cradle to grave",
+     "epd",
+     "iso 14040",
+     "lca",
+     "تقييم دورة الحياة"
+    ],
+    "related_refs": [
+     "qual_qa_qc"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.06": [
+   {
+    "id": "sust_ecodesign_dfx",
+    "ar": "تحديد 80% من الأثر البيئي في مرحلة التصميم عبر تقليل المواد وسهولة الإصلاح",
+    "en": "Designing Out Waste, Glue & Obsolescence Early",
+    "formula": "Eco_Value = Function_Delivered / Environmental_Footprint",
+    "conditions": [
+     "استخدام مادة واحدة متجانسة (Mono-material) يسهّل إعادة التدوير كثيراً."
+    ],
+    "conditions_en": [
+     "Mono-material housings and mechanical fasteners beat permanent adhesives."
+    ],
+    "guide": "استبدل الغراء واللحام الدائم بالمسامير والمشابك القياسية القابلة للفك.",
+    "guide_en": "Replace permanent glues with standardized reversible fasteners.",
+    "pitfalls": "استخدام مواد مركبة متعددة الطبقات يستحيل فصلها عند نهاية العمر.",
+    "pitfalls_en": "Laminating incompatible plastics that contaminate recycling streams.",
+    "alternatives": [
+     "جواز سفر المنتج الرقمي (Digital Product Passport) لتتبع المواد."
+    ],
+    "alternatives_en": [
+     "Digital Product Passports (DPP) documenting composition and repair."
+    ],
+    "inputs": {
+     "lever": {
+      "type": "str",
+      "desc": "lightweighting / repairability / mono-material"
+     }
+    },
+    "keywords": [
+     "dpp",
+     "eco-design",
+     "mono-material",
+     "right to repair",
+     "تصميم بيئي"
+    ],
+    "related_refs": [
+     "arch_detailed_design"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.07": [
+   {
+    "id": "sust_green_compute_ai",
+    "ar": "قياس كفاءة مراكز البيانات واستخدام النماذج الأصغر لتقليص استهلاك الطاقة",
+    "en": "Data Center PUE & Compute-Proportional Model Selection",
+    "formula": "PUE = Total_Facility_Power / IT_Equipment_Power  (Ideal → 1.0)",
+    "conditions": [
+     "تشغيل قواعد حتمية أو نماذج صغيرة محلية يخفض الطاقة آلاف المرات مقارنة بـ LLM ضخم."
+    ],
+    "conditions_en": [
+     "Routing simple queries to deterministic rules slashes inference energy."
+    ],
+    "guide": "راقب كفاءة PUE وشغّل مهام التدريب الثقيلة في أوقات ذروة الطاقة المتجددة.",
+    "guide_en": "Carbon-aware scheduling shifts heavy training to low-carbon grid windows.",
+    "pitfalls": "استدعاء نموذج سحابي عملاق لأداء مقارنة نصية أو معادلة رياضية بسيطة.",
+    "pitfalls_en": "Burning frontier-LLM watts on deterministic lookup or arithmetic tasks.",
+    "alternatives": [
+     "التكميم (Quantization) والتوجيه المتدرج (Model Cascading)."
+    ],
+    "alternatives_en": [
+     "Model cascading paired with aggressive INT4/INT8 quantization."
+    ],
+    "inputs": {
+     "pue": {
+      "type": "float"
+     }
+    },
+    "keywords": [
+     "carbon aware",
+     "green computing",
+     "pue",
+     "sustainable ai",
+     "حوسبة خضراء"
+    ],
+    "related_refs": [
+     "ai_llm_cost_latency",
+     "ai_model_quantization_local"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "56.08": [
+   {
+    "id": "sust_esg_reporting",
+    "ar": "بناء مؤشرات استدامة قابلة للتحقق والتدقيق ومنع الغسل الأخضر",
+    "en": "Auditable ESG Disclosure & Anti-Greenwashing Controls",
+    "formula": "Credible_ESG = Quantified_Baseline + Time_Bound_Target + Third_Party_Audit",
+    "conditions": [
+     "أي ادعاء بيئي يجب أن يستند إلى دليل كمي قابل للتتبع ومقارنة سنوية."
+    ],
+    "conditions_en": [
+     "Back every environmental claim with verifiable baseline data and audits."
+    ],
+    "guide": "ركّز على القضايا الجوهرية (Double Materiality) المرتبطة فعلياً بنشاط المنظمة.",
+    "guide_en": "Prioritize material impacts using double-materiality assessments.",
+    "pitfalls": "نشر شعارات عامة دون أرقام فعلية أو نطاق قياس واضح.",
+    "pitfalls_en": "Publishing vague net-zero slogans without Scope 1–3 baselines.",
+    "alternatives": [
+     "معايير ISSB (IFRS S1/S2) أو GRI للتقارير المعيارية."
+    ],
+    "alternatives_en": [
+     "Align reporting to ISSB (IFRS S1/S2) or GRI frameworks."
+    ],
+    "inputs": {
+     "pillar": {
+      "type": "str",
+      "desc": "E / S / G"
+     }
+    },
+    "keywords": [
+     "esg",
+     "greenwashing",
+     "gri",
+     "issb",
+     "materiality",
+     "تقارير الاستدامة"
+    ],
+    "related_refs": [
+     "xdisc_ethical_tech_governance"
     ],
     "evidence": "unverified"
    }

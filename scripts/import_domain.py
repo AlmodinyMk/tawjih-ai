@@ -420,6 +420,25 @@ def _rule_v2(r, known):
     return out
 
 
+def resolve_see_also(rules):
+    """A name in see_also that is now a rule here (one a later file
+    brought) moves to related_refs, which the check reads."""
+    ids = {r["id"] for rs in rules["rules"].values() for r in rs}
+    moved = 0
+    for rs in rules["rules"].values():
+        for r in rs:
+            hit = [x for x in r.get("see_also", []) if x in ids]
+            if not hit:
+                continue
+            r["related_refs"] = sorted(set(r.get("related_refs", [])) |
+                                       set(hit))
+            r["see_also"] = [x for x in r["see_also"] if x not in ids]
+            if not r["see_also"]:
+                del r["see_also"]
+            moved += len(hit)
+    return moved
+
+
 def place(spec, disc, reg, rules, on=None, under=None, create=None):
     """A file of rules keyed by id, each naming its subtopic: a rule goes
     on the branch of its subtopic's name (or the one --map names), or a
@@ -632,6 +651,9 @@ def main():
                                key=lambda x: [int(n) for n in
                                               x[0].split(".")]))
     rules["rules"] = dict(sorted(rules["rules"].items()))
+    moved = resolve_see_also(rules)
+    if moved:
+        print("see_also -> related_refs: %d (now rules here)" % moved)
     a.registry.write_text(json.dumps(reg, ensure_ascii=False, indent=1) +
                           "\n", encoding="utf-8")
     a.rules.write_text(json.dumps(rules, ensure_ascii=False, indent=1) + "\n",

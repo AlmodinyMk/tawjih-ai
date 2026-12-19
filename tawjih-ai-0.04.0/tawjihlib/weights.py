@@ -6,8 +6,8 @@ Each of these is a head of one multinomial Naive Bayes model written in
 Python's standard library:
 
   input   stage      of a request: 1, 2, 3 or none;
-          discipline of a request: one of the registry's 40, or none;
-          branch     within the discipline: one of the 357 (sub-branches count with their branch);
+          discipline of a request: one of the registry's, or none;
+          branch     within the discipline: one of its branches (sub-branches count with their branch);
           kind/need  of an element of the envelope's content: concept,
                      fundamental, requirement, clause, rule; mandatory,
                      optional, alternative;
@@ -65,8 +65,10 @@ FILE = "weights.json"
 ALPHA = 0.5                 # smoothing
 MIN_P = 0.35                # stage, kind, need: below this, not known
 LEAD = 1.5                  # a discipline: this many times the next one
-FLOOR = 0.06                # ... and at least this probability (chosen
-                            # on the tuned requests, 2026-12-18)
+FLOOR = 2.46                # ... and at least this many times an even
+                            # share (0.06 of 41 disciplines, chosen on the
+                            # tuned requests, 2026-12-18): it keeps its
+                            # meaning as disciplines are added
 HEADS = ("stage", "disc", "branch", "kind", "need", "style")
 UNIFORM = ("disc", "branch")    # their prior: even
 CARD_KIND = {"definition": "concept", "laws": "rule",
@@ -309,7 +311,8 @@ def guess(w, text, reg=None):
     parts = []
     ds = scores(w["heads"]["disc"], f)
     lead = ds[0][1] / ds[1][1] if len(ds) > 1 and ds[1][1] else 99.0
-    if ds and ds[0][0] != "none" and ds[0][1] >= FLOOR and lead >= LEAD:
+    floor = FLOOR / max(1, len(w["heads"]["disc"].get("prior") or ds))
+    if ds and ds[0][0] != "none" and ds[0][1] >= floor and lead >= LEAD:
         bs = scores(w["heads"]["branch"], f)
         for d, p in ds[:3]:
             if d == "none" or (parts and p < ds[0][1] / 3):
@@ -453,13 +456,13 @@ pipeline_tag: text-classification
 
 Weights that place a request in Tawjih's knowledge registry (%(registry)s):
 its stage (1 framing, 2 grounding, 3 doing), its discipline and branch
-(40 disciplines, 357 branches), the kind and need of its elements, and the
+(the registry's disciplines and branches), the kind and need of its elements, and the
 answer's style, learned from the styles a person chose.
 A multinomial Naive Bayes model in Python's standard library: the file
 holds counts, not floats from a network, so anyone can read and check it.
 
 أوزان تضع الطلب في سجل المعرفة في توجيه: مرحلته (1 التأطير، 2 التأصيل،
-3 التنفيذ)، وتخصصه وفرعه (40 تخصصاً و357 فرعاً)، ونوع عناصره وإلزامها،
+3 التنفيذ)، وتخصصه وفرعه (تخصصات السجل وفروعه)، ونوع عناصره وإلزامها،
 وقالب الإجابة، مما اختاره الشخص من القوالب.
 نموذج Naive Bayes بمكتبة Python القياسية: الملف عدّادات يقرؤها أي أحد.
 

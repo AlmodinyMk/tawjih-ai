@@ -1,7 +1,7 @@
 # The scientific and technical knowledge engine: goals and where they stand · محرك المعرفة العلمية والتقنية: الأهداف وحالتها
 
 The goals set for the engine (the executive worksheet, the list of 9
-sections and 40 disciplines, the 24-field concept card, the five engines,
+sections and 40 disciplines (56 today), the 24-field concept card, the five engines,
 and the later requests), each with what holds it today. Keep this list
 current: change a goal's state when its work is merged.
 

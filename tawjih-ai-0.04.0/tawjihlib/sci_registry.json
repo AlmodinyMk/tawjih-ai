@@ -25,7 +25,15 @@
     "09",
     "10",
     "11",
-    "12"
+    "12",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "54",
+    "56"
    ]
   },
   {
@@ -37,7 +45,12 @@
     "14",
     "15",
     "16",
-    "17"
+    "17",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53"
    ]
   },
   {
@@ -71,7 +84,8 @@
     "26",
     "27",
     "28",
-    "29"
+    "29",
+    "55"
    ]
   },
   {
@@ -93,7 +107,8 @@
    "disciplines": [
     "35",
     "36",
-    "37"
+    "37",
+    "42"
    ]
   },
   {
@@ -8695,6 +8710,1607 @@
     "حوكمة الأنظمة الذكية",
     "AI Governance, Auditability & Human-in-the-Loop Controls",
     "human in the loop"
+   ]
+  },
+  "41.09": {
+   "ar": "الاستدلال البايزي وتحديث المعتقدات",
+   "en": "Bayesian Evidence Updating",
+   "parent": "41",
+   "keywords": [
+    "دمج المعرفة المسبقة مع الأدلة التجريبية الجديدة حسابياً",
+    "Quantifying Posterior Confidence from New Evidence",
+    "base rate fallacy",
+    "posterior"
+   ]
+  },
+  "41.10": {
+   "ar": "التحليل البُعدي (Buckingham π)",
+   "en": "Dimensional Analysis & SI Homogeneity",
+   "parent": "41",
+   "keywords": [
+    "التحقق الحتمي من صحة المعادلات الفيزيائية والهندسية عبر تجانس الوحدات",
+    "Automated SI Unit & Exponent Homogeneity Verification",
+    "buckingham pi"
+   ]
+  },
+  "41.11": {
+   "ar": "جاهزية التركيب المعرفي متعدد التخصصات",
+   "en": "Cross-Disciplinary Synthesis Readiness",
+   "parent": "41",
+   "keywords": [
+    "تركيب معرفي",
+    "قياس نضج الدليل العلمي عبر تغطية التخصصات وتوثيق المصادر",
+    "Scoring Evidence Grounding & Multi-Domain Coverage",
+    "knowledge synthesis"
+   ]
+  },
+  "41.12": {
+   "ar": "التوجيه الرمزي ولغات المجال (DSL)",
+   "en": "Symbolic Encoding & Bilingual DSL Routing",
+   "parent": "41",
+   "keywords": [
+    "توجيه رمزي",
+    "ربط النوايا البشرية ثنائية اللغة بمسارات تنفيذية حتمية وقابلة للتحقق",
+    "Deterministic Bilingual Path Execution",
+    "bilingual routing",
+    "dsl",
+    "symbolic encoding"
+   ]
+  },
+  "41.13": {
+   "ar": "قابلية إعادة الإنتاج العلمي",
+   "en": "Scientific Reproducibility & Archiving",
+   "parent": "41",
+   "keywords": [
+    "توثيق الشيفرة والبيانات والبذور العشوائية وأرقام DOI لإتاحة التحقق المستقل",
+    "Open Code, Fixed Seeds, Provenance & DOI Archiving",
+    "open science"
+   ]
+  },
+  "42": {
+   "ar": "هندسة العوامل البشرية وبيئة العمل",
+   "en": "Human Factors and Ergonomics Engineering",
+   "section": "S8",
+   "keywords": []
+  },
+  "42.01": {
+   "ar": "قانون فيتس Fitts's Law",
+   "en": "Fitts's Law (Target Acquisition)",
+   "parent": "42",
+   "keywords": [
+    "سهولة الوصول",
+    "قانون فيتس",
+    "قياس سرعة وسهولة الوصول إلى الأزرار وعناصر التحكم",
+    "واجهات المستخدم",
+    "Movement Time & Index of Difficulty in UI/Hardware Controls",
+    "fitts",
+    "ui ergonomics"
+   ]
+  },
+  "42.02": {
+   "ar": "قانون هيك-هايمان Hick-Hyman",
+   "en": "Hick-Hyman Law (Decision Time)",
+   "parent": "42",
+   "keywords": [
+    "أثر عدد الخيارات على زمن الاستجابة واتخاذ القرار",
+    "زمن القرار",
+    "هايمان",
+    "هيك",
+    "Choice Reaction Time & Progressive Disclosure",
+    "cognitive load",
+    "hick",
+    "hyman"
+   ]
+  },
+  "42.03": {
+   "ar": "معادلة NIOSH للرفع اليدوي",
+   "en": "NIOSH Lifting Equation (RWL & LI)",
+   "parent": "42",
+   "keywords": [
+    "إصابات الظهر",
+    "حساب حد الوزن الموصى به ومؤشر خطر الرفع",
+    "رفع يدوي",
+    "Manual Material Handling Risk Assessment",
+    "ergonomics",
+    "lifting index",
+    "niosh",
+    "rwl"
+   ]
+  },
+  "42.04": {
+   "ar": "مؤشر عبء العمل NASA-TLX",
+   "en": "NASA-TLX Workload Assessment",
+   "parent": "42",
+   "keywords": [
+    "العبء الذهني",
+    "عبء العمل",
+    "قياس العبء الذهني والجسدي والزمني للمشغّل",
+    "Multidimensional Operator Workload Scoring",
+    "cognitive fatigue",
+    "nasa-tlx",
+    "workload"
+   ]
+  },
+  "42.05": {
+   "ar": "منع الأخطاء البشرية Poka-Yoke",
+   "en": "Human Error Prevention (Poka-Yoke)",
+   "parent": "42",
+   "keywords": [
+    "أخطاء بشرية",
+    "التصميم المانع للخطأ البشري",
+    "منع الأخطاء",
+    "Error-Proofing Design & Physical/Digital Interlocks",
+    "human error",
+    "mistake proofing",
+    "poka-yoke"
+   ]
+  },
+  "42.06": {
+   "ar": "الأنثروبومتريا وتصميم المحطات",
+   "en": "Anthropometry & Workstation Design",
+   "parent": "42",
+   "keywords": [
+    "أنثروبومتريا",
+    "تصميم محطات العمل لتغطية المئويات البشرية",
+    "محطات العمل",
+    "Designing for 5th-to-95th Percentile Human Dimensions",
+    "anthropometry",
+    "workstation"
+   ]
+  },
+  "42.07": {
+   "ar": "إدارة الإنذارات",
+   "en": "Alarm Management & Fatigue Reduction",
+   "parent": "42",
+   "keywords": [
+    "إرهاق الإنذارات",
+    "منع إرهاق الإنذارات وترتيب أولويات التنبيهات",
+    "Alarm Prioritization & Flood Prevention",
+    "alarm fatigue"
+   ]
+  },
+  "42.08": {
+   "ar": "البيئة الفيزيائية للعمل",
+   "en": "Environmental Ergonomics (Light, Noise, Thermal)",
+   "parent": "42",
+   "keywords": [
+    "بيئة العمل",
+    "ضبط الإضاءة والضوضاء والحرارة لتحسين الأداء والسلامة",
+    "Lighting, Acoustics & Thermal Comfort Bounds",
+    "dba",
+    "environmental ergonomics",
+    "lux"
+   ]
+  },
+  "43": {
+   "ar": "هندسة سلاسل الإمداد واللوجستيات",
+   "en": "Supply Chain and Logistics Engineering",
+   "section": "S2",
+   "keywords": []
+  },
+  "43.01": {
+   "ar": "الكمية الاقتصادية للطلب EOQ",
+   "en": "Economic Order Quantity (EOQ)",
+   "parent": "43",
+   "keywords": [
+    "موازنة تكلفة إصدار الطلبات مع تكلفة التخزين",
+    "Optimal Order Sizing Balancing Setup vs Holding Cost",
+    "holding cost",
+    "order quantity"
+   ]
+  },
+  "43.02": {
+   "ar": "مخزون الأمان ونقطة إعادة الطلب",
+   "en": "Safety Stock & Reorder Point (ROP)",
+   "parent": "43",
+   "keywords": [
+    "التحوط الإحصائي ضد تذبذب الطلب أثناء زمن التوريد",
+    "Statistical Buffer Sizing for Target Service Level",
+    "service level"
+   ]
+  },
+  "43.03": {
+   "ar": "تصنيف ABC-XYZ للمخزون",
+   "en": "ABC-XYZ Inventory Segmentation",
+   "parent": "43",
+   "keywords": [
+    "تصنيف الأصناف حسب القيمة السنوية وتقلب الطلب",
+    "تصنيف المخزون",
+    "Dual Classification by Annual Spend & Demand Variability",
+    "abc",
+    "inventory segmentation",
+    "xyz"
+   ]
+  },
+  "43.04": {
+   "ar": "أثر السوط Bullwhip Effect",
+   "en": "Bullwhip Effect Analysis",
+   "parent": "43",
+   "keywords": [
+    "أثر السوط",
+    "تذبذب الطلب",
+    "رصد تضخيم تذبذب الطلب عبر مراحل سلسلة الإمداد",
+    "Measuring Upstream Demand Amplification",
+    "demand amplification"
+   ]
+  },
+  "43.05": {
+   "ar": "مؤشر الأداء OTIF",
+   "en": "On-Time In-Full (OTIF) Delivery",
+   "parent": "43",
+   "keywords": [
+    "تسليم في الموعد",
+    "قياس موثوقية التسليم في الموعد وبالكمية الكاملة",
+    "كفاءة الموردين",
+    "End-to-End Fulfillment Reliability KPI",
+    "fulfillment",
+    "on time in full",
+    "otif"
+   ]
+  },
+  "43.06": {
+   "ar": "تحسين الشبكات والمسارات VRP",
+   "en": "Logistics Network & Routing (VRP)",
+   "parent": "43",
+   "keywords": [
+    "تحسين مسارات التوزيع ومواقع المستودعات",
+    "مسارات التوزيع",
+    "مستودعات",
+    "Vehicle Routing & Facility Location Optimization",
+    "network optimization",
+    "vrp"
+   ]
+  },
+  "43.07": {
+   "ar": "مرونة الموردين وتعدد المصادر",
+   "en": "Supplier Risk & Dual Sourcing",
+   "parent": "43",
+   "keywords": [
+    "إدارة مخاطر الاعتماد على مورد وحيد وبناء المرونة",
+    "مخاطر الموردين",
+    "مورد بديل",
+    "Single-Source Mitigation & Supply Chain Resilience",
+    "dual sourcing",
+    "resilience",
+    "supplier risk"
+   ]
+  },
+  "44": {
+   "ar": "هندسة التصنيع والإنتاج",
+   "en": "Manufacturing and Production Engineering",
+   "section": "S2",
+   "keywords": []
+  },
+  "44.01": {
+   "ar": "زمن التكت Takt Time",
+   "en": "Takt Time & Production Pace",
+   "parent": "44",
+   "keywords": [
+    "زمن التكت",
+    "مواءمة إيقاع الإنتاج مع معدل طلب العميل",
+    "وتيرة الإنتاج",
+    "Synchronizing Production Pace to Customer Demand"
+   ]
+  },
+  "44.02": {
+   "ar": "موازنة خطوط الإنتاج",
+   "en": "Assembly Line Balancing",
+   "parent": "44",
+   "keywords": [
+    "توزيع المهام بين المحطات لتقليل زمن الانتظار والاختناق",
+    "عنق الزجاجة",
+    "موازنة الخطوط",
+    "Balancing Station Workloads & Bottleneck Detection",
+    "line balancing"
+   ]
+  },
+  "44.03": {
+   "ar": "العائد التراكمي RTY",
+   "en": "Rolled Throughput Yield (RTY)",
+   "parent": "44",
+   "keywords": [
+    "العائد التراكمي",
+    "حساب احتمالية مرور الوحدة سليمة من جميع المراحل دون إعادة عمل",
+    "First-Pass Cumulative Yield & Hidden Factory Loss",
+    "first pass yield",
+    "hidden factory",
+    "rework",
+    "rty"
+   ]
+  },
+  "44.04": {
+   "ar": "التبديل السريع SMED",
+   "en": "Single-Minute Exchange of Die (SMED)",
+   "parent": "44",
+   "keywords": [
+    "التبديل السريع",
+    "تقليص زمن تهيئة وتبديل القوالب والأدوات لأقل من 10 دقائق",
+    "تهيئة الماكينات",
+    "Rapid Changeover Engineering & Setup Reduction",
+    "changeover",
+    "setup time",
+    "smed"
+   ]
+  },
+  "44.05": {
+   "ar": "التصميم للتصنيع والتجميع DFM/DFA",
+   "en": "Design for Manufacturing & Assembly (DFM/DFA)",
+   "parent": "44",
+   "keywords": [
+    "التصميم للتجميع",
+    "التصميم للتصنيع",
+    "تبسيط التصميم وتقليل عدد الأجزاء لخفض تكلفة التصنيع والأخطاء",
+    "Part-Count Reduction & Assembly Simplification",
+    "dfm"
+   ]
+  },
+  "44.06": {
+   "ar": "التفاوتات الهندسية GD&T",
+   "en": "Geometric Dimensioning & Tolerancing (GD&T)",
+   "parent": "44",
+   "keywords": [
+    "التفاوتات الهندسية",
+    "تحديد المراجع والتفاوتات الشكلية لضمان قابلية التبادل",
+    "Functional Datum & Tolerance Stack-Up Control",
+    "datums",
+    "gd&t",
+    "stack up"
+   ]
+  },
+  "44.07": {
+   "ar": "خريطة تدفق القيمة VSM",
+   "en": "Value Stream Mapping (VSM)",
+   "parent": "44",
+   "keywords": [
+    "تصوير تدفق المواد والمعلومات لكشف زمن الانتظار والهدر",
+    "خريطة تدفق القيمة",
+    "Mapping Value-Added vs Non-Value-Added Lead Time",
+    "gemba",
+    "value stream mapping",
+    "vsm"
+   ]
+  },
+  "44.08": {
+   "ar": "الصناعة 4.0 والأتمتة الذكية",
+   "en": "Industry 4.0 & Smart Manufacturing",
+   "parent": "44",
+   "keywords": [
+    "ربط خطوط الإنتاج بالحساسات وأنظمة MES والتوأم الرقمي",
+    "MES, IIoT Telemetry & Adaptive Shop-Floor Automation",
+    "industry 4.0",
+    "mes",
+    "smart manufacturing"
+   ]
+  },
+  "45": {
+   "ar": "هندسة الطاقة وكفاءة الأنظمة",
+   "en": "Energy Engineering and Systems Efficiency",
+   "section": "S2",
+   "keywords": []
+  },
+  "45.01": {
+   "ar": "كفاءة الطاقة وموازنة الفواقد",
+   "en": "Energy Efficiency & Loss Balance",
+   "parent": "45",
+   "keywords": [
+    "حساب كفاءة التحويل وتحديد الفواقد",
+    "فواقد",
+    "Conversion Efficiency & Power Loss Accounting",
+    "losses",
+    "sankey"
+   ]
+  },
+  "45.02": {
+   "ar": "تحسين معامل القدرة PF",
+   "en": "Power Factor Correction (PFC)",
+   "parent": "45",
+   "keywords": [
+    "حساب سعة مكثفات تحسين معامل القدرة",
+    "مكثفات",
+    "Reactive Power Compensation & Capacitor Bank Sizing",
+    "kvar",
+    "pfc"
+   ]
+  },
+  "45.03": {
+   "ar": "تحجيم الأنظمة الشمسية PV",
+   "en": "Solar PV System Sizing",
+   "parent": "45",
+   "keywords": [
+    "حساب قدرة الألواح الشمسية وفق ساعات الذروة الشمسية",
+    "Photovoltaic Array Capacity Estimation",
+    "kwp",
+    "peak sun hours",
+    "solar sizing"
+   ]
+  },
+  "45.04": {
+   "ar": "جدوى ترشيد الطاقة وخفض CO2",
+   "en": "Energy Savings Payback & CO2 Avoidance",
+   "parent": "45",
+   "keywords": [
+    "انبعاثات",
+    "ترشيد الطاقة",
+    "حساب الوفر المالي وفترة الاسترداد وخفض الانبعاثات الكربونية",
+    "Energy Conservation Financial & Emissions Impact",
+    "co2",
+    "payback"
+   ]
+  },
+  "45.05": {
+   "ar": "تدقيق الطاقة ISO 50002",
+   "en": "Energy Auditing (ISO 50002 / ASHRAE)",
+   "parent": "45",
+   "keywords": [
+    "تدقيق الطاقة",
+    "مستويات تدقيق الطاقة",
+    "Walk-Through, Detailed & Investment-Grade Energy Audits",
+    "ashrae",
+    "energy audit"
+   ]
+  },
+  "45.06": {
+   "ar": "تخزين الطاقة BESS",
+   "en": "Battery Energy Storage Systems (BESS)",
+   "parent": "45",
+   "keywords": [
+    "تحجيم البطاريات مع مراعاة عمق التفريغ وكفاءة الدورة",
+    "تخزين الطاقة",
+    "Storage Capacity Sizing with DoD & Round-Trip Efficiency",
+    "bess",
+    "energy storage"
+   ]
+  },
+  "45.07": {
+   "ar": "المحركات ومحولات التردد VFD",
+   "en": "Motors & Variable Frequency Drives (VFD)",
+   "parent": "45",
+   "keywords": [
+    "قانون التقارب للمضخات والمراوح",
+    "محول تردد",
+    "مراوح",
+    "VFD Affinity Laws & Variable-Torque Energy Savings",
+    "affinity law",
+    "vfd"
+   ]
+  },
+  "45.08": {
+   "ar": "التكلفة المستوية للطاقة LCOE",
+   "en": "Levelized Cost of Energy (LCOE)",
+   "parent": "45",
+   "keywords": [
+    "التكلفة المستوية للطاقة",
+    "توليد الكهرباء",
+    "مقارنة تكلفة توليد الكيلوواط ساعة عبر عمر المشروع",
+    "Lifecycle Cost Comparison per Generated kWh",
+    "lcoe",
+    "levelized cost"
+   ]
+  },
+  "46": {
+   "ar": "هندسة البيئة والاستدامة",
+   "en": "Environmental Engineering and Sustainability",
+   "section": "S2",
+   "keywords": []
+  },
+  "46.01": {
+   "ar": "البصمة الكربونية GHG",
+   "en": "GHG Carbon Footprint (Scopes 1/2/3)",
+   "parent": "46",
+   "keywords": [
+    "حساب انبعاثات النطاقات الثلاثة",
+    "Greenhouse Gas Accounting Across Scopes 1, 2 & 3",
+    "carbon",
+    "ghg"
+   ]
+  },
+  "46.02": {
+   "ar": "إعادة تدوير المياه",
+   "en": "Water Recycling & Circular Use",
+   "parent": "46",
+   "keywords": [
+    "المياه العذبة",
+    "تدوير المياه",
+    "قياس نسبة إعادة استخدام المياه وتقليل السحب من المصادر العذبة",
+    "Water Reuse Ratio & Freshwater Conservation",
+    "reclaimed water",
+    "water recycling",
+    "zld"
+   ]
+  },
+  "46.03": {
+   "ar": "معالجة المياه العادمة BOD",
+   "en": "Wastewater Treatment (BOD5 Removal)",
+   "parent": "46",
+   "keywords": [
+    "تقييم كفاءة إزالة الملوثات العضوية",
+    "مياه عادمة",
+    "Biological Oxygen Demand Removal Efficiency",
+    "bod",
+    "effluent"
+   ]
+  },
+  "46.04": {
+   "ar": "تحويل النفايات عن المكب",
+   "en": "Waste Diversion & Circular Economy",
+   "parent": "46",
+   "keywords": [
+    "اقتصاد دائري",
+    "تحويل النفايات",
+    "تدوير",
+    "قياس نسبة النفايات المعاد تدويرها أو تحويلها لسماد",
+    "Landfill Diversion Rate & Waste Hierarchy",
+    "landfill",
+    "recycling",
+    "waste diversion"
+   ]
+  },
+  "46.05": {
+   "ar": "تقييم دورة الحياة LCA",
+   "en": "Life Cycle Assessment (ISO 14040)",
+   "parent": "46",
+   "keywords": [
+    "تحليل الأثر البيئي من المهد إلى اللحد",
+    "Cradle-to-Grave Environmental Impact Assessment",
+    "cradle to grave",
+    "epd",
+    "lca"
+   ]
+  },
+  "46.06": {
+   "ar": "تقييم الأثر البيئي EIA",
+   "en": "Environmental Impact Assessment (EIA)",
+   "parent": "46",
+   "keywords": [
+    "الأثر البيئي",
+    "تحديد وتخفيف الآثار البيئية للمشاريع قبل التنفيذ",
+    "تراخيص بيئية",
+    "Pre-Construction Environmental Impact & Mitigation",
+    "eia",
+    "emp",
+    "environmental impact"
+   ]
+  },
+  "46.07": {
+   "ar": "جودة الهواء والانبعاثات",
+   "en": "Air Quality & Particulate Control",
+   "parent": "46",
+   "keywords": [
+    "جودة الهواء",
+    "مراقبة الجسيمات الدقيقة والغازات الصناعية",
+    "Particulate Matter, NOx/SOx & Dispersion Controls",
+    "air quality",
+    "cems",
+    "nox",
+    "pm10"
+   ]
+  },
+  "46.08": {
+   "ar": "نظام الإدارة البيئية ISO 14001",
+   "en": "Environmental Management System (ISO 14001)",
+   "parent": "46",
+   "keywords": [
+    "الإدارة البيئية",
+    "حوكمة الأداء البيئي والتحسين المستمر",
+    "ISO 14001 PDCA Environmental Governance",
+    "ems"
+   ]
+  },
+  "47": {
+   "ar": "هندسة المواد وعلوم السطوح",
+   "en": "Materials Engineering and Surface Science",
+   "section": "S2",
+   "keywords": []
+  },
+  "47.01": {
+   "ar": "الإجهاد والانفعال ومعامل الأمان",
+   "en": "Stress-Strain & Factor of Safety",
+   "parent": "47",
+   "keywords": [
+    "التحقق من بقاء المادة ضمن المنطقة المرنة وحساب FoS",
+    "Elastic Stress, Hooke's Law & Yield Factor of Safety",
+    "fos",
+    "yield"
+   ]
+  },
+  "47.02": {
+   "ar": "اختيار المواد بطريقة آشبي",
+   "en": "Ashby Material Selection Indices",
+   "parent": "47",
+   "keywords": [
+    "آشبي",
+    "اختيار المواد",
+    "المفاضلة بين المعادن والمركبات لتقليل الوزن مع الحفاظ على المتانة",
+    "Material Performance Indices",
+    "ashby",
+    "lightweight",
+    "specific stiffness"
+   ]
+  },
+  "47.03": {
+   "ar": "كلال المواد (Fatigue)",
+   "en": "Fatigue Life & S-N Curves (Basquin)",
+   "parent": "47",
+   "keywords": [
+    "تقدير عدد دورات التحميل حتى الكسر بالكلال",
+    "كلال",
+    "High-Cycle Fatigue Life Estimation",
+    "basquin",
+    "cyclic failure",
+    "s-n curve"
+   ]
+  },
+  "47.04": {
+   "ar": "التمدد الحراري",
+   "en": "Linear Thermal Expansion",
+   "parent": "47",
+   "keywords": [
+    "حساب تغير الأبعاد والإجهادات الحرارية نتيجة تغير درجة الحرارة",
+    "Thermal Growth & Clearance Allowance",
+    "cte",
+    "thermal expansion"
+   ]
+  },
+  "47.05": {
+   "ar": "التآكل وحماية السطوح",
+   "en": "Corrosion Control & Coatings",
+   "parent": "47",
+   "keywords": [
+    "جلفنة",
+    "صدأ",
+    "طلاء",
+    "منع التآكل الجلفاني والجوي عبر الطلاء والحماية الكاثودية",
+    "Galvanic Mitigation, Barrier Coatings & Cathodic Protection",
+    "cathodic protection"
+   ]
+  },
+  "47.06": {
+   "ar": "المعالجات الحرارية",
+   "en": "Heat Treatment & Microstructure",
+   "parent": "47",
+   "keywords": [
+    "تقسية",
+    "ضبط الصلادة والمتانة عبر التخمير والتقسية والمراجعة",
+    "Annealing, Quenching & Tempering Optimization",
+    "annealing",
+    "tempering"
+   ]
+  },
+  "47.07": {
+   "ar": "المواد المركبة",
+   "en": "Composite Materials & Anisotropy",
+   "parent": "47",
+   "keywords": [
+    "استغلال ألياف الكربون والزجاج في الاتجاهات الحرجة للحمل",
+    "Fiber-Reinforced Composites & Laminate Orientation",
+    "anisotropic",
+    "delamination"
+   ]
+  },
+  "47.08": {
+   "ar": "الاختبارات غير الإتلافية NDT",
+   "en": "Non-Destructive Testing (NDT)",
+   "parent": "47",
+   "keywords": [
+    "اختبار غير إتلافي",
+    "فحص لحامات",
+    "كشف الشقوق الداخلية والسطحية دون إتلاف القطعة",
+    "موجات فوق صوتية",
+    "UT, RT, MT, PT & Eddy-Current Flaw Detection",
+    "ndt",
+    "ultrasonic"
+   ]
+  },
+  "48": {
+   "ar": "هندسة الميكاترونكس والروبوتات والتحكم",
+   "en": "Mechatronics, Robotics and Control Engineering",
+   "section": "S2",
+   "keywords": []
+  },
+  "48.01": {
+   "ar": "التحكم التناسبي التكاملي التفاضلي PID",
+   "en": "PID Control & Anti-Windup",
+   "parent": "48",
+   "keywords": [
+    "حساب خرج التحكم الرقمي PID مع منع تشبّع التكامل",
+    "Discrete PID Loop Execution with Integral Anti-Windup",
+    "anti-windup",
+    "control loop",
+    "ki",
+    "kp"
+   ]
+  },
+  "48.02": {
+   "ar": "ديناميكا الأنظمة من الدرجة الثانية",
+   "en": "2nd-Order System Step Response",
+   "parent": "48",
+   "keywords": [
+    "تحليل التخميد، نسبة التجاوز، وزمن الاستقرار",
+    "Damping Ratio, Overshoot & Settling Time",
+    "second order",
+    "zeta"
+   ]
+  },
+  "48.03": {
+   "ar": "الكينماتيكا الأمامية للروبوتات",
+   "en": "Robot Forward Kinematics (2-DOF)",
+   "parent": "48",
+   "keywords": [
+    "حساب موضع نهاية الذراع الروبوتي بدلالة زوايا المفاصل",
+    "ذراع آلي",
+    "2dof",
+    "Planar Manipulator End-Effector Pose Calculation"
+   ]
+  },
+  "48.04": {
+   "ar": "تحجيم المحركات والمشغلات",
+   "en": "Motor & Actuator Sizing",
+   "parent": "48",
+   "keywords": [
+    "حساب القدرة الميكانيكية والكهربائية من العزم والسرعة",
+    "مشغلات",
+    "Torque-Speed Power Conversion & Efficiency Sizing",
+    "motor sizing",
+    "rpm"
+   ]
+  },
+  "48.05": {
+   "ar": "دمج الحساسات ومرشح كالمان",
+   "en": "Sensor Fusion & Kalman Filtering",
+   "parent": "48",
+   "keywords": [
+    "تقدير الحالة المثلى عبر دمج قراءات الحساسات المشوشة بالنموذج",
+    "كالمان",
+    "Optimal State Estimation Under Measurement Noise"
+   ]
+  },
+  "48.06": {
+   "ar": "أنظمة الزمن الحقيقي PLC / RTOS",
+   "en": "Real-Time Control (PLC / RTOS)",
+   "parent": "48",
+   "keywords": [
+    "ضمان زمن المسح الحتمي",
+    "Deterministic Control Loops & Watchdog Safety",
+    "real time"
+   ]
+  },
+  "48.07": {
+   "ar": "بروتوكولات الاتصال المدمجة",
+   "en": "Industrial & Embedded Buses (CAN / Modbus / I2C)",
+   "parent": "48",
+   "keywords": [
+    "اختيار ناقل البيانات المناسب للمسافة والسرعة ومناعة الضوضاء",
+    "Fieldbus & Embedded Bus Selection Matrix",
+    "can bus",
+    "embedded protocols",
+    "rs485"
+   ]
+  },
+  "48.08": {
+   "ar": "سلامة الروبوتات التعاونية Cobots",
+   "en": "Collaborative Robotics Safety (ISO/TS 15066)",
+   "parent": "48",
+   "keywords": [
+    "تحديد حدود القوة والسرعة عند عمل الروبوت بجوار الإنسان",
+    "روبوت تعاوني",
+    "سلامة الروبوتات",
+    "Speed, Separation & Power-Force Limiting Controls",
+    "cobot"
+   ]
+  },
+  "49": {
+   "ar": "هندسة الاتصالات والشبكات ومعالجة الإشارات",
+   "en": "Telecommunications, Networking and Signal Processing",
+   "section": "S3",
+   "keywords": []
+  },
+  "49.01": {
+   "ar": "سعة القناة (شانون-هارتلي)",
+   "en": "Shannon-Hartley Channel Capacity",
+   "parent": "49",
+   "keywords": [
+    "حساب الحد النظري الأقصى لمعدل نقل البيانات",
+    "سعة القناة",
+    "Theoretical Maximum Throughput from Bandwidth & SNR",
+    "shannon capacity"
+   ]
+  },
+  "49.02": {
+   "ar": "فقد المسار في الفضاء الحر FSPL",
+   "en": "Free-Space Path Loss (FSPL)",
+   "parent": "49",
+   "keywords": [
+    "حساب توهين الإشارة اللاسلكية بدلالة المسافة والتردد",
+    "Line-of-Sight Attenuation vs Distance & Frequency",
+    "fspl"
+   ]
+  },
+  "49.03": {
+   "ar": "ميزانية الوصلة اللاسلكية",
+   "en": "Wireless Link Budget",
+   "parent": "49",
+   "keywords": [
+    "حساب القدرة المستلمة وهامش التلاشي",
+    "هامش التلاشي",
+    "End-to-End RF Gain/Loss & Fade Margin Analysis",
+    "dbm",
+    "fade margin"
+   ]
+  },
+  "49.04": {
+   "ar": "تأطير البيانات وفحص CRC",
+   "en": "Data-Link Framing & CRC Error Detection",
+   "parent": "49",
+   "keywords": [
+    "بناء الإطارات وحساب باقي القسمة الدورية لكشف الأخطاء",
+    "تأطير البيانات",
+    "Binary CRC Remainder & Frame Integrity Verification",
+    "crc",
+    "data link",
+    "error detection"
+   ]
+  },
+  "49.05": {
+   "ar": "مبرهنة نايكوست لأخذ العينات",
+   "en": "Nyquist-Shannon Sampling Theorem",
+   "parent": "49",
+   "keywords": [
+    "تحديد أقل تردد أخذ عينات لمنع تداخل الترددات",
+    "نايكوست",
+    "Preventing Aliasing via Minimum Sampling Rate",
+    "sampling rate"
+   ]
+  },
+  "49.06": {
+   "ar": "تحويل فورييه السريع FFT",
+   "en": "Spectral Analysis (FFT / Windowing)",
+   "parent": "49",
+   "keywords": [
+    "تحليل طيفي",
+    "تحويل الإشارة من المجال الزمني إلى الترددي لكشف الاهتزازات والتشويش",
+    "Fast Fourier Transform & Spectral Leakage Control",
+    "spectral analysis",
+    "windowing"
+   ]
+  },
+  "49.07": {
+   "ar": "بروتوكولات النقل TCP / UDP",
+   "en": "Transport Layer (TCP vs UDP & Congestion)",
+   "parent": "49",
+   "keywords": [
+    "المفاضلة بين الموثوقية وزمن الاستجابة المنخفض",
+    "Reliable Ordered Streams vs Low-Latency Datagrams",
+    "rtt"
+   ]
+  },
+  "49.08": {
+   "ar": "أمن الشبكات والتشفير",
+   "en": "Network Security & Zero-Trust Transport",
+   "parent": "49",
+   "keywords": [
+    "تأمين القنوات عبر TLS 1.3 والمصادقة المتبادلة",
+    "Encrypted Channels, Mutual TLS & Replay Protection",
+    "mtls",
+    "replay attack"
+   ]
+  },
+  "50": {
+   "ar": "هندسة البيانات وقواعد البيانات والأنظمة الموزعة",
+   "en": "Data Engineering, Databases and Distributed Systems",
+   "section": "S3",
+   "keywords": []
+  },
+  "50.01": {
+   "ar": "تحجيم التخزين والضغط",
+   "en": "Storage Sizing & Columnar Compression",
+   "parent": "50",
+   "keywords": [
+    "تقدير سعة قواعد البيانات مع الضغط والفهارس والنسخ المتماثل",
+    "Capacity Planning with Compression, Indexes & Replication",
+    "storage sizing"
+   ]
+  },
+  "50.02": {
+   "ar": "الفهرسة B-Tree و LSM",
+   "en": "Indexing (B-Tree, LSM-Tree & Learned Indexes)",
+   "parent": "50",
+   "keywords": [
+    "حساب عمق الفهرس وتكلفة البحث مقابل سرعة الكتابة",
+    "B-Tree Depth & Read/Write Amplification Trade-Offs",
+    "learned index",
+    "lsm",
+    "page reads"
+   ]
+  },
+  "50.03": {
+   "ar": "قانون ليتل والتزامن",
+   "en": "Little's Law & Connection Pooling",
+   "parent": "50",
+   "keywords": [
+    "تحجيم تجمعات الاتصالات والطوابير",
+    "Concurrency & Pool Sizing via Little's Law",
+    "concurrency",
+    "connection pool"
+   ]
+  },
+  "50.04": {
+   "ar": "نصاب الاتساق الموزع (Quorum)",
+   "en": "Distributed Quorum Consistency (N/W/R)",
+   "parent": "50",
+   "keywords": [
+    "اتساق موزع",
+    "تحقيق الاتساق القوي في قواعد البيانات الموزعة",
+    "Dynamo-Style Quorum Overlap & Fault Tolerance",
+    "eventual consistency",
+    "quorum"
+   ]
+  },
+  "50.05": {
+   "ar": "مبرهنة CAP و PACELC",
+   "en": "CAP & PACELC Theorems",
+   "parent": "50",
+   "keywords": [
+    "اتساق",
+    "المفاضلة بين الاتساق والتوافرية وزمن الاستجابة عند انقسام الشبكة",
+    "Consistency, Availability, Partition Tolerance & Latency Trade-Offs",
+    "pacelc"
+   ]
+  },
+  "50.06": {
+   "ar": "قواعد ACID والتطبيع العلائقي",
+   "en": "ACID Transactions & RDBMS Normalization",
+   "parent": "50",
+   "keywords": [
+    "ضمان سلامة المعاملات ومنع تكرار البيانات",
+    "3nf",
+    "ACID Guarantees & Relational Normalization",
+    "transactions"
+   ]
+  },
+  "50.07": {
+   "ar": "خطوط البيانات ETL/ELT",
+   "en": "ETL/ELT Pipelines & Data Lineage",
+   "parent": "50",
+   "keywords": [
+    "بناء أنابيب بيانات قابلة لإعادة التشغيل وموثّقة المصدر",
+    "Idempotent Pipelines, Schema Contracts & Lineage",
+    "data lineage",
+    "idempotency",
+    "medallion"
+   ]
+  },
+  "50.08": {
+   "ar": "التجزئة والتقسيم (Sharding)",
+   "en": "Partitioning & Horizontal Sharding",
+   "parent": "50",
+   "keywords": [
+    "توزيع الجداول الضخمة عبر عقد متعددة دون خلق نقاط ساخنة",
+    "Consistent Hashing & Hot-Partition Mitigation",
+    "consistent hashing",
+    "hot shard"
+   ]
+  },
+  "51": {
+   "ar": "هندسة البرمجيات والأداء والحوسبة السحابية",
+   "en": "Software Engineering, Performance and Cloud Architecture",
+   "section": "S3",
+   "keywords": []
+  },
+  "51.01": {
+   "ar": "قانون أمدال للتوازي",
+   "en": "Amdahl's Law (Parallel Scaling)",
+   "parent": "51",
+   "keywords": [
+    "تحديد الحد الأقصى لتسريع الأنظمة عند زيادة المعالجات أو الخيوط",
+    "Parallel Speedup Limit from Serial Bottlenecks",
+    "amdahl",
+    "parallel scaling"
+   ]
+  },
+  "51.02": {
+   "ar": "أهداف مستوى الخدمة SLO وميزانية الأخطاء",
+   "en": "SLIs, SLOs & Error Budgets (SRE)",
+   "parent": "51",
+   "keywords": [
+    "تحويل نسبة التوافرية المستهدفة إلى دقائق توقف مسموحة شهرياً",
+    "ميزانية الأخطاء",
+    "Error Budget Accounting & Release Governance",
+    "error budget",
+    "sli",
+    "slo"
+   ]
+  },
+  "51.03": {
+   "ar": "التعقيد الدوري McCabe",
+   "en": "Cyclomatic Complexity & Testability",
+   "parent": "51",
+   "keywords": [
+    "التعقيد الدوري",
+    "قياس عدد المسارات المستقلة في الكود لتحديد الحد الأدنى لاختبارات الوحدة",
+    "Control-Flow Complexity",
+    "mccabe"
+   ]
+  },
+  "51.04": {
+   "ar": "زمن استجابة الذيل P95 / P99",
+   "en": "Tail Latency Percentiles (P50/P95/P99)",
+   "parent": "51",
+   "keywords": [
+    "كشف التأخير الخفي الذي تخفيه المتوسطات الحسابية",
+    "Percentile Latency Profiling for Distributed APIs",
+    "percentiles",
+    "tail latency"
+   ]
+  },
+  "51.05": {
+   "ar": "مبادئ SOLID والمعمارية النظيفة",
+   "en": "SOLID & Clean Architecture",
+   "parent": "51",
+   "keywords": [
+    "عزل منطق العمل عن التبعيات الخارجية وقواعد البيانات",
+    "معمارية نظيفة",
+    "Decoupling Core Domain Logic from Infrastructure",
+    "clean architecture",
+    "zero dependency"
+   ]
+  },
+  "51.06": {
+   "ar": "استراتيجيات التخزين المؤقت (Caching)",
+   "en": "Caching Strategies & Eviction (LRU/TTL)",
+   "parent": "51",
+   "keywords": [
+    "تخزين مؤقت",
+    "تسريع القراءة وتخفيف الضغط مع إدارة إبطال البيانات",
+    "Cache-Aside, Write-Through & TTL Eviction Patterns",
+    "cache stampede",
+    "caching",
+    "lru",
+    "ttl"
+   ]
+  },
+  "51.07": {
+   "ar": "التكامل والنشر المستمر CI/CD",
+   "en": "CI/CD, Canary & Blue-Green Deployments",
+   "parent": "51",
+   "keywords": [
+    "خفض مخاطر النشر عبر الإطلاق التدريجي والرجوع الفوري",
+    "Zero-Downtime Releases & Automated Rollbacks",
+    "blue-green",
+    "canary",
+    "feature flags",
+    "rollback"
+   ]
+  },
+  "51.08": {
+   "ar": "المراقبة والتتبع (Observability)",
+   "en": "Observability (Logs, Metrics & Traces)",
+   "parent": "51",
+   "keywords": [
+    "كشف الأعطال الجذرية بسرعة عبر الركائز الثلاث للمراقبة",
+    "مراقبة",
+    "Structured Logs, Metrics & Distributed Tracing",
+    "logs",
+    "metrics",
+    "opentelemetry",
+    "traces"
+   ]
+  },
+  "52": {
+   "ar": "الذكاء الاصطناعي وتعلم الآلة وحوكمة النماذج",
+   "en": "AI, Machine Learning and Model Governance",
+   "section": "S3",
+   "keywords": []
+  },
+  "52.01": {
+   "ar": "تقييم نماذج التصنيف (Confusion Matrix)",
+   "en": "Classification Metrics (Precision/Recall/F1/MCC)",
+   "parent": "52",
+   "keywords": [
+    "قياس جودة النموذج في البيانات المتوازنة وغير المتوازنة",
+    "Imbalanced Classification Evaluation & MCC",
+    "confusion matrix",
+    "mcc"
+   ]
+  },
+  "52.02": {
+   "ar": "تكلفة وزمن استجابة النماذج اللغوية",
+   "en": "LLM Token Economics & Latency Sizing",
+   "parent": "52",
+   "keywords": [
+    "تكلفة النماذج",
+    "حساب تكلفة الرموز وزمن التوليد الكلي",
+    "Inference Token Cost & End-to-End Latency Estimation",
+    "inference latency",
+    "tokens",
+    "ttft"
+   ]
+  },
+  "52.03": {
+   "ar": "الاسترجاع المعزز بالتوليد RAG",
+   "en": "RAG & Embedding Cosine Similarity",
+   "parent": "52",
+   "keywords": [
+    "حساب التشابه الدلالي بين الاستعلام والمقاطع المعرفية المسترجعة",
+    "Vector Retrieval Scoring via Cosine Similarity",
+    "hybrid search"
+   ]
+  },
+  "52.04": {
+   "ar": "دالة Softmax ومعامل الحرارة",
+   "en": "Softmax Scaling, Temperature & Entropy",
+   "parent": "52",
+   "keywords": [
+    "حرارة النموذج",
+    "ضبط درجة الحتمية مقابل التنوع في مخرجات النماذج الاحتمالية",
+    "Controlling Prediction Sharpness via Temperature Scaling",
+    "logits"
+   ]
+  },
+  "52.05": {
+   "ar": "الحوكمة الحتمية للذكاء الاصطناعي",
+   "en": "Deterministic AI Governance & Policy Gates",
+   "parent": "52",
+   "keywords": [
+    "فصل اتخاذ القرار الحساس والصلاحيات عن التوليد الاحتمالي",
+    "Deterministic Guardrails, Refusal Codes & Provenance",
+    "deterministic",
+    "prompt injection",
+    "provenance"
+   ]
+  },
+  "52.06": {
+   "ar": "مراقبة الانزياح والتحيز (Drift)",
+   "en": "Data/Concept Drift & Fairness Monitoring",
+   "parent": "52",
+   "keywords": [
+    "انزياح البيانات",
+    "كشف تدهور أداء النموذج في الإنتاج عند تغير توزيع البيانات",
+    "Detecting Covariate Shift & Concept Drift in Production",
+    "fairness",
+    "psi"
+   ]
+  },
+  "52.07": {
+   "ar": "مقارنات الأداء والتقييم المنهجي (Evals)",
+   "en": "Systematic AI Benchmarks & Golden Sets",
+   "parent": "52",
+   "keywords": [
+    "اختبار مرجعي",
+    "بناء مجموعة أسئلة مرجعية ثابتة لمقارنة النماذج والتحديثات موضوعياً",
+    "Golden Evaluation Sets & Regression Testing",
+    "evals",
+    "golden set"
+   ]
+  },
+  "52.08": {
+   "ar": "تكميم النماذج والتشغيل المحلي",
+   "en": "Quantization & Local On-Device Inference",
+   "parent": "52",
+   "keywords": [
+    "خفض استهلاك الذاكرة لتشغيل النماذج محلياً دون اتصال",
+    "Weight Quantization Trade-Offs",
+    "local llm"
+   ]
+  },
+  "53": {
+   "ar": "الأمن السيبراني والتشفير وهندسة الدفاع",
+   "en": "Cybersecurity, Cryptography and Defensive Engineering",
+   "section": "S3",
+   "keywords": []
+  },
+  "53.01": {
+   "ar": "إنتروبيا كلمات المرور والتوثيق",
+   "en": "Password Entropy & MFA",
+   "parent": "53",
+   "keywords": [
+    "حساب قوة كلمة المرور والزمن المتوقع لكسرها",
+    "كلمة المرور",
+    "Brute-Force Entropy Bits & Multi-Factor Authentication",
+    "argon2",
+    "mfa",
+    "passkey",
+    "password entropy"
+   ]
+  },
+  "53.02": {
+   "ar": "تحليل المخاطر السيبرانية الكمي ALE",
+   "en": "Quantitative Cyber Risk (SLE / ALE)",
+   "parent": "53",
+   "keywords": [
+    "حساب الخسارة السنوية المتوقعة ومقارنتها بتكلفة إجراء الحماية",
+    "مخاطر سيبرانية",
+    "SLE, ARO & ALE Cost-Benefit Justification",
+    "ale",
+    "aro",
+    "cyber risk",
+    "rosi",
+    "sle"
+   ]
+  },
+  "53.03": {
+   "ar": "فرز الثغرات ومعيار CVSS",
+   "en": "Vulnerability Triage (CVSS Severity Bands)",
+   "parent": "53",
+   "keywords": [
+    "ترتيب أولوية إغلاق الثغرات وفق درجة الخطورة CVSS واتفاقية SLA",
+    "ثغرات",
+    "فرز الثغرات",
+    "Severity Classification & Patching SLA Windows",
+    "cvss",
+    "patch sla",
+    "sbom",
+    "vulnerability"
+   ]
+  },
+  "53.04": {
+   "ar": "قوة مفاتيح التشفير RSA",
+   "en": "Asymmetric Key Strength (RSA / ECC)",
+   "parent": "53",
+   "keywords": [
+    "مطابقة طول مفتاح RSA مع القوة المكافئة للتشفير المتماثل",
+    "NIST-Aligned RSA Key Size Equivalency",
+    "ecc",
+    "key size",
+    "pqc"
+   ]
+  },
+  "53.05": {
+   "ar": "أقل صلاحية ممكنة (PoLP / RBAC)",
+   "en": "Principle of Least Privilege (RBAC/ABAC)",
+   "parent": "53",
+   "keywords": [
+    "أقل صلاحية",
+    "منح المستخدم أو الوكيل أقل صلاحية لازمة لإنجاز مهمته فقط",
+    "Least Privilege Access Control & Separation of Duties",
+    "abac",
+    "default deny",
+    "least privilege",
+    "rbac"
+   ]
+  },
+  "53.06": {
+   "ar": "نمذجة التهديدات (STRIDE)",
+   "en": "Threat Modeling (STRIDE)",
+   "parent": "53",
+   "keywords": [
+    "تحليل سطح الهجوم قبل كتابة الكود عبر فئات STRIDE الست",
+    "نمذجة التهديدات",
+    "Systematic Design-Phase Threat Enumeration",
+    "stride",
+    "threat modeling",
+    "trust boundary"
+   ]
+  },
+  "53.07": {
+   "ar": "أمن التطبيقات OWASP",
+   "en": "Application Security (OWASP Defense)",
+   "parent": "53",
+   "keywords": [
+    "منع الحقن عبر الفصل الصارم للمدخلات",
+    "Parameterized Queries & Strict Allowlist Validation",
+    "allowlist",
+    "owasp",
+    "xss"
+   ]
+  },
+  "53.08": {
+   "ar": "الاستجابة للحوادث (Incident Response)",
+   "en": "Incident Response & Recovery (NIST SP 800-61)",
+   "parent": "53",
+   "keywords": [
+    "إدارة الحوادث الأمنية من الاكتشاف إلى الاحتواء والتعافي",
+    "استجابة للحوادث",
+    "Prepare, Detect, Contain, Eradicate, Recover & Lessons",
+    "backup",
+    "incident response",
+    "ransomware",
+    "rpo",
+    "rto"
+   ]
+  },
+  "54": {
+   "ar": "بحوث العمليات والتحسين ونمذجة القرار",
+   "en": "Operations Research, Optimization and Decision Modeling",
+   "section": "S2",
+   "keywords": []
+  },
+  "54.01": {
+   "ar": "كمية الطلب الاقتصادية EOQ",
+   "en": "Economic Order Quantity (EOQ)",
+   "parent": "54",
+   "keywords": [
+    "الموازنة المثلى بين تكلفة إصدار الطلبات وتكلفة الاحتفاظ بالمخزون",
+    "كمية الطلب الاقتصادية",
+    "Optimal Order Size Balancing Ordering vs Holding Cost",
+    "inventory optimization"
+   ]
+  },
+  "54.02": {
+   "ar": "نظرية الطوابير M/M/1",
+   "en": "Queueing Theory (M/M/1)",
+   "parent": "54",
+   "keywords": [
+    "تحليل زمن الانتظار وطول الطابور وتفادي التشبع",
+    "طوابير",
+    "Steady-State Queue Length & Wait-Time Modeling",
+    "erlang",
+    "utilization"
+   ]
+  },
+  "54.03": {
+   "ar": "تحليل القرار متعدد المعايير MCDA",
+   "en": "Multi-Criteria Decision Analysis (WSM)",
+   "parent": "54",
+   "keywords": [
+    "ترتيب البدائل الهندسية والإدارية وفق أوزان معايير موحدة",
+    "Weighted Sum Scoring & Alternative Ranking",
+    "ahp",
+    "decision matrix",
+    "mcda",
+    "wsm"
+   ]
+  },
+  "54.04": {
+   "ar": "القيمة النقدية المتوقعة EMV",
+   "en": "Expected Monetary Value & Decision Trees",
+   "parent": "54",
+   "keywords": [
+    "القيمة المتوقعة",
+    "تقييم القرارات تحت عدم اليقين بدمج القيمة والاحتمالية والتباين",
+    "Risk-Weighted Payoff & Variance Evaluation",
+    "decision tree"
+   ]
+  },
+  "54.05": {
+   "ar": "البرمجة الخطية LP / MILP",
+   "en": "Linear & Mixed-Integer Programming (LP/MILP)",
+   "parent": "54",
+   "keywords": [
+    "تعظيم الربح أو تقليص التكلفة ضمن قيود خطية للموارد",
+    "Constrained Resource Allocation",
+    "milp"
+   ]
+  },
+  "54.06": {
+   "ar": "محاكاة مونت كارلو",
+   "en": "Monte Carlo Simulation",
+   "parent": "54",
+   "keywords": [
+    "توليد آلاف السيناريوهات العشوائية لتقدير احتمالية النجاح",
+    "Stochastic Risk Distribution & Percentile Forecasting",
+    "risk simulation"
+   ]
+  },
+  "54.07": {
+   "ar": "الأمثلية الباريتية (Pareto Front)",
+   "en": "Multi-Objective Pareto Optimization",
+   "parent": "54",
+   "keywords": [
+    "أمثلية",
+    "إيجاد الحلول غير المسيطر عليها عند تعارض الأهداف",
+    "باريتو",
+    "Non-Dominated Frontiers for Conflicting Objectives",
+    "dominated",
+    "multi-objective",
+    "pareto front"
+   ]
+  },
+  "54.08": {
+   "ar": "تحليل الحساسية (Sensitivity)",
+   "en": "Sensitivity & Tornado Analysis",
+   "parent": "54",
+   "keywords": [
+    "معرفة أي افتراض يؤثر بأكبر قدر على النتيجة النهائية للقرار",
+    "Identifying High-Leverage Assumptions & Break-Even Shifts",
+    "robustness",
+    "tornado chart"
+   ]
+  },
+  "55": {
+   "ar": "النظم المعقدة والتوائم الرقمية ونظرية الأنظمة",
+   "en": "Complex Systems, Digital Twins and Systems Theory",
+   "section": "S6",
+   "keywords": []
+  },
+  "55.01": {
+   "ar": "كثافة الترابط والاقتران",
+   "en": "System Coupling Density & Modularity",
+   "parent": "55",
+   "keywords": [
+    "ترابط",
+    "قياس شدة ترابط المكونات لتجنب الأعطال المتسلسلة",
+    "Coupling Density & Cascading-Failure Exposure",
+    "cascading failure",
+    "coupling density"
+   ]
+  },
+  "55.02": {
+   "ar": "مزامنة وانزياح التوأم الرقمي",
+   "en": "Digital Twin Synchronization & Drift",
+   "parent": "55",
+   "keywords": [
+    "قياس دقة التوأم الرقمي ومقارنة تنبؤاته بقياسات الأصل الحقيقي",
+    "RMSE/MAE Residual Monitoring Between Twin & Asset",
+    "sync drift"
+   ]
+  },
+  "55.03": {
+   "ar": "نمو تعقيد الواجهات O(N²)",
+   "en": "Pairwise Interface Scaling (Metcalfe)",
+   "parent": "55",
+   "keywords": [
+    "حساب تكلفة التكامل المتسارعة عند إضافة أنظمة فرعية جديدة",
+    "Quadratic Integration Overhead",
+    "integration cost",
+    "interface scaling",
+    "metcalfe"
+   ]
+  },
+  "55.04": {
+   "ar": "مرونة الأنظمة والتعافي (Resilience)",
+   "en": "System Resilience & Recovery Engineering",
+   "parent": "55",
+   "keywords": [
+    "قياس قدرة النظام على امتصاص الصدمات والعودة السريعة للأداء",
+    "مرونة النظام",
+    "Absorptive Capacity & Recovery-Time Resilience Index",
+    "chaos",
+    "graceful degradation",
+    "recovery"
+   ]
+  },
+  "55.05": {
+   "ar": "حلقات التغذية الراجعة (System Dynamics)",
+   "en": "Feedback Loops & Delays (System Dynamics)",
+   "parent": "55",
+   "keywords": [
+    "تمييز حلقات التعزيز عن حلقات التوازن",
+    "Causal Loop Diagrams, Delays & Oscillation Control",
+    "causal loop",
+    "system dynamics"
+   ]
+  },
+  "55.06": {
+   "ar": "الخصائص الناشئة (Emergence)",
+   "en": "Emergent Behavior in Complex Systems",
+   "parent": "55",
+   "keywords": [
+    "إدارة السلوكيات غير المتوقعة الناتجة عن تفاعل مكونات سليمة منفردة",
+    "Controlling Emergent Interactions & STAMP Safety",
+    "complex interactions",
+    "stamp",
+    "stpa"
+   ]
+  },
+  "55.07": {
+   "ar": "أنظمة الأنظمة (System of Systems)",
+   "en": "System of Systems (SoS) Governance",
+   "parent": "55",
+   "keywords": [
+    "أنظمة الأنظمة",
+    "تنسيق أنظمة مستقلة تشغيلياً وإدارياً لتحقيق هدف استراتيجي مشترك",
+    "Autonomy, Belonging & Interoperability in SoS",
+    "sos",
+    "system of systems"
+   ]
+  },
+  "55.08": {
+   "ar": "قانون كونواي ومحاذاة الفرق",
+   "en": "Conway's Law & Socio-Technical Alignment",
+   "parent": "55",
+   "keywords": [
+    "قانون كونواي",
+    "مواءمة هيكل الفريق والتواصل مع البنية المعمارية المطلوبة للنظام",
+    "Aligning Team Topologies to Target Architecture",
+    "conway's law",
+    "socio-technical",
+    "team topologies"
+   ]
+  },
+  "56": {
+   "ar": "الاستدامة والاقتصاد الدائري وتقييم دورة الحياة",
+   "en": "Sustainability, Circular Economy and LCA",
+   "section": "S2",
+   "keywords": []
+  },
+  "56.01": {
+   "ar": "حساب البصمة الكربونية (Scope 1/2/3)",
+   "en": "GHG Protocol Carbon Accounting (Scopes 1–3)",
+   "parent": "56",
+   "keywords": [
+    "تقدير الانبعاثات المباشرة، الكهرباء المشتراة، وسلسلة القيمة",
+    "Direct, Electricity & Value-Chain CO2e Footprint"
+   ]
+  },
+  "56.02": {
+   "ar": "عائد الطاقة واستردادها (EROI / EPBT)",
+   "en": "Energy Return on Investment & Payback Time",
+   "parent": "56",
+   "keywords": [
+    "استرداد الطاقة",
+    "تقييم صافي الطاقة المكتسبة مقارنة بالطاقة المجسدة في التصنيع والصيانة",
+    "Net Energy Gain vs Embodied Manufacturing Energy",
+    "embodied energy",
+    "energy payback",
+    "epbt",
+    "eroi"
+   ]
+  },
+  "56.03": {
+   "ar": "مؤشر الدائرية للمواد (MCI)",
+   "en": "Material Circularity Indicator (MCI)",
+   "parent": "56",
+   "keywords": [
+    "قياس مدى ابتعاد المنتج عن النموذج الخطي",
+    "Quantifying Circularity vs Linear Take-Make-Waste Flows",
+    "circular economy",
+    "design for disassembly",
+    "mci"
+   ]
+  },
+  "56.04": {
+   "ar": "كثافة وإعادة تدوير المياه",
+   "en": "Water Intensity & Closed-Loop Reuse",
+   "parent": "56",
+   "keywords": [
+    "حساب السحب الصافي للمياه العذبة لكل وحدة إنتاج ونسبة التدوير",
+    "مياه",
+    "Net Freshwater Withdrawal per Unit Output",
+    "cooling",
+    "water intensity"
+   ]
+  },
+  "56.05": {
+   "ar": "تقييم دورة الحياة (LCA - ISO 14040)",
+   "en": "Life Cycle Assessment (ISO 14040/14044)",
+   "parent": "56",
+   "keywords": [
+    "تقييم الأثر البيئي من المهد إلى اللحد",
+    "تقييم دورة الحياة",
+    "Goal, Scope, Inventory, Impact & Interpretation"
+   ]
+  },
+  "56.06": {
+   "ar": "التصميم البيئي (Eco-Design)",
+   "en": "Eco-Design & Right-to-Repair",
+   "parent": "56",
+   "keywords": [
+    "تحديد 80% من الأثر البيئي في مرحلة التصميم عبر تقليل المواد وسهولة الإصلاح",
+    "تصميم بيئي",
+    "Designing Out Waste, Glue & Obsolescence Early",
+    "dpp",
+    "eco-design",
+    "mono-material",
+    "right to repair"
+   ]
+  },
+  "56.07": {
+   "ar": "الحوسبة الخضراء وكفاءة الذكاء الاصطناعي",
+   "en": "Green Computing & Sustainable AI (PUE/CUE)",
+   "parent": "56",
+   "keywords": [
+    "حوسبة خضراء",
+    "قياس كفاءة مراكز البيانات واستخدام النماذج الأصغر لتقليص استهلاك الطاقة",
+    "Data Center PUE & Compute-Proportional Model Selection",
+    "carbon aware",
+    "green computing",
+    "pue",
+    "sustainable ai"
+   ]
+  },
+  "56.08": {
+   "ar": "تقارير الاستدامة والحوكمة ESG",
+   "en": "ESG Metrics, Materiality & Greenwashing Prevention",
+   "parent": "56",
+   "keywords": [
+    "بناء مؤشرات استدامة قابلة للتحقق والتدقيق ومنع الغسل الأخضر",
+    "تقارير الاستدامة",
+    "Auditable ESG Disclosure & Anti-Greenwashing Controls",
+    "esg",
+    "greenwashing",
+    "gri",
+    "issb",
+    "materiality"
    ]
   }
  },
