@@ -557,6 +557,10 @@ def main():
                     help="import nothing: a shared link between two parts "
                     "(a branch whose rule sits in another), again for "
                     "another")
+    ap.add_argument("--math", action="store_true",
+                    help="import nothing: add to each rule's math_refs the "
+                    "mathematics its formula uses and does not name "
+                    "(sci.math_suggestions; calc audit --math lists them)")
     ap.add_argument("--links", action="store_true",
                     help="import nothing: move every see_also name that "
                     "is now a rule here (or another name for one in "
@@ -612,6 +616,19 @@ def main():
             a.registry.write_text(json.dumps(reg, ensure_ascii=False,
                                              indent=1) + "\n",
                                   encoding="utf-8")
+        return
+    if a.math:
+        from tawjihlib.sci import math_suggestions
+        sug = math_suggestions(rules)
+        for rs in rules["rules"].values():
+            for r in rs:
+                if r["id"] in sug:
+                    r["math_refs"] = sorted(set(r.get("math_refs", [])) |
+                                            set(sug[r["id"]]))
+        print("math_refs added to %d rules" % len(sug))
+        if not a.dry_run:
+            a.rules.write_text(json.dumps(rules, ensure_ascii=False,
+                                          indent=1) + "\n", encoding="utf-8")
         return
     if a.links:
         moved = resolve_see_also(rules)
