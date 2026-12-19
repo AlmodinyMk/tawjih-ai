@@ -636,6 +636,25 @@ class TestImportDomain(Plus):
               "subtopic_en": "Second Trial Item", "formula": "w = 2 * a"}}
 '''
 
+    def test_links_only(self):
+        import subprocess
+        import sys
+        rules = Path(self.dir) / "rules.json"
+        rules.write_text(json.dumps({"rules": {"01.01": [
+            {"id": "econ_break_even"}, {"id": "y", "see_also": [
+                "econ_breakeven", "nowhere"]}]}}), encoding="utf-8")
+        script = Path(__file__).resolve().parents[2] / "scripts" / \
+            "import_domain.py"
+        r = subprocess.run([sys.executable, "-I", str(script), "--links",
+                            "--rules", str(rules)], capture_output=True,
+                           text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        y = json.loads(rules.read_text(encoding="utf-8"))["rules"][
+            "01.01"][1]
+        # another name for a rule here (calc.ALIASES) becomes a link
+        self.assertEqual(y["related_refs"], ["econ_break_even"])
+        self.assertEqual(y["see_also"], ["nowhere"])
+
     def test_a_new_discipline_of_rules_keyed_by_id(self):
         self.SPEC = self.PLACE
         out, reg, rules = self.run_import(

@@ -2434,8 +2434,8 @@ tawjih calc [{list,show,run,match,plan,related}] [RULE|NAME=VALUE|TEXT ...] [opt
 | `--then RULE\|NAME=VALUE` | run: then this rule, given the last values |
 | `--with RULE\|NAME=VALUE` | plan: also compute this rule with these inputs (again for another) |
 | `--for NAME` | run: the value wanted (else every one it can) |
-| `--top TOP` | match, plan, related: how many rules (default 3) |
-| `--hops HOPS` | related: how many links away (default 2) |
+| `--top TOP` | match, plan: how many rules (default 3); related: how many linked (default 1) |
+| `--hops HOPS` | related: how many links away (default 1) |
 | `--all` | list: also the rules computed from their formulas |
 | `--json` | as JSON |
 

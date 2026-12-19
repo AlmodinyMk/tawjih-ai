@@ -190,36 +190,43 @@ Gemini ثم نفدت حصة المفتاح اليومية (HTTP 429). فهذه �
 requests (14 ideas, each in Arabic and English) with the linked rules a
 person would want under the answer, plus 4 that name no rule. The wanted
 rules were written apart from the links (by Claude, for the person to
-review), so some are not linked at all and cannot be shown. Two hops and
-three rules were chosen on the tune half (`--tune`); a rule shown that was
-not wanted costs half a hit.
+review), so some are not linked at all and cannot be shown. How many to
+show was chosen on the tune half (`--tune`; a rule shown that was not
+wanted costs half a hit): the first one only.
 
-| | wanted among shown | a wanted one shown | shown with no rule |
-|---|---|---|---|
-| tune | 23/42 | 12/14 | 0/2 |
-| held out | 21/42 | 12/14 | 0/2 |
-| held out, without the request's words in the order | 17/42 | 10/14 | 0/2 |
+| shown | tune: wanted among shown | held out: wanted among shown | a wanted one shown (held out) | shown with no rule |
+|---|---|---|---|---|
+| the first (chosen) | 12/14 | 12/14 | 12/14 | 0/2 |
+| two, one hop | 14/27 | 16/26 | 12/14 | 0/2 |
+| three, two hops (before) | 19/42 | 19/42 | 12/14 | 0/2 |
 
-About half of what is shown was wanted; for most requests at least one
-was. What is shown is what the person linked, so better links give
-better lines: a wrong first rule from the matcher (`scope` in "carbon
-footprint scope 1 2 3" finds project scope) brings that rule's links.
+The first linked rule is wanted six times in seven; the second and third
+mostly are not. What is shown is what the person linked, so better links
+give better lines: a wrong first rule from the matcher (`scope` in
+"carbon footprint scope 1 2 3" finds project scope) brings that rule's
+links. After `import_domain.py --links` turned 11 misspelled see_also
+names into links, a rule that names another (OEE named by enzyme
+kinetics) came before the rule's own links; a link the rule itself wrote
+now comes first.
 
 `python bench/related_match.py` على `tests/data/related_requests.json`: 28 طلباً (14
 فكرة، كل واحدة بالعربية والإنجليزية) ومعها القواعد المتصلة التي يريدها الشخص تحت الجواب،
 و4 طلبات لا تذكر قاعدة. وكُتبت القواعد المطلوبة بمعزل عن الروابط (كتبها Claude ليراجعها
-الشخص)، فبعضها غير مربوط أصلاً ولا يمكن أن يظهر. واختير عمق قفزتين وثلاث قواعد على نصف
-الضبط (`--tune`)، والقاعدة المعروضة غير المطلوبة تُحسب بنصف إصابة.
+الشخص)، فبعضها غير مربوط أصلاً ولا يمكن أن يظهر. واختير عدد المعروض على نصف الضبط
+(`--tune`، والقاعدة المعروضة غير المطلوبة تُحسب بنصف إصابة): الأولى وحدها.
 
-| | المطلوب مما عُرض | عُرض مطلوب واحد على الأقل | عُرض لطلب بلا قاعدة |
-|---|---|---|---|
-| الضبط | 23/42 | 12/14 | 0/2 |
-| المحجوز | 21/42 | 12/14 | 0/2 |
-| المحجوز، دون كلمات الطلب في الترتيب | 17/42 | 10/14 | 0/2 |
+| المعروض | الضبط: المطلوب مما عُرض | المحجوز: المطلوب مما عُرض | عُرض مطلوب (المحجوز) | عُرض لطلب بلا قاعدة |
+|---|---|---|---|---|
+| الأولى (المختار) | 12/14 | 12/14 | 12/14 | 0/2 |
+| اثنتان، قفزة واحدة | 14/27 | 16/26 | 12/14 | 0/2 |
+| ثلاث، قفزتان (قبل) | 19/42 | 19/42 | 12/14 | 0/2 |
 
-فنحو نصف ما يُعرض مطلوب، وفي أغلب الطلبات ظهر مطلوب واحد على الأقل. وما يُعرض هو ما ربطه
-الشخص، فالروابط الأدق تعطي سطراً أدق: وإذا أخطأ المطابِق في القاعدة الأولى (كلمة `scope` في
-"carbon footprint scope 1 2 3" تجد نطاق المشروع) جاءت روابط تلك القاعدة.
+القاعدة المتصلة الأولى مطلوبة ست مرات من سبع، والثانية والثالثة غالباً لا. وما يُعرض هو ما
+ربطه الشخص، فالروابط الأدق تعطي سطراً أدق: وإذا أخطأ المطابِق في القاعدة الأولى (كلمة `scope`
+في "carbon footprint scope 1 2 3" تجد نطاق المشروع) جاءت روابط تلك القاعدة. وبعد أن حوّل
+`import_domain.py --links` أحد عشر اسماً مكتوباً خطأً في see_also إلى روابط، صارت قاعدةٌ
+تسمّي غيرها (حركية الإنزيمات تسمّي OEE) تتقدم روابط القاعدة نفسها؛ فصار الرابط الذي كتبته
+القاعدة نفسها أولاً.
 
 ## How it was measured · طريقة القياس
 

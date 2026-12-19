@@ -10413,11 +10413,9 @@
      "الأحياء الجزيئية",
      "البروتين"
     ],
-    "see_also": [
-     "bio_michaelis_menten_pcr"
-    ],
     "evidence": "unverified",
     "related_refs": [
+     "bio_michaelis_menten",
      "xdisc_shannon_entropy"
     ]
    }
@@ -10758,11 +10756,11 @@
      "ميكايليس"
     ],
     "related_refs": [
-     "bio_micro_exponential_growth"
+     "bio_micro_exponential_growth",
+     "ctrl_industrial_oee"
     ],
     "see_also": [
-     "chem_reaction_rate",
-     "ind_oee"
+     "chem_reaction_rate"
     ],
     "evidence": "unverified"
    }
@@ -11025,11 +11023,11 @@
      "تيار التسرب"
     ],
     "see_also": [
-     "ee_power_factor",
      "sys_vv_distinction"
     ],
     "evidence": "unverified",
     "related_refs": [
+     "energy_power_factor",
      "qual_fmea_rpn",
      "qual_risk_alarp"
     ]
@@ -11200,11 +11198,13 @@
      "ميكانيكا حيوية"
     ],
     "see_also": [
-     "mech_stress_strain",
      "xdisc_numerical_convergence",
      "xdisc_stress_strain_ashby"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "mat_stress_strain"
+    ]
    }
   ],
   "20.06": [
@@ -11346,10 +11346,12 @@
     "see_also": [
      "ai_model_evaluation",
      "ai_rag",
-     "rd_experimental_design_loop",
      "rd_methodology_selection"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "rd_method_experimental_design"
+    ]
    }
   ],
   "21.02": [
@@ -11436,10 +11438,8 @@
     ],
     "related_refs": [
      "bme_imaging_beer_lambert",
-     "em_maxwell_equations"
-    ],
-    "see_also": [
-     "mech_stress_strain"
+     "em_maxwell_equations",
+     "mat_stress_strain"
     ],
     "evidence": "unverified"
    }
@@ -11487,10 +11487,8 @@
     ],
     "related_refs": [
      "ds_sample_size_cochran",
-     "ds_ttest_confidence_interval"
-    ],
-    "see_also": [
-     "rd_experimental_design_loop"
+     "ds_ttest_confidence_interval",
+     "rd_method_experimental_design"
     ],
     "evidence": "unverified"
    }
@@ -11542,10 +11540,8 @@
     ],
     "related_refs": [
      "ds_ttest_confidence_interval",
+     "prob_bayes_theorem",
      "prob_expectation_variance"
-    ],
-    "see_also": [
-     "xdisc_bayes_theorem"
     ],
     "evidence": "unverified"
    }
@@ -11827,10 +11823,8 @@
      "متغير مستقل"
     ],
     "related_refs": [
-     "ds_pearson_correlation"
-    ],
-    "see_also": [
-     "rd_measurement_analysis"
+     "ds_pearson_correlation",
+     "rd_meas_error_analysis"
     ],
     "evidence": "unverified"
    }
@@ -11879,10 +11873,8 @@
      "مجموعة ضابطة"
     ],
     "related_refs": [
+     "ctrl_industrial_oee",
      "ds_sample_size_cochran"
-    ],
-    "see_also": [
-     "ind_oee"
     ],
     "evidence": "unverified"
    }
@@ -11921,10 +11913,8 @@
     ],
     "related_refs": [
      "ds_iqr_outlier_detection",
-     "ds_sample_size_cochran"
-    ],
-    "see_also": [
-     "pm_fair_research_data"
+     "ds_sample_size_cochran",
+     "rpm_research_data"
     ],
     "evidence": "unverified"
    }
@@ -11979,10 +11969,8 @@
     ],
     "related_refs": [
      "ds_pearson_correlation",
-     "ds_ttest_confidence_interval"
-    ],
-    "see_also": [
-     "xdisc_exp_error_analysis"
+     "ds_ttest_confidence_interval",
+     "rd_meas_error_analysis"
     ],
     "evidence": "unverified"
    }
@@ -12067,10 +12055,8 @@
     ],
     "related_refs": [
      "rd_phil_falsifiability_criteria",
+     "rpm_research_data",
      "se_dora_metrics"
-    ],
-    "see_also": [
-     "pm_fair_research_data"
     ],
     "evidence": "unverified"
    }
@@ -12503,10 +12489,8 @@
      "وحدات القياس"
     ],
     "related_refs": [
-     "em_maxwell_equations"
-    ],
-    "see_also": [
-     "mech_stress_strain"
+     "em_maxwell_equations",
+     "mat_stress_strain"
     ],
     "evidence": "unverified"
    }
@@ -12736,10 +12720,8 @@
     ],
     "related_refs": [
      "ds_sample_size_cochran",
-     "ds_ttest_confidence_interval"
-    ],
-    "see_also": [
-     "xdisc_bayes_theorem"
+     "ds_ttest_confidence_interval",
+     "prob_bayes_theorem"
     ],
     "evidence": "unverified"
    }
@@ -13182,12 +13164,10 @@
      "تسويق التقنية",
      "نقل التقنية"
     ],
-    "see_also": [
-     "pm_fair_research_data"
-    ],
     "evidence": "unverified",
     "related_refs": [
-     "econ_npv_roi"
+     "econ_npv_roi",
+     "rpm_research_data"
     ]
    }
   ],
@@ -13228,10 +13208,8 @@
      "حقوق نشر"
     ],
     "related_refs": [
-     "rd_inn_novelty_eval"
-    ],
-    "see_also": [
-     "pm_fair_research_data"
+     "rd_inn_novelty_eval",
+     "rpm_research_data"
     ],
     "evidence": "unverified"
    }
@@ -23084,10 +23062,10 @@
      "tornado chart",
      "تحليل الحساسية"
     ],
-    "see_also": [
-     "econ_breakeven"
-    ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "econ_break_even"
+    ]
    }
   ],
   "55.01": [
@@ -23565,10 +23543,12 @@
      "اقتصاد دائري"
     ],
     "see_also": [
-     "mat_selection_ashby",
      "mfg_waste_lean"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "related_refs": [
+     "mat_ashby_selection"
+    ]
    }
   ],
   "56.04": [

@@ -1378,8 +1378,10 @@ found and placed, but the number was not given (`r01`, `e01`).
 
 Then Tawjih adds the rules the person linked to these (`calc.related`):
 from `related_refs` (their cross references, read both ways) and every
-other `*_refs` field (what a rule uses), two hops at most and three rules,
-those named as related first, then those nearer the request's words. They
+other `*_refs` field (what a rule uses): the first one by default (what
+the rule itself names as related, then what it uses, then what names it,
+then what uses it, the nearer to the request's words first; `--top` and
+`--hops` show more). They
 reach the model as data, and under the answer Tawjih writes
 `Related rules (unverified): RULE (PART) NAME <- FROM` itself. A linked
 rule whose inputs are all among what was given and computed is computed

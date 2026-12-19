@@ -230,7 +230,19 @@ def kv_cache(n_layers, n_kv_heads, d_head, seq_len, batch_size=1,
 
 # another spec's id for a rule that is here under its own id
 ALIASES = {"ind_oee": "ctrl_industrial_oee",
-           "ind_reorder_point": "ind_eoq_model"}
+           "ind_reorder_point": "ind_eoq_model",
+           # names the person's files use for a rule here (sci registry
+           # --check showed them; the person agreed, 2026-12-19)
+           "econ_breakeven": "econ_break_even",
+           "xdisc_bayes_theorem": "prob_bayes_theorem",
+           "bio_michaelis_menten_pcr": "bio_michaelis_menten",
+           "pm_fair_research_data": "rpm_research_data",
+           "rd_experimental_design_loop": "rd_method_experimental_design",
+           "xdisc_exp_error_analysis": "rd_meas_error_analysis",
+           "rd_measurement_analysis": "rd_meas_error_analysis",
+           "mech_stress_strain": "mat_stress_strain",
+           "ee_power_factor": "energy_power_factor",
+           "mat_selection_ashby": "mat_ashby_selection"}
 
 # rule id -> (function, its inputs in order, those it may go without)
 EXECUTORS = {
@@ -1227,19 +1239,23 @@ def solved_block(found, arabic=True):
 
 # ---- the rules linked to the ones found (calc.related) ----
 
-# how far and how many: two hops at most, three rules shown (chosen on
-# bench/related_questions.json, tests/data; a link is the person's, from
-# a rule's *_refs, and every rule stays unverified)
-HOPS = 2
-RELATED_TOP = 3
-KINDS = ("related", "uses", "used_by")    # the order they are shown in
+# how far and how many: chosen by bench/related_match.py --tune on the
+# tune half of tests/data/related_requests.json (the first linked rule
+# was wanted 12 of 14 times; the second and third mostly were not;
+# --hops and --top show more). A link is the person's, from a rule's *_refs; every rule stays unverified.
+HOPS = 1
+RELATED_TOP = 1
+# the order they are shown in: what the rule itself names as related,
+# what it uses, what names it as related, what uses it
+KINDS = ("related", "uses", "related_by", "used_by")
 _GRAPH = {}
 
 
 def _graph(rules):
-    """rule id -> [(id, "related" | "uses" | "used_by")]: related_refs
-    read both ways (the person's cross references), every other *_refs
-    field as what the rule uses; held by reference to the rules."""
+    """rule id -> [(id, kind)]: related_refs read both ways (the
+    person's cross references: "related" from the rule that names it,
+    "related_by" back), every other *_refs field as "uses" and
+    "used_by"; held by reference to the rules."""
     key = id(rules)
     if key in _GRAPH and _GRAPH[key][0] is rules:
         return _GRAPH[key][1]
@@ -1251,7 +1267,7 @@ def _graph(rules):
                 rel = f == "related_refs"
                 g.setdefault(rid, []).append((x, "related" if rel else
                                               "uses"))
-                g.setdefault(x, []).append((rid, "related" if rel else
+                g.setdefault(x, []).append((rid, "related_by" if rel else
                                             "used_by"))
     for rid in g:                     # one link of each kind, in order
         seen, out = set(), []
@@ -1268,9 +1284,9 @@ def _graph(rules):
 def related(start, rules=None, hops=HOPS, top=RELATED_TOP, text=None,
             reg=None):
     """The rules linked to the rule ids in start, nearest first: [{"part",
-    "rule", "path": [start id, ..., its id], "how": [...]}]. A rule the
-    person named as related comes first, then one a start rule uses
-    (its mathematics, say), then one that uses it; within a kind, one
+    "rule", "path": [start id, ..., its id], "how": [...]}]. In KINDS
+    order: a rule the start rule names as related, one it uses (its
+    mathematics, say), one that names it as related, one that uses it; within a kind, one
     linked to an earlier start rule (start is in the matcher's order)
     first, then one linked from more of them; then, given the request's
     text, the one nearer to its words (BM25, then character trigrams);
@@ -1293,7 +1309,8 @@ def related(start, rules=None, hops=HOPS, top=RELATED_TOP, text=None,
                     continue
                 c = cand.setdefault(x, {"path": path + [x],
                                         "how": how + [kind], "n": 0,
-                                        "kind": 2, "origin": origin})
+                                        "kind": len(KINDS),
+                                        "origin": origin})
                 c["n"] += 1
                 if (KINDS.index(kind), origin) < (c["kind"], c["origin"]):
                     c.update(kind=KINDS.index(kind), origin=origin,
@@ -1519,7 +1536,7 @@ def cmd_calc(a):
         text = " ".join(a.words)
         if not text:
             die("calc %s \"TEXT\"" % a.action)
-        found = match(text, top=a.top)
+        found = match(text, top=a.top or TOP)
         if a.action == "plan":
             found = plan(found)
         try:
@@ -1593,9 +1610,10 @@ def cmd_calc(a):
         start = [w for w in a.words if w in idx_all]
         if len(start) != len(a.words):
             start = [r["id"] for _, r, _ in match(" ".join(a.words),
-                                                  top=a.top)]
+                                                  top=TOP)]
         text = None if start == a.words else " ".join(a.words)
-        linked = related(start, hops=a.hops, top=a.top, text=text)
+        linked = related(start, hops=a.hops, top=a.top or RELATED_TOP,
+                         text=text)
         arabic = is_arabic(" ".join(a.words)) if text else True
         steps = related_plan(start, linked, [], arabic)
         if a.json:
@@ -1640,8 +1658,10 @@ def add_calc_parser(sub):
                    "(again for another)")
     s.add_argument("--for", dest="for_", metavar="NAME",
                    help="run: the value wanted (else every one it can)")
-    s.add_argument("--top", type=int, default=TOP,
-                   help="match, plan, related: how many rules (default 3)")
+    s.add_argument("--top", type=int, default=None,
+                   help="match, plan: how many rules (default %d); "
+                   "related: how many linked (default %d)" % (
+                       TOP, RELATED_TOP))
     s.add_argument("--hops", type=int, default=HOPS,
                    help="related: how many links away (default %d)" % HOPS)
     s.add_argument("--all", action="store_true",

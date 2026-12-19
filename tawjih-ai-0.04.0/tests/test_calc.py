@@ -646,16 +646,26 @@ class TestRelated(Plus):
                   {"id": "d", "ar": "د", "en": "D", "math_refs": ["a"]}]}}
 
     def test_nearest_first_with_its_path(self):
-        got = C.related(["a"], self.RULES)
+        self.assertEqual([x["rule"]["id"] for x in C.related(
+            ["a"], self.RULES)], ["b"])       # the default: the first one
+        got = C.related(["a"], self.RULES, hops=2, top=3)
         # named as related, then what it uses, then what uses it; a
         # second hop only when the first has room left
         self.assertEqual([x["rule"]["id"] for x in got], ["b", "m", "d"])
         self.assertEqual(got[0]["path"], ["a", "b"])
         self.assertEqual(got[0]["how"], ["related"])
-        two = C.related(["a"], self.RULES, top=4)
+        two = C.related(["a"], self.RULES, hops=2, top=4)
         self.assertEqual(two[-1]["path"], ["a", "b", "c"])
         self.assertEqual(C.related(["a"], self.RULES, hops=1, top=9)[-1][
             "rule"]["id"], "d")
+        # what names it as related comes after what it names and uses
+        back = {"rules": {"01.01": [{"id": "p"}, {"id": "q",
+                                                  "related_refs": ["p"]},
+                                    {"id": "u", "math_refs": ["v"]},
+                                    {"id": "v"}]}}
+        back["rules"]["01.01"][0]["math_refs"] = ["v"]
+        self.assertEqual([x["how"][0] for x in C.related(
+            ["p"], back, top=3)], ["uses", "related_by"])
 
     def test_nothing_without_a_rule(self):
         self.assertEqual(C.related([], self.RULES), [])
@@ -673,7 +683,7 @@ class TestRelated(Plus):
         self.assertEqual(en, "Related rules (unverified): b (02.01) B <- a")
 
     def test_the_registry_and_the_command(self):
-        got = C.related(["mat_fatigue_basquin"])
+        got = C.related(["mat_fatigue_basquin"], top=3)
         self.assertIn("rel_weibull_analysis",
                       [x["rule"]["id"] for x in got])
         code, out, err = self.cli("calc", "related", "energy_pv_sizing",
@@ -703,7 +713,7 @@ class TestTheOrderOfWork(Plus):
 
     def test_the_plan_of_a_request(self):
         start = ["mat_fatigue_basquin"]
-        linked = C.related(start)
+        linked = C.related(start, hops=2, top=3)
         plan = C.related_plan(start, linked, [], False)
         self.assertEqual(plan["primary"], "mat_fatigue_basquin")
         self.assertEqual(plan["disciplines"][0], "47")
