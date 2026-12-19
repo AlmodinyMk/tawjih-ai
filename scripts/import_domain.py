@@ -402,6 +402,8 @@ def _rule_v2(r, known):
                 else en
     if r.get("inputs_schema"):
         out["inputs"] = r["inputs_schema"]
+    if r.get("source"):             # who wrote it, when not the person
+        out["source"] = r["source"]
     if r.get("keywords"):           # the telling ones: calc.match reads them
         gen = _generic()
         out["keywords"] = sorted({
@@ -416,6 +418,11 @@ def _rule_v2(r, known):
     if hit:
         out["related_refs"] = sorted(set(hit))
     rest = [x for x in named if x not in known]
+    # the mathematics a rule uses, as its own field (read as "uses")
+    maths = list(r.get("math_refs") or [])
+    if [x for x in maths if x in known]:
+        out["math_refs"] = sorted({x for x in maths if x in known})
+    rest += [x for x in maths if x not in known]
     if rest:
         out["see_also"] = sorted(set(rest))
     out["evidence"] = "unverified"
@@ -545,6 +552,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec", nargs="?",
                     help="the file to import (not with --links)")
+    ap.add_argument("--share", action="append", default=[],
+                    metavar="NN.NN=NN.NN",
+                    help="import nothing: a shared link between two parts "
+                    "(a branch whose rule sits in another), again for "
+                    "another")
     ap.add_argument("--links", action="store_true",
                     help="import nothing: move every see_also name that "
                     "is now a rule here (or another name for one in "
@@ -583,6 +595,24 @@ def main():
                      "unverified: Tawjih shows them and checks their "
                      "shape, not their truth.",
             "version": "1.0", "rules": {}}
+    if a.share:
+        for m in a.share:
+            x, _, y = m.partition("=")
+            if x not in reg["parts"] or y not in reg["parts"] or x == y:
+                sys.exit("--share %s: two parts of the registry" % m)
+            have = {(ln["from"], ln["to"]) for ln in reg.get("links", [])}
+            if (x, y) in have or (y, x) in have:
+                print("  %s - %s: already linked" % (x, y))
+                continue
+            reg.setdefault("links", []).append(
+                {"from": x, "to": y, "type": "shared"})
+            print("  %s %s - %s %s: shared" % (
+                x, reg["parts"][x]["ar"], y, reg["parts"][y]["ar"]))
+        if not a.dry_run:
+            a.registry.write_text(json.dumps(reg, ensure_ascii=False,
+                                             indent=1) + "\n",
+                                  encoding="utf-8")
+        return
     if a.links:
         moved = resolve_see_also(rules)
         print("see_also -> related_refs: %d" % moved)

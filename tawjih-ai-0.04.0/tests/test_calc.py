@@ -747,3 +747,17 @@ class TestTheOrderOfWork(Plus):
              "pitfalls": "خطأ", "pitfalls_en": "a mistake"}
         self.assertIn("pitfalls: a mistake", C.brief("01.01", r, False))
         self.assertIn("pitfalls: خطأ", C.brief("01.01", r, True))
+
+
+class TestIRR(unittest.TestCase):
+    def test_the_rate_where_npv_is_zero(self):
+        got = C.irr([-1000, 300, 400, 500])
+        self.assertAlmostEqual(got["irr"], 0.088963, places=5)
+        self.assertEqual(got["payback_year"], 3)
+        npv = sum(c / (1 + got["irr"]) ** t
+                  for t, c in enumerate([-1000, 300, 400, 500]))
+        self.assertAlmostEqual(npv, 0, places=2)   # irr rounded to 6
+        with self.assertRaises(ValueError):
+            C.irr([100, 200])               # no investment
+        self.assertAlmostEqual(C.run("econ_irr", {"cash_flows": [
+            -100, 110]})["result"]["irr"], 0.1, places=5)

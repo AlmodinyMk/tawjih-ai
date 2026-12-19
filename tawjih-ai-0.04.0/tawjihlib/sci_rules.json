@@ -2803,6 +2803,49 @@
      "التكامل المحدود",
      "الجبر الخطي (المتجهات)"
     ],
+    "evidence": "unverified",
+    "keywords": [
+     "conservation of momentum",
+     "حفظ الزخم",
+     "حفظ كمية الحركة"
+    ]
+   },
+   {
+    "id": "phys_work_energy",
+    "ar": "مبرهنة الشغل والطاقة الحركية",
+    "en": "Work-Energy Theorem & Kinetic Energy",
+    "formula": "W = F * d * cos(theta) ; KE = 0.5 * m * v^2 ; W_net = KE_2 - KE_1",
+    "conditions": [
+     "الشغل الصافي يساوي تغيّر الطاقة الحركية في غياب فقد غير محسوب."
+    ],
+    "conditions_en": [
+     "Net work equals the change in kinetic energy when no loss is left out."
+    ],
+    "guide": "احسب الطاقة الحركية قبل وبعد ثم اربطها بالشغل المبذول.",
+    "guide_en": "Compute kinetic energy before and after, then tie it to the work done.",
+    "pitfalls": "نسيان زاوية القوة مع الإزاحة أو الشغل السالب للاحتكاك.",
+    "pitfalls_en": "Forgetting the force-displacement angle or friction's negative work.",
+    "alternatives": [
+     "حفظ الطاقة الميكانيكية مع الطاقة الكامنة."
+    ],
+    "alternatives_en": [
+     "Mechanical energy conservation with potential energy."
+    ],
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "kinetic energy",
+     "work energy",
+     "work-energy theorem",
+     "الشغل والطاقة",
+     "الطاقة الحركية"
+    ],
+    "related_refs": [
+     "dyn_impulse_momentum",
+     "mech_newton_2"
+    ],
+    "math_refs": [
+     "vec_dot_product"
+    ],
     "evidence": "unverified"
    }
   ],
@@ -5356,6 +5399,55 @@
      "الكهرباء والمغناطيسية"
     ],
     "evidence": "unverified"
+   },
+   {
+    "id": "ee_three_phase_power",
+    "ar": "القدرة في الأنظمة ثلاثية الطور",
+    "en": "Three-Phase Power (Balanced)",
+    "formula": "P = sqrt(3) * V_L * I_L * PF ; S = sqrt(3) * V_L * I_L",
+    "conditions": [
+     "النظام متوازن، وV_L جهد الخط وI_L تيار الخط."
+    ],
+    "conditions_en": [
+     "Balanced load; V_L is line voltage and I_L line current."
+    ],
+    "guide": "حوّل بين جهد الطور والخط (V_L = √3 V_ph في توصيلة النجمة) قبل التعويض.",
+    "guide_en": "Convert phase and line values (V_L = √3 V_ph in star) before substituting.",
+    "pitfalls": "الخلط بين قيم الطور وقيم الخط.",
+    "pitfalls_en": "Mixing phase and line quantities.",
+    "alternatives": [
+     "طريقة الواطميترين للأحمال غير المتوازنة."
+    ],
+    "alternatives_en": [
+     "Two-wattmeter method for unbalanced loads."
+    ],
+    "inputs": {
+     "V_L": {
+      "type": "float"
+     },
+     "I_L": {
+      "type": "float"
+     },
+     "PF": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "three phase",
+     "three-phase power",
+     "القدرة ثلاثية الطور",
+     "ثلاثية الطور"
+    ],
+    "related_refs": [
+     "ee_ac_power_triangle",
+     "ee_short_circuit_fault",
+     "energy_power_factor"
+    ],
+    "math_refs": [
+     "radical_exp_conversion"
+    ],
+    "evidence": "unverified"
    }
   ],
   "06.03": [
@@ -7457,6 +7549,62 @@
     "physics_used": [
      "الميكانيكا الكلاسيكية (الاتزان)"
     ],
+    "evidence": "unverified",
+    "keywords": [
+     "concrete design",
+     "تصميم الخرسانة",
+     "reinforced concrete"
+    ]
+   },
+   {
+    "id": "cv_beam_deflection",
+    "ar": "انحراف الكمرة البسيطة تحت حمل منتظم",
+    "en": "Simply Supported Beam Deflection (Uniform Load)",
+    "formula": "delta_max = 5 * w * L^4 / (384 * E * I)",
+    "conditions": [
+     "كمرة بسيطة الارتكاز، حمل منتظم، مادة مرنة خطية."
+    ],
+    "conditions_en": [
+     "Simply supported, uniform load, linear elastic material."
+    ],
+    "guide": "قارن الانحراف بحد الخدمة (مثل L/360) بعد حساب الإجهاد.",
+    "guide_en": "Check deflection against the serviceability limit (e.g. L/360) after stress.",
+    "pitfalls": "خلط الوحدات بين kN/m وN/mm أو نسيان عزم القصور الصحيح.",
+    "pitfalls_en": "Mixing kN/m with N/mm, or the wrong moment of inertia.",
+    "alternatives": [
+     "طريقة التكامل المزدوج أو جداول الانحراف لحالات الارتكاز الأخرى."
+    ],
+    "alternatives_en": [
+     "Double integration or deflection tables for other supports."
+    ],
+    "inputs": {
+     "w": {
+      "type": "float"
+     },
+     "L": {
+      "type": "float"
+     },
+     "E": {
+      "type": "float"
+     },
+     "I": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "beam deflection",
+     "انحراف الكمرة",
+     "ترخيم"
+    ],
+    "related_refs": [
+     "cv_euler_buckling",
+     "mat_stress_strain",
+     "me_bending_stress"
+    ],
+    "math_refs": [
+     "integral_power_rule"
+    ],
     "evidence": "unverified"
    }
   ],
@@ -7528,6 +7676,69 @@
     ],
     "physics_used": [
      "ميكانيكا الموائع (برنولي)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "geo_terzaghi_bearing",
+    "ar": "قدرة تحمل التربة (ترزاغي) للأساس الشريطي",
+    "en": "Terzaghi Bearing Capacity (Strip Footing)",
+    "formula": "q_ult = c * N_c + gamma * D_f * N_q + 0.5 * gamma * B * N_gamma ; q_allow = q_ult / FS",
+    "conditions": [
+     "أساس شريطي ضحل وقص عام؛ معاملات N من زاوية الاحتكاك."
+    ],
+    "conditions_en": [
+     "Shallow strip footing, general shear; N factors from the friction angle."
+    ],
+    "guide": "خذ معاملات N من الجدول لزاوية الاحتكاك ثم قسّم على معامل أمان (عادة 3).",
+    "guide_en": "Take N factors for the friction angle, then divide by a safety factor (often 3).",
+    "pitfalls": "استعمال معاملات أساس شريطي لأساس مربع دون معاملات الشكل.",
+    "pitfalls_en": "Using strip factors for a square footing without shape factors.",
+    "alternatives": [
+     "معادلة ماير-هوف العامة بمعاملات الشكل والعمق."
+    ],
+    "alternatives_en": [
+     "Meyerhof's general equation with shape and depth factors."
+    ],
+    "inputs": {
+     "c": {
+      "type": "float"
+     },
+     "N_c": {
+      "type": "float"
+     },
+     "gamma": {
+      "type": "float"
+     },
+     "D_f": {
+      "type": "float"
+     },
+     "N_q": {
+      "type": "float"
+     },
+     "B": {
+      "type": "float"
+     },
+     "N_gamma": {
+      "type": "float"
+     },
+     "FS": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "bearing capacity",
+     "terzaghi",
+     "ترزاغي",
+     "قدرة تحمل التربة"
+    ],
+    "related_refs": [
+     "hydro_darcy_law",
+     "mat_stress_strain_fos"
+    ],
+    "math_refs": [
+     "eq_linear"
     ],
     "evidence": "unverified"
    }
@@ -8660,6 +8871,55 @@
      "الجبر الابتدائي (المتوسط الموزون)"
     ],
     "evidence": "unverified"
+   },
+   {
+    "id": "se_cocomo_effort",
+    "ar": "تقدير الجهد بنموذج COCOMO الأساسي",
+    "en": "Basic COCOMO Effort & Schedule Estimation",
+    "formula": "Effort = a * KLOC^b ; Time = c * Effort^d",
+    "conditions": [
+     "معاملات a,b,c,d حسب نمط المشروع (عضوي 2.4,1.05,2.5,0.38)."
+    ],
+    "conditions_en": [
+     "a,b,c,d by project mode (organic 2.4, 1.05, 2.5, 0.38)."
+    ],
+    "guide": "قدّر الحجم بالأسطر أو النقاط الوظيفية ثم احسب الجهد بالشهر-شخص.",
+    "guide_en": "Estimate size in KLOC or function points, then effort in person-months.",
+    "pitfalls": "الاعتماد على تقدير حجم غير معاير أو نسيان معاملات التعديل.",
+    "pitfalls_en": "Trusting an uncalibrated size estimate or skipping cost drivers.",
+    "alternatives": [
+     "COCOMO II أو نقاط الوظائف أو تقدير الخبراء (Wideband Delphi)."
+    ],
+    "alternatives_en": [
+     "COCOMO II, function points, or Wideband Delphi."
+    ],
+    "inputs": {
+     "a": {
+      "type": "float"
+     },
+     "KLOC": {
+      "type": "float"
+     },
+     "b": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "cocomo",
+     "effort estimation",
+     "kloc",
+     "تقدير الجهد"
+    ],
+    "related_refs": [
+     "csys_conway_law_org",
+     "pm_area_cost",
+     "se_defect_density"
+    ],
+    "math_refs": [
+     "exp_power_of_power"
+    ],
+    "evidence": "unverified"
    }
   ],
   "14.02": [
@@ -9640,7 +9900,12 @@
      "الجبر الخطي (ضرب المصفوفات)",
      "الدوال الأسية"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "keywords": [
+     "attention mechanism",
+     "آلية الانتباه",
+     "self-attention"
+    ]
    }
   ],
   "16.05": [
@@ -9994,7 +10259,12 @@
      "الاختبارات البرمجية",
      "جودة البرمجيات"
     ],
-    "evidence": "unverified"
+    "evidence": "unverified",
+    "keywords": [
+     "precision recall",
+     "f1 score",
+     "الدقة والاستدعاء"
+    ]
    }
   ],
   "17.01": [
@@ -10081,6 +10351,49 @@
     ],
     "math_used": [
      "نظرية المخططات (أقصر مسار)"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "net_cidr_subnetting",
+    "ar": "تقسيم الشبكات الفرعية CIDR",
+    "en": "CIDR Subnetting & Usable Hosts",
+    "formula": "hosts = 2^(32 - prefix) - 2 ; subnets = 2^(new_prefix - prefix)",
+    "conditions": [
+     "IPv4؛ يُطرح عنوان الشبكة والبث من المضيفين."
+    ],
+    "conditions_en": [
+     "IPv4; the network and broadcast addresses are not hosts."
+    ],
+    "guide": "اختر أصغر بادئة تكفي عدد المضيفين المطلوب مع هامش للنمو.",
+    "guide_en": "Pick the smallest prefix that fits the hosts, with room to grow.",
+    "pitfalls": "نسيان طرح العنوانين أو تداخل الشبكات الفرعية.",
+    "pitfalls_en": "Forgetting the two reserved addresses or overlapping subnets.",
+    "alternatives": [
+     "VLSM لتقسيم بأحجام مختلفة، وIPv6 /64 للشبكات الكبيرة."
+    ],
+    "alternatives_en": [
+     "VLSM for unequal subnets; IPv6 /64 for large networks."
+    ],
+    "inputs": {
+     "prefix": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "cidr",
+     "subnet mask",
+     "subnetting",
+     "تقسيم الشبكات الفرعية",
+     "قناع الشبكة"
+    ],
+    "related_refs": [
+     "comm_network_security_tls",
+     "net_tcp_throughput_mathis"
+    ],
+    "math_refs": [
+     "exp_product"
     ],
     "evidence": "unverified"
    }
@@ -10763,6 +11076,56 @@
      "chem_reaction_rate"
     ],
     "evidence": "unverified"
+   },
+   {
+    "id": "biotech_monod_growth",
+    "ar": "معادلة مونود لمعدل نمو الكائنات الدقيقة",
+    "en": "Monod Growth Kinetics",
+    "formula": "mu = mu_max * S / (K_s + S)",
+    "conditions": [
+     "مادة أساس واحدة محدِّدة، ونمو أُسّي في المرحلة اللوغاريتمية."
+    ],
+    "conditions_en": [
+     "One limiting substrate; exponential phase growth."
+    ],
+    "guide": "استعملها لتحديد تركيز المادة الأساس في المفاعل الحيوي ثم زمن المضاعفة.",
+    "guide_en": "Use it to set substrate in a bioreactor, then the doubling time.",
+    "pitfalls": "تطبيقها مع تثبيط المادة الأساس عند التراكيز العالية.",
+    "pitfalls_en": "Applying it where high substrate inhibits growth.",
+    "alternatives": [
+     "نموذج أندروز (Haldane) للتثبيط."
+    ],
+    "alternatives_en": [
+     "Andrews (Haldane) model for inhibition."
+    ],
+    "inputs": {
+     "mu_max": {
+      "type": "float"
+     },
+     "S": {
+      "type": "float"
+     },
+     "K_s": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "bioreactor",
+     "growth rate",
+     "monod",
+     "معدل النمو",
+     "مونود"
+    ],
+    "related_refs": [
+     "bio_michaelis_menten",
+     "biotech_industrial_enzyme_kinetics",
+     "env_logistic_growth"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
    }
   ],
   "19.04": [
@@ -10981,6 +11344,144 @@
      "mech_fluid_flow"
     ],
     "evidence": "unverified"
+   },
+   {
+    "id": "bme_poiseuille_flow",
+    "ar": "قانون بوازوي لتدفق الدم في الأوعية",
+    "en": "Poiseuille's Law of Blood Flow",
+    "formula": "Q = pi * r^4 * dP / (8 * mu * L)",
+    "conditions": [
+     "جريان طبقي لمائع نيوتوني في أنبوب صلب."
+    ],
+    "conditions_en": [
+     "Laminar flow of a Newtonian fluid in a rigid tube."
+    ],
+    "guide": "لاحظ أثر نصف القطر بالقوة الرابعة على التدفق والمقاومة.",
+    "guide_en": "Mind the fourth power of the radius on flow and resistance.",
+    "pitfalls": "الدم غير نيوتوني في الأوعية الدقيقة والأوعية مرنة.",
+    "pitfalls_en": "Blood is non-Newtonian in small vessels and vessels are elastic.",
+    "alternatives": [
+     "نموذج ويندكيسل للدورة الدموية."
+    ],
+    "alternatives_en": [
+     "Windkessel model of circulation."
+    ],
+    "inputs": {
+     "r": {
+      "type": "float"
+     },
+     "dP": {
+      "type": "float"
+     },
+     "mu": {
+      "type": "float"
+     },
+     "L": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "blood flow",
+     "poiseuille",
+     "بوازوي",
+     "تدفق الدم"
+    ],
+    "related_refs": [
+     "fluid_bernoulli",
+     "fluid_reynolds_number",
+     "hydro_darcy_law"
+    ],
+    "math_refs": [
+     "circle_properties"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "bme_bmi",
+    "ar": "مؤشر كتلة الجسم",
+    "en": "Body Mass Index (BMI)",
+    "formula": "BMI = mass_kg / height_m^2",
+    "conditions": [
+     "مؤشر سكاني تقريبي لا يقيس الدهون مباشرة."
+    ],
+    "conditions_en": [
+     "A population screen that does not measure fat directly."
+    ],
+    "guide": "اعرض الفئة المعيارية مع التنبيه بحدود المؤشر.",
+    "guide_en": "Give the standard band with the index's limits.",
+    "pitfalls": "استعماله وحده لتشخيص فرد رياضي أو طفل.",
+    "pitfalls_en": "Using it alone for an athlete or a child.",
+    "alternatives": [
+     "محيط الخصر ونسبة الدهون."
+    ],
+    "alternatives_en": [
+     "Waist circumference and body-fat percentage."
+    ],
+    "inputs": {
+     "mass_kg": {
+      "type": "float"
+     },
+     "height_m": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "bmi",
+     "body mass index",
+     "مؤشر كتلة الجسم"
+    ],
+    "related_refs": [
+     "rd_meas_uncertainty"
+    ],
+    "math_refs": [
+     "exp_quotient"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "bme_pk_half_life",
+    "ar": "عمر النصف للدواء (حركية الدرجة الأولى)",
+    "en": "Drug Half-Life (First-Order Pharmacokinetics)",
+    "formula": "C = C0 * exp(-k * t) ; t_half = 0.693 / k",
+    "conditions": [
+     "إطراح من الدرجة الأولى في نموذج حجرة واحدة."
+    ],
+    "conditions_en": [
+     "First-order elimination, one-compartment model."
+    ],
+    "guide": "قدّر زمن الوصول للحالة المستقرة بنحو 4–5 أعمار نصف. المعلومة تعليمية لا جرعة علاجية.",
+    "guide_en": "Steady state takes about 4-5 half-lives. Educational, not a dosing instruction.",
+    "pitfalls": "تطبيقها على أدوية ذات حركية مشبعة (درجة صفرية).",
+    "pitfalls_en": "Applying it to drugs with saturable (zero-order) kinetics.",
+    "alternatives": [
+     "نماذج الحجرتين أو حركية ميكايليس-منتن."
+    ],
+    "alternatives_en": [
+     "Two-compartment or Michaelis-Menten kinetics."
+    ],
+    "inputs": {
+     "k": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "drug half-life",
+     "pharmacokinetics",
+     "حركية الدواء",
+     "عمر النصف للدواء"
+    ],
+    "related_refs": [
+     "bio_michaelis_menten",
+     "nuc_radioactive_decay"
+    ],
+    "math_refs": [
+     "log_definition",
+     "ode_separable"
+    ],
+    "evidence": "unverified"
    }
   ],
   "20.02": [
@@ -11085,6 +11586,51 @@
      "ai_cv_iou_conv_output",
      "em_maxwell_equations",
      "exp_product"
+    ],
+    "evidence": "unverified"
+   },
+   {
+    "id": "bme_radiation_dose",
+    "ar": "الجرعة الإشعاعية الممتصة والمكافئة",
+    "en": "Absorbed & Equivalent Radiation Dose",
+    "formula": "D = E_abs / m ; H = w_R * D",
+    "conditions": [
+     "D بالغراي (J/kg)، وH بالسيفرت بمعامل وزن الإشعاع."
+    ],
+    "conditions_en": [
+     "D in gray (J/kg); H in sievert via the radiation weighting factor."
+    ],
+    "guide": "قارن الجرعة بالحدود المهنية وطبّق مبدأ ALARA.",
+    "guide_en": "Compare with occupational limits and apply ALARA.",
+    "pitfalls": "الخلط بين الغراي والسيفرت.",
+    "pitfalls_en": "Confusing gray with sievert.",
+    "alternatives": [
+     "الجرعة الفعالة بمعاملات وزن الأنسجة."
+    ],
+    "alternatives_en": [
+     "Effective dose with tissue weighting factors."
+    ],
+    "inputs": {
+     "E_abs": {
+      "type": "float"
+     },
+     "m": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "gray",
+     "radiation dose",
+     "sievert",
+     "جرعة الإشعاع"
+    ],
+    "related_refs": [
+     "nuc_radioactive_decay",
+     "qual_risk_alarp"
+    ],
+    "math_refs": [
+     "eq_linear"
     ],
     "evidence": "unverified"
    }
@@ -15524,6 +16070,52 @@
     "evidence": "unverified"
    }
   ],
+  "32.01": [
+   {
+    "id": "rpm_team_management",
+    "ar": "حجم فريق البحث وقنوات الاتصال",
+    "en": "Research Team Size & Communication Channels",
+    "formula": "channels = n * (n - 1) / 2",
+    "conditions": [
+     "قنوات الاتصال تنمو تربيعياً مع عدد الأعضاء."
+    ],
+    "conditions_en": [
+     "Communication channels grow quadratically with members."
+    ],
+    "guide": "قسّم الفرق الكبيرة إلى فرق صغيرة بقائد ومسؤوليات واضحة (CRediT).",
+    "guide_en": "Split large teams into small ones with a lead and clear CRediT roles.",
+    "pitfalls": "إضافة باحثين متأخرين لتسريع مشروع متأخر (قانون بروكس).",
+    "pitfalls_en": "Adding researchers late to speed a late project (Brooks's law).",
+    "alternatives": [
+     "الفرق المتمحورة حول المهمة مع اجتماعات قصيرة دورية."
+    ],
+    "alternatives_en": [
+     "Mission-centred squads with short regular stand-ups."
+    ],
+    "inputs": {
+     "n": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "brooks law",
+     "research team",
+     "team size",
+     "إدارة الفريق",
+     "فريق البحث"
+    ],
+    "related_refs": [
+     "csys_conway_law_org",
+     "csys_interface_scaling",
+     "rpm_collaboration_authorship"
+    ],
+    "math_refs": [
+     "comb_combinations"
+    ],
+    "evidence": "unverified"
+   }
+  ],
   "32.02.01": [
    {
     "id": "rpm_experiment_tracking",
@@ -16467,6 +17059,93 @@
     "evidence": "unverified"
    }
   ],
+  "34.05": [
+   {
+    "id": "pm_meth_iterative",
+    "ar": "التطوير التكراري وتقليل عدم اليقين بالدورات",
+    "en": "Iterative Development & Uncertainty Reduction",
+    "formula": "iterations = ceil(scope / velocity)",
+    "conditions": [
+     "كل دورة تعيد العمل على المنتج كله بعمق أكبر."
+    ],
+    "conditions_en": [
+     "Each cycle reworks the whole product in more depth."
+    ],
+    "guide": "حدّد طول الدورة ثابتاً وقِس السرعة الفعلية قبل التنبؤ بالدورات المتبقية.",
+    "guide_en": "Fix the cycle length and measure real velocity before forecasting.",
+    "pitfalls": "دورات بلا مخرج قابل للاختبار.",
+    "pitfalls_en": "Cycles with no testable output.",
+    "alternatives": [
+     "التطوير التزايدي أو الحلزوني (Boehm)."
+    ],
+    "alternatives_en": [
+     "Incremental or the spiral model (Boehm)."
+    ],
+    "inputs": {
+     "scope": {
+      "type": "float"
+     },
+     "velocity": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "iterative development",
+     "velocity",
+     "التطوير التكراري"
+    ],
+    "related_refs": [
+     "pm_area_cost",
+     "pm_meth_agile",
+     "pm_meth_hybrid"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "34.06": [
+   {
+    "id": "pm_meth_incremental",
+    "ar": "التسليم التزايدي بأجزاء وظيفية متتالية",
+    "en": "Incremental Delivery of Working Slices",
+    "formula": "value_delivered(k) = sum of value of increments 1..k",
+    "conditions": [
+     "كل زيادة تضيف جزءاً عاملاً فوق السابق دون إعادته."
+    ],
+    "conditions_en": [
+     "Each increment adds a working slice on top of the last."
+    ],
+    "guide": "رتّب الزيادات بالقيمة والمخاطرة: الأعلى قيمة والأخطر أولاً.",
+    "guide_en": "Order increments by value and risk: highest first.",
+    "pitfalls": "زيادات تعتمد على معمارية لم تُثبّت بعد.",
+    "pitfalls_en": "Increments that rely on an unsettled architecture.",
+    "alternatives": [
+     "الإصدار الأدنى القابل للحياة (MVP)."
+    ],
+    "alternatives_en": [
+     "Minimum viable product (MVP)."
+    ],
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "increment",
+     "incremental development",
+     "mvp",
+     "التطوير التزايدي"
+    ],
+    "related_refs": [
+     "int_component_integration",
+     "pm_meth_agile",
+     "pm_meth_iterative"
+    ],
+    "math_refs": [
+     "seq_arithmetic"
+    ],
+    "evidence": "unverified"
+   }
+  ],
   "34.07": [
    {
     "id": "pm_meth_hybrid",
@@ -16504,6 +17183,47 @@
     "related_refs": [
      "epm_design_mgmt",
      "epm_plm"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "34.08": [
+   {
+    "id": "pm_stage_gate",
+    "ar": "نموذج بوابات المراحل وقرار المتابعة",
+    "en": "Stage-Gate Go/Kill Decision",
+    "formula": "Go if score >= threshold ; score = sum(w_i * s_i)",
+    "conditions": [
+     "كل بوابة تقرّر: متابعة، إيقاف، تعليق، أو إعادة عمل، بمعايير معلنة مسبقاً."
+    ],
+    "conditions_en": [
+     "Each gate decides go, kill, hold or recycle on criteria set in advance."
+    ],
+    "guide": "ثبّت المعايير والأوزان قبل البوابة واربطها بالجدوى والمخاطر.",
+    "guide_en": "Fix criteria and weights before the gate; tie them to feasibility and risk.",
+    "pitfalls": "بوابات شكلية لا توقف أي مشروع.",
+    "pitfalls_en": "Gates that never kill anything.",
+    "alternatives": [
+     "البوابات المرنة (Agile-Stage-Gate)."
+    ],
+    "alternatives_en": [
+     "Agile-Stage-Gate hybrids."
+    ],
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "gate review",
+     "go kill",
+     "stage gate",
+     "بوابات المراحل"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "or_mcda_wsm",
+     "pm_fund_lifecycle",
+     "rd_inn_trl"
+    ],
+    "math_refs": [
+     "eq_linear"
     ],
     "evidence": "unverified"
    }
@@ -17953,6 +18673,48 @@
     "evidence": "unverified"
    }
   ],
+  "38.06": [
+   {
+    "id": "econ_irr",
+    "ar": "معدل العائد الداخلي IRR",
+    "en": "Internal Rate of Return (IRR)",
+    "formula": "0 = sum CF_t / (1 + IRR)^t",
+    "conditions": [
+     "التدفقات تبدأ باستثمار سالب ثم عوائد؛ تغيّر الإشارة مرة واحدة لضمان حل وحيد."
+    ],
+    "conditions_en": [
+     "Flows start with a negative investment; one sign change gives a single root."
+    ],
+    "guide": "قارن IRR بتكلفة رأس المال (MARR): يُقبل المشروع إذا IRR > MARR.",
+    "guide_en": "Compare IRR with the cost of capital (MARR): accept when IRR > MARR.",
+    "pitfalls": "المفاضلة بين مشاريع متنافية بـ IRR وحده بدل NPV.",
+    "pitfalls_en": "Ranking mutually exclusive projects by IRR alone instead of NPV.",
+    "alternatives": [
+     "MIRR أو NPV عند تعدد تغيّر الإشارة."
+    ],
+    "alternatives_en": [
+     "MIRR or NPV when signs change more than once."
+    ],
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "internal rate of return",
+     "irr",
+     "marr",
+     "معدل العائد الداخلي"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "econ_payback",
+     "econ_sensitivity_risk",
+     "econ_time_value_money"
+    ],
+    "math_refs": [
+     "num_bisection",
+     "seq_geometric"
+    ],
+    "evidence": "unverified"
+   }
+  ],
   "38.07": [
    {
     "id": "econ_eac_lifecycle",
@@ -18046,6 +18808,611 @@
     "related_refs": [
      "pm_fund_constraints_assumptions",
      "req_constraints"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "39.02": [
+   {
+    "id": "feas_tech_availability",
+    "ar": "توفر التقنيات والمكونات",
+    "en": "Technology & Component Availability",
+    "formula": "availability_score = available_components / required_components",
+    "conditions": [
+     "المكوّن متوفر إذا أمكن شراؤه أو بناؤه ضمن الجدول والميزانية."
+    ],
+    "conditions_en": [
+     "A component is available if it can be bought or built within schedule and budget."
+    ],
+    "guide": "اسرد كل مكوّن حرج وحالته (متوفر/مورد واحد/غير متوفر).",
+    "guide_en": "List each critical component and its status (available, single source, none).",
+    "pitfalls": "الاعتماد على مكوّن من مورد وحيد دون بديل.",
+    "pitfalls_en": "Depending on a single-source part with no alternative.",
+    "alternatives": [
+     "تقييم قرار الصنع أو الشراء."
+    ],
+    "alternatives_en": [
+     "Make-or-buy analysis."
+    ],
+    "inputs": {
+     "available_components": {
+      "type": "float"
+     },
+     "required_components": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "components availability",
+     "technology availability",
+     "توفر التقنيات"
+    ],
+    "related_refs": [
+     "pm_area_procurement",
+     "rd_inn_trl",
+     "scl_supplier_risk"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "39.04": [
+   {
+    "id": "feas_engineering_constraints",
+    "ar": "التحقق من القيود الهندسية وهامش التصميم",
+    "en": "Engineering Constraints & Design Margin",
+    "formula": "margin = (limit - demand) / limit",
+    "conditions": [
+     "كل قيد له حد معلن (وزن، قدرة، حرارة، كلفة) وهامش موجب مطلوب."
+    ],
+    "conditions_en": [
+     "Each constraint has a stated limit (mass, power, heat, cost) and needs a positive margin."
+    ],
+    "guide": "اجمع القيود في جدول بهامش كل منها واعتبر الأصغر هامشاً حاكماً.",
+    "guide_en": "Tabulate constraints with their margins; the smallest governs.",
+    "pitfalls": "إخفاء قيود متعارضة حتى مرحلة التكامل.",
+    "pitfalls_en": "Hiding conflicting constraints until integration.",
+    "alternatives": [
+     "تحليل المقايضات وجبهة باريتو."
+    ],
+    "alternatives_en": [
+     "Trade-off analysis and the Pareto front."
+    ],
+    "inputs": {
+     "limit": {
+      "type": "float"
+     },
+     "demand": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "design margin",
+     "engineering constraints",
+     "القيود الهندسية",
+     "هامش التصميم"
+    ],
+    "related_refs": [
+     "arch_tradeoff_analysis",
+     "mat_stress_strain_fos",
+     "req_conflict_analysis"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "39.05": [
+   {
+    "id": "feas_required_resources",
+    "ar": "تقدير الموارد المطلوبة وفجوتها",
+    "en": "Required Resources & Resource Gap",
+    "formula": "gap = required - available",
+    "conditions": [
+     "الموارد: أشخاص، معدات، تمويل، زمن؛ كلٌ بوحدته."
+    ],
+    "conditions_en": [
+     "Resources: people, equipment, funding, time, each in its unit."
+    ],
+    "guide": "احسب الفجوة لكل مورد واقترح سد الأكبر أولاً.",
+    "guide_en": "Compute each gap and close the largest first.",
+    "pitfalls": "جمع موارد بوحدات مختلفة في رقم واحد.",
+    "pitfalls_en": "Adding resources of different units into one number.",
+    "alternatives": [
+     "التخطيط الموزون للموارد (Resource Levelling)."
+    ],
+    "alternatives_en": [
+     "Resource levelling."
+    ],
+    "inputs": {
+     "required": {
+      "type": "float"
+     },
+     "available": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "required resources",
+     "resource gap",
+     "الموارد المطلوبة"
+    ],
+    "related_refs": [
+     "pm_area_cost",
+     "rpm_grant_management",
+     "se_cocomo_effort"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "39.06": [
+   {
+    "id": "feas_scalability",
+    "ar": "قابلية التوسع وكفاءة التوسع",
+    "en": "Scalability & Scaling Efficiency",
+    "formula": "scaling_efficiency = throughput_N / (N * throughput_1)",
+    "conditions": [
+     "كفاءة قريبة من 1 تعني توسعاً خطياً؛ الأقل يدل على جزء تسلسلي أو اختناق."
+    ],
+    "conditions_en": [
+     "Near 1 means linear scaling; lower shows a serial part or bottleneck."
+    ],
+    "guide": "قِس الإنتاجية عند 1 و N وحدة، ثم فسّر الفاقد بقانون أمدال.",
+    "guide_en": "Measure throughput at 1 and N units, then explain the loss with Amdahl's law.",
+    "pitfalls": "افتراض توسع خطي دون قياس.",
+    "pitfalls_en": "Assuming linear scaling without measuring.",
+    "alternatives": [
+     "قانون غوستافسون للأحمال المتنامية."
+    ],
+    "alternatives_en": [
+     "Gustafson's law for growing workloads."
+    ],
+    "inputs": {
+     "throughput_N": {
+      "type": "float"
+     },
+     "N": {
+      "type": "float"
+     },
+     "throughput_1": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "scalability",
+     "scaling efficiency",
+     "قابلية التوسع"
+    ],
+    "related_refs": [
+     "csys_interface_scaling",
+     "data_little_law_queue",
+     "swe_amdahl_law"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "39.07": [
+   {
+    "id": "feas_maintainability",
+    "ar": "قابلية الصيانة ومتوسط زمن الإصلاح",
+    "en": "Maintainability & Mean Time to Repair",
+    "formula": "M(t) = 1 - exp(-t / MTTR)",
+    "conditions": [
+     "نموذج أُسّي لزمن الإصلاح؛ MTTR من سجل الأعطال."
+    ],
+    "conditions_en": [
+     "Exponential repair time; MTTR from the failure log."
+    ],
+    "guide": "احسب احتمال الإصلاح خلال زمن مستهدف وقارنه بالمتطلب.",
+    "guide_en": "Compute the probability of repair within a target time against the requirement.",
+    "pitfalls": "تجاهل زمن انتظار القطع في MTTR.",
+    "pitfalls_en": "Leaving spare-part waiting out of MTTR.",
+    "alternatives": [
+     "تحليل RCM وتخطيط قطع الغيار."
+    ],
+    "alternatives_en": [
+     "RCM analysis and spare-part planning."
+    ],
+    "inputs": {
+     "t": {
+      "type": "float"
+     },
+     "MTTR": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "maintainability",
+     "mttr",
+     "قابلية الصيانة"
+    ],
+    "related_refs": [
+     "qual_ram_availability",
+     "rel_corrective_maintenance",
+     "rel_spare_parts_rop"
+    ],
+    "math_refs": [
+     "log_definition"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "39.08": [
+   {
+    "id": "feas_expected_performance",
+    "ar": "الأداء المتوقع مقابل المتطلب مع عدم اليقين",
+    "en": "Expected Performance vs Requirement with Uncertainty",
+    "formula": "z = (predicted - required) / sigma",
+    "conditions": [
+     "التنبؤ له انحراف معياري sigma من النموذج أو التجربة."
+    ],
+    "conditions_en": [
+     "The prediction has a standard deviation sigma from model or test."
+    ],
+    "guide": "احسب احتمال تحقيق المتطلب من z بالتوزيع الطبيعي.",
+    "guide_en": "Turn z into the probability of meeting the requirement with the normal distribution.",
+    "pitfalls": "تقديم رقم واحد للأداء دون مجال عدم يقين.",
+    "pitfalls_en": "Giving one performance number with no uncertainty.",
+    "alternatives": [
+     "محاكاة مونت كارلو."
+    ],
+    "alternatives_en": [
+     "Monte Carlo simulation."
+    ],
+    "inputs": {
+     "predicted": {
+      "type": "float"
+     },
+     "required": {
+      "type": "float"
+     },
+     "sigma": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "expected performance",
+     "performance prediction",
+     "الأداء المتوقع"
+    ],
+    "related_refs": [
+     "int_performance_testing",
+     "or_monte_carlo_sim",
+     "rd_meas_uncertainty",
+     "req_non_functional"
+    ],
+    "math_refs": [
+     "prob_normal_dist"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.02": [
+   {
+    "id": "innov_originality",
+    "ar": "الأصالة: نسبة الإسهام الجديد",
+    "en": "Originality: Share of New Contribution",
+    "formula": "originality = new_elements / total_elements",
+    "conditions": [
+     "العنصر جديد إذا لم يظهر في أي عمل سابق مذكور في البحث المسبق."
+    ],
+    "conditions_en": [
+     "An element is new if no cited prior work shows it."
+    ],
+    "guide": "فكّك الفكرة إلى عناصر وصنّف كل عنصر جديداً أو معروفاً مع مصدره.",
+    "guide_en": "Split the idea into elements; mark each new or known, with its source.",
+    "pitfalls": "عدّ إعادة الصياغة إسهاماً جديداً.",
+    "pitfalls_en": "Counting a rewording as a new contribution.",
+    "alternatives": [
+     "تقييم الخطوة الابتكارية."
+    ],
+    "alternatives_en": [
+     "Inventive-step assessment."
+    ],
+    "inputs": {
+     "new_elements": {
+      "type": "float"
+     },
+     "total_elements": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "new contribution",
+     "originality",
+     "الأصالة"
+    ],
+    "related_refs": [
+     "rd_inn_ip",
+     "rd_inn_novelty_eval"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.03": [
+   {
+    "id": "innov_differentiation",
+    "ar": "الفرق عن أفضل حل موجود",
+    "en": "Improvement over the Best Existing Solution",
+    "formula": "improvement = (metric_new - metric_best) / metric_best",
+    "conditions": [
+     "المقارنة على المقياس نفسه وظروف القياس نفسها."
+    ],
+    "conditions_en": [
+     "Compare on the same metric under the same conditions."
+    ],
+    "guide": "حدّد أفضل حل منشور، وقِس الفرق مع عدم اليقين.",
+    "guide_en": "Name the best published solution and measure the difference with its uncertainty.",
+    "pitfalls": "المقارنة بحل ضعيف بدل الأفضل.",
+    "pitfalls_en": "Comparing with a weak baseline instead of the best.",
+    "alternatives": [
+     "مصفوفة مقارنة متعددة المعايير."
+    ],
+    "alternatives_en": [
+     "A multi-criteria comparison matrix."
+    ],
+    "inputs": {
+     "metric_new": {
+      "type": "float"
+     },
+     "metric_best": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "benchmark",
+     "improvement over baseline",
+     "الاختلاف عن الحلول"
+    ],
+    "related_refs": [
+     "ds_ttest_confidence_interval",
+     "or_mcda_wsm",
+     "rd_inn_novelty_eval"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.04": [
+   {
+    "id": "innov_technical_value",
+    "ar": "القيمة التقنية الموزونة",
+    "en": "Weighted Technical Value",
+    "formula": "value = sum(w_i * s_i)",
+    "conditions": [
+     "الأوزان مجموعها 1، والدرجات على مقياس واحد."
+    ],
+    "conditions_en": [
+     "Weights sum to 1; scores on one scale."
+    ],
+    "guide": "قيّم الأداء والموثوقية والكلفة وسهولة التكامل بأوزان معلنة.",
+    "guide_en": "Score performance, reliability, cost and integration with stated weights.",
+    "pitfalls": "تعديل الأوزان بعد رؤية النتيجة.",
+    "pitfalls_en": "Changing weights after seeing the result.",
+    "alternatives": [
+     "التحليل الهرمي AHP."
+    ],
+    "alternatives_en": [
+     "AHP."
+    ],
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "technical value",
+     "القيمة التقنية"
+    ],
+    "related_refs": [
+     "econ_npv_roi",
+     "feas_expected_performance",
+     "or_mcda_wsm"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.05": [
+   {
+    "id": "innov_scientific_value",
+    "ar": "القيمة العلمية: قابلية الاختبار وحجم الأثر",
+    "en": "Scientific Value: Testability & Effect Size",
+    "formula": "d = (mean_1 - mean_2) / s_pooled",
+    "conditions": [
+     "الإسهام العلمي يُقاس بفرضية قابلة للدحض وحجم أثر قابل للتكرار."
+    ],
+    "conditions_en": [
+     "Scientific value rests on a falsifiable hypothesis and a reproducible effect size."
+    ],
+    "guide": "اربط الإسهام بفرضية وحجم أثر (Cohen's d) وبتكرار مستقل.",
+    "guide_en": "Tie the claim to a hypothesis, an effect size (Cohen's d) and an independent replication.",
+    "pitfalls": "ادعاء قيمة علمية من نتيجة واحدة غير مكررة.",
+    "pitfalls_en": "Claiming value from a single unreplicated result.",
+    "alternatives": [
+     "التحليل البعدي لعدة دراسات."
+    ],
+    "alternatives_en": [
+     "Meta-analysis of several studies."
+    ],
+    "inputs": {
+     "mean_1": {
+      "type": "float"
+     },
+     "mean_2": {
+      "type": "float"
+     },
+     "s_pooled": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "cohen",
+     "effect size",
+     "scientific value",
+     "القيمة العلمية"
+    ],
+    "related_refs": [
+     "rd_method_analyze_results",
+     "rd_phil_hypothesis",
+     "xdisc_scientific_reproducibility"
+    ],
+    "math_refs": [
+     "prob_expectation_variance"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.06": [
+   {
+    "id": "innov_applicability",
+    "ar": "قابلية التطبيق: الجاهزية والملاءمة",
+    "en": "Applicability: Readiness & Fit",
+    "formula": "applicability = TRL / 9 * fit",
+    "conditions": [
+     "fit بين 0 و1: ملاءمة الحل لحاجة مستخدم محدد."
+    ],
+    "conditions_en": [
+     "fit between 0 and 1: how well it meets a named user's need."
+    ],
+    "guide": "اجمع مستوى الجاهزية التقنية مع ملاءمة الحاجة قبل نقل التقنية.",
+    "guide_en": "Combine technology readiness with need fit before transfer.",
+    "pitfalls": "حل جاهز تقنياً بلا مستخدم يحتاجه.",
+    "pitfalls_en": "A ready solution with no user who needs it.",
+    "alternatives": [
+     "التحقق من الفكرة مع المستخدمين."
+    ],
+    "alternatives_en": [
+     "Idea validation with users."
+    ],
+    "inputs": {
+     "TRL": {
+      "type": "float"
+     },
+     "fit": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "applicability",
+     "readiness fit",
+     "قابلية التطبيق"
+    ],
+    "related_refs": [
+     "pm_stage_gate",
+     "rd_inn_tech_transfer",
+     "rd_inn_trl"
+    ],
+    "math_refs": [
+     "eq_linear"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.07": [
+   {
+    "id": "innov_limits",
+    "ar": "حدود الابتكار: الشروط ونطاق الصلاحية",
+    "en": "Limits of Innovation: Conditions & Validity Range",
+    "formula": "valid if x_min <= x <= x_max",
+    "conditions": [
+     "لكل ابتكار نطاق شروط اختُبر فيه؛ خارجه غير مثبت."
+    ],
+    "conditions_en": [
+     "Every innovation has a tested range of conditions; outside it is unproven."
+    ],
+    "guide": "اذكر نطاق الصلاحية وما لم يُختبر صراحة.",
+    "guide_en": "State the validity range and what was not tested.",
+    "pitfalls": "تعميم نتيجة مختبرية على ظروف تشغيل لم تُختبر.",
+    "pitfalls_en": "Generalising a lab result to untested operating conditions.",
+    "alternatives": [
+     "اختبارات الإجهاد والحدود."
+    ],
+    "alternatives_en": [
+     "Stress and boundary testing."
+    ],
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "limits of innovation",
+     "validity range",
+     "حدود الابتكار"
+    ],
+    "related_refs": [
+     "feas_engineering_constraints",
+     "int_stress_endurance_testing",
+     "rd_method_conclusion"
+    ],
+    "math_refs": [
+     "logic_implication_equivalence"
+    ],
+    "evidence": "unverified"
+   }
+  ],
+  "40.08": [
+   {
+    "id": "innov_experimental_evidence",
+    "ar": "قوة الأدلة التجريبية",
+    "en": "Strength of Experimental Evidence",
+    "formula": "posterior_odds = prior_odds * likelihood_ratio",
+    "conditions": [
+     "الدليل يقوى بالتكرار والتحكم والعيّنة الكافية."
+    ],
+    "conditions_en": [
+     "Evidence grows with replication, controls and an adequate sample."
+    ],
+    "guide": "حدّث الثقة بالادعاء بنسبة الاحتمال لكل تجربة.",
+    "guide_en": "Update confidence in the claim by each experiment's likelihood ratio.",
+    "pitfalls": "الاعتماد على تجربة غير مضبوطة.",
+    "pitfalls_en": "Relying on an uncontrolled experiment.",
+    "alternatives": [
+     "تصميم تجريبي عاملي وتجارب معشاة."
+    ],
+    "alternatives_en": [
+     "Factorial designs and randomized trials."
+    ],
+    "inputs": {
+     "prior_odds": {
+      "type": "float"
+     },
+     "likelihood_ratio": {
+      "type": "float"
+     }
+    },
+    "source": "drafted by Claude (2026-12-19) for the person to review; unverified",
+    "keywords": [
+     "evidence strength",
+     "experimental evidence",
+     "الأدلة التجريبية"
+    ],
+    "related_refs": [
+     "ds_sample_size_cochran",
+     "rd_method_experimental_design",
+     "xdisc_bayesian_inference"
+    ],
+    "math_refs": [
+     "prob_bayes_theorem"
     ],
     "evidence": "unverified"
    }
