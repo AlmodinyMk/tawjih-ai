@@ -15,7 +15,7 @@ What the assistant can do beyond Tawjih 0.20.0:
   research paper, report, steps, table, lesson, worksheet, brief, or your
   own. Its sources and what changed are written by Tawjih, not the model.
 - **Know where a request sits** (`sci`): its stage (framing, grounding,
-  doing), the disciplines and branches it touches among 357 with fixed
+  doing), the disciplines and branches it touches among 492 with fixed
   numbers, their links, and the style that fits; you correct it.
 - **Control and development** (`track`): a layer apart from the stages:
   status, indicators, gates, approved changes, proposed improvements;
@@ -284,8 +284,8 @@ line above the answer:
   **2** research and grounding ("what…", "how…", "explain…", "calculate…"),
   **3** managing the work ("a plan…", "tasks…", "a schedule…"). A request
   may have more than one stage. A project goes on to 2 and 3.
-- **The parts** of the registry (`sci_registry.json`): 9 sections, 40
-  disciplines and 357 branches, each with a fixed number such as `07.09`,
+- **The parts** of the registry (`sci_registry.json`): 9 sections, 56
+  disciplines and 492 branches, each with a fixed number such as `07.09`,
   and under some branches sub-branches (`01.01.02` Linear Algebra, under
   Algebra), with the rules a person gave for them: formula, conditions,
   uses (`sci_rules.json`; `tawjih sci rules 01.01.02`; shown, never
@@ -539,7 +539,7 @@ calc run` (every profile may: it reads and computes, writes nothing), and
 is told to give no number of it that Tawjih did not compute.
 
 Beyond those ten, a rule with a plain formula is computed from the
-formula itself (185 of the 425): Tawjih reads it with study's reader,
+formula itself (301 of the 731): Tawjih reads it with study's reader,
 leaves out what is not algebra (derivatives, integrals, sums, vectors and
 matrices, plus-minus, a name that comes apart in the reading), takes each
 equation as written or solves it numerically for its one missing name,

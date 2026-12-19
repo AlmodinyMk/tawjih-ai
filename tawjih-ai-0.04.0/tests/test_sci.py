@@ -34,9 +34,9 @@ class TestRegistry(Plus):
     def test_the_list_as_given(self):
         reg, _ = sci.load_registry()
         self.assertEqual(len(reg["sections"]), 9)
-        self.assertEqual(sum(1 for p in reg["parts"] if "." not in p), 40)
+        self.assertEqual(sum(1 for p in reg["parts"] if "." not in p), 56)
         self.assertEqual(sum(1 for p in reg["parts"] if p.count(".") == 1),
-                         357)
+                         492)
         self.assertEqual(reg["parts"]["07.09"]["ar"], "إلكترونيات القدرة")
         self.assertEqual(reg["parts"]["06.01"]["en"], "Electric Circuits")
         self.assertEqual(reg["parts"]["40.08"]["ar"], "الأدلة التجريبية")
@@ -67,7 +67,7 @@ class TestRegistry(Plus):
     def test_cli(self):
         code, out, _ = self.cli("sci", "registry", "--check")
         self.assertEqual(code, 0)
-        self.assertIn("40 disciplines, 357 branches", out)
+        self.assertIn("56 disciplines, 492 branches", out)
         self.assertIn("sub-branches", out)
         out = self.cli("sci", "registry", "07.09")[1]
         self.assertIn("07.09 requires 06.01", out)
@@ -460,8 +460,8 @@ class TestEachLanguageApart(unittest.TestCase):
     def test_the_line_above_an_answer(self):
         reg = sci.load_registry()[0]
         for text, arabic in (
-                ("خط إنتاج توافريته 0.78 وأداؤه 0.92 وجودته 0.96. ما "
-                 "الفعالية الكلية للمعدات OEE؟", True),
+                ("ما العلاقة بين الموثوقية وتحليل شجرة الأعطال وإدارة "
+                 "المخاطر؟", True),
                 ("How much KV cache memory does a model need with 32 "
                  "layers and FP16?", False)):
             loc = sci.locate(None, text, reg)
@@ -596,6 +596,34 @@ class TestImportDomain(Plus):
                            capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
         return r.stdout, reg, rules
+
+    PLACE = '''Y_RULES_V2 = {
+    "y_one": {"rule_id": "y_one", "subtopic_ar": "بند تجريبي أول",
+              "subtopic_en": "First Trial Item", "title_ar": "عنوان أول",
+              "title_en": "First Title", "formula": "z = a + b",
+              "conditions_ar": ["شرط"], "conditions_en": ["a condition"],
+              "cross_refs": {"y": ["y_two", "y_elsewhere"]},
+              "keywords": ["بند تجريبي فريد"]},
+    "y_two": {"rule_id": "y_two", "subtopic_ar": "بند تجريبي ثان",
+              "subtopic_en": "Second Trial Item", "formula": "w = 2 * a"}}
+'''
+
+    def test_a_new_discipline_of_rules_keyed_by_id(self):
+        self.SPEC = self.PLACE
+        out, reg, rules = self.run_import(
+            "--into", "99", "--create", "تخصص تجريبي|Trial Discipline|S2")
+        r = json.loads(reg.read_text(encoding="utf-8"))
+        self.assertEqual(r["parts"]["99"]["en"], "Trial Discipline")
+        self.assertEqual(r["parts"]["99.01"]["ar"], "بند تجريبي أول")
+        self.assertEqual(r["parts"]["99.02"]["en"], "Second Trial Item")
+        got = json.loads(rules.read_text(encoding="utf-8"))["rules"]
+        one = got["99.01"][0]
+        # each language in its own field; a rule here is checked, the
+        # other kept as see_also
+        self.assertEqual(one["conditions_en"], ["a condition"])
+        self.assertEqual(one["related_refs"], ["y_two"])
+        self.assertEqual(one["see_also"], ["y_elsewhere"])
+        self.assertEqual(sci.check_registry(r), [])
 
     def test_words_numbers_and_rules(self):
         out, reg, rules = self.run_import()

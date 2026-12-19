@@ -38,7 +38,7 @@ class TestTraining(Weights):
         w = self.train()
         self.assertEqual(w["format"], W.FORMAT)
         self.assertGreater(w["examples"]["registry"], 2000)
-        self.assertEqual(len(w["heads"]["disc"]["prior"]), 40)
+        self.assertEqual(len(w["heads"]["disc"]["prior"]), 56)
         g = W.guess(w, "كيف يعمل المحول الكهربائي؟")
         self.assertEqual(g["parts"][0]["discipline"], "06")
 

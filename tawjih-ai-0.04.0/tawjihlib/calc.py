@@ -1127,14 +1127,18 @@ def solved(text, loc=None, ask=None, top=TOP):
     state is dropped. A rule that cannot be computed from them is left
     out: nothing is guessed."""
     out, asked = [], 0
-    for pid, r, _ in match(text, loc, top=top):
+    found = match(text, loc, top=top)
+    # a rule with its own code first: two rules of one idea, one computed
+    found.sort(key=lambda x: x[1]["id"] not in EXECUTORS)
+    for pid, r, _ in found:
         if not computes(r) or out:
             continue
         inputs = read_pairs(text, r)
         read = sorted(inputs)
         short = set(needs(r)) - set(inputs) if r["id"] in EXECUTORS \
             else len(set(needs(r)) - set(inputs)) != 1
-        if short and ask is not None and asked < 2:   # two reads at most
+        # two reads at most, and none for a request that states no number
+        if short and ask is not None and asked < 2 and NUMBER.search(text):
             asked += 1
             inputs.update(ask_inputs(text, r, inputs, ask))
         if not inputs:

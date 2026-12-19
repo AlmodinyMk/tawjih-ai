@@ -73,7 +73,39 @@ AMBIGUOUS = {
     "بايز", "شذوذ", "الانتباه", "التجزئة", "سياسة", "سياق", "الهلوسة",
     "تقليم", "التعديل", "خلية", "طلب", "قراءة", "شاذ", "تشتت", "نفاد",
     "توريد", "هدر",
+    # everyday words of writing, books and projects, and words of more
+    # than one field (the rule files of 18-41, December 2026)
+    "الترجمة", "النسخ", "تضاعف", "تخمر", "دورات", "تسلسل", "محاذاة",
+    "القلب", "معرفة", "تنبؤ", "منطق", "المشكلة", "تحيز", "توثيق", "أرقام",
+    "كمي", "نوعي", "ترميز", "مقابلات", "مسح", "مقارنة", "برهان", "تفكيك",
+    "الدقة", "الضبط", "انحياز", "معايرة", "تقدير", "قرار", "تجريب",
+    "تطوير", "ترخيص", "وحدات", "مدخلات", "تذبذب", "أداء", "أمان", "صياغة",
+    "غموض", "تغطية", "تعارض", "مفهوم", "بدائل", "التحقق", "التصديق",
+    "هدف", "تسليمات", "تواصل", "افتراضات", "الإغلاق", "البدء", "التخطيط",
+    "دورة الحياة", "الخلاصة", "تعميم", "ضغط", "مزامنة", "محاكاة",
+    "استجابة", "إصلاح", "تدقيق", "انحراف", "ضمانات", "خصم", "توالي",
+    "فهرس عكسي", "بادئ", "سببية", "وصفي", "عاملي", "عشوائية", "تصور عام",
+    "تخصيص الوظائف", "تفاصيل التنفيذ", "دمج تدريجي", "مسعى مؤقت",
+    "قبول المستخدم", "تعديل متطلب", "قيود تقنية", "حل عملي", "بحث عملي",
+    "هدف عملي", "معرفة أساسية", "إخلاء", "طوارئ", "الضرائب", "إنزيمات",
+    "تقارير", "احتياطي", "دعم", "إشراك", "تتبع", "إطلاق", "إيقاف", "عقود",
+    "رشيق", "موردين", "خط الأساس", "channels", "communications",
+    "schedule", "contingency", "alpha", "beta", "temp", "sequential",
+    "credit", "impact", "الخلية", "shannon", "شانون", "التعاون", "باحثين", "هجينة", "مختلطة", "hybrid",
     # English
+    "map", "privacy", "bias", "coding", "baseline", "deployment", "proof",
+    "accuracy", "power", "iteration", "license", "licensing", "inputs",
+    "outputs", "gain", "coverage", "concept", "allocation", "layered",
+    "modular", "acceptance", "assumptions", "closure", "lifecycle",
+    "phases", "seed", "replication", "inference", "limitations",
+    "variables", "rss", "gum", "tm", "primer", "kd", "mab", "pm", "pv",
+    "fv", "simulation", "likelihood", "consequence", "elimination",
+    "bilingual", "derivation", "numerical", "experimental", "descriptive",
+    "comparative", "qualitative", "quantitative", "drift", "offset",
+    "estimation", "transient", "contention", "side effects", "fr", "nfr",
+    "ambiguity", "endurance", "right system", "build it right", "dod",
+    "okr", "drills", "audit", "governance", "emergent", "analogy",
+    "taxonomy", "concept", "ct", "map", "biologics", "viability",
     "equations", "inequalities", "exponents", "powers", "radicals", "roots",
     "identities", "factoring", "sequences", "series", "vectors", "groups",
     "rings", "fields", "line", "area", "perimeter", "volume", "angle",
@@ -337,6 +369,166 @@ def enrich(spec, reg, rules):
             "; not added: " + ", ".join("%s (%s)" % x for x in skipped)))
 
 
+def _lang(r, f):
+    """A field in Arabic and in English: (ar, en). A file gives f_ar and
+    f_en, or f alone (in Arabic)."""
+    return r.get(f + "_ar", r.get(f)), r.get(f + "_en")
+
+
+def _unbracket(t):
+    """A name without what is in brackets, nested ones too."""
+    while True:
+        u = re.sub(r"\s*\([^()]*\)", "", t)
+        if u == t:
+            return re.sub(r"[()]", "", u).strip()
+        t = u
+
+
+def _rule_v2(r, known):
+    """A rule of a file keyed by rule id, as the rules file keeps it: each
+    language in its own field; the rules it names that are here as
+    related_refs (checked), the others as see_also (kept, not checked)."""
+    out = {"id": r["rule_id"],
+           "ar": r.get("title_ar") or r.get("subtopic_ar", ""),
+           "en": r.get("title_en") or r.get("subtopic_en", ""),
+           "formula": r.get("formula", "")}
+    for f, to in (("conditions", "conditions"), ("ai_action_guide", "guide"),
+                  ("pitfalls", "pitfalls"), ("alternatives", "alternatives")):
+        ar, en = _lang(r, f)
+        if ar:
+            out[to] = list(ar) if isinstance(ar, (list, tuple)) else ar
+        if en:
+            out[to + "_en"] = list(en) if isinstance(en, (list, tuple)) \
+                else en
+    if r.get("inputs_schema"):
+        out["inputs"] = r["inputs_schema"]
+    if r.get("keywords"):           # the telling ones: calc.match reads them
+        gen = _generic()
+        out["keywords"] = sorted({
+            w for w in r["keywords"]
+            if w.strip().lower() not in AMBIGUOUS and w.strip() not in
+            AMBIGUOUS and keys(w) and not (len(keys(w)) == 1 and
+                                           keys(w)[0] in gen)})
+    named = [x for v in (r.get("cross_refs") or {}).values() for x in v]
+    hit = [x for x in named if x in known]
+    if hit:
+        out["related_refs"] = sorted(set(hit))
+    rest = [x for x in named if x not in known]
+    if rest:
+        out["see_also"] = sorted(set(rest))
+    out["evidence"] = "unverified"
+    return out
+
+
+def resolve_see_also(rules):
+    """A name in see_also that is now a rule here (one a later file
+    brought) moves to related_refs, which the check reads."""
+    ids = {r["id"] for rs in rules["rules"].values() for r in rs}
+    moved = 0
+    for rs in rules["rules"].values():
+        for r in rs:
+            hit = [x for x in r.get("see_also", []) if x in ids]
+            if not hit:
+                continue
+            r["related_refs"] = sorted(set(r.get("related_refs", [])) |
+                                       set(hit))
+            r["see_also"] = [x for x in r["see_also"] if x not in ids]
+            if not r["see_also"]:
+                del r["see_also"]
+            moved += len(hit)
+    return moved
+
+
+def place(spec, disc, reg, rules, on=None, under=None, create=None):
+    """A file of rules keyed by id, each naming its subtopic: a rule goes
+    on the branch of its subtopic's name (or the one --map names), or a
+    new sub-branch of the branch --sub names, named after its subtopic.
+    create (ar, en, section): the discipline is new, and each subtopic
+    becomes one of its branches. Returns what could not be placed."""
+    on, under = on or {}, under or {}
+    if create:
+        ar, en, sec = create
+        reg["parts"][disc] = {"ar": ar, "en": en, "section": sec,
+                              "keywords": []}
+        for s in reg["sections"]:
+            if s["id"] == sec and disc not in s["disciplines"]:
+                s["disciplines"].append(disc)
+        print("  %s %s / %s: a new discipline in %s" % (disc, ar, en, sec))
+    known = {r["id"] for rs in rules["rules"].values() for r in rs} | \
+        {r.get("rule_id", k) for k, r in spec.items()}
+    subs = {k: {"ar": r.get("subtopic_ar", ""), "en": r.get("subtopic_en",
+                                                            "")}
+            for k, r in spec.items()}
+    where, missing = ({}, list(subs)) if create else match_branches(
+        {k: v for k, v in subs.items() if k not in on and k not in under},
+        disc, reg)
+    if not create:
+        missing = [m for m in missing]
+    where.update(on)
+    out = []
+    for k, r in spec.items():
+        rid = r.get("rule_id", k)
+        if create:
+            nums = [int(p.split(".")[1]) for p in reg["parts"]
+                    if p.startswith(disc + ".") and p.count(".") == 1]
+            same = [p for p in reg["parts"] if p.startswith(disc + ".")
+                    and p.count(".") == 1
+                    and reg["parts"][p]["ar"] == subs[k]["ar"]]
+            pid = same[0] if same else "%s.%02d" % (disc, max(nums or [0]) + 1)
+            reg["parts"].setdefault(pid, {"ar": subs[k]["ar"],
+                                          "en": subs[k]["en"],
+                                          "parent": disc, "keywords": []})
+        elif k in under:
+            br = under[k]
+            depth = br.count(".") + 1    # NN: a branch; NN.NN: a sub-branch
+            same = [p for p in reg["parts"] if p.startswith(br + ".")
+                    and p.count(".") == depth
+                    and reg["parts"][p]["ar"] == subs[k]["ar"]]
+            nums = [int(p.rsplit(".", 1)[1]) for p in reg["parts"]
+                    if p.startswith(br + ".") and p.count(".") == depth]
+            pid = same[0] if same else "%s.%02d" % (br, max(nums or [0]) + 1)
+            reg["parts"].setdefault(pid, {"ar": subs[k]["ar"],
+                                          "en": subs[k]["en"],
+                                          "parent": br, "keywords": []})
+        elif k in where:
+            pid = where[k]
+        else:
+            out.append(k)
+            continue
+        one = _rule_v2(r, known)
+        # the same id elsewhere moves here; a rule keeps its place in a list
+        for p, rs in rules["rules"].items():
+            if p != pid:
+                rules["rules"][p] = [x for x in rs if x["id"] != rid]
+        have = rules["rules"].setdefault(pid, [])
+        at = [i for i, x in enumerate(have) if x["id"] == rid]
+        if at:
+            have[at[0]] = one
+        else:
+            have.append(one)
+        part = reg["parts"][pid]
+        titles = [_unbracket(t) for t in (r.get("title_ar"),
+                                          r.get("title_en")) if t]
+        own = {tuple(keys(part.get("ar", ""))), tuple(keys(part.get("en",
+                                                                    "")))}
+        words = [w for w in titles + list(r.get("keywords", []))
+                 if w and tuple(keys(w)) not in own]
+        reg_now = dict(reg, parts={x: v for x, v in reg["parts"].items()
+                                   if x != pid})
+        taken, skipped = sort_keywords(words, pid, reg_now)
+        have_k = {tuple(keys(w)) for w in part.get("keywords", [])}
+        part.setdefault("keywords", []).extend(
+            w for w in taken if tuple(keys(w)) not in have_k)
+        print("  %s %s  <-  %s%s; words added: %s%s" % (
+            pid, part["ar"], rid,
+            "" if not one.get("see_also") else " (see_also: %d)" %
+            len(one["see_also"]), ", ".join(taken) or "-",
+            "" if not skipped else "; not added: " + ", ".join(
+                "%s (%s)" % x for x in skipped)))
+    rules["rules"] = {p: rs for p, rs in rules["rules"].items() if rs}
+    return out
+
+
 def main():
     # Arabic names print on a Windows console too (cp1252 and the like)
     for stream in (sys.stdout, sys.stderr):
@@ -352,6 +544,16 @@ def main():
                     metavar="KEY=NN.NN",
                     help="send domain KEY of a file of several to branch "
                          "NN.NN, when its name does not say which")
+    ap.add_argument("--sub", action="append", default=[],
+                    metavar="RULE=NN.NN",
+                    help="a file of rules keyed by id: rule RULE goes to a "
+                         "new sub-branch of NN.NN (or a new branch of "
+                         "discipline NN) named after its subtopic")
+    ap.add_argument("--create", metavar="AR|EN|SECTION",
+                    help="a file of rules keyed by id for a discipline "
+                         "--into NN that is not there yet: its names and "
+                         "section; each subtopic becomes one of its "
+                         "branches")
     ap.add_argument("--name", metavar="VAR",
                     help="which dict of the file, when it has several")
     ap.add_argument("--dry-run", action="store_true")
@@ -370,11 +572,43 @@ def main():
             "version": "1.0", "rules": {}}
     spec = read_spec(a.spec, a.name)
     todo = None
-    if spec and all(isinstance(v, dict) and "rule_id" in v
+    if spec and all(isinstance(v, dict) and "subtopic_ar" in v
                     for v in spec.values()):
+        if not a.into or not re.fullmatch(r"\d{2}", a.into):
+            sys.exit("--into: the discipline (NN) the rules go to")
+        create = None
+        if a.into not in reg["parts"]:
+            if not a.create or a.create.count("|") != 2:
+                sys.exit("--into %s is no discipline here; to make it, "
+                         "--create \"AR|EN|SECTION\"" % a.into)
+            create = tuple(x.strip() for x in a.create.split("|"))
+            if create[2] not in [x["id"] for x in reg["sections"]]:
+                sys.exit("--create: %s is no section" % create[2])
+        on, under = {}, {}
+        for opt, to in ((a.map, on), (a.sub, under)):
+            for m in opt:
+                k, _, v = m.partition("=")
+                if k not in spec or v not in reg["parts"] or \
+                        v.count(".") > 1 or (to is on and "." not in v):
+                    sys.exit("%s: a rule of the file = a branch (NN.NN); "
+                             "--sub also takes a discipline (NN) for a new "
+                             "branch" % m)
+                to[k] = v
+        print("rules by subtopic  <-  %s" % Path(a.spec).name)
+        left = place(spec, a.into, reg, rules, on, under, create)
+        if left:
+            sys.exit("no branch of %s has the name of: %s (give --map "
+                     "RULE=NN.NN or --sub RULE=NN.NN)" % (a.into, "; ".join(
+                         "%s (%s)" % (k, spec[k]["subtopic_ar"])
+                         for k in left)))
+        todo = []
+    elif spec and all(isinstance(v, dict) and "rule_id" in v
+                      for v in spec.values()):
         print("rules to enrich  <-  %s" % Path(a.spec).name)
         enrich(spec, reg, rules)
         todo = []
+    if todo is not None:
+        pass
     elif not a.into:
         sys.exit("--into: the branch (or discipline) the domain goes to")
     many = "ar" not in spec and spec and all(
@@ -417,6 +651,9 @@ def main():
                                key=lambda x: [int(n) for n in
                                               x[0].split(".")]))
     rules["rules"] = dict(sorted(rules["rules"].items()))
+    moved = resolve_see_also(rules)
+    if moved:
+        print("see_also -> related_refs: %d (now rules here)" % moved)
     a.registry.write_text(json.dumps(reg, ensure_ascii=False, indent=1) +
                           "\n", encoding="utf-8")
     a.rules.write_text(json.dumps(rules, ensure_ascii=False, indent=1) + "\n",

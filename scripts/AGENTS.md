@@ -22,7 +22,16 @@
   to rules already there (`guide`, `pitfalls`, `alternatives`,
   `inputs`, `keywords`; `action_guide` and `stage`, as `guide` and
   `order`), for `calc`; an id in `calc.ALIASES` enriches the rule it
-  names.
+  names. A file of rules keyed by id that each name a `subtopic_ar`
+  places them: on the branch of that name, the one `--map RULE=NN.NN`
+  names, or a new branch or sub-branch (`--sub RULE=NN` or `NN.NN`,
+  named after the subtopic); `--create "AR|EN|SECTION"` makes `--into NN`
+  a new discipline whose subtopics are its branches. Each language keeps
+  its own field (`guide` / `guide_en`, ...); `cross_refs` that are rules
+  here become `related_refs` (checked), the others `see_also`, which
+  moves to `related_refs` once a later file brings that rule. An id
+  already in the rules file is replaced and moves to the new place, so a
+  file that reuses an id for another rule is renamed or trimmed first.
 
 ## Local Contracts
 
