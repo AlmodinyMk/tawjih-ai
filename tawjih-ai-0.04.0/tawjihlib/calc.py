@@ -1127,7 +1127,10 @@ def solved(text, loc=None, ask=None, top=TOP):
     state is dropped. A rule that cannot be computed from them is left
     out: nothing is guessed."""
     out, asked = [], 0
-    for pid, r, _ in match(text, loc, top=top):
+    found = match(text, loc, top=top)
+    # a rule with its own code first: two rules of one idea, one computed
+    found.sort(key=lambda x: x[1]["id"] not in EXECUTORS)
+    for pid, r, _ in found:
         if not computes(r) or out:
             continue
         inputs = read_pairs(text, r)

@@ -34,9 +34,9 @@ class TestRegistry(Plus):
     def test_the_list_as_given(self):
         reg, _ = sci.load_registry()
         self.assertEqual(len(reg["sections"]), 9)
-        self.assertEqual(sum(1 for p in reg["parts"] if "." not in p), 40)
+        self.assertEqual(sum(1 for p in reg["parts"] if "." not in p), 41)
         self.assertEqual(sum(1 for p in reg["parts"] if p.count(".") == 1),
-                         357)
+                         368)
         self.assertEqual(reg["parts"]["07.09"]["ar"], "إلكترونيات القدرة")
         self.assertEqual(reg["parts"]["06.01"]["en"], "Electric Circuits")
         self.assertEqual(reg["parts"]["40.08"]["ar"], "الأدلة التجريبية")
@@ -67,7 +67,7 @@ class TestRegistry(Plus):
     def test_cli(self):
         code, out, _ = self.cli("sci", "registry", "--check")
         self.assertEqual(code, 0)
-        self.assertIn("40 disciplines, 357 branches", out)
+        self.assertIn("41 disciplines, 368 branches", out)
         self.assertIn("sub-branches", out)
         out = self.cli("sci", "registry", "07.09")[1]
         self.assertIn("07.09 requires 06.01", out)
@@ -460,8 +460,8 @@ class TestEachLanguageApart(unittest.TestCase):
     def test_the_line_above_an_answer(self):
         reg = sci.load_registry()[0]
         for text, arabic in (
-                ("خط إنتاج توافريته 0.78 وأداؤه 0.92 وجودته 0.96. ما "
-                 "الفعالية الكلية للمعدات OEE؟", True),
+                ("ما العلاقة بين الموثوقية وتحليل شجرة الأعطال وإدارة "
+                 "المخاطر؟", True),
                 ("How much KV cache memory does a model need with 32 "
                  "layers and FP16?", False)):
             loc = sci.locate(None, text, reg)
