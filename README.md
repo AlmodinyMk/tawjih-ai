@@ -584,6 +584,17 @@ rules' notes are in Arabic. This came from the first run of
 `bench/judge_questions_rules.json` with a 4B model on a CPU: the rule was
 found and placed, but the number was not given (`r01`, `e01`).
 
+Then Tawjih adds the rules the person linked to these (`calc.related`):
+from `related_refs` (their cross references, read both ways) and every
+other `*_refs` field (what a rule uses), two hops at most and three rules,
+those named as related first, then those nearer the request's words. They
+reach the model as data, and under the answer Tawjih writes
+`Related rules (unverified): RULE (PART) NAME <- FROM` itself. A linked
+rule whose inputs are all among what was given and computed is computed
+too; a request that names no rule gets none. `tawjih calc related
+RULE|"TEXT"` lists them, and `bench/related_match.py` measures them
+(BENCHMARKS.md, section 8).
+
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 
 A model can grade answers fast, but it has known faults: it favors the

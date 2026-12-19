@@ -247,7 +247,7 @@ works the same way without `/` commands; for A0 Lite use WSL.
 | `track` | `متابعة` | the control and development layer of a placed request: status of its elements, indicators, gates, changes (approved by a person), proposed improvements; the report |  | — | `/track` |
 | `card` | `بطاقة` | concept cards: definition, laws and equations, assumptions, limitations, alternatives, references, prerequisites, worked cases; each claim with its evidence level, raised only by rules | new, add, case, check, evidence, gaps, order, from, show, list, draft, drafts, accept, reject | — | `/card` |
 | `weights` | `أوزان` | the envelope's weighted input and output system: a model trained from labeled examples that suggests a request's stage and parts, an element's kind and need, and the answer's style, measured against the rules | train, eval, locate, element, show, export | — | `/weights` |
-| `calc` | `احسب` | the rules at work: find a request's rules, order them, and compute those Tawjih has the code for | list, show, run, match, plan | list, show, run, match, plan | `/calc` |
+| `calc` | `احسب` | the rules at work: find a request's rules, order them, and compute those Tawjih has the code for | list, show, run, match, plan, related | list, show, run, match, plan | `/calc` |
 | `route` | `موجه` | choose a file's provider (here or cloud) by its work, its privacy, the policy and the breakers; status, trip and reset the breakers | explain, status, trip, reset | — | `/route` |
 | `provider` |  | named providers (providers.json): address, model, key variable, retries, default, fallback chain, and a test call | list, add, set, policy, rm, default, fallback, test, breaker | list, add, set, default, test, fallback | `/t-provider` |
 | `policy` |  | the project's own limits (tawjih.policy.json); it only restricts | show, set, reset | — | `/policy` |
@@ -2424,17 +2424,18 @@ tawjih weights {train,eval,locate,element,show,export} [TEXT|DIR ...] [options]
 <details><summary><code>calc</code> (احسب): the rules at work: find a request's rules, order them, and compute those Tawjih has the code for</summary>
 
 ```
-tawjih calc [{list,show,run,match,plan}] [RULE|NAME=VALUE|TEXT ...] [options]
+tawjih calc [{list,show,run,match,plan,related}] [RULE|NAME=VALUE|TEXT ...] [options]
 ```
 
 | Argument | What it does |
 |---|---|
-| `[{list,show,run,match,plan}]` | — |
+| `[{list,show,run,match,plan,related}]` | — |
 | `[RULE\|NAME=VALUE\|TEXT ...]` | — |
 | `--then RULE\|NAME=VALUE` | run: then this rule, given the last values |
 | `--with RULE\|NAME=VALUE` | plan: also compute this rule with these inputs (again for another) |
 | `--for NAME` | run: the value wanted (else every one it can) |
-| `--top TOP` | match, plan: how many rules (default 3) |
+| `--top TOP` | match, plan, related: how many rules (default 3) |
+| `--hops HOPS` | related: how many links away (default 2) |
 | `--all` | list: also the rules computed from their formulas |
 | `--json` | as JSON |
 

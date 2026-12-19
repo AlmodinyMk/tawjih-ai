@@ -632,3 +632,67 @@ class TestInTheAssistant(Plus):
         self.assertIn("القالب: حل مسألة", out)
         self.assertIn("The person wrote in Arabic: write every part in "
                       "Arabic", prompts[0])
+
+
+class TestRelated(Plus):
+    """calc.related: the rules the person linked to the ones found."""
+
+    RULES = {"rules": {
+        "01.01": [{"id": "a", "ar": "أ", "en": "A",
+                   "related_refs": ["b"], "math_refs": ["m"]},
+                  {"id": "m", "ar": "رياضيات", "en": "Maths"}],
+        "02.01": [{"id": "b", "ar": "ب", "en": "B", "related_refs": ["c"]},
+                  {"id": "c", "ar": "ج", "en": "C"},
+                  {"id": "d", "ar": "د", "en": "D", "math_refs": ["a"]}]}}
+
+    def test_nearest_first_with_its_path(self):
+        got = C.related(["a"], self.RULES)
+        # named as related, then what it uses, then what uses it; a
+        # second hop only when the first has room left
+        self.assertEqual([x["rule"]["id"] for x in got], ["b", "m", "d"])
+        self.assertEqual(got[0]["path"], ["a", "b"])
+        self.assertEqual(got[0]["how"], ["related"])
+        two = C.related(["a"], self.RULES, top=4)
+        self.assertEqual(two[-1]["path"], ["a", "b", "c"])
+        self.assertEqual(C.related(["a"], self.RULES, hops=1, top=9)[-1][
+            "rule"]["id"], "d")
+
+    def test_nothing_without_a_rule(self):
+        self.assertEqual(C.related([], self.RULES), [])
+        self.assertEqual(C.related(["no_such_rule"], self.RULES), [])
+        self.assertEqual(C.related_line([]), "")
+        code, out, err = self.cli("calc", "related",
+                                  "What's the weather in Riyadh tomorrow?")
+        self.assertEqual(code, 0, err)
+        self.assertIn("no rule here", out)
+
+    def test_each_language_apart(self):
+        got = C.related(["a"], self.RULES, top=1)
+        ar, en = C.related_line(got, True), C.related_line(got, False)
+        self.assertIn("قواعد متصلة (غير متحقَّق منها): b (02.01) ب ← a", ar)
+        self.assertEqual(en, "Related rules (unverified): b (02.01) B <- a")
+
+    def test_the_registry_and_the_command(self):
+        got = C.related(["mat_fatigue_basquin"])
+        self.assertIn("rel_weibull_analysis",
+                      [x["rule"]["id"] for x in got])
+        code, out, err = self.cli("calc", "related", "energy_pv_sizing",
+                                  "--json")
+        self.assertEqual(code, 0, err)
+        d = json.loads(out)
+        self.assertEqual(d["from"], ["energy_pv_sizing"])
+        self.assertEqual(d["related"][0]["rule"], "econ_npv_roi")
+
+    def test_under_the_answer_written_by_tawjih(self):
+        prompts = []
+        bot = A.Assistant(
+            self.root, self.runner, backend="fake",
+            ask=lambda p: prompts.append(p) or json.dumps(
+                {"answer": {"idea": "Weibull"}}))
+        out = bot.ask("fatigue life of a shaft with Basquin's equation")
+        self.assertIn("Rules the person linked to these", prompts[0])
+        self.assertIn("rel_weibull_analysis", prompts[0])
+        self.assertIn("Related rules (unverified):", out)
+        self.assertNotIn("قواعد متصلة", out)
+        rec = bot.record["messages"][-1]
+        self.assertEqual(rec["related"][0]["path"][0], "mat_fatigue_basquin")

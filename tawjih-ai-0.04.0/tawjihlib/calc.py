@@ -37,7 +37,7 @@ import re
 
 from .core import die
 from .styles import is_arabic
-from .sci import keys, load_registry, load_rules, locate, rule_index, \
+from .sci import keys, load_registry, load_rules, locate, refs_of, rule_index, \
     rules_of
 from .study import FUNCS, UNI, evaluate, lib, to_python
 
@@ -1187,8 +1187,10 @@ def solved_block(found, arabic=True):
         name = r.get("ar") if arabic else (r.get("en") or r.get("ar"))
         out.append("[%s · %s] %s" % (r["id"], s["part"], name))
         out.append("  formula: %s" % r.get("formula", ""))
-        out.append("  given (from the request): %s" % ", ".join(
-            "%s = %s" % (k, _short(v)) for k, v in s["inputs"].items()))
+        out.append("  given (%s): %s" % (
+            "computed above, linked from %s" % s["from"] if s.get("from")
+            else "from the request", ", ".join(
+            "%s = %s" % (k, _short(v)) for k, v in s["inputs"].items())))
         for st in res.get("steps", []):
             out.append("  step: %s from %s -> %s" % (
                 st["name"], st["equation"], _short(st["value"])))
@@ -1204,6 +1206,153 @@ def solved_block(found, arabic=True):
         out.append("  by: %s (arithmetic; the rule itself is unverified)"
                    % res.get("by", "tawjih"))
     return "\n".join(out)
+
+
+# ---- the rules linked to the ones found (calc.related) ----
+
+# how far and how many: two hops at most, three rules shown (chosen on
+# bench/related_questions.json, tests/data; a link is the person's, from
+# a rule's *_refs, and every rule stays unverified)
+HOPS = 2
+RELATED_TOP = 3
+KINDS = ("related", "uses", "used_by")    # the order they are shown in
+_GRAPH = {}
+
+
+def _graph(rules):
+    """rule id -> [(id, "related" | "uses" | "used_by")]: related_refs
+    read both ways (the person's cross references), every other *_refs
+    field as what the rule uses; held by reference to the rules."""
+    key = id(rules)
+    if key in _GRAPH and _GRAPH[key][0] is rules:
+        return _GRAPH[key][1]
+    idx = rule_index(rules)
+    g = {}
+    for rid, (_, r) in idx.items():
+        for f, x in refs_of(r):
+            if x in idx and x != rid:
+                rel = f == "related_refs"
+                g.setdefault(rid, []).append((x, "related" if rel else
+                                              "uses"))
+                g.setdefault(x, []).append((rid, "related" if rel else
+                                            "used_by"))
+    for rid in g:                     # one link of each kind, in order
+        seen, out = set(), []
+        for x, how in g[rid]:
+            if (x, how) not in seen:
+                seen.add((x, how))
+                out.append((x, how))
+        g[rid] = out
+    _GRAPH.clear()
+    _GRAPH[key] = (rules, g)
+    return g
+
+
+def related(start, rules=None, hops=HOPS, top=RELATED_TOP, text=None,
+            reg=None):
+    """The rules linked to the rule ids in start, nearest first: [{"part",
+    "rule", "path": [start id, ..., its id], "how": [...]}]. A rule the
+    person named as related comes first, then one a start rule uses
+    (its mathematics, say), then one that uses it; within a kind, one
+    linked to an earlier start rule (start is in the matcher's order)
+    first, then one linked from more of them; then, given the request's
+    text, the one nearer to its words (BM25, then character trigrams);
+    then its number. Nothing for an empty start: a request that names no
+    rule gets no linked rule."""
+    rules = rules if rules is not None else load_rules()
+    idx, g = rule_index(rules), _graph(rules)
+    start = [x for x in start if x in idx]
+    near = {}
+    if text and start:
+        reg = reg if reg is not None else load_registry()[0]
+        near = {k: (v[2], v[3]) for k, v in hybrid(text, reg, rules).items()}
+    seen = set(start)
+    out, frontier = [], [(x, [x], [], i) for i, x in enumerate(start)]
+    for _ in range(max(0, hops)):
+        cand = {}
+        for rid, path, how, origin in frontier:
+            for x, kind in g.get(rid, []):
+                if x in seen:
+                    continue
+                c = cand.setdefault(x, {"path": path + [x],
+                                        "how": how + [kind], "n": 0,
+                                        "kind": 2, "origin": origin})
+                c["n"] += 1
+                if (KINDS.index(kind), origin) < (c["kind"], c["origin"]):
+                    c.update(kind=KINDS.index(kind), origin=origin,
+                             path=path + [x], how=how + [kind])
+        ranked = sorted(cand.items(), key=lambda kv: (
+            kv[1]["kind"], kv[1]["origin"], -kv[1]["n"],
+            -near.get(kv[0], (0, 0))[0], -near.get(kv[0], (0, 0))[1],
+            [int(n) for n in idx[kv[0]][0].split(".")], kv[0]))
+        for x, c in ranked:
+            seen.add(x)
+            if len(out) < top:
+                out.append({"part": idx[x][0], "rule": idx[x][1],
+                            "path": c["path"], "how": c["how"]})
+        if len(out) >= top:
+            break
+        frontier = [(x, c["path"], c["how"], c["origin"])
+                    for x, c in ranked]
+    return out
+
+
+def related_computed(found, linked):
+    """A linked rule computed from what was given and computed already,
+    where its names are all there (its code), or all but one (its
+    formula): [{"part", "rule", "inputs", "result", "from"}]. Nothing is
+    guessed: a name it needs that is not there leaves it out."""
+    have = {}
+    for s in found:
+        have.update({k: v for k, v in s["inputs"].items()})
+        have.update({k: v for k, v in s["result"]["result"].items()
+                     if isinstance(v, (int, float)) and
+                     not isinstance(v, bool)})
+    out = []
+    for x in linked:
+        r = x["rule"]
+        if not computes(r):
+            continue
+        need = needs(r)
+        given = {k: have[k] for k in need if k in have}
+        lack = set(need) - set(given)
+        if not given or (lack if r["id"] in EXECUTORS else len(lack) > 1):
+            continue
+        try:
+            res = run(r["id"], dict(given))
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            continue
+        if res.get("result"):
+            out.append({"part": x["part"], "rule": r, "inputs": given,
+                        "result": res, "from": x["path"][0]})
+    return out
+
+
+def related_brief(linked, arabic=True):
+    """The linked rules for the assistant's prompt: data, unverified."""
+    return "\n".join("[%s · %s] %s  (%s)\n  formula: %s" % (
+        x["rule"]["id"], x["part"], _name(x["rule"], arabic),
+        " -> ".join(x["path"]), x["rule"].get("formula", ""))
+        for x in linked)
+
+
+def _name(r, arabic):
+    return r.get("ar") if arabic else (r.get("en") or r.get("ar"))
+
+
+def related_line(linked, arabic=True):
+    """The line under an answer: the rules linked to the ones it used,
+    and through which. Written by Tawjih, never by the model."""
+    if not linked:
+        return ""
+    sep = "؛ " if arabic else "; "
+    via = " ← " if arabic else " <- "
+    return "%s %s" % (
+        "قواعد متصلة (غير متحقَّق منها):" if arabic else
+        "Related rules (unverified):",
+        sep.join("%s (%s) %s%s%s" % (
+            x["rule"]["id"], x["part"], _name(x["rule"], arabic), via,
+            via.join(reversed(x["path"][:-1]))) for x in linked))
 
 
 # ---- the command ----
@@ -1352,7 +1501,34 @@ def cmd_calc(a):
                     r["missing"]))
         print("(arithmetic by Tawjih; the rule itself is unverified)")
         return 0
-    die("calc: list, show, run, match, plan")
+    if a.action == "related":
+        if not a.words:
+            die("calc related RULE ... | calc related \"TEXT\"")
+        idx_all = rule_index()
+        start = [w for w in a.words if w in idx_all]
+        if len(start) != len(a.words):
+            start = [r["id"] for _, r, _ in match(" ".join(a.words),
+                                                  top=a.top)]
+        linked = related(start, hops=a.hops, top=a.top)
+        if a.json:
+            print(json.dumps({"from": start, "related": [
+                {"rule": x["rule"]["id"], "part": x["part"],
+                 "path": x["path"], "how": x["how"]} for x in linked]},
+                ensure_ascii=False, indent=1))
+            return 0
+        if not start:
+            print("no rule here for this request")
+            return 0
+        print("from: %s" % ", ".join(start))
+        for x in linked:
+            print("%-30s %-9s %s  (%s)" % (x["rule"]["id"], x["part"],
+                                           x["rule"].get("ar", ""),
+                                           " -> ".join(x["path"])))
+        if not linked:
+            print("no linked rule")
+        print("(links the person gave; every rule unverified)")
+        return 0
+    die("calc: list, show, run, match, plan, related")
 
 
 def add_calc_parser(sub):
@@ -1361,7 +1537,8 @@ def add_calc_parser(sub):
                        "order them, and compute those Tawjih has the "
                        "code for")
     s.add_argument("action", nargs="?", default="list",
-                   choices=["list", "show", "run", "match", "plan"])
+                   choices=["list", "show", "run", "match", "plan",
+                            "related"])
     s.add_argument("words", nargs="*", metavar="RULE|NAME=VALUE|TEXT")
     s.add_argument("--then", nargs="+", action="append",
                    metavar="RULE|NAME=VALUE",
@@ -1373,7 +1550,9 @@ def add_calc_parser(sub):
     s.add_argument("--for", dest="for_", metavar="NAME",
                    help="run: the value wanted (else every one it can)")
     s.add_argument("--top", type=int, default=TOP,
-                   help="match, plan: how many rules (default 3)")
+                   help="match, plan, related: how many rules (default 3)")
+    s.add_argument("--hops", type=int, default=HOPS,
+                   help="related: how many links away (default %d)" % HOPS)
     s.add_argument("--all", action="store_true",
                    help="list: also the rules computed from their formulas")
     s.add_argument("--json", action="store_true", help="as JSON")
@@ -1381,5 +1560,6 @@ def add_calc_parser(sub):
 
 
 __all__ = ["add_calc_parser", "cmd_calc", "calc_block", "solved",
-           "solved_block", "asks_number", "computed_line"]
+           "solved_block", "asks_number", "computed_line", "related",
+           "related_brief", "related_line", "related_computed"]
 calc_block = block
