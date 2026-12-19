@@ -96,7 +96,19 @@ resistance). The gate is chosen on the tune half only (`--tune`).
 | | tune: top1 | wrong on no-rule | held out: top1 | wrong on no-rule |
 |---|---|---|---|---|
 | by place and phrases (before) | 25/30 | 9/30 | 18/28 | 5/28 |
+| plain TF-IDF and cosine (baseline) | 20/30 | 4/30 | 21/28 | 6/28 |
 | hybrid with the gate | 28/30 | 0/30 | 27/28 | 0/28 |
+
+The baseline is TF-IDF over the same text the matcher reads, cosine, the
+best above a floor chosen on the tune half (0.35), with no gate and no
+place (measured 2026-12-19, registry of 731 rules; the other rows are
+from before it, and the hybrid row is the same today).
+
+Asking the person when the gate keeps nothing but a lower one would
+(`--near`): on the tune half the gate missed one request with a rule,
+and no lower gate offered it, while every lower gate asked requests that
+name no rule (3 to 25 of 30). Asking near the gate is therefore not
+used: an unclear request gets the general answer and no rule.
 
 The held-out half was measured clean once at 24/28 (3 wrong); its
 mistakes were then looked at, and a third path in the gate was added for
@@ -115,6 +127,15 @@ significant.
 لقاعدة وُضعت من قبل؛ وبعد إعادتها لم تتغير البوابة عند إعادة ضبطها على نصف الضبط). وكان أول قياس
 نظيف له 24 من 28، ثم نُظر في أخطائه وأضيف طريق ثالث للبوابة لحالة قديمة (نيرنست) اختيرت
 عتبته على نصف الضبط: فلم يعد النصف المحجوز بكراً تماماً. والطلبات قليلة: فرق طلبين ليس دالاً.
+
+وخط الأساس TF-IDF مع جيب التمام على النص نفسه الذي يقرؤه المطابِق، بعتبة اختيرت على نصف
+الضبط (0.35)، بلا بوابة ولا محل: 21 من 28 على المحجوز، و6 من 28 أعطاها قاعدة وهي بلا
+قاعدة (قيس في 2026-12-19 على سجل من 731 قاعدة). والمطابِق الهجين 27 من 28 وصفر خطأ.
+
+وسؤال الشخص حين لا تُبقي البوابة شيئاً وتُبقي بوابة أخفض (`--near`): على نصف الضبط فاتت
+البوابةَ طلبٌ واحد له قاعدة، ولم تعرضه أي بوابة أخفض، وكل بوابة أخفض سألت طلبات لا قاعدة لها
+(من 3 إلى 25 من 30). فلا يُستعمل السؤال عند العتبة: الطلب غير الواضح يُجاب جواباً عاماً بلا
+قاعدة.
 
 ## 7. Tawjih's assistant on the rule questions, with a real model · مساعد توجيه على أسئلة القواعد بنموذج حقيقي
 
