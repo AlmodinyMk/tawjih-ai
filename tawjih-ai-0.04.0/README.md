@@ -1107,7 +1107,7 @@ requests like it:
 | Where a request sits | `sci locate "What is Ohm's law?"` (`--json`) |
 | The requests and saved answers of a part | `sci parts 06` (`--linked` adds the parts linked to it) |
 | Correct a request (yours only) | `sci fix r-3f9a1c --part 06.06 --stage 2` |
-| The registry, one part, a check | `sci registry`, `sci registry 07.09`, `sci registry --check` |
+| The registry, one part, a check (and its rules' links: rules with none, see_also names that are not a rule) | `sci registry`, `sci registry 07.09`, `sci registry --check` |
 
 Each request's place is recorded in `sci/requests.jsonl` (with secrets
 masked), and a saved answer keeps it. Placing runs on this computer and

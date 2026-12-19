@@ -2329,7 +2329,7 @@ tawjih sci [{locate,parts,fix,registry,rules}] [TEXT|ID ...] [options]
 | `--linked` | parts: also the parts linked to it |
 | `--part ID` | fix: the right parts (numbers from the registry) |
 | `--stage N` | fix: the right stages (1, 2, 3) |
-| `--check` | registry: check it |
+| `--check` | registry: check it, and read its rules' links (rules with none, see_also names not a rule) |
 
 </details>
 

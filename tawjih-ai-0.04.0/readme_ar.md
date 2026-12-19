@@ -771,7 +771,7 @@ tawjih.py mcpc call fetch fetch url=https://example.org   # (بالعربية: �
 | محل طلب | `sci locate "ما هو قانون أوم؟"` (`--json`) |
 | طلبات جزء ومحفوظاته | `sci parts 06` (و`--linked` يضيف الأجزاء المرتبطة به) |
 | تصحيح محل طلب (لك وحدك) | `sci fix r-3f9a1c --part 06.06 --stage 2` |
-| السجل، وجزء منه، وفحصه | `sci registry` و`sci registry 07.09` و`sci registry --check` |
+| السجل، وجزء منه، وفحصه (وروابط قواعده: القواعد بلا رابط، وأسماء see_also التي ليست قاعدة) | `sci registry` و`sci registry 07.09` و`sci registry --check` |
 
 يُسجَّل محل كل طلب في `sci/requests.jsonl` (مع إخفاء الأسرار)، ويحمله الجواب المحفوظ.
 والتحديد يجري على هذا الجهاز ولا يصل إلى الشبكة. ولا يمنح المساعد أمراً جديداً، ويمكن
