@@ -564,6 +564,34 @@ class TestMathRefs(Plus):
         self.assertIn("used in em_lorentz_force (02.03", out)
 
 
+class TestGraphAudit(Plus):
+    """sci.graph_audit: the rules' links, read for a person."""
+
+    def test_links_orphans_and_names_that_are_not_rules(self):
+        rules = {"rules": {"01.01": [
+            {"id": "econ_break_even", "related_refs": ["b"]},
+            {"id": "b"}, {"id": "alone", "see_also": ["econ_breakeven",
+                                                      "zzz"]}]}}
+        g = sci.graph_audit(rules)
+        self.assertEqual((g["rules"], g["links"]), (3, 1))
+        self.assertEqual(g["orphans"], ["alone"])
+        self.assertEqual(g["dangling"]["econ_breakeven"],
+                         {"named_by": ["alone"],
+                          "nearest": "econ_break_even"})
+        self.assertIsNone(g["dangling"]["zzz"]["nearest"])
+
+    def test_in_the_check_without_failing_it(self):
+        code, out, err = self.cli("sci", "registry", "--check")
+        self.assertEqual(code, 0, err)
+        self.assertIn("graph: ", out)
+        self.assertIn("; sound", out)
+        code, out, err = self.cli("sci", "registry", "--check", "--json")
+        self.assertEqual(code, 0, err)
+        d = json.loads(out)
+        self.assertEqual(d["problems"], [])
+        self.assertGreater(d["graph"]["links"], 0)
+
+
 class TestImportDomain(Plus):
     """scripts/import_domain.py: a person's domain spec read as data."""
 

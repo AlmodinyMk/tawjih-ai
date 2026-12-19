@@ -184,6 +184,43 @@ Gemini ثم نفدت حصة المفتاح اليومية (HTTP 429). فهذه �
 واثنان صيغتهما لا يقرؤها توجيه (F1 بأسماء أخرى، وأمدال). أما هل ينسخ النموذج الصغير الأرقام
 صحيحة فلم يُقس بعد: ذلك التشغيل التالي، `rules2` و`rules_en2`.
 
+## 8. The rules linked to a request's rules · القواعد المتصلة بقواعد الطلب
+
+`python bench/related_match.py` on `tests/data/related_requests.json`: 28
+requests (14 ideas, each in Arabic and English) with the linked rules a
+person would want under the answer, plus 4 that name no rule. The wanted
+rules were written apart from the links (by Claude, for the person to
+review), so some are not linked at all and cannot be shown. Two hops and
+three rules were chosen on the tune half (`--tune`); a rule shown that was
+not wanted costs half a hit.
+
+| | wanted among shown | a wanted one shown | shown with no rule |
+|---|---|---|---|
+| tune | 23/42 | 12/14 | 0/2 |
+| held out | 21/42 | 12/14 | 0/2 |
+| held out, without the request's words in the order | 17/42 | 10/14 | 0/2 |
+
+About half of what is shown was wanted; for most requests at least one
+was. What is shown is what the person linked, so better links give
+better lines: a wrong first rule from the matcher (`scope` in "carbon
+footprint scope 1 2 3" finds project scope) brings that rule's links.
+
+`python bench/related_match.py` على `tests/data/related_requests.json`: 28 طلباً (14
+فكرة، كل واحدة بالعربية والإنجليزية) ومعها القواعد المتصلة التي يريدها الشخص تحت الجواب،
+و4 طلبات لا تذكر قاعدة. وكُتبت القواعد المطلوبة بمعزل عن الروابط (كتبها Claude ليراجعها
+الشخص)، فبعضها غير مربوط أصلاً ولا يمكن أن يظهر. واختير عمق قفزتين وثلاث قواعد على نصف
+الضبط (`--tune`)، والقاعدة المعروضة غير المطلوبة تُحسب بنصف إصابة.
+
+| | المطلوب مما عُرض | عُرض مطلوب واحد على الأقل | عُرض لطلب بلا قاعدة |
+|---|---|---|---|
+| الضبط | 23/42 | 12/14 | 0/2 |
+| المحجوز | 21/42 | 12/14 | 0/2 |
+| المحجوز، دون كلمات الطلب في الترتيب | 17/42 | 10/14 | 0/2 |
+
+فنحو نصف ما يُعرض مطلوب، وفي أغلب الطلبات ظهر مطلوب واحد على الأقل. وما يُعرض هو ما ربطه
+الشخص، فالروابط الأدق تعطي سطراً أدق: وإذا أخطأ المطابِق في القاعدة الأولى (كلمة `scope` في
+"carbon footprint scope 1 2 3" تجد نطاق المشروع) جاءت روابط تلك القاعدة.
+
 ## How it was measured · طريقة القياس
 
 See the top of `bench/run_bench.py`. Raw numbers: `bench/results.json`.

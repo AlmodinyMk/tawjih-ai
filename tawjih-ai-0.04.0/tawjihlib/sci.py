@@ -183,6 +183,33 @@ def used_by(rid, rules=None):
             if rid in [x for _, x in refs_of(r)]]
 
 
+def graph_audit(rules=None):
+    """The rules' links as a graph, for a person to read (never a
+    problem of the check): how many links, the rules with none, and each
+    see_also name that is not a rule here, with the rules that name it
+    and the nearest rule id by spelling (difflib) as a hint."""
+    import difflib
+    rules = rules if rules is not None else load_rules()
+    idx = rule_index(rules)
+    linked, links = set(), set()
+    for rid, (_, r) in idx.items():
+        for _, x in refs_of(r):
+            if x in idx and x != rid:
+                links.add(tuple(sorted((rid, x))))
+                linked |= {rid, x}
+    dangling = {}
+    for rid, (_, r) in sorted(idx.items()):
+        for x in r.get("see_also", []):
+            if x not in idx:
+                dangling.setdefault(x, []).append(rid)
+    ids = sorted(idx)
+    return {"rules": len(idx), "links": len(links),
+            "orphans": sorted(set(idx) - linked),
+            "dangling": {x: {"named_by": by, "nearest": (
+                difflib.get_close_matches(x, ids, n=1, cutoff=0.75) or
+                [None])[0]} for x, by in sorted(dangling.items())}}
+
+
 def check_rules(reg, rules=None):
     """What is wrong with the rules file (a list; empty when sound)."""
     rules = rules if rules is not None else load_rules()
@@ -927,8 +954,21 @@ def cmd_sci(a):
     if act == "registry":
         if a.check:
             probs = check_registry(reg) + check_rules(reg)
+            g = graph_audit()
+            if a.json:
+                print(json.dumps({"problems": probs, "graph": g},
+                                 ensure_ascii=False, indent=1))
+                return 1 if probs else 0
             for p in probs:
                 print("problem: %s" % p)
+            for x, d in g["dangling"].items():
+                print("see_also %s (in %s): not a rule here%s" % (
+                    x, ", ".join(d["named_by"]), "; nearest: %s" %
+                    d["nearest"] if d["nearest"] else ""))
+            print("graph: %d links; %d of %d rules with no link; %d "
+                  "see_also names not a rule (--json lists them)" % (
+                      g["links"], len(g["orphans"]), g["rules"],
+                      len(g["dangling"])))
             print("registry %s: %d sections, %d disciplines, %d branches, "
                   "%d sub-branches, %d links, %d rules; %s" % (
                       reg.get("version"), len(reg["sections"]),
@@ -1074,7 +1114,8 @@ def add_sci_parser(sub):
     s.add_argument("--stage", nargs="+", type=int, metavar="N",
                    help="fix: the right stages (1, 2, 3)")
     s.add_argument("--check", action="store_true",
-                   help="registry: check it")
+                   help="registry: check it, and read its rules' links "
+                   "(rules with none, see_also names not a rule)")
     s.set_defaults(fn=cmd_sci)
 
 
