@@ -696,3 +696,44 @@ class TestRelated(Plus):
         self.assertNotIn("قواعد متصلة", out)
         rec = bot.record["messages"][-1]
         self.assertEqual(rec["related"][0]["path"][0], "mat_fatigue_basquin")
+
+
+class TestTheOrderOfWork(Plus):
+    """calc.related_plan: the agent plan, written by Tawjih."""
+
+    def test_the_plan_of_a_request(self):
+        start = ["mat_fatigue_basquin"]
+        linked = C.related(start)
+        plan = C.related_plan(start, linked, [], False)
+        self.assertEqual(plan["primary"], "mat_fatigue_basquin")
+        self.assertEqual(plan["disciplines"][0], "47")
+        self.assertIn("36", plan["disciplines"])
+        self.assertTrue(plan["steps"][-1].startswith("One answer"))
+        ar = C.related_plan(start, linked, [], True)
+        self.assertTrue(ar["steps"][0].startswith("القاعدة الأولى"))
+        self.assertIsNone(C.related_plan([], [], []))
+
+    def test_what_a_linked_rule_still_needs(self):
+        start = ["energy_pv_sizing"]
+        linked = C.related(start)
+        plan = C.related_plan(start, linked, [], True)
+        self.assertIn("econ_npv_roi", plan["needs"])
+        self.assertIn("كلها عدا المطلوب", "\n".join(plan["steps"]))
+
+    def test_in_the_prompt_and_the_record(self):
+        prompts = []
+        bot = A.Assistant(
+            self.root, self.runner, backend="fake",
+            ask=lambda p: prompts.append(p) or json.dumps(
+                {"answer": {"idea": "Weibull"}}))
+        bot.ask("fatigue life of a shaft with Basquin's equation")
+        self.assertIn("Tawjih's order of work", prompts[0])
+        self.assertIn("1. First rule: mat_fatigue_basquin", prompts[0])
+        self.assertEqual(bot.record["messages"][-1]["plan"]["primary"],
+                         "mat_fatigue_basquin")
+
+    def test_each_language_in_a_rule(self):
+        r = {"id": "x", "ar": "س", "en": "X", "formula": "y = 2*x",
+             "pitfalls": "خطأ", "pitfalls_en": "a mistake"}
+        self.assertIn("pitfalls: a mistake", C.brief("01.01", r, False))
+        self.assertIn("pitfalls: خطأ", C.brief("01.01", r, True))

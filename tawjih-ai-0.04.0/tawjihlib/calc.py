@@ -906,20 +906,28 @@ def plan(found):
     return sorted(found, key=order)
 
 
+def _field(r, f, arabic):
+    """A rule's field in the request's language: f_en for English where
+    the person gave one, else f (each language apart)."""
+    v = r.get(f) if arabic else (r.get(f + "_en") or r.get(f))
+    return "; ".join(v) if isinstance(v, list) else v
+
+
+def _notes(r, arabic, only=("conditions", "guide", "pitfalls",
+                            "alternatives")):
+    names = {"conditions": "conditions", "guide": "the person's guide",
+             "pitfalls": "pitfalls", "alternatives": "alternatives"}
+    return ["  %s: %s" % (names[f], _field(r, f, arabic)) for f in only
+            if _field(r, f, arabic)]
+
+
 def brief(pid, r, arabic=True, can_run=True):
     """A rule as the assistant reads it: data, marked unverified. can_run:
     whether the reader may call tawjih calc itself."""
     name = r.get("ar") if arabic else (r.get("en") or r.get("ar"))
     lines = ["[%s · %s] %s" % (r["id"], pid, name),
              "  formula: %s" % r.get("formula", "")]
-    if r.get("conditions"):
-        lines.append("  conditions: %s" % "; ".join(r["conditions"]))
-    if r.get("guide"):
-        lines.append("  the person's guide: %s" % r["guide"])
-    if r.get("pitfalls"):
-        lines.append("  pitfalls: %s" % r["pitfalls"])
-    if r.get("alternatives"):
-        lines.append("  alternatives: %s" % "; ".join(r["alternatives"]))
+    lines += _notes(r, arabic)
     names = EXECUTORS[r["id"]][1] if r["id"] in EXECUTORS else variables(r)
     if names:
         cmd = "tawjih calc run %s %s" % (
@@ -998,6 +1006,15 @@ def needs(r):
     formula's names (all but the one wanted)."""
     if r["id"] in EXECUTORS:
         return list(EXECUTORS[r["id"]][1])
+    return variables(r)
+
+
+def required(r):
+    """The names a rule cannot be computed without: its code's inputs
+    less the optional ones, or its formula's names."""
+    if r["id"] in EXECUTORS:
+        _, names, optional = EXECUTORS[r["id"]]
+        return [n for n in names if n not in optional]
     return variables(r)
 
 
@@ -1313,9 +1330,8 @@ def related_computed(found, linked):
         r = x["rule"]
         if not computes(r):
             continue
-        need = needs(r)
-        given = {k: have[k] for k in need if k in have}
-        lack = set(need) - set(given)
+        given = {k: have[k] for k in needs(r) if k in have}
+        lack = set(required(r)) - set(given)
         if not given or (lack if r["id"] in EXECUTORS else len(lack) > 1):
             continue
         try:
@@ -1329,11 +1345,80 @@ def related_computed(found, linked):
 
 
 def related_brief(linked, arabic=True):
-    """The linked rules for the assistant's prompt: data, unverified."""
-    return "\n".join("[%s · %s] %s  (%s)\n  formula: %s" % (
-        x["rule"]["id"], x["part"], _name(x["rule"], arabic),
-        " -> ".join(x["path"]), x["rule"].get("formula", ""))
-        for x in linked)
+    """The linked rules for the assistant's prompt: data, unverified, each
+    with its conditions and pitfalls in the request's language."""
+    out = []
+    for x in linked:
+        r = x["rule"]
+        out.append("[%s · %s] %s  (%s)" % (r["id"], x["part"],
+                                          _name(r, arabic),
+                                          " -> ".join(x["path"])))
+        out.append("  formula: %s" % r.get("formula", ""))
+        out += _notes(r, arabic, ("conditions", "pitfalls"))
+        if computes(r):
+            out.append("  Tawjih computes it from: %s" % ", ".join(
+                required(r)))
+    return "\n".join(out)
+
+
+def related_plan(start, linked, done, arabic=True, reg=None, rules=None):
+    """The order of work for a request whose rules link to others (the
+    agent plan, completed): the first rule and its place, the disciplines
+    it reaches, what Tawjih computed, what a linked rule still needs to
+    be computed, and the caveats to keep. {"primary", "disciplines",
+    "computed", "needs", "steps"}; None without a rule. Written by
+    Tawjih from the registry, never by the model."""
+    rules = rules if rules is not None else load_rules()
+    idx = rule_index(rules)
+    start = [x for x in start if x in idx]
+    if not start:
+        return None
+    reg = reg if reg is not None else load_registry()[0]
+    pid, first = idx[start[0]]
+
+    def disc(p):
+        d = p.split(".")[0]
+        part = reg["parts"].get(d, {})
+        return d, part.get("ar") if arabic else (part.get("en") or
+                                                part.get("ar"))
+    discs = []
+    for p in [idx[x][0] for x in start] + [x["part"] for x in linked]:
+        if disc(p) not in discs:
+            discs.append(disc(p))
+    computed = [s["rule"]["id"] for s in done]
+    have = set()
+    for s in done:
+        have |= set(s["inputs"]) | set(s["result"]["result"])
+    need = {}
+    for x in linked:
+        r = x["rule"]
+        if r["id"] in computed or not computes(r):
+            continue
+        lack = [n for n in required(r) if n not in have]
+        if lack:
+            need[r["id"]] = lack
+    steps = ["%s: %s (%s) %s" % ("القاعدة الأولى" if arabic else
+                                 "First rule", first["id"], pid,
+                                 _name(first, arabic)),
+             "%s: %s" % ("التخصصات التي يمسها" if arabic else
+                         "Disciplines it reaches", ", ".join(
+                             "%s %s" % d for d in discs))]
+    if computed:
+        steps.append("%s: %s" % ("حسبه توجيه" if arabic else
+                                 "Computed by Tawjih", ", ".join(computed)))
+    for rid, lack in need.items():
+        steps.append("%s %s: %s%s" % (
+            "يُحسب" if arabic else "Computes", rid,
+            ("إن أُعطي " if arabic else "given ") + ", ".join(lack),
+            "" if rid in EXECUTORS else (" (كلها عدا المطلوب منها)" if
+                                         arabic else " (all but the one "
+                                         "wanted)")))
+    steps.append("اجمع جواباً واحداً يحفظ شروط كل قاعدة وأخطاءها الشائعة"
+                 if arabic else "One answer that keeps every rule's "
+                 "conditions and pitfalls")
+    return {"primary": first["id"], "part": pid,
+            "disciplines": [d for d, _ in discs], "computed": computed,
+            "needs": need, "steps": steps}
 
 
 def _name(r, arabic):
@@ -1509,12 +1594,16 @@ def cmd_calc(a):
         if len(start) != len(a.words):
             start = [r["id"] for _, r, _ in match(" ".join(a.words),
                                                   top=a.top)]
-        linked = related(start, hops=a.hops, top=a.top)
+        text = None if start == a.words else " ".join(a.words)
+        linked = related(start, hops=a.hops, top=a.top, text=text)
+        arabic = is_arabic(" ".join(a.words)) if text else True
+        steps = related_plan(start, linked, [], arabic)
         if a.json:
             print(json.dumps({"from": start, "related": [
                 {"rule": x["rule"]["id"], "part": x["part"],
-                 "path": x["path"], "how": x["how"]} for x in linked]},
-                ensure_ascii=False, indent=1))
+                 "path": x["path"], "how": x["how"],
+                 "computes": computes(x["rule"])} for x in linked],
+                "plan": steps}, ensure_ascii=False, indent=1))
             return 0
         if not start:
             print("no rule here for this request")
@@ -1526,6 +1615,8 @@ def cmd_calc(a):
                                            " -> ".join(x["path"])))
         if not linked:
             print("no linked rule")
+        for i, st in enumerate(steps["steps"] if steps else []):
+            print("%d. %s" % (i + 1, st))
         print("(links the person gave; every rule unverified)")
         return 0
     die("calc: list, show, run, match, plan, related")
@@ -1561,5 +1652,6 @@ def add_calc_parser(sub):
 
 __all__ = ["add_calc_parser", "cmd_calc", "calc_block", "solved",
            "solved_block", "asks_number", "computed_line", "related",
-           "related_brief", "related_line", "related_computed"]
+           "related_brief", "related_line", "related_computed",
+           "related_plan", "required"]
 calc_block = block

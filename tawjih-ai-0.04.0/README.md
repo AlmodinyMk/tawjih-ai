@@ -1383,9 +1383,14 @@ those named as related first, then those nearer the request's words. They
 reach the model as data, and under the answer Tawjih writes
 `Related rules (unverified): RULE (PART) NAME <- FROM` itself. A linked
 rule whose inputs are all among what was given and computed is computed
-too; a request that names no rule gets none. `tawjih calc related
-RULE|"TEXT"` lists them, and `bench/related_match.py` measures them
-(BENCHMARKS.md, section 8).
+too; a request that names no rule gets none. With them comes Tawjih's
+order of work (`calc.related_plan`): the first rule and its place, the
+disciplines the request reaches, what Tawjih computed, what a linked rule
+still needs to be computed, and one answer that keeps every rule's
+conditions and pitfalls. A rule's notes reach the model in the request's
+language (`pitfalls_en` for English, where the person gave it).
+`tawjih calc related RULE|"TEXT"` lists them with the plan, and
+`bench/related_match.py` measures them (BENCHMARKS.md, section 8).
 
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 
