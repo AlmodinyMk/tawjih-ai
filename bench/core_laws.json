@@ -1,0 +1,25 @@
+{
+ "about": "Core laws a discipline is expected to hold, drafted by Claude for the person to review (2026-12-19). bench/core_laws.py looks for each with Tawjih's matcher; what it does not find is a candidate for scripts/rule_drafts/.",
+ "laws": {
+  "01": [["Pythagorean theorem", "مبرهنة فيثاغورس"], ["quadratic formula", "القانون العام لحل المعادلة التربيعية"], ["Bayes theorem", "مبرهنة بايز"], ["fundamental theorem of calculus", "المبرهنة الأساسية للتفاضل والتكامل"], ["Newton-Raphson method", "طريقة نيوتن رافسون"], ["normal distribution", "التوزيع الطبيعي"]],
+  "02": [["Newton's second law F = m a", "قانون نيوتن الثاني"], ["kinetic energy and work-energy theorem", "مبرهنة الشغل والطاقة الحركية"], ["conservation of momentum", "حفظ الزخم"], ["Ohm's law", "قانون أوم"], ["Coulomb's law", "قانون كولوم"], ["ideal gas law PV = nRT", "قانون الغاز المثالي"], ["Snell's law of refraction", "قانون سنل للانكسار"], ["universal gravitation", "قانون الجذب العام"]],
+  "03": [["ideal gas law", "قانون الغاز المثالي"], ["Arrhenius equation", "معادلة أرهينيوس"], ["Nernst equation", "معادلة نيرنست"], ["pH and Henderson-Hasselbalch", "معادلة هندرسون هاسلبالخ"], ["Gibbs free energy", "طاقة جبس الحرة"], ["Beer-Lambert law", "قانون بير لامبرت"]],
+  "04": [["Darcy's law groundwater flow", "قانون دارسي للمياه الجوفية"], ["Richter magnitude earthquake", "مقياس ريختر للزلازل"], ["radiative forcing climate", "التأثير الإشعاعي للمناخ"], ["Gaussian plume dispersion", "انتشار عمود الملوثات"]],
+  "05": [["Hooke's law stress strain", "قانون هوك"], ["Bernoulli equation", "معادلة برنولي"], ["Reynolds number", "عدد رينولدز"], ["Fourier's law of heat conduction", "قانون فورييه للتوصيل الحراري"], ["Carnot efficiency", "كفاءة كارنو"], ["beam bending stress", "إجهاد الانحناء في الكمرات"]],
+  "06": [["Kirchhoff's laws", "قوانين كيرشوف"], ["AC power triangle power factor", "مثلث القدرة"], ["transformer turns ratio", "نسبة لفات المحول"], ["three-phase power", "القدرة ثلاثية الطور"], ["short circuit fault current", "تيار القصر"]],
+  "07": [["RC filter cutoff frequency", "تردد القطع لمرشح RC"], ["op-amp gain", "كسب مكبر العمليات"], ["Shannon-Hartley capacity", "سعة شانون هارتلي"], ["Nyquist sampling theorem", "مبرهنة نايكوست لأخذ العينات"], ["transistor small signal gain", "كسب الترانزستور"]],
+  "08": [["Amdahl's law", "قانون أمدال"], ["CPU performance equation iron law", "معادلة أداء المعالج"], ["cache hit ratio average memory access time", "متوسط زمن الوصول للذاكرة"], ["Little's law", "قانون ليتل"]],
+  "09": [["PID controller", "متحكم PID"], ["transfer function and stability Routh-Hurwitz", "معيار روث هرويتز للاستقرار"], ["second order system damping overshoot", "تخميد النظام من الدرجة الثانية"], ["Kalman filter", "مرشح كالمان"]],
+  "10": [["beam deflection", "انحراف الكمرة"], ["concrete compressive strength design", "تصميم الخرسانة"], ["soil bearing capacity", "قدرة تحمل التربة"], ["Euler column buckling", "انبعاج الأعمدة لأويلر"]],
+  "11": [["lift equation", "معادلة قوة الرفع"], ["Tsiolkovsky rocket equation", "معادلة الصاروخ لتسيولكوفسكي"], ["orbital velocity", "السرعة المدارية"], ["drag equation", "معادلة السحب"]],
+  "12": [["economic order quantity", "الكمية الاقتصادية للطلب"], ["takt time", "زمن التكت"], ["overall equipment effectiveness", "الفعالية الكلية للمعدات"], ["queueing M/M/1", "طابور M/M/1"]],
+  "13": [["big O complexity", "تعقيد الخوارزميات"], ["Dijkstra shortest path", "أقصر مسار ديكسترا"], ["master theorem recurrences", "المبرهنة الرئيسية"], ["hash table load factor", "معامل تحميل جدول التجزئة"]],
+  "14": [["cyclomatic complexity", "التعقيد الدوري"], ["COCOMO effort estimation", "تقدير الجهد COCOMO"], ["defect density", "كثافة العيوب"]],
+  "15": [["Pearson correlation", "معامل ارتباط بيرسون"], ["sample size Cochran", "حجم العينة كوكران"], ["t-test confidence interval", "اختبار t وفترة الثقة"], ["IQR outliers", "القيم الشاذة بالمدى الربيعي"], ["linear regression least squares", "الانحدار الخطي بالمربعات الصغرى"]],
+  "16": [["gradient descent", "الانحدار التدريجي"], ["softmax cross-entropy", "دالة سوفتماكس والانتروبيا المتقاطعة"], ["attention mechanism transformer", "آلية الانتباه"], ["precision recall F1", "الدقة والاستدعاء F1"], ["backpropagation chain rule", "الانتشار العكسي"]],
+  "17": [["free space path loss", "فقد المسار في الفضاء الحر"], ["link budget", "ميزانية الوصلة"], ["TCP throughput", "إنتاجية TCP"], ["subnetting CIDR", "تقسيم الشبكات الفرعية"]],
+  "18": [["Hardy-Weinberg equilibrium", "توازن هاردي واينبرغ"], ["logistic population growth", "النمو اللوجستي للسكان"], ["Michaelis-Menten kinetics", "حركية ميكايليس منتن"], ["Nernst potential neuron", "جهد نيرنست للعصبون"]],
+  "19": [["PCR amplification cycles", "تضاعف PCR"], ["bioreactor growth rate Monod", "معادلة مونود للنمو"], ["sequence alignment score", "درجة محاذاة التسلسلات"]],
+  "20": [["Poiseuille blood flow", "قانون بوازوي لتدفق الدم"], ["body mass index", "مؤشر كتلة الجسم"], ["radiation dose", "جرعة الإشعاع"], ["drug half-life pharmacokinetics", "عمر النصف للدواء"]]
+ }
+}

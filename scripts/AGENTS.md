@@ -29,7 +29,8 @@
   a new discipline whose subtopics are its branches. Each language keeps
   its own field (`guide` / `guide_en`, ...); `cross_refs` that are rules
   here become `related_refs` (checked), the others `see_also`, which
-  moves to `related_refs` once a later file brings that rule, or when `calc.ALIASES` names the rule it means (`--links` does only that, importing nothing). An id
+  moves to `related_refs` once a later file brings that rule, or when `calc.ALIASES` names the rule it means (`--links` does only that, importing nothing). A rule's `math_refs` stays its own field and its `source` (who wrote it, when not the person) is kept. `--share NN.NN=NN.NN` only adds a shared link between two parts. `--math` only adds to each rule's `math_refs` what `sci.math_suggestions` finds its formula uses (the person agreed, 2026-12-19).
+- `rule_drafts/`: rule files drafted by Claude for what `calc audit` and `bench/core_laws.py` found missing, in the person's format, imported with `import_domain.py`; each rule carries `source` and stays unverified. An id
   already in the rules file is replaced and moves to the new place, so a
   file that reuses an id for another rule is renamed or trimmed first.
 

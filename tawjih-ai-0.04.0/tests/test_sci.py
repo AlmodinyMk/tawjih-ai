@@ -592,6 +592,46 @@ class TestGraphAudit(Plus):
         self.assertGreater(d["graph"]["links"], 0)
 
 
+class TestAudit(Plus):
+    """sci.audit (tawjih calc audit): each discipline read for what is missing."""
+
+    def test_every_branch_has_a_rule_or_a_shared_one(self):
+        from tawjihlib.calc import computes
+        rep = sci.audit(computes=computes)
+        self.assertEqual(len(rep), 56)
+        self.assertEqual(sum(len(v["empty"]) for v in rep.values()), 0)
+        self.assertIn("36.05", rep["36"]["empty_shared"])
+        self.assertGreater(rep["40"]["drafted"], 0)
+        code, out, err = self.cli("calc", "audit", "38")
+        self.assertEqual(code, 0, err)
+        self.assertIn("38 ", out)
+        self.assertIn("rule in a shared part: 38.04", out)
+
+    def test_a_branch_finds_its_rule_in_a_shared_part(self):
+        reg, _ = sci.load_registry()
+        self.assertIn("35.08.01", sci.shared("36.05", reg))
+        code, out, err = self.cli("sci", "rules", "36.05")
+        self.assertEqual(code, 0, err)
+        self.assertIn("qual_fmea_rpn", out)
+
+    def test_mathematics_a_formula_uses_and_does_not_name(self):
+        rules = {"rules": {
+            "01.01.01": [{"id": "log_definition"}],
+            "02.01": [{"id": "a", "formula": "y = log10(x)"},
+                      {"id": "b", "formula": "y = log10(x)",
+                       "math_refs": ["log_definition"]},
+                      {"id": "c", "formula": "logistic growth N"}]}}
+        self.assertEqual(sci.math_suggestions(rules),
+                         {"a": ["log_definition"]})
+
+    def test_drafted_rules_say_who_wrote_them(self):
+        idx = sci.rule_index()
+        self.assertIn("drafted by Claude", idx["econ_irr"][1]["source"])
+        self.assertEqual(idx["econ_irr"][1]["evidence"], "unverified")
+        self.assertIn("num_bisection", idx["econ_irr"][1]["math_refs"])
+        self.assertNotIn("source", idx["econ_npv_roi"][1])
+
+
 class TestImportDomain(Plus):
     """scripts/import_domain.py: a person's domain spec read as data."""
 

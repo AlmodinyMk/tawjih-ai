@@ -161,6 +161,14 @@ def rules_of(pid, rules=None):
             for r in rules["rules"][k]]
 
 
+def shared(pid, reg):
+    """The parts a "shared" link joins to this one, in the registry's
+    order: where a branch with no rule of its own finds one."""
+    return [ln["to"] if ln["from"] == pid else ln["from"]
+            for ln in reg.get("links", []) if ln.get("type") == "shared"
+            and pid in (ln["from"], ln["to"])]
+
+
 def rule_index(rules=None):
     """rule id -> (part, rule)."""
     rules = rules if rules is not None else load_rules()
@@ -208,6 +216,81 @@ def graph_audit(rules=None):
             "dangling": {x: {"named_by": by, "nearest": (
                 difflib.get_close_matches(x, ids, n=1, cutoff=0.75) or
                 [None])[0]} for x, by in sorted(dangling.items())}}
+
+
+# what a formula's text shows it uses -> the mathematics rule it names
+# (a hint, for the person to accept: calc audit --math)
+MATH_USES = (
+    (r"\blog(?:_?\d+|10|2|_e)?\s*\(|\bln\s*\(|\blog_\w", "log_definition"),
+    (r"sqrt|√|\^\s*\(\s*1\s*/\s*2\s*\)|\^\s*0?\.5\b", "radical_exp_conversion"),
+    (r"∫", "ftc_part_1_2"),
+    (r"\bd[A-Za-zθωλ]\s*/\s*d[a-zA-Z]\b|∂", "derivative_definition"),
+    (r"\binv\s*\(|\^\s*\(\s*-\s*1\s*\)|\^-1\b", "mat_inverse"),
+    (r"\bC\(\s*n\s*,|\bnCk\b|\bbinom", "comb_combinations"),
+    (r"\bVar\s*\(|\bvariance\b", "prob_expectation_variance"),
+)
+
+
+def math_suggestions(rules=None):
+    """Rules outside mathematics whose formula uses an operation that a
+    mathematics rule here names, without naming it: {rule id: [ids]}."""
+    rules = rules if rules is not None else load_rules()
+    idx = rule_index(rules)
+    out = {}
+    for rid, (pid, r) in sorted(idx.items()):
+        if pid.split(".")[0] == "01":
+            continue
+        have = {x for _, x in refs_of(r)}
+        f = r.get("formula", "")
+        got = [m for rx, m in MATH_USES
+               if m in idx and m not in have and re.search(rx, f)]
+        if got:
+            out[rid] = got
+    return out
+
+
+def audit(reg=None, rules=None, computes=None):
+    """Each discipline, read for what is missing (tawjih calc audit): its branches and
+    sub-branches, its rules, the branches with none (and those that a
+    shared link gives one), how many compute (computes: calc.computes),
+    rules with no link, the disciplines its rules link to, and the
+    formulas that use mathematics they do not name."""
+    reg = reg if reg is not None else load_registry()[0]
+    rules = rules if rules is not None else load_rules()
+    idx = rule_index(rules)
+    parts = reg["parts"]
+    g = graph_audit(rules)
+    orphans = set(g["orphans"])
+    maths = math_suggestions(rules)
+    out = {}
+    for d in sorted((p for p in parts if "." not in p), key=int):
+        br = [p for p in parts if p.startswith(d + ".") and p.count(".") == 1]
+        rs = [(p, r) for p, r in rules_of(d, rules)]
+        held = {".".join(p.split(".")[:2]) for p, _ in rs}
+        empty = [b for b in br if b not in held]
+        linked = {}
+        for _, r in rs:
+            for _, x in refs_of(r):
+                if x in idx and idx[x][0].split(".")[0] != d:
+                    o = idx[x][0].split(".")[0]
+                    linked[o] = linked.get(o, 0) + 1
+        out[d] = {"ar": parts[d]["ar"], "en": parts[d]["en"],
+                  "branches": len(br),
+                  "sub_branches": sum(1 for p in parts if p.startswith(
+                      d + ".") and p.count(".") == 2),
+                  "rules": len(rs),
+                  "empty": [b for b in empty if not any(
+                      rules_of(q, rules) for q in shared(b, reg))],
+                  "empty_shared": [b for b in empty if any(
+                      rules_of(q, rules) for q in shared(b, reg))],
+                  "computes": sum(1 for _, r in rs if computes and
+                                  computes(r)),
+                  "no_link": sum(1 for _, r in rs if r["id"] in orphans),
+                  "linked_to": dict(sorted(linked.items(),
+                                           key=lambda kv: -kv[1])),
+                  "math_unnamed": sum(1 for _, r in rs if r["id"] in maths),
+                  "drafted": sum(1 for _, r in rs if r.get("source"))}
+    return out
 
 
 def check_rules(reg, rules=None):
@@ -1006,6 +1089,12 @@ def cmd_sci(a):
             die("sci rules PART (a number from the registry, such as "
                 "01.01.02)")
         got = rules_of(a.words[0])
+        if not got:                 # its rule sits in a shared part
+            for q in shared(a.words[0], reg):
+                if rules_of(q) and not a.json:
+                    print("%s has no rule of its own; shared with %s:" % (
+                        a.words[0], q))
+                got += rules_of(q)
         if a.json:
             print(json.dumps([dict(r, part=k) for k, r in got],
                              ensure_ascii=False, indent=1))

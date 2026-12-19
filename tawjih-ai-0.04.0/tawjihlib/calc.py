@@ -37,8 +37,8 @@ import re
 
 from .core import die
 from .styles import is_arabic
-from .sci import keys, load_registry, load_rules, locate, refs_of, rule_index, \
-    rules_of
+from .sci import audit, keys, load_registry, load_rules, locate, \
+    math_suggestions, refs_of, rule_index, rules_of, shared
 from .study import FUNCS, UNI, evaluate, lib, to_python
 
 TOP = 3
@@ -95,6 +95,39 @@ def iqr_bounds(values):
     return {"q1": q1, "q3": q3, "iqr": iqr, "lower": lo, "upper": hi,
             "outliers": [x for x in v if x < lo or x > hi],
             "values": [x for x in v if lo <= x <= hi]}
+
+
+def irr(cash_flows):
+    """The rate r at which the net present value of the cash flows (year
+    0 first, an investment negative) is zero, found by bisection on
+    -99% .. 1000%; with NPV at 10% and the payback year. ValueError when
+    the flows do not change sign or no rate in the range gives zero."""
+    cf = _nums(cash_flows, "cash_flows", 2)
+    if not (min(cf) < 0 < max(cf)):
+        raise ValueError("cash_flows: an investment (negative) and returns "
+                         "(positive)")
+
+    def npv(r):
+        return sum(c / (1 + r) ** t for t, c in enumerate(cf))
+    lo, hi = -0.99, 10.0
+    if npv(lo) * npv(hi) > 0:
+        raise ValueError("cash_flows: no rate between -99% and 1000% "
+                         "gives NPV 0")
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if npv(lo) * npv(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    total, payback = 0.0, None
+    for t, c in enumerate(cf):
+        total += c
+        if payback is None and total >= 0 and t > 0:
+            payback = t
+    return {"irr": round((lo + hi) / 2, 6),
+            "irr_percent": round((lo + hi) / 2 * 100, 4),
+            "npv_at_10_percent": round(npv(0.10), 4),
+            "payback_year": payback}
 
 
 def association(n_total, n_a, n_b, n_ab):
@@ -249,6 +282,7 @@ EXECUTORS = {
     "ds_sample_size_cochran": (cochran, ("z", "p", "e", "n_pop"),
                                ("n_pop",)),
     "ds_iqr_outlier_detection": (iqr_bounds, ("values",), ()),
+    "econ_irr": (irr, ("cash_flows",), ()),
     "ds_association_rules_apriori": (association,
                                      ("n_total", "n_a", "n_b", "n_ab"), ()),
     "ds_scaling_minmax_zscore": (scaling, ("values",), ()),
@@ -881,7 +915,11 @@ def _placed(text, loc=None, reg=None, rules=None, top=TOP):
     seen, out = set(), []
     parts = loc.get("parts", [])
     for rank, p in enumerate(parts):
-        for pid, r in rules_of(p["id"], rules):
+        here = rules_of(p["id"], rules)
+        if not here:            # a branch whose rule sits in another
+            here = [x for q in shared(p["id"], reg)
+                    for x in rules_of(q, rules)]
+        for pid, r in here:
             if r["id"] in seen:
                 continue
             seen.add(r["id"])
@@ -1603,6 +1641,45 @@ def cmd_calc(a):
                     r["missing"]))
         print("(arithmetic by Tawjih; the rule itself is unverified)")
         return 0
+    if a.action == "audit":
+        reg = load_registry()[0]
+        rules = load_rules()
+        if a.math:
+            sug = math_suggestions(rules)
+            if a.json:
+                print(json.dumps(sug, ensure_ascii=False, indent=1))
+                return 0
+            idx = rule_index(rules)
+            for rid, ms in sug.items():
+                print("%-34s %-9s %s\n    %s" % (
+                    rid, idx[rid][0], ", ".join(ms),
+                    idx[rid][1].get("formula", "")))
+            print("%d rules use mathematics they do not name (a hint: "
+                  "the formula's text, for the person to accept)" %
+                  len(sug))
+            return 0
+        rep = audit(reg, rules, computes)
+        if a.words:
+            rep = {d: v for d, v in rep.items() if d in a.words}
+        if a.json:
+            print(json.dumps(rep, ensure_ascii=False, indent=1))
+            return 0
+        for d, v in rep.items():
+            print("%s %s: %d branches, %d rules (%d compute, %d drafted), "
+                  "%d with no link, %d use maths they do not name; "
+                  "linked to %d disciplines%s%s" % (
+                      d, v["ar"], v["branches"], v["rules"], v["computes"],
+                      v["drafted"], v["no_link"], v["math_unnamed"],
+                      len(v["linked_to"]),
+                      "; no rule: " + ", ".join(v["empty"])
+                      if v["empty"] else "",
+                      "; rule in a shared part: " + ", ".join(
+                          v["empty_shared"]) if v["empty_shared"] else ""))
+        print("%d disciplines; branches with no rule: %d (and %d whose rule "
+              "sits in a shared part)" % (
+                  len(rep), sum(len(v["empty"]) for v in rep.values()),
+                  sum(len(v["empty_shared"]) for v in rep.values())))
+        return 0
     if a.action == "related":
         if not a.words:
             die("calc related RULE ... | calc related \"TEXT\"")
@@ -1637,7 +1714,7 @@ def cmd_calc(a):
             print("%d. %s" % (i + 1, st))
         print("(links the person gave; every rule unverified)")
         return 0
-    die("calc: list, show, run, match, plan, related")
+    die("calc: list, show, run, match, plan, related, audit")
 
 
 def add_calc_parser(sub):
@@ -1647,7 +1724,7 @@ def add_calc_parser(sub):
                        "code for")
     s.add_argument("action", nargs="?", default="list",
                    choices=["list", "show", "run", "match", "plan",
-                            "related"])
+                            "related", "audit"])
     s.add_argument("words", nargs="*", metavar="RULE|NAME=VALUE|TEXT")
     s.add_argument("--then", nargs="+", action="append",
                    metavar="RULE|NAME=VALUE",
@@ -1662,6 +1739,9 @@ def add_calc_parser(sub):
                    help="match, plan: how many rules (default %d); "
                    "related: how many linked (default %d)" % (
                        TOP, RELATED_TOP))
+    s.add_argument("--math", action="store_true",
+                   help="audit: the rules whose formula uses mathematics "
+                   "they do not name")
     s.add_argument("--hops", type=int, default=HOPS,
                    help="related: how many links away (default %d)" % HOPS)
     s.add_argument("--all", action="store_true",

@@ -96,7 +96,8 @@ resistance). The gate is chosen on the tune half only (`--tune`).
 | | tune: top1 | wrong on no-rule | held out: top1 | wrong on no-rule |
 |---|---|---|---|---|
 | by place and phrases (before) | 25/30 | 9/30 | 18/28 | 5/28 |
-| plain TF-IDF and cosine (baseline) | 20/30 | 4/30 | 21/28 | 6/28 |
+| plain TF-IDF and cosine (baseline, 731 rules) | 20/30 | 4/30 | 21/28 | 6/28 |
+| plain TF-IDF and cosine (baseline, 760 rules) | 17/30 | 3/30 | 15/28 | 2/28 |
 | hybrid with the gate | 28/30 | 0/30 | 27/28 | 0/28 |
 
 The baseline is TF-IDF over the same text the matcher reads, cosine, the
@@ -248,6 +249,46 @@ now comes first.
 `import_domain.py --links` أحد عشر اسماً مكتوباً خطأً في see_also إلى روابط، صارت قاعدةٌ
 تسمّي غيرها (حركية الإنزيمات تسمّي OEE) تتقدم روابط القاعدة نفسها؛ فصار الرابط الذي كتبته
 القاعدة نفسها أولاً.
+
+## 9. Core laws in the registry · القوانين الأساسية في السجل
+
+`python bench/core_laws.py` on `bench/core_laws.json`: 92 core laws of
+disciplines 01-20 (drafted by Claude for the person to review), each
+looked for in English and Arabic with Tawjih's matcher. Found means a
+rule among the first three, printed with its part, so a wrong one shows.
+
+| | found | not found | found, but a wrong rule |
+|---|---|---|---|
+| before (731 rules) | 84 | 8 | 7 |
+| after the drafts and four keywords (760 rules) | 92 | 0 | 0 |
+
+The eight not found and seven wrongly found were: eleven laws not in the
+registry (work and kinetic energy, three-phase power, beam deflection,
+Terzaghi bearing capacity, COCOMO, CIDR subnetting, Monod growth,
+Poiseuille flow, BMI, radiation dose, drug half-life), now drafted in `scripts/rule_drafts/`, and four
+rules that were there but not found (conservation of momentum, concrete
+design, attention, which found an electrical transformer, and precision
+and recall), now found by a keyword each.
+`tawjih calc audit` then shows no branch without a rule: 29 drafted
+rules, 8 branches that read a shared part's rule. The matcher's own
+benchmark is unchanged (held out 27/28, 0/28 wrong).
+
+`python bench/core_laws.py` على `bench/core_laws.json`: 92 قانوناً أساسياً للتخصصات
+01–20 (كتبها Claude ليراجعها الشخص)، يُبحث عن كل منها بالإنجليزية والعربية بمطابِق توجيه.
+وُجد: قاعدة بين الثلاث الأولى، تُطبع مع فرعها فيظهر الخطأ.
+
+| | وُجد | لم يوجد | وُجد بقاعدة خاطئة |
+|---|---|---|---|
+| قبل (731 قاعدة) | 84 | 8 | 7 |
+| بعد المسودات وأربع كلمات مفتاحية (760 قاعدة) | 92 | 0 | 0 |
+
+ومن الثمانية والسبعة: أحد عشر قانوناً لم تكن في السجل (الشغل والطاقة الحركية، والقدرة
+ثلاثية الطور، وانحراف الكمرة، وقدرة تحمل التربة لترزاغي، وCOCOMO، وتقسيم الشبكات CIDR،
+ونمو مونود، وتدفق بوازوي، ومؤشر كتلة الجسم، والجرعة الإشعاعية، وعمر النصف للدواء)، وقد كُتبت مسوداتها في `scripts/rule_drafts/`؛ وأربع
+قواعد كانت موجودة ولم توجد (حفظ الزخم، وتصميم الخرسانة، وآلية الانتباه التي وجدت محوّلاً كهربائياً، والدقة والاستدعاء)،
+فصارت توجد بكلمة مفتاحية لكل منها. ثم لا يُظهر `tawjih calc audit` فرعاً بلا قاعدة: 29
+قاعدة مسودة، و8 فروع تقرأ قاعدة جزء مشترك. ومقياس المطابِق نفسه لم يتغير (المحجوز 27 من
+28، وصفر خطأ).
 
 ## How it was measured · طريقة القياس
 

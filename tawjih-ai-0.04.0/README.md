@@ -1108,6 +1108,7 @@ requests like it:
 | The requests and saved answers of a part | `sci parts 06` (`--linked` adds the parts linked to it) |
 | Correct a request (yours only) | `sci fix r-3f9a1c --part 06.06 --stage 2` |
 | The registry, one part, a check (and its rules' links: rules with none, see_also names that are not a rule) | `sci registry`, `sci registry 07.09`, `sci registry --check` |
+| What each discipline lacks: branches with no rule, rules with no link, mathematics a formula uses and does not name | `calc audit`, `calc audit 38`, `calc audit --math` |
 
 Each request's place is recorded in `sci/requests.jsonl` (with secrets
 masked), and a saved answer keeps it. Placing runs on this computer and
@@ -1316,12 +1317,13 @@ from the rule's (بيرنولي).
 `--then` passes the values a step leaves (here, without the outlier 95)
 to the next. `plan --with` gives the plan and computes each rule given
 its inputs in the same call; one that fails says why and the others go
-on. The ten: Cochran's sample size, Tukey's fences (IQR), support,
+on. The eleven: Cochran's sample size, Tukey's fences (IQR), support,
 confidence and lift, min-max and z-score, Pearson's r, Welch's t with its
 degrees of freedom (no p-value: the t distribution is not computed), OEE
 and its weakest factor, Cp and Cpk and where Cpk stands, the economic
-order quantity and the reorder point, and the memory of a transformer's
-KV cache. They are written anew in the standard library from the
+order quantity and the reorder point, the memory of a transformer's KV
+cache, and the internal rate of return (bisection, with NPV at 10% and
+the payback year). They are written anew in the standard library from the
 author's data science spec and hybrid engine; that engine's `ind_oee` and
 `ind_reorder_point` are the registry's `ctrl_industrial_oee` and
 `ind_eoq_model`, and the order it gives its rules ("stage") leads the
@@ -1330,8 +1332,8 @@ your data. The assistant computes such a rule itself, by calling `tawjih
 calc run` (every profile may: it reads and computes, writes nothing), and
 is told to give no number of it that Tawjih did not compute.
 
-Beyond those ten, a rule with a plain formula is computed from the
-formula itself (301 of the 731): Tawjih reads it with study's reader,
+Beyond those eleven, a rule with a plain formula is computed from the
+formula itself (324 of the 760): Tawjih reads it with study's reader,
 leaves out what is not algebra (derivatives, integrals, sums, vectors and
 matrices, plus-minus, a name that comes apart in the reading), takes each
 equation as written or solves it numerically for its one missing name,
@@ -1393,6 +1395,18 @@ conditions and pitfalls. A rule's notes reach the model in the request's
 language (`pitfalls_en` for English, where the person gave it).
 `tawjih calc related RULE|"TEXT"` lists them with the plan, and
 `bench/related_match.py` measures them (BENCHMARKS.md, section 8).
+
+`tawjih calc audit` reads each discipline for what it lacks: branches with
+no rule (and those whose rule sits in a part a shared link joins to it:
+a request placed there finds that rule), rules with no link, the
+disciplines its rules link to, and, with `--math`, the formulas that use
+mathematics they do not name (a logarithm, a root, a derivative: a hint
+for the person to accept). What the registry lacked was drafted by
+Claude in `scripts/rule_drafts/` (the internal rate of return, the
+iterative and incremental methods and stage gates, technical feasibility
+and innovation evaluation, and core laws `bench/core_laws.py` did not
+find), each with its links to the rules already there; such a rule says
+who wrote it (`source`) and stays unverified until the person checks it.
 
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 

@@ -1285,7 +1285,14 @@
     "kinematics",
     "projectile motion",
     "rotational motion",
-    "torque"
+    "torque",
+    "الشغل والطاقة",
+    "الطاقة الحركية",
+    "مبرهنة الشغل والطاقة الحركية",
+    "Work-Energy Theorem & Kinetic Energy",
+    "kinetic energy",
+    "work energy",
+    "work-energy theorem"
    ]
   },
   "02.03": {
@@ -2573,7 +2580,10 @@
     "impedance",
     "inductive reactance",
     "phasor",
-    "steady state"
+    "steady state",
+    "القدرة ثلاثية الطور",
+    "القدرة في الأنظمة ثلاثية الطور",
+    "Three-Phase Power"
    ]
   },
   "06.03": {
@@ -3701,7 +3711,12 @@
     "reinforced concrete",
     "seismic load",
     "shear force",
-    "truss"
+    "truss",
+    "انحراف الكمرة",
+    "انحراف الكمرة البسيطة تحت حمل منتظم",
+    "ترخيم",
+    "Simply Supported Beam Deflection",
+    "beam deflection"
    ]
   },
   "10.02": {
@@ -3728,7 +3743,9 @@
     "geotechnical",
     "mohr-coulomb",
     "shear strength",
-    "terzaghi"
+    "terzaghi",
+    "قدرة تحمل التربة للأساس الشريطي",
+    "Terzaghi Bearing Capacity"
    ]
   },
   "10.03": {
@@ -4524,7 +4541,13 @@
     "Function Point (FP) Estimation",
     "Function Point Estimation",
     "function points",
-    "use case"
+    "use case",
+    "تقدير الجهد",
+    "تقدير الجهد بنموذج COCOMO الأساسي",
+    "Basic COCOMO Effort & Schedule Estimation",
+    "cocomo",
+    "effort estimation",
+    "kloc"
    ]
   },
   "14.02": {
@@ -5430,7 +5453,13 @@
     "OSPF Link Cost & Shortest Path Routing",
     "VLAN",
     "cidr",
-    "shortest path"
+    "shortest path",
+    "تقسيم الشبكات الفرعية",
+    "تقسيم الشبكات الفرعية CIDR",
+    "قناع الشبكة",
+    "CIDR Subnetting & Usable Hosts",
+    "subnet mask",
+    "subnetting"
    ]
   },
   "17.04": {
@@ -5780,7 +5809,13 @@
     "مفاعل حيوي",
     "ميكايليس",
     "bioreactor",
-    "industrial biotech"
+    "industrial biotech",
+    "معادلة مونود لمعدل نمو الكائنات الدقيقة",
+    "معدل النمو",
+    "مونود",
+    "Monod Growth Kinetics",
+    "growth rate",
+    "monod"
    ]
   },
   "19.04": {
@@ -5869,7 +5904,20 @@
     "Cardiac Output & Mean Arterial Pressure",
     "blood pressure",
     "cardiac output",
-    "hemodynamics"
+    "hemodynamics",
+    "بوازوي",
+    "تدفق الدم",
+    "قانون بوازوي لتدفق الدم في الأوعية",
+    "Poiseuille's Law of Blood Flow",
+    "blood flow",
+    "poiseuille",
+    "مؤشر كتلة الجسم",
+    "Body Mass Index",
+    "bmi",
+    "حركية الدواء",
+    "عمر النصف للدواء",
+    "Drug Half-Life",
+    "pharmacokinetics"
    ]
   },
   "20.02": {
@@ -5915,7 +5963,13 @@
     "مقطعية",
     "X-Ray Attenuation",
     "attenuation",
-    "beer-lambert"
+    "beer-lambert",
+    "الجرعة الإشعاعية الممتصة والمكافئة",
+    "جرعة الإشعاع",
+    "Absorbed & Equivalent Radiation Dose",
+    "gray",
+    "radiation dose",
+    "sievert"
    ]
   },
   "20.04": {
@@ -7410,7 +7464,12 @@
     "research team",
     "فريق بحث",
     "فريق بحثي",
-    "فرق البحث"
+    "فرق البحث",
+    "إدارة الفريق",
+    "حجم فريق البحث وقنوات الاتصال",
+    "Research Team Size & Communication Channels",
+    "brooks law",
+    "team size"
    ]
   },
   "32.02": {
@@ -7741,7 +7800,9 @@
    "parent": "34",
    "keywords": [
     "iterative",
-    "تكراري"
+    "تكراري",
+    "التطوير التكراري وتقليل عدم اليقين بالدورات",
+    "Iterative Development & Uncertainty Reduction"
    ]
   },
   "34.06": {
@@ -7750,7 +7811,10 @@
    "parent": "34",
    "keywords": [
     "incremental",
-    "تزايدي"
+    "تزايدي",
+    "التسليم التزايدي بأجزاء وظيفية متتالية",
+    "Incremental Delivery of Working Slices",
+    "increment"
    ]
   },
   "34.07": {
@@ -7771,7 +7835,11 @@
    "parent": "34",
    "keywords": [
     "stage-gate",
-    "stage gate"
+    "stage gate",
+    "نموذج بوابات المراحل وقرار المتابعة",
+    "Stage-Gate Go/Kill Decision",
+    "gate review",
+    "go kill"
    ]
   },
   "34.09": {
@@ -8414,7 +8482,9 @@
     "irr",
     "internal rate of return",
     "معدل العائد الداخلي",
-    "العائد الداخلي"
+    "العائد الداخلي",
+    "معدل العائد الداخلي IRR",
+    "marr"
    ]
   },
   "38.07": {
@@ -8475,7 +8545,11 @@
    "keywords": [
     "available technologies",
     "التقنيات المتاحة",
-    "توفر التقنيات"
+    "توفر التقنيات",
+    "توفر التقنيات والمكونات",
+    "Technology & Component Availability",
+    "components availability",
+    "technology availability"
    ]
   },
   "39.03": {
@@ -8493,7 +8567,11 @@
    "parent": "39",
    "keywords": [
     "engineering constraints",
-    "القيود الهندسية"
+    "القيود الهندسية",
+    "التحقق من القيود الهندسية وهامش التصميم",
+    "هامش التصميم",
+    "Engineering Constraints & Design Margin",
+    "design margin"
    ]
   },
   "39.05": {
@@ -8502,7 +8580,10 @@
    "parent": "39",
    "keywords": [
     "required resources",
-    "الموارد المطلوبة"
+    "الموارد المطلوبة",
+    "تقدير الموارد المطلوبة وفجوتها",
+    "Required Resources & Resource Gap",
+    "resource gap"
    ]
   },
   "39.06": {
@@ -8512,7 +8593,10 @@
    "keywords": [
     "scalability",
     "scalable",
-    "قابلية التوسع"
+    "قابلية التوسع",
+    "قابلية التوسع وكفاءة التوسع",
+    "Scalability & Scaling Efficiency",
+    "scaling efficiency"
    ]
   },
   "39.07": {
@@ -8520,7 +8604,9 @@
    "en": "Maintainability",
    "parent": "39",
    "keywords": [
-    "maintainability feasibility"
+    "maintainability feasibility",
+    "قابلية الصيانة ومتوسط زمن الإصلاح",
+    "Maintainability & Mean Time to Repair"
    ]
   },
   "39.08": {
@@ -8529,7 +8615,10 @@
    "parent": "39",
    "keywords": [
     "expected performance",
-    "الأداء المتوقع"
+    "الأداء المتوقع",
+    "الأداء المتوقع مقابل المتطلب مع عدم اليقين",
+    "Expected Performance vs Requirement with Uncertainty",
+    "performance prediction"
    ]
   },
   "40": {
@@ -8560,7 +8649,10 @@
     "originality",
     "أصالة",
     "الأصالة",
-    "أصيلة"
+    "أصيلة",
+    "الأصالة: نسبة الإسهام الجديد",
+    "Originality: Share of New Contribution",
+    "new contribution"
    ]
   },
   "40.03": {
@@ -8569,7 +8661,11 @@
    "parent": "40",
    "keywords": [
     "prior art",
-    "الحلول الموجودة"
+    "الحلول الموجودة",
+    "الاختلاف عن الحلول",
+    "الفرق عن أفضل حل موجود",
+    "Improvement over the Best Existing Solution",
+    "improvement over baseline"
    ]
   },
   "40.04": {
@@ -8578,7 +8674,9 @@
    "parent": "40",
    "keywords": [
     "technical value",
-    "القيمة التقنية"
+    "القيمة التقنية",
+    "القيمة التقنية الموزونة",
+    "Weighted Technical Value"
    ]
   },
   "40.05": {
@@ -8587,7 +8685,9 @@
    "parent": "40",
    "keywords": [
     "scientific value",
-    "القيمة العلمية"
+    "القيمة العلمية",
+    "القيمة العلمية: قابلية الاختبار وحجم الأثر",
+    "Scientific Value: Testability & Effect Size"
    ]
   },
   "40.06": {
@@ -8596,7 +8696,10 @@
    "parent": "40",
    "keywords": [
     "applicability",
-    "قابلية التطبيق"
+    "قابلية التطبيق",
+    "قابلية التطبيق: الجاهزية والملاءمة",
+    "Applicability: Readiness & Fit",
+    "readiness fit"
    ]
   },
   "40.07": {
@@ -8605,7 +8708,10 @@
    "parent": "40",
    "keywords": [
     "innovation limits",
-    "حدود الابتكار"
+    "حدود الابتكار",
+    "حدود الابتكار: الشروط ونطاق الصلاحية",
+    "Limits of Innovation: Conditions & Validity Range",
+    "validity range"
    ]
   },
   "40.08": {
@@ -8614,7 +8720,10 @@
    "parent": "40",
    "keywords": [
     "experimental evidence",
-    "الأدلة التجريبية"
+    "الأدلة التجريبية",
+    "قوة الأدلة التجريبية",
+    "Strength of Experimental Evidence",
+    "evidence strength"
    ]
   },
   "41": {
@@ -10514,6 +10623,46 @@
    "from": "17.05",
    "to": "07.07",
    "type": "applied_in"
+  },
+  {
+   "from": "36.05",
+   "to": "35.08.01",
+   "type": "shared"
+  },
+  {
+   "from": "36.06",
+   "to": "37.06",
+   "type": "shared"
+  },
+  {
+   "from": "38.04",
+   "to": "38.05",
+   "type": "shared"
+  },
+  {
+   "from": "35.07",
+   "to": "34.10",
+   "type": "shared"
+  },
+  {
+   "from": "39.03",
+   "to": "25.10",
+   "type": "shared"
+  },
+  {
+   "from": "40.01",
+   "to": "25.07",
+   "type": "shared"
+  },
+  {
+   "from": "32.08",
+   "to": "25.09",
+   "type": "shared"
+  },
+  {
+   "from": "35.02",
+   "to": "31.05",
+   "type": "shared"
   }
  ]
 }
