@@ -564,6 +564,34 @@ class TestMathRefs(Plus):
         self.assertIn("used in em_lorentz_force (02.03", out)
 
 
+class TestGraphAudit(Plus):
+    """sci.graph_audit: the rules' links, read for a person."""
+
+    def test_links_orphans_and_names_that_are_not_rules(self):
+        rules = {"rules": {"01.01": [
+            {"id": "econ_break_even", "related_refs": ["b"]},
+            {"id": "b"}, {"id": "alone", "see_also": ["econ_breakeven",
+                                                      "zzz"]}]}}
+        g = sci.graph_audit(rules)
+        self.assertEqual((g["rules"], g["links"]), (3, 1))
+        self.assertEqual(g["orphans"], ["alone"])
+        self.assertEqual(g["dangling"]["econ_breakeven"],
+                         {"named_by": ["alone"],
+                          "nearest": "econ_break_even"})
+        self.assertIsNone(g["dangling"]["zzz"]["nearest"])
+
+    def test_in_the_check_without_failing_it(self):
+        code, out, err = self.cli("sci", "registry", "--check")
+        self.assertEqual(code, 0, err)
+        self.assertIn("graph: ", out)
+        self.assertIn("; sound", out)
+        code, out, err = self.cli("sci", "registry", "--check", "--json")
+        self.assertEqual(code, 0, err)
+        d = json.loads(out)
+        self.assertEqual(d["problems"], [])
+        self.assertGreater(d["graph"]["links"], 0)
+
+
 class TestImportDomain(Plus):
     """scripts/import_domain.py: a person's domain spec read as data."""
 
@@ -607,6 +635,25 @@ class TestImportDomain(Plus):
     "y_two": {"rule_id": "y_two", "subtopic_ar": "بند تجريبي ثان",
               "subtopic_en": "Second Trial Item", "formula": "w = 2 * a"}}
 '''
+
+    def test_links_only(self):
+        import subprocess
+        import sys
+        rules = Path(self.dir) / "rules.json"
+        rules.write_text(json.dumps({"rules": {"01.01": [
+            {"id": "econ_break_even"}, {"id": "y", "see_also": [
+                "econ_breakeven", "nowhere"]}]}}), encoding="utf-8")
+        script = Path(__file__).resolve().parents[2] / "scripts" / \
+            "import_domain.py"
+        r = subprocess.run([sys.executable, "-I", str(script), "--links",
+                            "--rules", str(rules)], capture_output=True,
+                           text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        y = json.loads(rules.read_text(encoding="utf-8"))["rules"][
+            "01.01"][1]
+        # another name for a rule here (calc.ALIASES) becomes a link
+        self.assertEqual(y["related_refs"], ["econ_break_even"])
+        self.assertEqual(y["see_also"], ["nowhere"])
 
     def test_a_new_discipline_of_rules_keyed_by_id(self):
         self.SPEC = self.PLACE

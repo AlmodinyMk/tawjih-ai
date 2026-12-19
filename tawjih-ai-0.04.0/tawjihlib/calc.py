@@ -37,7 +37,7 @@ import re
 
 from .core import die
 from .styles import is_arabic
-from .sci import keys, load_registry, load_rules, locate, rule_index, \
+from .sci import keys, load_registry, load_rules, locate, refs_of, rule_index, \
     rules_of
 from .study import FUNCS, UNI, evaluate, lib, to_python
 
@@ -230,7 +230,19 @@ def kv_cache(n_layers, n_kv_heads, d_head, seq_len, batch_size=1,
 
 # another spec's id for a rule that is here under its own id
 ALIASES = {"ind_oee": "ctrl_industrial_oee",
-           "ind_reorder_point": "ind_eoq_model"}
+           "ind_reorder_point": "ind_eoq_model",
+           # names the person's files use for a rule here (sci registry
+           # --check showed them; the person agreed, 2026-12-19)
+           "econ_breakeven": "econ_break_even",
+           "xdisc_bayes_theorem": "prob_bayes_theorem",
+           "bio_michaelis_menten_pcr": "bio_michaelis_menten",
+           "pm_fair_research_data": "rpm_research_data",
+           "rd_experimental_design_loop": "rd_method_experimental_design",
+           "xdisc_exp_error_analysis": "rd_meas_error_analysis",
+           "rd_measurement_analysis": "rd_meas_error_analysis",
+           "mech_stress_strain": "mat_stress_strain",
+           "ee_power_factor": "energy_power_factor",
+           "mat_selection_ashby": "mat_ashby_selection"}
 
 # rule id -> (function, its inputs in order, those it may go without)
 EXECUTORS = {
@@ -906,20 +918,28 @@ def plan(found):
     return sorted(found, key=order)
 
 
+def _field(r, f, arabic):
+    """A rule's field in the request's language: f_en for English where
+    the person gave one, else f (each language apart)."""
+    v = r.get(f) if arabic else (r.get(f + "_en") or r.get(f))
+    return "; ".join(v) if isinstance(v, list) else v
+
+
+def _notes(r, arabic, only=("conditions", "guide", "pitfalls",
+                            "alternatives")):
+    names = {"conditions": "conditions", "guide": "the person's guide",
+             "pitfalls": "pitfalls", "alternatives": "alternatives"}
+    return ["  %s: %s" % (names[f], _field(r, f, arabic)) for f in only
+            if _field(r, f, arabic)]
+
+
 def brief(pid, r, arabic=True, can_run=True):
     """A rule as the assistant reads it: data, marked unverified. can_run:
     whether the reader may call tawjih calc itself."""
     name = r.get("ar") if arabic else (r.get("en") or r.get("ar"))
     lines = ["[%s · %s] %s" % (r["id"], pid, name),
              "  formula: %s" % r.get("formula", "")]
-    if r.get("conditions"):
-        lines.append("  conditions: %s" % "; ".join(r["conditions"]))
-    if r.get("guide"):
-        lines.append("  the person's guide: %s" % r["guide"])
-    if r.get("pitfalls"):
-        lines.append("  pitfalls: %s" % r["pitfalls"])
-    if r.get("alternatives"):
-        lines.append("  alternatives: %s" % "; ".join(r["alternatives"]))
+    lines += _notes(r, arabic)
     names = EXECUTORS[r["id"]][1] if r["id"] in EXECUTORS else variables(r)
     if names:
         cmd = "tawjih calc run %s %s" % (
@@ -998,6 +1018,15 @@ def needs(r):
     formula's names (all but the one wanted)."""
     if r["id"] in EXECUTORS:
         return list(EXECUTORS[r["id"]][1])
+    return variables(r)
+
+
+def required(r):
+    """The names a rule cannot be computed without: its code's inputs
+    less the optional ones, or its formula's names."""
+    if r["id"] in EXECUTORS:
+        _, names, optional = EXECUTORS[r["id"]]
+        return [n for n in names if n not in optional]
     return variables(r)
 
 
@@ -1187,8 +1216,10 @@ def solved_block(found, arabic=True):
         name = r.get("ar") if arabic else (r.get("en") or r.get("ar"))
         out.append("[%s · %s] %s" % (r["id"], s["part"], name))
         out.append("  formula: %s" % r.get("formula", ""))
-        out.append("  given (from the request): %s" % ", ".join(
-            "%s = %s" % (k, _short(v)) for k, v in s["inputs"].items()))
+        out.append("  given (%s): %s" % (
+            "computed above, linked from %s" % s["from"] if s.get("from")
+            else "from the request", ", ".join(
+            "%s = %s" % (k, _short(v)) for k, v in s["inputs"].items())))
         for st in res.get("steps", []):
             out.append("  step: %s from %s -> %s" % (
                 st["name"], st["equation"], _short(st["value"])))
@@ -1204,6 +1235,226 @@ def solved_block(found, arabic=True):
         out.append("  by: %s (arithmetic; the rule itself is unverified)"
                    % res.get("by", "tawjih"))
     return "\n".join(out)
+
+
+# ---- the rules linked to the ones found (calc.related) ----
+
+# how far and how many: chosen by bench/related_match.py --tune on the
+# tune half of tests/data/related_requests.json (the first linked rule
+# was wanted 12 of 14 times; the second and third mostly were not;
+# --hops and --top show more). A link is the person's, from a rule's *_refs; every rule stays unverified.
+HOPS = 1
+RELATED_TOP = 1
+# the order they are shown in: what the rule itself names as related,
+# what it uses, what names it as related, what uses it
+KINDS = ("related", "uses", "related_by", "used_by")
+_GRAPH = {}
+
+
+def _graph(rules):
+    """rule id -> [(id, kind)]: related_refs read both ways (the
+    person's cross references: "related" from the rule that names it,
+    "related_by" back), every other *_refs field as "uses" and
+    "used_by"; held by reference to the rules."""
+    key = id(rules)
+    if key in _GRAPH and _GRAPH[key][0] is rules:
+        return _GRAPH[key][1]
+    idx = rule_index(rules)
+    g = {}
+    for rid, (_, r) in idx.items():
+        for f, x in refs_of(r):
+            if x in idx and x != rid:
+                rel = f == "related_refs"
+                g.setdefault(rid, []).append((x, "related" if rel else
+                                              "uses"))
+                g.setdefault(x, []).append((rid, "related_by" if rel else
+                                            "used_by"))
+    for rid in g:                     # one link of each kind, in order
+        seen, out = set(), []
+        for x, how in g[rid]:
+            if (x, how) not in seen:
+                seen.add((x, how))
+                out.append((x, how))
+        g[rid] = out
+    _GRAPH.clear()
+    _GRAPH[key] = (rules, g)
+    return g
+
+
+def related(start, rules=None, hops=HOPS, top=RELATED_TOP, text=None,
+            reg=None):
+    """The rules linked to the rule ids in start, nearest first: [{"part",
+    "rule", "path": [start id, ..., its id], "how": [...]}]. In KINDS
+    order: a rule the start rule names as related, one it uses (its
+    mathematics, say), one that names it as related, one that uses it; within a kind, one
+    linked to an earlier start rule (start is in the matcher's order)
+    first, then one linked from more of them; then, given the request's
+    text, the one nearer to its words (BM25, then character trigrams);
+    then its number. Nothing for an empty start: a request that names no
+    rule gets no linked rule."""
+    rules = rules if rules is not None else load_rules()
+    idx, g = rule_index(rules), _graph(rules)
+    start = [x for x in start if x in idx]
+    near = {}
+    if text and start:
+        reg = reg if reg is not None else load_registry()[0]
+        near = {k: (v[2], v[3]) for k, v in hybrid(text, reg, rules).items()}
+    seen = set(start)
+    out, frontier = [], [(x, [x], [], i) for i, x in enumerate(start)]
+    for _ in range(max(0, hops)):
+        cand = {}
+        for rid, path, how, origin in frontier:
+            for x, kind in g.get(rid, []):
+                if x in seen:
+                    continue
+                c = cand.setdefault(x, {"path": path + [x],
+                                        "how": how + [kind], "n": 0,
+                                        "kind": len(KINDS),
+                                        "origin": origin})
+                c["n"] += 1
+                if (KINDS.index(kind), origin) < (c["kind"], c["origin"]):
+                    c.update(kind=KINDS.index(kind), origin=origin,
+                             path=path + [x], how=how + [kind])
+        ranked = sorted(cand.items(), key=lambda kv: (
+            kv[1]["kind"], kv[1]["origin"], -kv[1]["n"],
+            -near.get(kv[0], (0, 0))[0], -near.get(kv[0], (0, 0))[1],
+            [int(n) for n in idx[kv[0]][0].split(".")], kv[0]))
+        for x, c in ranked:
+            seen.add(x)
+            if len(out) < top:
+                out.append({"part": idx[x][0], "rule": idx[x][1],
+                            "path": c["path"], "how": c["how"]})
+        if len(out) >= top:
+            break
+        frontier = [(x, c["path"], c["how"], c["origin"])
+                    for x, c in ranked]
+    return out
+
+
+def related_computed(found, linked):
+    """A linked rule computed from what was given and computed already,
+    where its names are all there (its code), or all but one (its
+    formula): [{"part", "rule", "inputs", "result", "from"}]. Nothing is
+    guessed: a name it needs that is not there leaves it out."""
+    have = {}
+    for s in found:
+        have.update({k: v for k, v in s["inputs"].items()})
+        have.update({k: v for k, v in s["result"]["result"].items()
+                     if isinstance(v, (int, float)) and
+                     not isinstance(v, bool)})
+    out = []
+    for x in linked:
+        r = x["rule"]
+        if not computes(r):
+            continue
+        given = {k: have[k] for k in needs(r) if k in have}
+        lack = set(required(r)) - set(given)
+        if not given or (lack if r["id"] in EXECUTORS else len(lack) > 1):
+            continue
+        try:
+            res = run(r["id"], dict(given))
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            continue
+        if res.get("result"):
+            out.append({"part": x["part"], "rule": r, "inputs": given,
+                        "result": res, "from": x["path"][0]})
+    return out
+
+
+def related_brief(linked, arabic=True):
+    """The linked rules for the assistant's prompt: data, unverified, each
+    with its conditions and pitfalls in the request's language."""
+    out = []
+    for x in linked:
+        r = x["rule"]
+        out.append("[%s · %s] %s  (%s)" % (r["id"], x["part"],
+                                          _name(r, arabic),
+                                          " -> ".join(x["path"])))
+        out.append("  formula: %s" % r.get("formula", ""))
+        out += _notes(r, arabic, ("conditions", "pitfalls"))
+        if computes(r):
+            out.append("  Tawjih computes it from: %s" % ", ".join(
+                required(r)))
+    return "\n".join(out)
+
+
+def related_plan(start, linked, done, arabic=True, reg=None, rules=None):
+    """The order of work for a request whose rules link to others (the
+    agent plan, completed): the first rule and its place, the disciplines
+    it reaches, what Tawjih computed, what a linked rule still needs to
+    be computed, and the caveats to keep. {"primary", "disciplines",
+    "computed", "needs", "steps"}; None without a rule. Written by
+    Tawjih from the registry, never by the model."""
+    rules = rules if rules is not None else load_rules()
+    idx = rule_index(rules)
+    start = [x for x in start if x in idx]
+    if not start:
+        return None
+    reg = reg if reg is not None else load_registry()[0]
+    pid, first = idx[start[0]]
+
+    def disc(p):
+        d = p.split(".")[0]
+        part = reg["parts"].get(d, {})
+        return d, part.get("ar") if arabic else (part.get("en") or
+                                                part.get("ar"))
+    discs = []
+    for p in [idx[x][0] for x in start] + [x["part"] for x in linked]:
+        if disc(p) not in discs:
+            discs.append(disc(p))
+    computed = [s["rule"]["id"] for s in done]
+    have = set()
+    for s in done:
+        have |= set(s["inputs"]) | set(s["result"]["result"])
+    need = {}
+    for x in linked:
+        r = x["rule"]
+        if r["id"] in computed or not computes(r):
+            continue
+        lack = [n for n in required(r) if n not in have]
+        if lack:
+            need[r["id"]] = lack
+    steps = ["%s: %s (%s) %s" % ("القاعدة الأولى" if arabic else
+                                 "First rule", first["id"], pid,
+                                 _name(first, arabic)),
+             "%s: %s" % ("التخصصات التي يمسها" if arabic else
+                         "Disciplines it reaches", ", ".join(
+                             "%s %s" % d for d in discs))]
+    if computed:
+        steps.append("%s: %s" % ("حسبه توجيه" if arabic else
+                                 "Computed by Tawjih", ", ".join(computed)))
+    for rid, lack in need.items():
+        steps.append("%s %s: %s%s" % (
+            "يُحسب" if arabic else "Computes", rid,
+            ("إن أُعطي " if arabic else "given ") + ", ".join(lack),
+            "" if rid in EXECUTORS else (" (كلها عدا المطلوب منها)" if
+                                         arabic else " (all but the one "
+                                         "wanted)")))
+    steps.append("اجمع جواباً واحداً يحفظ شروط كل قاعدة وأخطاءها الشائعة"
+                 if arabic else "One answer that keeps every rule's "
+                 "conditions and pitfalls")
+    return {"primary": first["id"], "part": pid,
+            "disciplines": [d for d, _ in discs], "computed": computed,
+            "needs": need, "steps": steps}
+
+
+def _name(r, arabic):
+    return r.get("ar") if arabic else (r.get("en") or r.get("ar"))
+
+
+def related_line(linked, arabic=True):
+    """The line under an answer: the rules linked to the ones it used,
+    and through which. Written by Tawjih, never by the model."""
+    if not linked:
+        return ""
+    sep = "؛ " if arabic else "; "
+    via = " ← " if arabic else " <- "
+    return "%s %s" % (
+        "قواعد متصلة (غير متحقَّق منها):" if arabic else
+        "Related rules (unverified):",
+        sep.join("%s (%s) %s%s%s" % (
+            x["rule"]["id"], x["part"], _name(x["rule"], arabic), via,
+            via.join(reversed(x["path"][:-1]))) for x in linked))
 
 
 # ---- the command ----
@@ -1285,7 +1536,7 @@ def cmd_calc(a):
         text = " ".join(a.words)
         if not text:
             die("calc %s \"TEXT\"" % a.action)
-        found = match(text, top=a.top)
+        found = match(text, top=a.top or TOP)
         if a.action == "plan":
             found = plan(found)
         try:
@@ -1352,7 +1603,41 @@ def cmd_calc(a):
                     r["missing"]))
         print("(arithmetic by Tawjih; the rule itself is unverified)")
         return 0
-    die("calc: list, show, run, match, plan")
+    if a.action == "related":
+        if not a.words:
+            die("calc related RULE ... | calc related \"TEXT\"")
+        idx_all = rule_index()
+        start = [w for w in a.words if w in idx_all]
+        if len(start) != len(a.words):
+            start = [r["id"] for _, r, _ in match(" ".join(a.words),
+                                                  top=TOP)]
+        text = None if start == a.words else " ".join(a.words)
+        linked = related(start, hops=a.hops, top=a.top or RELATED_TOP,
+                         text=text)
+        arabic = is_arabic(" ".join(a.words)) if text else True
+        steps = related_plan(start, linked, [], arabic)
+        if a.json:
+            print(json.dumps({"from": start, "related": [
+                {"rule": x["rule"]["id"], "part": x["part"],
+                 "path": x["path"], "how": x["how"],
+                 "computes": computes(x["rule"])} for x in linked],
+                "plan": steps}, ensure_ascii=False, indent=1))
+            return 0
+        if not start:
+            print("no rule here for this request")
+            return 0
+        print("from: %s" % ", ".join(start))
+        for x in linked:
+            print("%-30s %-9s %s  (%s)" % (x["rule"]["id"], x["part"],
+                                           x["rule"].get("ar", ""),
+                                           " -> ".join(x["path"])))
+        if not linked:
+            print("no linked rule")
+        for i, st in enumerate(steps["steps"] if steps else []):
+            print("%d. %s" % (i + 1, st))
+        print("(links the person gave; every rule unverified)")
+        return 0
+    die("calc: list, show, run, match, plan, related")
 
 
 def add_calc_parser(sub):
@@ -1361,7 +1646,8 @@ def add_calc_parser(sub):
                        "order them, and compute those Tawjih has the "
                        "code for")
     s.add_argument("action", nargs="?", default="list",
-                   choices=["list", "show", "run", "match", "plan"])
+                   choices=["list", "show", "run", "match", "plan",
+                            "related"])
     s.add_argument("words", nargs="*", metavar="RULE|NAME=VALUE|TEXT")
     s.add_argument("--then", nargs="+", action="append",
                    metavar="RULE|NAME=VALUE",
@@ -1372,8 +1658,12 @@ def add_calc_parser(sub):
                    "(again for another)")
     s.add_argument("--for", dest="for_", metavar="NAME",
                    help="run: the value wanted (else every one it can)")
-    s.add_argument("--top", type=int, default=TOP,
-                   help="match, plan: how many rules (default 3)")
+    s.add_argument("--top", type=int, default=None,
+                   help="match, plan: how many rules (default %d); "
+                   "related: how many linked (default %d)" % (
+                       TOP, RELATED_TOP))
+    s.add_argument("--hops", type=int, default=HOPS,
+                   help="related: how many links away (default %d)" % HOPS)
     s.add_argument("--all", action="store_true",
                    help="list: also the rules computed from their formulas")
     s.add_argument("--json", action="store_true", help="as JSON")
@@ -1381,5 +1671,7 @@ def add_calc_parser(sub):
 
 
 __all__ = ["add_calc_parser", "cmd_calc", "calc_block", "solved",
-           "solved_block", "asks_number", "computed_line"]
+           "solved_block", "asks_number", "computed_line", "related",
+           "related_brief", "related_line", "related_computed",
+           "related_plan", "required"]
 calc_block = block

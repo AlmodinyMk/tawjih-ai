@@ -315,7 +315,7 @@ requests like it:
 | Where a request sits | `sci locate "What is Ohm's law?"` (`--json`) |
 | The requests and saved answers of a part | `sci parts 06` (`--linked` adds the parts linked to it) |
 | Correct a request (yours only) | `sci fix r-3f9a1c --part 06.06 --stage 2` |
-| The registry, one part, a check | `sci registry`, `sci registry 07.09`, `sci registry --check` |
+| The registry, one part, a check (and its rules' links: rules with none, see_also names that are not a rule) | `sci registry`, `sci registry 07.09`, `sci registry --check` |
 
 Each request's place is recorded in `sci/requests.jsonl` (with secrets
 masked), and a saved answer keeps it. Placing runs on this computer and
@@ -583,6 +583,24 @@ language, so an English question is answered in English even though many
 rules' notes are in Arabic. This came from the first run of
 `bench/judge_questions_rules.json` with a 4B model on a CPU: the rule was
 found and placed, but the number was not given (`r01`, `e01`).
+
+Then Tawjih adds the rules the person linked to these (`calc.related`):
+from `related_refs` (their cross references, read both ways) and every
+other `*_refs` field (what a rule uses): the first one by default (what
+the rule itself names as related, then what it uses, then what names it,
+then what uses it, the nearer to the request's words first; `--top` and
+`--hops` show more). They
+reach the model as data, and under the answer Tawjih writes
+`Related rules (unverified): RULE (PART) NAME <- FROM` itself. A linked
+rule whose inputs are all among what was given and computed is computed
+too; a request that names no rule gets none. With them comes Tawjih's
+order of work (`calc.related_plan`): the first rule and its place, the
+disciplines the request reaches, what Tawjih computed, what a linked rule
+still needs to be computed, and one answer that keeps every rule's
+conditions and pitfalls. A rule's notes reach the model in the request's
+language (`pitfalls_en` for English, where the person gave it).
+`tawjih calc related RULE|"TEXT"` lists them with the plan, and
+`bench/related_match.py` measures them (BENCHMARKS.md, section 8).
 
 ### A measured judge, testing Tawjih AI: `tawjih judge`
 

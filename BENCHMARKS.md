@@ -96,7 +96,19 @@ resistance). The gate is chosen on the tune half only (`--tune`).
 | | tune: top1 | wrong on no-rule | held out: top1 | wrong on no-rule |
 |---|---|---|---|---|
 | by place and phrases (before) | 25/30 | 9/30 | 18/28 | 5/28 |
+| plain TF-IDF and cosine (baseline) | 20/30 | 4/30 | 21/28 | 6/28 |
 | hybrid with the gate | 28/30 | 0/30 | 27/28 | 0/28 |
+
+The baseline is TF-IDF over the same text the matcher reads, cosine, the
+best above a floor chosen on the tune half (0.35), with no gate and no
+place (measured 2026-12-19, registry of 731 rules; the other rows are
+from before it, and the hybrid row is the same today).
+
+Asking the person when the gate keeps nothing but a lower one would
+(`--near`): on the tune half the gate missed one request with a rule,
+and no lower gate offered it, while every lower gate asked requests that
+name no rule (3 to 25 of 30). Asking near the gate is therefore not
+used: an unclear request gets the general answer and no rule.
 
 The held-out half was measured clean once at 24/28 (3 wrong); its
 mistakes were then looked at, and a third path in the gate was added for
@@ -115,6 +127,15 @@ significant.
 لقاعدة وُضعت من قبل؛ وبعد إعادتها لم تتغير البوابة عند إعادة ضبطها على نصف الضبط). وكان أول قياس
 نظيف له 24 من 28، ثم نُظر في أخطائه وأضيف طريق ثالث للبوابة لحالة قديمة (نيرنست) اختيرت
 عتبته على نصف الضبط: فلم يعد النصف المحجوز بكراً تماماً. والطلبات قليلة: فرق طلبين ليس دالاً.
+
+وخط الأساس TF-IDF مع جيب التمام على النص نفسه الذي يقرؤه المطابِق، بعتبة اختيرت على نصف
+الضبط (0.35)، بلا بوابة ولا محل: 21 من 28 على المحجوز، و6 من 28 أعطاها قاعدة وهي بلا
+قاعدة (قيس في 2026-12-19 على سجل من 731 قاعدة). والمطابِق الهجين 27 من 28 وصفر خطأ.
+
+وسؤال الشخص حين لا تُبقي البوابة شيئاً وتُبقي بوابة أخفض (`--near`): على نصف الضبط فاتت
+البوابةَ طلبٌ واحد له قاعدة، ولم تعرضه أي بوابة أخفض، وكل بوابة أخفض سألت طلبات لا قاعدة لها
+(من 3 إلى 25 من 30). فلا يُستعمل السؤال عند العتبة: الطلب غير الواضح يُجاب جواباً عاماً بلا
+قاعدة.
 
 ## 7. Tawjih's assistant on the rule questions, with a real model · مساعد توجيه على أسئلة القواعد بنموذج حقيقي
 
@@ -183,6 +204,50 @@ Gemini ثم نفدت حصة المفتاح اليومية (HTTP 429). فهذه �
 رقم، و6 لا يجد لها قاعدة (e07 وe11 وe19 وe21 وe27 وe30)، وواحد يجد له قاعدة خاطئة (e10)،
 واثنان صيغتهما لا يقرؤها توجيه (F1 بأسماء أخرى، وأمدال). أما هل ينسخ النموذج الصغير الأرقام
 صحيحة فلم يُقس بعد: ذلك التشغيل التالي، `rules2` و`rules_en2`.
+
+## 8. The rules linked to a request's rules · القواعد المتصلة بقواعد الطلب
+
+`python bench/related_match.py` on `tests/data/related_requests.json`: 28
+requests (14 ideas, each in Arabic and English) with the linked rules a
+person would want under the answer, plus 4 that name no rule. The wanted
+rules were written apart from the links (by Claude, for the person to
+review), so some are not linked at all and cannot be shown. How many to
+show was chosen on the tune half (`--tune`; a rule shown that was not
+wanted costs half a hit): the first one only.
+
+| shown | tune: wanted among shown | held out: wanted among shown | a wanted one shown (held out) | shown with no rule |
+|---|---|---|---|---|
+| the first (chosen) | 12/14 | 12/14 | 12/14 | 0/2 |
+| two, one hop | 14/27 | 16/26 | 12/14 | 0/2 |
+| three, two hops (before) | 19/42 | 19/42 | 12/14 | 0/2 |
+
+The first linked rule is wanted six times in seven; the second and third
+mostly are not. What is shown is what the person linked, so better links
+give better lines: a wrong first rule from the matcher (`scope` in
+"carbon footprint scope 1 2 3" finds project scope) brings that rule's
+links. After `import_domain.py --links` turned 11 misspelled see_also
+names into links, a rule that names another (OEE named by enzyme
+kinetics) came before the rule's own links; a link the rule itself wrote
+now comes first.
+
+`python bench/related_match.py` على `tests/data/related_requests.json`: 28 طلباً (14
+فكرة، كل واحدة بالعربية والإنجليزية) ومعها القواعد المتصلة التي يريدها الشخص تحت الجواب،
+و4 طلبات لا تذكر قاعدة. وكُتبت القواعد المطلوبة بمعزل عن الروابط (كتبها Claude ليراجعها
+الشخص)، فبعضها غير مربوط أصلاً ولا يمكن أن يظهر. واختير عدد المعروض على نصف الضبط
+(`--tune`، والقاعدة المعروضة غير المطلوبة تُحسب بنصف إصابة): الأولى وحدها.
+
+| المعروض | الضبط: المطلوب مما عُرض | المحجوز: المطلوب مما عُرض | عُرض مطلوب (المحجوز) | عُرض لطلب بلا قاعدة |
+|---|---|---|---|---|
+| الأولى (المختار) | 12/14 | 12/14 | 12/14 | 0/2 |
+| اثنتان، قفزة واحدة | 14/27 | 16/26 | 12/14 | 0/2 |
+| ثلاث، قفزتان (قبل) | 19/42 | 19/42 | 12/14 | 0/2 |
+
+القاعدة المتصلة الأولى مطلوبة ست مرات من سبع، والثانية والثالثة غالباً لا. وما يُعرض هو ما
+ربطه الشخص، فالروابط الأدق تعطي سطراً أدق: وإذا أخطأ المطابِق في القاعدة الأولى (كلمة `scope`
+في "carbon footprint scope 1 2 3" تجد نطاق المشروع) جاءت روابط تلك القاعدة. وبعد أن حوّل
+`import_domain.py --links` أحد عشر اسماً مكتوباً خطأً في see_also إلى روابط، صارت قاعدةٌ
+تسمّي غيرها (حركية الإنزيمات تسمّي OEE) تتقدم روابط القاعدة نفسها؛ فصار الرابط الذي كتبته
+القاعدة نفسها أولاً.
 
 ## How it was measured · طريقة القياس
 

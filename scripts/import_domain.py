@@ -409,7 +409,9 @@ def _rule_v2(r, known):
             if w.strip().lower() not in AMBIGUOUS and w.strip() not in
             AMBIGUOUS and keys(w) and not (len(keys(w)) == 1 and
                                            keys(w)[0] in gen)})
-    named = [x for v in (r.get("cross_refs") or {}).values() for x in v]
+    from tawjihlib.calc import ALIASES
+    named = [ALIASES.get(x, x) if ALIASES.get(x, x) in known else x
+             for v in (r.get("cross_refs") or {}).values() for x in v]
     hit = [x for x in named if x in known]
     if hit:
         out["related_refs"] = sorted(set(hit))
@@ -422,17 +424,23 @@ def _rule_v2(r, known):
 
 def resolve_see_also(rules):
     """A name in see_also that is now a rule here (one a later file
-    brought) moves to related_refs, which the check reads."""
+    brought, or another name for one in calc.ALIASES) moves to
+    related_refs, which the check reads."""
+    from tawjihlib.calc import ALIASES
     ids = {r["id"] for rs in rules["rules"].values() for r in rs}
     moved = 0
     for rs in rules["rules"].values():
         for r in rs:
-            hit = [x for x in r.get("see_also", []) if x in ids]
+            # another name for a rule here (calc.ALIASES) is that rule
+            hit = [ALIASES.get(x, x) for x in r.get("see_also", [])
+                   if ALIASES.get(x, x) in ids and ALIASES.get(x, x) !=
+                   r["id"]]
             if not hit:
                 continue
             r["related_refs"] = sorted(set(r.get("related_refs", [])) |
                                        set(hit))
-            r["see_also"] = [x for x in r["see_also"] if x not in ids]
+            r["see_also"] = [x for x in r["see_also"]
+                             if ALIASES.get(x, x) not in ids]
             if not r["see_also"]:
                 del r["see_also"]
             moved += len(hit)
@@ -535,7 +543,12 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
-    ap.add_argument("spec")
+    ap.add_argument("spec", nargs="?",
+                    help="the file to import (not with --links)")
+    ap.add_argument("--links", action="store_true",
+                    help="import nothing: move every see_also name that "
+                    "is now a rule here (or another name for one in "
+                    "calc.ALIASES) to related_refs")
     ap.add_argument("--into", metavar="NN.NN",
                     help="the branch the domain goes under, or the "
                          "discipline (NN) for a file of several domains, "
@@ -570,6 +583,15 @@ def main():
                      "unverified: Tawjih shows them and checks their "
                      "shape, not their truth.",
             "version": "1.0", "rules": {}}
+    if a.links:
+        moved = resolve_see_also(rules)
+        print("see_also -> related_refs: %d" % moved)
+        if not a.dry_run:
+            a.rules.write_text(json.dumps(rules, ensure_ascii=False,
+                                          indent=1) + "\n", encoding="utf-8")
+        return
+    if not a.spec:
+        sys.exit("the spec file to import, or --links")
     spec = read_spec(a.spec, a.name)
     todo = None
     if spec and all(isinstance(v, dict) and "subtopic_ar" in v
